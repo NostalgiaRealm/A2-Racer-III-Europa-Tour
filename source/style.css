@@ -6,7 +6,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 .menu-video{position:fixed;object-fit:fill;background:#000;z-index:5}
 #status{position:fixed;left:8px;bottom:8px;font-size:14px;white-space:pre-wrap;pointer-events:none;z-index:50}
 
-:root{--hud-unit:.75px;--wheel-size:clamp(148px,44vmin,224px);--wheel-left:max(20px,env(safe-area-inset-left));--wheel-bottom:max(16px,env(safe-area-inset-bottom));--action-size:clamp(54px,15vmin,84px);--pill-height:clamp(30px,5vh,38px);--hud-right:env(safe-area-inset-right,0px);--hud-top:env(safe-area-inset-top,0px);--hud-bottom:env(safe-area-inset-bottom,0px)}
+:root{--hud-unit:.75px;--hud-y0:0px;--wheel-size:clamp(148px,44vmin,224px);--wheel-left:max(20px,env(safe-area-inset-left));--wheel-bottom:max(16px,env(safe-area-inset-bottom));--action-size:clamp(54px,15vmin,84px);--pill-height:clamp(30px,5vh,38px);--hud-right:env(safe-area-inset-right,0px);--hud-top:env(safe-area-inset-top,0px);--hud-bottom:env(safe-area-inset-bottom,0px)}
 /* The fifth rank portrait reaches 60% down the screen: on short screens the reference's wheel clears it a little further in. */
 @media (max-height:600px){:root{--wheel-left:calc(env(safe-area-inset-left,0px) + 10vh)}}
 @media (max-width:600px){:root:not(.race-portrait){--wheel-size:140px}}
@@ -35,8 +35,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 .touch-top button{width:74px;height:var(--pill-height);border-radius:8px;font-size:11px;opacity:.9}
 /* Finish table and game-over screens: only Verder remains. */
 .race-results #touch-wheel,.race-results .touch-actions,.race-results .touch-top{display:none}
-/* Below the requestor frame, whose bottom is canvas y 320.7. */
-#dialog-keys{position:fixed;left:50%;top:calc(50% + var(--hud-unit)*81 + 6px);transform:translateX(-50%);display:flex;gap:16px;z-index:20;--action-size:64px}
+/* Below the requestor frame, whose bottom is canvas y 320.7 (--hud-unit is 0.99 of the picture's scale). */
+#dialog-keys{position:fixed;left:50%;top:calc(var(--hud-y0) + var(--hud-unit)*324 + 6px);transform:translateX(-50%);display:flex;gap:16px;z-index:20;--action-size:64px}
 #dialog-keys button[hidden],#race-settings[hidden],#race-stop[hidden]{display:none}
 .race-results #dialog-keys{left:auto;right:max(16px,var(--hud-right));top:auto;bottom:var(--wheel-bottom);transform:none;--action-size:74px}
 .race-portrait .touch-actions{right:max(16px,var(--hud-right));max-height:var(--wheel-size);flex-flow:column-reverse wrap-reverse;align-content:flex-start;align-items:flex-end;gap:8px}
@@ -52,11 +52,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 /* The gear beside the statistics, clear of the chase timer that ends at canvas x 441. */
 #race-settings{position:fixed;top:max(8px,var(--hud-top));right:max(8px,var(--hud-right));width:34px;height:34px;border-radius:8px;border:2px solid #cfe7a5;background:#16361bcc;color:#e9ffc9;font:18px Arial,sans-serif;padding:0;z-index:15;opacity:.65;pointer-events:auto}
 #race-stop{position:fixed;top:calc(max(8px,var(--hud-top)) + 42px);right:max(8px,var(--hud-right));width:54px;height:34px;border-radius:8px;z-index:15;opacity:.65}
-/* Portrait: the chase timer reaches the statistics and the game's text line ends 23.7% of the width down
-   (canvas y 126.5 plus its letters), so the gear, Stop and Terugkijken stand in a row under that line. */
-.race-portrait .touch-top{top:calc(var(--hud-top) + 75vw + 8px);right:calc(max(8px,var(--hud-right)) + 64px);flex-direction:row}
-.race-portrait #race-settings{top:calc(var(--hud-top) + 75vw + 8px)}
-.race-portrait #race-stop{top:calc(var(--hud-top) + 75vw + 50px)}
+/* Portrait: the original 640x480 picture, HUD and all, fills the width at the top of the screen
+   (75vw high from --hud-y0) and the view goes on below it. The gear, Stop, Camera, Achterom and
+   Pauze stand under the picture, clear of the road ahead and the HUD. */
+.race-portrait .touch-top{top:calc(var(--hud-y0) + 75vw + 8px);right:calc(max(8px,var(--hud-right)) + 64px);flex-direction:row}
+.race-portrait #race-settings{top:calc(var(--hud-y0) + 75vw + 8px)}
+.race-portrait #race-stop{top:calc(var(--hud-y0) + 75vw + 50px)}
 #settings-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,420px);max-height:90vh;overflow:auto;box-sizing:border-box;padding:14px 18px;background:#123015f2;border:2px solid #cfe7a5;border-radius:10px;color:#e9ffc9;font:bold 14px Arial,Helvetica,sans-serif;z-index:40}
 #settings-panel[hidden]{display:none}
 #settings-panel h2{margin:0 0 10px;font-size:18px}

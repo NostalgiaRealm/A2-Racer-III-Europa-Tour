@@ -24,6 +24,18 @@ const RELEASE_WAIT_MS = 5000;
 // A failure's message stays this long on the menu that comes back.
 const NOTE_MS = 10000;
 
+/** env(safe-area-inset-top) in CSS pixels: a notch or camera cut-out in full screen. */
+function safeAreaTop() {
+  let probe = document.getElementById('safe-area-probe');
+  if (!probe) {
+    probe = document.createElement('div');
+    probe.id = 'safe-area-probe';
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+  }
+  return probe.getBoundingClientRect().height;
+}
+
 export class RaceRunner {
   constructor(app) {
     this.app = app;
@@ -84,7 +96,15 @@ export class RaceRunner {
     const area = { x: 0, y: 0, w: cw, h: ch };
     const cssW = area.w / dpr;
     const cssH = area.h / dpr;
+    // A view taller than 4:3 keeps the original's top edge below the safe area and adds its extra
+    // height underneath (D3DRenderer.updateClipMap). --hud-y0 is the top of the 640x480 picture.
     const grid = this.renderer.indexed ? this.renderer.modeGrid(area) : this.lowMode ? modeGrid(this.lowMode.width, this.lowMode.height, cssW / cssH) : null;
+    const tall = cssW / cssH < 4 / 3;
+    // In whole rows of the 8-bit modes' grid, so their pixels stay one for one.
+    const rows = grid ? grid.height : ch;
+    const safeTop = tall ? (Math.round((safeAreaTop() / cssH) * rows) * cssH) / rows : 0;
+    this.renderer.viewTop = safeTop * dpr;
+    page.style.setProperty('--hud-y0', `${safeTop}px`);
     const size = app.settings.renderSize(cssW, cssH, dpr, this.renderer.maxTextureSize, grid);
     this.renderer.setMsaa(app.settings.get('msaa'));
     this.renderer.setRenderSize(cw, ch, area, size);

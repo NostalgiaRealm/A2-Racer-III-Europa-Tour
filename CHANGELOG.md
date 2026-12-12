@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.1 — 2026-12-12
+
+### Fixed
+
+- Portrait (phones and tablets held upright): the view went far past the top of the original picture, beyond the tracks' sky boxes, so a black area or the edge of the sky box showed at the top. The original picture (3D view and HUD) now keeps its top edge at the top of the screen, below a notch or camera cut-out, and the extra height is added below it. The same applies to any view taller than 4:3.
+- Portrait with touch: Camera, Achterom, Pauze and the gear stood over the middle of the screen, on the road ahead, and the gear covered RACE RECORD. They now stand in a row under the original picture.
+- The Ja/Nee keys of the quit question follow the requestor on views taller than 4:3.
+
+### Added
+
+- `tools/check-portrait.mjs`: looks for undrawn areas in a portrait race, per camera view.
+
 ## 1.1.0 — 2026-12-12
 
 ### Added

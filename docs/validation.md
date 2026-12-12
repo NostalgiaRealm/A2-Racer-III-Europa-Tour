@@ -307,3 +307,29 @@ Checked after publishing, without being signed in (`curl`, `git clone` with no c
 Source archive, unpacked alone: `npm ci`, `npm run build` gave `dist/` byte-identical to the release (781 files, tree `9d879c86…`, the tree in `BUILD-INFO-1.1.0.json` and in all four `integrity-*.json`).
 
 Site after the 1.1.0 deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1 M25 South: gas 100, top speed 28.87, 45 range reads of its own `rcs.img`. Tour 2 Dortmund: gas 100, top speed 26.18, 45 range reads. Neither tour read the other's files.
+
+## Portrait framing and touch controls (1.1.1)
+
+Reported: in portrait the view showed past the top of the sky box, and the Camera, Achterom and Pauze buttons stood on the road ahead. Before and after: `evidence/portrait/before-*.png`, `after-*.png` (headless Chromium, SwiftShader, 390×844 at DPR 2 with touch, `?race=once&bot=1`).
+
+**Cause.** On views taller than 4:3 the clip map kept the horizontal framing and split the extra height evenly above and below. At 390×844 the view reached 2.16 clip units above its centre, where the original shows 0.75. The sky box ended at about 1.4 on M25 South (black above it); on Dortmund its upper edge showed from about 1.16. The touch row was placed 75vw down, which on that phone is the middle of the screen.
+
+**Change.** `D3DRenderer.updateClipMap` puts the original top edge (clip y 0.75) at the top of the view, below `env(safe-area-inset-top)`, and all extra height below. The HUD uses the same map, so the top of the screen is the original 640×480 picture. `RaceRunner.layout` sets `--hud-y0`, the picture's top; the portrait button row and the quit question's Ja/Nee keys are placed from it.
+
+**Undrawn areas.** `node tools/check-portrait.mjs --tour N --league L` paints the clear colour magenta and checks 24 frames, 2.5 s apart, changing the camera view every 6 frames.
+
+| Run | Frames with magenta below the picture | Frames with magenta inside the picture |
+|---|---|---|
+| Tour 1, M25 South | 0 of 24 | 1 (top row) |
+| Tour 2, Dortmund, league 0 | 0 of 24 | 8 |
+| Tour 2, Dortmund, league 1 | 0 of 24 | 8 |
+
+The hits inside the picture are in the original's own framing: a gap at the far side of the T-junction where the test bot ends up on Dortmund after turning round (see the known limit under Desktop packages), and single top rows. The old framing is not the cause and they are not part of this change. Control: the same probe with the picture pushed 700 device px down (old-style headroom above) gave 69,683 magenta samples above the sky box on M25 South, so the probe does see missing sky.
+
+**Layouts looked at** (screenshots): 390×844 and 360×640 phones, 768×1024 tablet in portrait, a simulated 44 px notch inset (picture and row move down with it), the quit question in portrait, 800×360 landscape (unchanged: no extra height), 900×800 near-square (picture at the top, gear at the right).
+
+**Flow:** `node tools/check-flow.mjs --tour 1` (whole race) and `--tour 2 --league 1 --quit-after 20`: pass, 0 errors.
+
+**Not covered:** a real phone (notch, browser bars, full screen), Safari.
+
+**Desktop packages 1.1.1.** Package content: Linux x64 and Windows x64, 781 game files, game tree `cbd2bfc6…53ba`, 5 wrapper files (`integrity-*.json`). Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`: pass, 0 errors; chooser "Tour 1 Engeland", "Tour 2 Duitsland", "Einde"; Tour 1 1805 ticks, 46 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 39 reads, 0 of Tour 1 (`evidence/desktop/linux/`). The Windows and macOS packages were not started.

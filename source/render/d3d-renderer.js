@@ -203,6 +203,7 @@ uniform highp sampler2D uSky;
 uniform vec2 uReach;      // xr, yr
 uniform vec2 uMode;       // W, H
 uniform float uClipY;
+uniform float uCentreY;   // clip y at the middle of the view
 uniform float uStart;
 uniform float uRows;
 uniform float uSourceWidth;
@@ -210,7 +211,7 @@ in vec2 vNdc;
 out vec4 outColor;
 void main() {
   float x = floor((vNdc.x * uReach.x + 1.0) * uMode.x * 0.5);
-  float y = floor((uClipY - vNdc.y * uReach.y) / (2.0 * uClipY) * uMode.y);
+  float y = floor((uClipY - (vNdc.y * uReach.y + uCentreY)) / (2.0 * uClipY) * uMode.y);
   if (y >= uRows) discard;
   float row = y < 0.0 ? mod(-y - 1.0, uRows) : y;
   outColor = vec4(texelFetch(uSky, ivec2(int(mod(x + uStart, uSourceWidth)), int(row)), 0).r, 0.0, 0.0, 1.0);
@@ -363,6 +364,8 @@ export class D3DRenderer {
     this.area = { x: 0, y: 0, w: 640, h: 480 };
     this.xr = 1;
     this.yr = 0.75;
+    this.centreY = 0;
+    this.viewTop = 0;
     this.effective = { width: 640, height: 480 };
     this.renderTarget = null;
     this.setupGeometry();
@@ -656,7 +659,7 @@ export class D3DRenderer {
    * too, even at z 6. Rows 0 and 1 are the sheet's x and y: squares stay square, z stays.
    */
   scaleFlag(matrices, o) {
-    const s = Math.max(1, this.xr / FLAG_REACH_X, this.yr / FLAG_REACH_Y);
+    const s = Math.max(1, this.xr / FLAG_REACH_X, (Math.abs(this.centreY) + this.yr) / FLAG_REACH_Y);
     for (let j = 0; j < 8; j++) matrices[o + j] *= s;
   }
 
@@ -1073,6 +1076,9 @@ export class D3DRenderer {
    * keeps the original's vertical framing on wider screens and horizontal framing on taller
    * ones: docs/intentional-differences.md. Row vectors in memory, so GLSL sees them transposed.
    * 320x200 fills a 4:3 screen as on a monitor of the period, so its y is stretched.
+   * A taller view keeps the original's top edge, just below viewTop (device pixels, the safe
+   * area), and shows the extra height below it: above that edge the tracks' sky boxes end. The HUD
+   * goes with it, so the top of the screen is the original picture.
    */
   updateClipMap() {
     const aspect = this.area.w / this.area.h;
@@ -1091,17 +1097,25 @@ export class D3DRenderer {
     const grid = this.indexed ? this.modeGrid() : null;
     const shiftX = grid ? 1 / grid.width : 0;
     const shiftY = grid ? -1 / grid.height : 0;
+    // Clip y at the middle of the view. On the mode's grid the inset is whole pixels of the mode.
+    let cy = 0;
+    if (aspect < 4 / 3) {
+      const rows = grid ? grid.height : this.area.h;
+      const above = Math.round((Math.max(0, this.viewTop) / this.area.h) * rows) * ((2 * yr) / rows);
+      cy = clipY + above - yr;
+    }
+    this.centreY = cy;
     const fit = (m, screen) => {
       m.set(
         1 / xr, 0, 0, shiftX,
-        0, 1 / yr, 0, shiftY,
+        0, 1 / yr, 0, shiftY - cy / yr,
         0, 0, 2, -1,
         0, 0, 0, 1,
       );
       // D3DTLVERTEX: pixels of the mode, y down, mapped through the same fit.
       screen.set(
         (2 / modeW) / xr, 0, 0, -1 / xr,
-        0, ((-2 * clipY) / modeH) / yr, 0, clipY / yr,
+        0, ((-2 * clipY) / modeH) / yr, 0, (clipY - cy) / yr,
         0, 0, 2, -1,
         0, 0, 0, 1,
       );
@@ -1237,7 +1251,7 @@ export class D3DRenderer {
     };
     this.skyPass = pass({
       uSky: { value: this.skyTexture }, uReach: { value: new THREE.Vector2() }, uMode: { value: new THREE.Vector2() },
-      uClipY: { value: 0.75 }, uStart: { value: 0 }, uRows: { value: 0 }, uSourceWidth: { value: 1 },
+      uClipY: { value: 0.75 }, uCentreY: { value: 0 }, uStart: { value: 0 }, uRows: { value: 0 }, uSourceWidth: { value: 1 },
     }, SKY_VERT, SKY_FRAG);
     this.colorPass = pass({ uIndex: { value: null }, uColors: { value: this.colors } }, SKY_VERT, COLOR_FRAG);
     const uv = 'in vec3 position; out vec2 vUV; void main() { vUV = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -1376,6 +1390,7 @@ export class D3DRenderer {
       u.uReach.value.set(this.xr, this.yr);
       u.uMode.value.set(this.modeW, this.modeH);
       u.uClipY.value = this.clipY;
+      u.uCentreY.value = this.centreY;
       u.uStart.value = f.sky.start;
       u.uRows.value = f.sky.rows;
       u.uSourceWidth.value = f.sky.surface.width;
