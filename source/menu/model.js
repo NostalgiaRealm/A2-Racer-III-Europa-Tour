@@ -333,7 +333,8 @@ export class SaveGame {
     return s;
   }
 
-  write() {
+  /** keepDate: keep the saved date (the port's 3D switch); the menu's own saves stamp the time. */
+  write({ keepDate = false } = {}) {
     const w = new Writer();
     w.i32(0x52435203);
     w.str32(this.name);
@@ -342,7 +343,7 @@ export class SaveGame {
     w.u8(this.b30);
     w.u8(this.b31);
     w.zero(2);
-    w.f64(Date.now() / 86400000 + 25569);
+    w.f64(keepDate ? this.date : Date.now() / 86400000 + 25569);
     w.i32(this.garage.selected);
     w.list(this.garage.cars, (ww, c) => { ww.i32(c.damage); for (const u of c.tuneUps) ww.u8(u); ww.u8(c.league); ww.u8(c.car); });
     const st = this.settings;
@@ -375,6 +376,41 @@ export class SaveGame {
 // --- TData --------------------------------------------------------------------------------------
 
 /** game.ini as TGameIni reads it at menu start (0x44bc40): the last race's results. */
+/**
+ * Once per tour and browser (1.1.5): players saved before 1.1.4, when new players still started at
+ * the original's 320x200 "geen 3D kaart", go to 3D like new players. Current.rcr, every
+ * Save####.rcr and raser.ini's RESOLUTION. A later choice in Spelinstellingen is kept, as the switch
+ * runs only once. Returns how many saves changed. docs/intentional-differences.md.
+ */
+export function switchPlayersTo3D(vfs, tour) {
+  const key = `a2racer3.tour${tour}.players3d`;
+  try {
+    if (localStorage.getItem(key)) return 0;
+  } catch {
+    return 0;
+  }
+  let changed = 0;
+  const saves = vfs.list().filter((p) => /^menudata\/(current|save\d{4})\.rcr$/.test(p));
+  for (const p of saves) {
+    try {
+      const s = SaveGame.read(vfs.read(p));
+      if (s.settings.resolution === 3) continue;
+      s.settings.resolution = 3;
+      vfs.write(p, s.write({ keepDate: true }));
+      changed++;
+    } catch {
+      // A save the menu cannot read either: left for the menu to handle.
+    }
+  }
+  if (vfs.exists('raser.ini') && vfs.parsedIni('raser.ini').get('PROGRAM', 'RESOLUTION') !== '3') vfs.iniSet('raser.ini', 'PROGRAM', 'RESOLUTION', '3');
+  try {
+    localStorage.setItem(key, '1');
+  } catch {
+    // As above.
+  }
+  return changed;
+}
+
 export function readGameIni(ini) {
   const i = (s, k, d = 0) => num(ini.get(s, k), d);
   const lapCount = i('PLAYER', 'LAPCOUNT');

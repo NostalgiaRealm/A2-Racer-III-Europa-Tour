@@ -411,3 +411,17 @@ Site after the deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1: gas
 - Two reruns passed, 0 errors. Tour 1: 1805 ticks, 45–46 reads, speeds 40.5 and 18.9. Tour 2: 1805 ticks, 39 reads, speeds 7.9 and 37.2. Neither tour read the other's `rcs.img`.
 
 The change in 1.1.4 does not touch the bot race path (`?race=` sets RESOLUTION 3 itself), so the first run counts as bot variance, not a regression. The Windows and macOS packages were not started.
+
+## Existing players to 3D (1.1.5)
+
+- `node tools/check-players-3d.mjs` (Node, in-memory Vfs): pass.
+  - Saves at 320×200 and 640×480 and `raser.ini` go to 3.
+  - The switched save differs from its original in one byte only, the resolution field; the date is kept.
+  - A save already in 3D is untouched.
+  - A second run changes nothing and keeps a 320×200 chosen afterwards.
+  - Each tour has its own once-flag.
+- Browser (`tools/check-menu.mjs`, Tour 1): a player saved in 320×200 (`Current.rcr`, `Save0000.rcr`, `raser.ini` RESOLUTION 0), with the flag cleared, then a reload. Both saves and `raser.ini` became 3, the loaded player has 3, Spelinstellingen shows 3D selected (`evidence/menu/1.1.5/`). 0 page errors.
+
+**Release 1.1.4 (hosts).** Without signing in: GitHub 12 of 12 assets match `SHA256SUMS.txt`, latest release, 13 assets (macOS run 49034255322). GitLab 12 of 12, the same `SHA256SUMS.txt`, release on `b35004bd…`, 13 links. Fresh clones from both: `b35004bd…`, 27,049 files, fixed tick bitmap `4d44dabf…`. Site after the 1.1.4 deploy: `check-live` pass, 0 errors. Tour 1: gas 100, top speed 28.84, 44 reads. Tour 2: gas 100, top speed 26.18, 44 reads. Neither tour read the other's files. The live tick bitmap matches the build.
+
+**Desktop packages 1.1.5.** Linux x64 and Windows x64, 782 game files, game tree `4b71227d…`. Launch, `release/linux-unpacked`, headless: pass on the first run, 0 errors. Tour 1: 1805 ticks, 46 reads. Tour 2: 1805 ticks, 39 reads. 0 reads of the other tour. `check-flow --tour 2 --league 1 --quit-after 15`: RESOLUTION 3, render size 1280×720, 0 errors.

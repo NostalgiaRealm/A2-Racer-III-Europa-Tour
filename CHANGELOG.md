@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.5 — 2026-12-12
+
+### Changed
+
+- Existing players switch to 3D too, once. The first time a tour opens after this update, every saved player of that tour (`Current.rcr`, `Save####.rcr`) still in 320×200 or 640×480 goes to "3D kaart", and so does `raser.ini`. Only that setting changes, and the saves keep their date. Afterwards a player's own choice in Spelinstellingen stays. This applies per browser and in the desktop app.
+- `tools/check-players-3d.mjs`: tests the switch.
+
 ## 1.1.4 — 2026-12-12
 
 ### Changed

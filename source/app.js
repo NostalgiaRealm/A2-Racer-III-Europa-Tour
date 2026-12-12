@@ -114,6 +114,8 @@ export class App {
     await this.persist.restoreInto(this.vfs);
     this.vfs.onWrite = (path, data) => this.persist.save(path, data);
     this.vfs.onRemove = (path) => this.persist.remove(path);
+    const { switchPlayersTo3D } = await import('./menu/model.js');
+    switchPlayersTo3D(this.vfs, tour);
     this.say('');
     if (this.params.has('race')) {
       const named = TRACKS[tour][this.params.get('track')];

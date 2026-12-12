@@ -1,6 +1,6 @@
 {
  "url": "https://games.nostalgiarealm.com/a2racer3",
- "date": "2026-12-12T21:17:27.652Z",
+ "date": "2026-12-12T22:26:06.843Z",
  "firstLoad": {
   "status": 200,
   "finalUrl": "https://games.nostalgiarealm.com/a2racer3/",
@@ -18,23 +18,23 @@
    "laps": 1
   },
   "drive": {
-   "sounds": 25,
+   "sounds": 26,
    "audio": "running",
    "tour": 1,
    "gas": 100,
    "forwardPerSecond": [
     2.6,
-    9.42,
-    15.3,
-    19.42,
-    22.66,
-    25.9,
-    28.89,
-    23.69,
-    26.72,
-    28.55
+    9.32,
+    15.22,
+    19.36,
+    22.6,
+    25.85,
+    28.84,
+    24.8,
+    27.32,
+    28.78
    ],
-   "maxForward": 28.89
+   "maxForward": 28.84
   },
   "backAtChooser": true,
   "requests": {
@@ -77,14 +77,14 @@
     10.17,
     17.54,
     22.98,
-    26.11,
-    0.73,
-    0.05,
+    26.18,
+    0.77,
+    0.04,
     0.02,
     0.02,
     0.02
    ],
-   "maxForward": 26.11
+   "maxForward": 26.18
   },
   "backAtChooser": true,
   "requests": {
@@ -97,12 +97,12 @@
    ],
    "routeArchive": {
     "path": "/a2racer3/assets/tour2/game/rcs.img",
-    "reads": 45,
+    "reads": 44,
     "statuses": [
      206
     ]
    },
-   "tourAssets": 258,
+   "tourAssets": 257,
    "otherTourAssets": 0,
    "aborted": [
     "/a2racer3/assets/tour2/media/intro.mp4"
