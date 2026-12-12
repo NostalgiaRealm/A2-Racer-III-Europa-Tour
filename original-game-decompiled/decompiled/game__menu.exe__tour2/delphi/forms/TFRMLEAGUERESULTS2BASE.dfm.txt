@@ -1,0 +1,103 @@
+object frmLeagueResults2Base: TfrmLeagueResults2Base
+  Left = 191
+  Top = 158
+  Caption = 'frmLeagueResults2Base'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 414
+    Height = 330
+    Picture.Data = {binary 138370 bytes 07544269746d6170761c0200424d761c02000000000036040000280000009e01}
+  end
+  object imgCurrentTrack: TImage
+    Left = 338
+    Top = 123
+    Width = 163
+    Height = 77
+  end
+  object grdPlayerTimes: TDaviGraphicGrid
+    Left = 215
+    Top = 255
+    Width = 205
+    Height = 150
+    BorderColor = clSilver
+    ColCount = 2
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 3
+    Row = 2
+    RowHeight = 24
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdPlayerTimesDrawCell
+  end
+  object lblStaticRaceResults: TLabel
+    Left = 220
+    Top = 77
+    Width = 29
+    Height = 20
+    Caption = 'Title'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -16
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object btnBack: TDaviGraphicButton
+    Left = 10
+    Top = 140
+    Width = 100
+    Height = 50
+    Caption = 'Back'
+    TabOrder = 2
+    OnClick = btnBackClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 226
+    Top = 224
+    Width = 64
+    Height = 24
+    TabOrder = 3
+    OnClick = btnPrevTrackClick
+    Definition = Data.btnScrLeft
+    DisabledFontColor = clSilver
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 555
+    Top = 224
+    Width = 64
+    Height = 24
+    TabOrder = 4
+    OnClick = btnNextTrackClick
+    Definition = Data.btnScrRight
+    DisabledFontColor = clSilver
+  end
+  object btnHallOfFame: TDaviGraphicButton
+    Left = 10
+    Top = 85
+    Width = 100
+    Height = 50
+    Caption = 'Hall of Fame'
+    TabOrder = 5
+    OnClick = btnHallOfFameClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

@@ -1,0 +1,167 @@
+object frmStartInfo: TfrmStartInfo
+  Left = 209
+  Top = 166
+  Caption = 'frmStartInfo'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 415
+    Height = 384
+    Picture.Data = {binary 160834 bytes 07544269746d617036740200424d367402000000000036040000280000009f01}
+  end
+  object lblStaticControl: TLabel
+    Left = 226
+    Top = 340
+    Width = 72
+    Height = 13
+    Caption = 'Current control:'
+    Transparent = True
+  end
+  object lblDontShow: TLabel
+    Left = 265
+    Top = 429
+    Width = 142
+    Height = 13
+    Caption = "Don't show this screen at start"
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 24
+  end
+  object grdKeys: TDaviGraphicGrid
+    Left = 226
+    Top = 111
+    Width = 394
+    Height = 141
+    BorderColor = clSilver
+    ColCount = 4
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 7
+    Row = 0
+    RowHeight = 35
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdKeysDrawCell
+  end
+  object imgControl: TImage
+    Left = 389
+    Top = 312
+    Width = 81
+    Height = 73
+    AutoSize = True
+  end
+  object lblStaticCurrentKeys: TLabel
+    Left = 219
+    Top = 78
+    Width = 29
+    Height = 20
+    Caption = 'Title'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -16
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object lblStaticVideoMode: TLabel
+    Left = 226
+    Top = 267
+    Width = 91
+    Height = 13
+    Caption = 'lblStaticVideoMode'
+    Transparent = True
+  end
+  object lblVideomode: TLabel
+    Left = 389
+    Top = 267
+    Width = 64
+    Height = 13
+    Caption = 'lblVideoMode'
+    Transparent = True
+  end
+  object Shape1: TShape
+    Left = 224
+    Top = 292
+    Width = 401
+    Height = 2
+    Brush.Color = clBlack
+  end
+  object Shape2: TShape
+    Left = 224
+    Top = 254
+    Width = 401
+    Height = 2
+    Brush.Color = clBlack
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 2
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnBack: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Back'
+    TabOrder = 1
+    OnClick = btnBackClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnOptions: TDaviGraphicButton
+    Left = 10
+    Top = 305
+    Width = 100
+    Height = 50
+    Caption = 'Options'
+    TabOrder = 0
+    OnClick = btnOptionsClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Caption = 'btnContextHelp'
+    TabOrder = 3
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    Caption = 'btnHelp'
+    TabOrder = 4
+    TabStop = False
+  end
+  object chkDontShow: TDaviGraphicCheckBox
+    Left = 225
+    Top = 420
+    Width = 30
+    Height = 30
+    Caption = 'chkDontShow'
+    TabOrder = 5
+    TabStop = False
+    OnClick = chkDontShowClick
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+  end
+end

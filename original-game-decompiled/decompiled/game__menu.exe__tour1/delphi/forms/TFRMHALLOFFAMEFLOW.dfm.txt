@@ -1,0 +1,51 @@
+object frmHallOfFameFlow: TfrmHallOfFameFlow
+  Left = 199
+  Top = 148
+  Caption = 'frmHallOfFameFlow'
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object grdLaps: TDaviGraphicGrid
+    Left = 234
+    Width = 377
+  end
+  object grdTotals: TDaviGraphicGrid
+    Left = 234
+    Width = 377
+  end
+  object lblTitle: TLabel
+    Top = 23
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 4
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 7
+  end
+  object btnLeague1: TDaviGraphicRadioButton
+    TabOrder = 1
+  end
+  object btnLeague2: TDaviGraphicRadioButton
+    TabOrder = 2
+  end
+  object btnLeague3: TDaviGraphicRadioButton
+    TabOrder = 3
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 510
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 270
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 0
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

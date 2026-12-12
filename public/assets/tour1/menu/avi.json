@@ -1,0 +1,170 @@
+{
+ "aston_1": {
+  "file": "Aston_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "aston_2": {
+  "file": "Aston_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "delorean": {
+  "file": "DeLorean.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "jaguar_1": {
+  "file": "Jaguar_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "jaguar_2": {
+  "file": "Jaguar_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "lamborg": {
+  "file": "Lamborg.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "londtaxi": {
+  "file": "Londtaxi.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "lotus_1": {
+  "file": "Lotus_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "lotus_2": {
+  "file": "Lotus_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mclar_1": {
+  "file": "McLar_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mclar_2": {
+  "file": "McLar_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mg_1": {
+  "file": "Mg_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mg_2": {
+  "file": "Mg_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mini_1": {
+  "file": "Mini_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mini_2": {
+  "file": "Mini_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "mpolizei": {
+  "file": "Mpolizei.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "porsch_1": {
+  "file": "Porsch_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "porsch_2": {
+  "file": "Porsch_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "rolls": {
+  "file": "Rolls.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "smart_1": {
+  "file": "Smart_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "smart_2": {
+  "file": "Smart_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "tvr_1": {
+  "file": "Tvr_1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "tvr_2": {
+  "file": "Tvr_2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "z3": {
+  "file": "Z3.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ }
+}

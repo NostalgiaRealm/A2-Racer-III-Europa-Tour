@@ -1,0 +1,170 @@
+{
+ "01": {
+  "file": "01.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "02": {
+  "file": "02.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "03": {
+  "file": "03.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "04": {
+  "file": "04.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "05": {
+  "file": "05.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "06": {
+  "file": "06.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "07": {
+  "file": "07.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "08": {
+  "file": "08.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "09": {
+  "file": "09.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "10": {
+  "file": "10.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "11": {
+  "file": "11.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "12": {
+  "file": "12.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "13": {
+  "file": "13.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "14": {
+  "file": "14.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "15": {
+  "file": "15.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "16": {
+  "file": "16.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "17": {
+  "file": "17.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "18": {
+  "file": "18.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "b1": {
+  "file": "b1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "b2": {
+  "file": "b2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "b3": {
+  "file": "b3.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "b4": {
+  "file": "b4.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "x1": {
+  "file": "x1.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ },
+ "x2": {
+  "file": "x2.frames.png",
+  "width": 184,
+  "height": 140,
+  "frames": 20,
+  "frameMs": 100.0
+ }
+}

@@ -1,0 +1,67 @@
+:Base service.HLP
+1 Service
+1 Davi-Service
+2 Welkom=hw_Welcome
+2 Welke documentatie kan ik bij problemen raadplegen?
+3 Handleiding=hb_Manual
+3 Helpbestand=hb_Helpfile
+3 Leesmij-bestand=hb_Readme
+3 Veelgestelde vragen op Internet=hb_FAQ
+2 Hoe doe ik?
+3 Hoe gebruik ik de probleemoplosser=hh_ProblemSolver
+3 Nieuwste update downloaden=hh_Update
+3 Contact opnemen met de Helpdesk=hh_HelpdeskContact
+3 Computerinstellingen bekijken=hh_ViewSettings
+3 Helpdeskrapport maken=hh_MakeHelpdeskReport
+3 Helpdeskrapport verzenden=hh_SendHelpdeskReport
+3 Adreswijziging verzenden=hh_ChangeAddress
+3 Abonneren op Davilex E-Nieuws=hh_SubscribeENews
+3 Abonnement op E-Nieuws opzeggen=hh_CancelENews
+3 Online Shop=hh_Shop
+3 Helpdeskrapport bekijken=hh_ReadHelpdeskReport
+3 Gedownloade update installeren=hh_ViewUpdate
+3 Een programma verwijderen
+4 Inleiding=hh_RemoveProgram
+4 Automatisch verwijderen van het programma=hh_RemoveProgramAuto
+4 Handmatig verwijderen van het programma=hh_RemoveProgramManual
+2 Wat zie ik?
+3 Statusbalk en werkbalk
+4 Uitleg over de werkbalk en statusbalk=hw_StatusBarToolBar
+3 Hoofdmenubalk
+4 Menu Bestand=hw_MnuFile
+4 Menu Beeld=hw_MnuView
+4 Menu Help=hw_MnuHelp
+3 Pictogrammen
+4 Algemene pictogrammen=hw_GenIcons
+4 Pictogrammen voor een specifiek programma=hw_SpecIcons
+2 Help gebruiken
+3 Functietoets F1=hlp_F1
+3 Davilex Online=hlp_DavilexOnline
+3 Online helpbestand
+4 Toelichting op helpbestand
+5 Online helpbestand=hlp_Helpfile
+5 Paarse kopjes in helpbestand=hlp_HelpfileHeadings
+5 Sneltoetsen in Davi-Service=hlp_sneltoets
+4 Zoeken in helpbestand
+5 Zoeken in helpbestand - Inleiding=hlp_HelpfileFind
+5 Zoeken via Index-tab=hlp_FindIndex
+5 Zoeken via Inhoud-tab=hlp_FindContents
+5 Uitgebreid zoeken=hlp_FindPlus
+2 Veelvoorkomende problemen
+3 Veelvoorkomende problemen=hp_Problems
+3 Driver problemen=hp_Driver
+3 Problemen met de snelheid en stabiliteit van programma's
+4 Het programma loopt vast tijdens het afdrukken=hp_Conditie
+4 Er treden regelmatig algemene beschermingsfouten op=hp_Conditie
+4 Het programma werkt traag=hp_Conditie
+4 Er verschijnen foutmeldingen bij lezen van de harde schijf=hp_Conditie
+4 Er verschijnen meldingen omtrent beschadigde bestanden=hp_Conditie
+4 Er verschijnt een melding dat het programma niet geopend kan worden=hp_Conditie
+3 Problemen met de weergave in programma's
+4 De knoppen in het programma zijn niet goed zichtbaar=hp_grafisch
+4 Het besturingsprogramma van de grafische kaart geeft foutmeldingen=hp_grafisch
+4 De weergave van programma's is niet correct na installatie van een Davilex-programma=hp_grafisch
+3 Problemen met datums, bedragen en getallen
+4 Het jaartal wordt in twee cijfers weergegeven=hp_landinstelling
+4 De datum of tijd wordt niet correct weergegeven=hp_landinstelling
+4 De punten en komma's worden niet goed weergegeven=hp_landinstelling

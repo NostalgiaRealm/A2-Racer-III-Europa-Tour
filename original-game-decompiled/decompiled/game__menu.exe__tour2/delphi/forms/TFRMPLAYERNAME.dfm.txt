@@ -1,0 +1,80 @@
+object frmPlayerName: TfrmPlayerName
+  Left = 275
+  Top = 246
+  BorderIcons = []
+  BorderStyle = bsNone
+  Caption = 'New Player'
+  ClientHeight = 192
+  ClientWidth = 361
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Image1: TImage
+    Left = 0
+    Top = 0
+    Width = 361
+    Height = 192
+    AutoSize = True
+    Picture.Data = {binary 70966 bytes 07544269746d617036150100424d361501000000000036040000280000006901}
+  end
+  object lblEnterName: TLabel
+    Left = 0
+    Top = 0
+    Width = 361
+    Height = 57
+    Align = alTop
+    Alignment = taCenter
+    AutoSize = False
+    Caption = 'Enter Name'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -24
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    Transparent = True
+    Layout = tlBottom
+  end
+  object btnOk: TDaviGraphicButton
+    Left = 115
+    Top = 151
+    Width = 47
+    Height = 30
+    Caption = 'Ok'
+    Default = True
+    ModalResult = 1
+    TabOrder = 1
+    Definition = Data.btnBead
+    DisabledFontColor = clSilver
+  end
+  object btnCancel: TDaviGraphicButton
+    Left = 167
+    Top = 151
+    Width = 80
+    Height = 30
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 2
+    Definition = Data.btnBeadBig
+    DisabledFontColor = clSilver
+  end
+  object txtPlayerName: TEdit
+    Left = 84
+    Top = 64
+    Width = 193
+    Height = 21
+    Color = clWhite
+    TabOrder = 0
+    OnChange = txtPlayerNameChange
+  end
+end

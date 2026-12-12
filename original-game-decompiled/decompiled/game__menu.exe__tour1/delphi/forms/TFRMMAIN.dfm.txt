@@ -1,0 +1,43 @@
+object frmMain: TfrmMain
+  Left = 295
+  Top = 219
+  BorderStyle = bsNone
+  Caption = 'AR II Menu'
+  ClientHeight = 348
+  ClientWidth = 536
+  Color = clBlack
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnPaint = FormPaint
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgTile: TImage
+    Left = 144
+    Top = 48
+    Width = 105
+    Height = 105
+    Visible = False
+  end
+  object PopupMenu: TPopupMenu
+    Left = 96
+    Top = 72
+    object CarsAvailable: TMenuItem
+      Caption = 'All cars available'
+      OnClick = CarsAvailableClick
+    end
+    object GetMoney: TMenuItem
+      Caption = 'Get (a lot of) money'
+      OnClick = GetMoneyClick
+    end
+    object Alltracksavailable1: TMenuItem
+      Caption = 'All tracks available'
+      OnClick = Alltracksavailable1Click
+    end
+  end
+end

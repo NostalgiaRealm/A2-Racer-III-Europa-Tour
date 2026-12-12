@@ -1,0 +1,26 @@
+{
+ "tour": 1,
+ "track": "M25 South",
+ "league": 0,
+ "steps": [
+  "intro plays",
+  "new player, race menu",
+  "quick race: league 0 track 0 laps 1",
+  "start info",
+  "menu hand-off game.ini {\"etappe\":\"1\",\"league\":\"0\",\"car\":\"0\",\"laps\":\"1\",\"traffic\":\"1\",\"police\":\"1\",\"opponents\":\"1\"}",
+  "race running",
+  "race ended after 103 s real time; 225 sounds and 736 loops started; audio running",
+  "race wrote game.ini [PLAYER] finished=1 damage=46 money=0 radarbonus=0 checkpoint_money=0 tracktime=417384 lapcount=1 position=6",
+  "after the race: TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu",
+  "money 0"
+ ],
+ "errors": [],
+ "race": {
+  "realSeconds": 103,
+  "sounds": 225,
+  "loops": 736,
+  "audioContext": "running",
+  "messages": []
+ },
+ "ok": true
+}

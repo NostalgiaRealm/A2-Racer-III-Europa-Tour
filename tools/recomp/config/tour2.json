@@ -1,0 +1,163 @@
+{
+  "tour": 2,
+  "build": "A2 Racer III Europa Tour, Tour 2 (Autobahn Raser II v1.00, 28-09-99), Dutch disc 2",
+  "inputs": {
+    "spel_dat": "original-game-decompiled/original/disc2/Data/spel.dat",
+    "spel_dat_sha256": "17e8da1b6a8f69c998ad6eb239efa9465665729d837b779c8a39ffa9379e883e",
+    "functions_csv": "original-game-decompiled/decompiled/game__spel.dat__tour2/functions.csv",
+    "functions_csv_sha256": "45d607ff59699312b672ae14635ccaa844afc7e4433653b1b9a56b9677424dd4"
+  },
+  "functions": {
+    "_chkstk": {
+      "addr": "0x004735C0",
+      "a2": "0x00559400",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "inline"
+    },
+    "__EH_prolog": {
+      "addr": "0x0047405C",
+      "a2": "0x0055B39C",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "inline"
+    },
+    "__ftol": {
+      "addr": "0x00471E70",
+      "a2": "0x00558524",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "inline"
+    },
+    "CxxThrowException": {
+      "addr": "0x0047342E",
+      "a2": "0x005593C0",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly; Ghidra names it __CxxThrowException@8",
+      "note": "hook"
+    },
+    "_CIasin": {
+      "addr": "0x004728A0",
+      "a2": "0x00559E50",
+      "evidence": "fsqrt then fpatan without fxch (atan(x/sqrt(1-x^2)))",
+      "note": "inline"
+    },
+    "_CIacos": {
+      "addr": "0x00473C10",
+      "a2": "0x00558550",
+      "evidence": "fsqrt, fxch, fpatan; no callers",
+      "note": "inline"
+    },
+    "_CIpow": {
+      "addr": "0x004731E0",
+      "a2": "0x00559960",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "inline"
+    },
+    "_memset": {
+      "addr": "0x00474630",
+      "a2": "0x0055B700",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "body"
+    },
+    "_memcpy": {
+      "addr": "0x00472450",
+      "a2": "0x005580E0",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly; memcpy and memmove share their code in this CRT, assignment by order as in A2",
+      "note": "body"
+    },
+    "_memmove": {
+      "addr": "0x00474080",
+      "a2": "0x0055B3C0",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "body"
+    },
+    "_strrchr": {
+      "addr": "0x00473D00",
+      "a2": "0x00559650",
+      "evidence": "byte signature of the A2 Racer 4 function (absolute operands wildcarded), unique match, then checked by disassembly",
+      "note": "body"
+    },
+    "WinMain": {
+      "addr": "0x0043A6E0",
+      "evidence": "called from the CRT entry 0x004735EF at 0x004736B8; strings \"Entering main loop\", Main.cpp",
+      "note": "hook: WinMain"
+    },
+    "pauseBegin": {
+      "addr": "0x00432280",
+      "evidence": "called from handle_game 0x00432380 when the pause kind 0x004DA498 is set by check_game_keys (P=1, Esc=2); blocks in FUN_00432190 / FUN_004321F0 waiting on GetAsyncKeyState, which cannot change inside one browser tick",
+      "note": "hook: the prelude runs in JS, the key wait is polled once per tick, the epilogue runs on resume (source/host/race.js)"
+    }
+  },
+  "extra_roots": [
+    {
+      "addr": "0x0043A560",
+      "note": "called from the host (source/host/race.js): init_main, called by WinMain"
+    },
+    {
+      "addr": "0x004326D0",
+      "note": "called from the host (source/host/race.js): start_game, called by WinMain"
+    },
+    {
+      "addr": "0x00432380",
+      "note": "called from the host (source/host/race.js): handle_game, WinMain loop"
+    },
+    {
+      "addr": "0x00433000",
+      "note": "called from the host (source/host/race.js): handle_framecount_timing, WinMain loop"
+    },
+    {
+      "addr": "0x0043A4A0",
+      "note": "called from the host (source/host/race.js): my_handle_win_msg, WinMain loop"
+    },
+    {
+      "addr": "0x004656F0",
+      "note": "called from the host (source/host/race.js): key_down, WinMain loop (Ctrl+Q, Ctrl+F10)"
+    },
+    {
+      "addr": "0x0043A840",
+      "note": "called from the host (source/host/race.js): screenshot, WinMain loop"
+    },
+    {
+      "addr": "0x00463CF0",
+      "note": "called from the host (source/host/race.js): fatal error exit, WinMain loop Ctrl+Q"
+    },
+    {
+      "addr": "0x00411AE0",
+      "note": "called from the host (source/host/race.js): cop radio tick (__fastcall ecx=0x004A4C18), WinMain loop"
+    },
+    {
+      "addr": "0x0043A680",
+      "note": "called from the host (source/host/race.js): exit_main, after the WinMain loop"
+    },
+    {
+      "addr": "0x0046F0D0",
+      "note": "called from the host (source/host/race.js): pause prelude: get volume"
+    },
+    {
+      "addr": "0x0046F030",
+      "note": "called from the host (source/host/race.js): pause prelude/epilogue: set volume"
+    },
+    {
+      "addr": "0x0042EA70",
+      "note": "called from the host (source/host/race.js): pause prelude: stop race clock"
+    },
+    {
+      "addr": "0x0042EAE0",
+      "note": "called from the host (source/host/race.js): pause epilogue: restart race clock"
+    },
+    {
+      "addr": "0x0041B720",
+      "note": "called from the host (source/host/race.js): pause prelude: car sound off"
+    },
+    {
+      "addr": "0x0041B780",
+      "note": "called from the host (source/host/race.js): pause epilogue: car sound on"
+    },
+    {
+      "addr": "0x00449170",
+      "note": "called from the host (source/host/race.js): pause epilogue: timer resync (__thiscall ecx=0x004E5DE0)"
+    },
+    {
+      "addr": "0x00432530",
+      "note": "called from the host (source/host/race.js): quit question: end race (J/Y)"
+    }
+  ],
+  "patches": []
+}

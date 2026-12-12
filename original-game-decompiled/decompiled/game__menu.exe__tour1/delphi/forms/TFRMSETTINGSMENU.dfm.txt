@@ -1,0 +1,283 @@
+object frmSettingsMenu: TfrmSettingsMenu
+  Left = 314
+  Top = 118
+  Caption = 'frmSettingsMenu'
+  ClientWidth = 662
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgBackGround: TImage
+    Width = 662
+  end
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 415
+    Height = 385
+    Picture.Data = {binary 161250 bytes 07544269746d6170d6750200424dd67502000000000036040000280000009f01}
+  end
+  object labMusicVolume: TLabel
+    Left = 257
+    Top = 176
+    Width = 66
+    Height = 13
+    Alignment = taRightJustify
+    Caption = 'Music Volume'
+    Transparent = True
+  end
+  object labSfxVolume: TLabel
+    Left = 379
+    Top = 176
+    Width = 105
+    Height = 13
+    Caption = 'Sound Effects Volume'
+    Transparent = True
+  end
+  object labPoliceVolume: TLabel
+    Left = 504
+    Top = 176
+    Width = 67
+    Height = 13
+    Caption = 'Police Volume'
+    Transparent = True
+  end
+  object labVideoMode: TLabel
+    Left = 232
+    Top = 278
+    Width = 57
+    Height = 13
+    Caption = 'Video Mode'
+    Transparent = True
+  end
+  object labShowInfoScreen: TLabel
+    Left = 277
+    Top = 429
+    Width = 117
+    Height = 13
+    Caption = 'Show info screen at start'
+    Transparent = True
+  end
+  object lblMusicOn: TLabel
+    Left = 277
+    Top = 136
+    Width = 52
+    Height = 13
+    Caption = 'lblMusicOn'
+    Transparent = True
+  end
+  object lblSoundEffectsOn: TLabel
+    Left = 408
+    Top = 136
+    Width = 88
+    Height = 13
+    Caption = 'lblSoundEffectsOn'
+    Transparent = True
+  end
+  object lblPoliceOn: TLabel
+    Left = 548
+    Top = 136
+    Width = 53
+    Height = 13
+    Caption = 'lblPoliceOn'
+    Transparent = True
+  end
+  object lblLowRes: TLabel
+    Left = 277
+    Top = 328
+    Width = 49
+    Height = 13
+    Caption = 'lblLowRes'
+    Transparent = True
+  end
+  object lblMediumRes: TLabel
+    Left = 408
+    Top = 328
+    Width = 66
+    Height = 13
+    Caption = 'lblMediumRes'
+    Transparent = True
+  end
+  object lblHighRes: TLabel
+    Left = 548
+    Top = 328
+    Width = 51
+    Height = 13
+    Caption = 'lblHighRes'
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object lblStaticVolumeAndVideo: TLabel
+    Left = 219
+    Top = 77
+    Width = 29
+    Height = 20
+    Caption = 'Title'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -16
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object btnOk: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'OK'
+    TabOrder = 0
+    OnClick = btnOkClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object chkStartInfo: TDaviGraphicCheckBox
+    Left = 240
+    Top = 421
+    Width = 30
+    Height = 30
+    TabOrder = 2
+    TabStop = False
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+  end
+  object trkMusicVolume: TDaviGraphicSlider
+    Left = 259
+    Top = 200
+    Width = 85
+    Height = 16
+    BackImage.Data = {binary 2342 bytes b6090000424db609000000000000360400002800000055000000100000000100}
+    Definition = Data.btnSlider
+    DelayTime = 250
+    LargeStep = 5
+    MarginHorz = 0
+    MarginVert = 0
+    Min = 0
+    Max = 100
+    Position = 50
+    RepeatTime = 50
+    OnChange = trkMusicVolumeChange
+    TabOrder = 3
+  end
+  object trkSfxVolume: TDaviGraphicSlider
+    Left = 384
+    Top = 200
+    Width = 85
+    Height = 16
+    BackImage.Data = {binary 2342 bytes b6090000424db609000000000000360400002800000055000000100000000100}
+    Definition = Data.btnSlider
+    DelayTime = 250
+    LargeStep = 5
+    MarginHorz = 0
+    MarginVert = 0
+    Min = 0
+    Max = 100
+    Position = 50
+    RepeatTime = 50
+    OnChange = trkSfxVolumeChange
+    TabOrder = 4
+  end
+  object trkPoliceVolume: TDaviGraphicSlider
+    Left = 510
+    Top = 198
+    Width = 85
+    Height = 16
+    BackImage.Data = {binary 2342 bytes b6090000424db609000000000000360400002800000055000000100000000100}
+    Definition = Data.btnSlider
+    DelayTime = 250
+    LargeStep = 5
+    MarginHorz = 0
+    MarginVert = 0
+    Min = 0
+    Max = 100
+    Position = 50
+    RepeatTime = 50
+    OnChange = trkPoliceVolumeChange
+    TabOrder = 5
+  end
+  object btnCancel: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Cancel'
+    TabOrder = 1
+    OnClick = btnCancelClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object optVideoMode1: TDaviGraphicRadioButton
+    Left = 240
+    Top = 320
+    Width = 30
+    Height = 30
+    TabOrder = 7
+    TabStop = False
+    Definition = Data.btnRadioDef
+    DisabledFontColor = clSilver
+  end
+  object optVideoMode2: TDaviGraphicRadioButton
+    Left = 372
+    Top = 320
+    Width = 30
+    Height = 30
+    TabOrder = 8
+    TabStop = False
+    Definition = Data.btnRadioDef
+    DisabledFontColor = clSilver
+  end
+  object optVideoMode3: TDaviGraphicRadioButton
+    Left = 513
+    Top = 320
+    Width = 30
+    Height = 30
+    TabOrder = 9
+    TabStop = False
+    Definition = Data.btnRadioDef
+    DisabledFontColor = clSilver
+  end
+  object chkMusic: TDaviGraphicCheckBox
+    Left = 240
+    Top = 128
+    Width = 30
+    Height = 30
+    TabOrder = 10
+    TabStop = False
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+    Checked = True
+  end
+  object chkSfx: TDaviGraphicCheckBox
+    Left = 372
+    Top = 128
+    Width = 30
+    Height = 30
+    TabOrder = 12
+    TabStop = False
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+    Checked = True
+  end
+  object chkPolice: TDaviGraphicCheckBox
+    Left = 513
+    Top = 128
+    Width = 30
+    Height = 30
+    TabOrder = 11
+    TabStop = False
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+    Checked = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 6
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    Caption = 'btnHelp'
+    TabOrder = 13
+    TabStop = False
+  end
+end

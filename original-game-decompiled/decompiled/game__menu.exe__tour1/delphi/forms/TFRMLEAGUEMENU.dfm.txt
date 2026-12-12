@@ -1,0 +1,257 @@
+object frmLeagueMenu: TfrmLeagueMenu
+  Left = 262
+  Top = 155
+  Caption = 'frmLeagueMenu'
+  ClientHeight = 485
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgBackGround: TImage
+    Height = 485
+  end
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 414
+    Height = 382
+    Picture.Data = {binary 160002 bytes 07544269746d6170f6700200424df67002000000000036040000280000009e01}
+  end
+  object imgCurrentTrack: TImage
+    Left = 341
+    Top = 289
+    Width = 163
+    Height = 77
+    AutoSize = True
+  end
+  object lblMoney: TLabel
+    Left = 528
+    Top = 193
+    Width = 96
+    Height = 13
+    Alignment = taCenter
+    AutoSize = False
+    Caption = 'Money:'
+    Transparent = True
+  end
+  object lblStaticMoney: TLabel
+    Left = 528
+    Top = 173
+    Width = 32
+    Height = 13
+    Caption = 'Money'
+    Transparent = True
+  end
+  object lblStaticDamage: TLabel
+    Left = 528
+    Top = 112
+    Width = 40
+    Height = 13
+    Caption = 'Damage'
+    Transparent = True
+  end
+  object lblStaticPosition: TLabel
+    Left = 223
+    Top = 290
+    Width = 37
+    Height = 13
+    Caption = 'Position'
+    Transparent = True
+  end
+  object lblPosition: TLabel
+    Left = 224
+    Top = 311
+    Width = 37
+    Height = 13
+    Caption = 'startpos'
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object stiDamage: TDaviStatusIndicator
+    Left = 528
+    Top = 132
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clRed
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object grdPrizes: TDaviGraphicGrid
+    Left = 519
+    Top = 291
+    Width = 114
+    Height = 129
+    BorderColor = clSilver
+    ColCount = 2
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 7
+    Row = 0
+    RowHeight = 18
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdPrizesDrawCell
+  end
+  object lblStaticPrizes: TLabel
+    Left = 519
+    Top = 271
+    Width = 57
+    Height = 13
+    Caption = 'Prize money'
+    Transparent = True
+  end
+  object lblLeagueDes: TLabel
+    Left = 219
+    Top = 76
+    Width = 65
+    Height = 13
+    Caption = 'lblLeagueDes'
+    Transparent = True
+  end
+  object lblStaticStart: TLabel
+    Left = 224
+    Top = 271
+    Width = 22
+    Height = 13
+    Caption = 'Start'
+    Transparent = True
+  end
+  object lblStaticPlace: TLabel
+    Left = 262
+    Top = 311
+    Width = 26
+    Height = 13
+    Caption = 'place'
+    Transparent = True
+  end
+  object lblPound: TLabel
+    Left = 528
+    Top = 193
+    Width = 30
+    Height = 13
+    Caption = 'pound'
+    Transparent = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 8
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 7
+    TabStop = False
+  end
+  object btnOptions: TDaviGraphicButton
+    Left = 10
+    Top = 305
+    Width = 100
+    Height = 50
+    Caption = 'Options'
+    TabOrder = 4
+    OnClick = btnOptionsClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnGarage: TDaviGraphicButton
+    Left = 10
+    Top = 195
+    Width = 100
+    Height = 50
+    Caption = 'Garage'
+    TabOrder = 2
+    OnClick = btnGarageClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnResults: TDaviGraphicButton
+    Left = 10
+    Top = 250
+    Width = 100
+    Height = 50
+    Caption = 'Results'
+    TabOrder = 3
+    OnClick = btnResultsClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 5
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnRestart: TDaviGraphicButton
+    Left = 10
+    Top = 85
+    Width = 100
+    Height = 50
+    Caption = 'Restart League'
+    TabOrder = 0
+    OnClick = btnRestartClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnExit: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Exit'
+    TabOrder = 6
+    OnClick = btnExitClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object aviCurrentCar: TAnimate
+    Left = 329
+    Top = 111
+    Width = 184
+    Height = 98
+    Active = False
+    AutoSize = False
+    StopFrame = 40
+  end
+  object btnShowRoom: TDaviGraphicButton
+    Left = 10
+    Top = 140
+    Width = 100
+    Height = 50
+    Caption = 'Showroom'
+    TabOrder = 1
+    OnClick = btnShowRoomClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnTrackInfo: TDaviGraphicButton
+    Left = 376
+    Top = 424
+    Width = 80
+    Height = 30
+    Caption = 'Track Info'
+    TabOrder = 11
+    TabStop = False
+    OnClick = btnTrackInfoClick
+    Definition = Data.btnBeadBig
+    DisabledFontColor = clSilver
+  end
+end

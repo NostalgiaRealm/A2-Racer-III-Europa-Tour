@@ -1,0 +1,160 @@
+// The race's 2D overlay: IDirectDrawSurface2::Blt calls with the back buffer as destination,
+// made after the 3D scene and before Flip (gfx_main.cpp, text.cpp, Gfx_dasb.cpp; about 90 a frame
+// on M25 South, 110 in Dortmund). On the original they write into the 640x480 back buffer; here
+// each is a textured quad drawn over the 3D view in the same mode pixels, so the overlay keeps
+// its pixels at any resolution. Sources are 16-bit (RGB 565) system-memory surfaces; with
+// DDBLT_KEYSRC (0x8000) their colour key is transparent.
+import * as THREE from 'three';
+
+const MAX_QUADS = 1024;
+
+export class Overlay2D {
+  constructor() {
+    this.scene = new THREE.Scene();
+    this.scene.matrixWorldAutoUpdate = false;
+    this.camera = new THREE.Camera();
+    this.textures = new Map();   // surface -> { texture, generation, key }
+    this.meshes = [];
+    this.screenMap = new THREE.Matrix4();
+    this.positions = new Float32Array(MAX_QUADS * 4 * 2);
+    this.uvs = new Float32Array(MAX_QUADS * 4 * 2);
+    const index = new Uint32Array(MAX_QUADS * 6);
+    for (let q = 0; q < MAX_QUADS; q++) index.set([q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3], q * 6);
+    this.index = new THREE.BufferAttribute(index, 1);
+    // One attribute pair for every mesh: each mesh draws its own range of the same quads. Separate
+    // BufferAttributes over these arrays would each get their own GL buffer, and those of meshes
+    // after the first kept the quads of their first upload (Tour 2's HUD drawn at Tour 1's places).
+    this.positionAttr = new THREE.BufferAttribute(this.positions, 2);
+    this.uvAttr = new THREE.BufferAttribute(this.uvs, 2);
+  }
+
+  /** The surface as RGBA, converted again only when the game wrote to it or changed its key. */
+  textureOf(surface, u16) {
+    let e = this.textures.get(surface);
+    if (!e) {
+      e = { texture: null, generation: -1, key: null };
+      this.textures.set(surface, e);
+    }
+    const key = surface.colorKey === -1 ? -1 : surface.colorKey & 0xffff;
+    if (e.generation === surface.generation && e.key === key && e.texture) return e.texture;
+    const { width: w, height: h } = surface;
+    if (!e.texture || e.texture.image.width !== w || e.texture.image.height !== h) {
+      if (e.texture) e.texture.dispose();
+      e.texture = new THREE.DataTexture(new Uint8Array(w * h * 4), w, h, THREE.RGBAFormat);
+      e.texture.magFilter = THREE.NearestFilter;
+      // Below the mode's size (a view under 480 device pixels high) nearest sampling dropped whole
+      // texel rows and columns, and thin strokes of the counters came and went as they moved.
+      e.texture.minFilter = THREE.LinearFilter;
+      e.texture.generateMipmaps = false;
+      e.texture.flipY = false;
+      e.texture.colorSpace = THREE.LinearSRGBColorSpace;
+    }
+    const out = e.texture.image.data;
+    const ptr = surface.memory();
+    const is565 = surface.format.g === 0x07e0;
+    for (let y = 0; y < h; y++) {
+      let s = (ptr + y * surface.pitch) >> 1;
+      let d = y * w * 4;
+      for (let x = 0; x < w; x++, s++, d += 4) {
+        const c = u16[s];
+        if (is565) {
+          out[d] = (((c >> 11) & 31) * 527 + 23) >> 6;
+          out[d + 1] = (((c >> 5) & 63) * 259 + 33) >> 6;
+        } else {
+          out[d] = (((c >> 10) & 31) * 527 + 23) >> 6;
+          out[d + 1] = (((c >> 5) & 31) * 527 + 23) >> 6;
+        }
+        out[d + 2] = ((c & 31) * 527 + 23) >> 6;
+        out[d + 3] = c === key ? 0 : 255;
+      }
+    }
+    e.texture.needsUpdate = true;
+    e.generation = surface.generation;
+    e.key = key;
+    return e.texture;
+  }
+
+  material(texture) {
+    return new THREE.RawShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      uniforms: { map: { value: texture }, uScreenMap: { value: this.screenMap }, uKeyed: { value: 1 } },
+      vertexShader: `precision highp float;
+        uniform mat4 uScreenMap; in vec2 position; in vec2 uv; out vec2 vUV;
+        void main() { vUV = uv; gl_Position = uScreenMap * vec4(position, 0.0, 1.0); }`,
+      fragmentShader: `precision highp float;
+        uniform sampler2D map; uniform float uKeyed; in vec2 vUV; out vec4 c;
+        void main() { vec4 t = texture(map, vUV); if (uKeyed > 0.5 && t.a < 0.5) discard; c = vec4(t.rgb, 1.0); }`,
+      depthTest: false,
+      depthWrite: false,
+      transparent: false,
+      // Screen y runs down, so the quads wind clockwise.
+      side: THREE.DoubleSide,
+    });
+  }
+
+  /**
+   * blits: [{ src, dr, sr, keyed }] in call order. Runs of one source share a draw; order is
+   * kept, so a later blit covers an earlier one as it did in the back buffer.
+   */
+  draw(three, blits, u16, screenMap) {
+    if (!blits || !blits.length) return;
+    this.screenMap.copy(screenMap);
+    let used = 0;
+    let q = 0;
+    const flush = (src, keyed, first, count) => {
+      if (!count) return;
+      let mesh = this.meshes[used];
+      if (!mesh) {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', this.positionAttr);
+        g.setAttribute('uv', this.uvAttr);
+        g.setIndex(this.index);
+        g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), Infinity);
+        mesh = new THREE.Mesh(g, this.material(null));
+        mesh.frustumCulled = false;
+        mesh.matrixAutoUpdate = false;
+        this.meshes[used] = mesh;
+        this.scene.add(mesh);
+      }
+      mesh.visible = true;
+      mesh.material.uniforms.map.value = this.textureOf(src, u16);
+      mesh.material.uniforms.uKeyed.value = keyed ? 1 : 0;
+      mesh.geometry.setDrawRange(first * 6, count * 6);
+      mesh.renderOrder = used;
+      used++;
+    };
+    let runSrc = null;
+    let runKeyed = false;
+    let runFirst = 0;
+    for (const b of blits) {
+      if (q >= MAX_QUADS) break;
+      if (b.src !== runSrc || b.keyed !== runKeyed) {
+        flush(runSrc, runKeyed, runFirst, q - runFirst);
+        runSrc = b.src;
+        runKeyed = b.keyed;
+        runFirst = q;
+      }
+      const { dr, sr, src } = b;
+      const p = this.positions;
+      const u = this.uvs;
+      const o = q * 8;
+      p[o] = dr.l; p[o + 1] = dr.t; p[o + 2] = dr.r; p[o + 3] = dr.t;
+      p[o + 4] = dr.r; p[o + 5] = dr.b; p[o + 6] = dr.l; p[o + 7] = dr.b;
+      const w = src.width;
+      const h = src.height;
+      u[o] = sr.l / w; u[o + 1] = sr.t / h; u[o + 2] = sr.r / w; u[o + 3] = sr.t / h;
+      u[o + 4] = sr.r / w; u[o + 5] = sr.b / h; u[o + 6] = sr.l / w; u[o + 7] = sr.b / h;
+      q++;
+    }
+    flush(runSrc, runKeyed, runFirst, q - runFirst);
+    for (let k = used; k < this.meshes.length; k++) this.meshes[k].visible = false;
+    this.positionAttr.needsUpdate = true;
+    this.uvAttr.needsUpdate = true;
+    three.render(this.scene, this.camera);
+  }
+
+  dispose() {
+    for (const e of this.textures.values()) if (e.texture) e.texture.dispose();
+    this.textures.clear();
+  }
+}

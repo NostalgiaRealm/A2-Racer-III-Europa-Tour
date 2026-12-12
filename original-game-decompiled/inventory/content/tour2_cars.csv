@@ -1,0 +1,31 @@
+tour,league,slot,name,price,menu_avi,menu_bmp,unlock_bitmap,stats,locked_text
+2,0,0,Rooster,20000,01.avi,01.bmp,,"100,70,20,25,35",
+2,0,1,Rooster,20000,02.avi,02.bmp,,"100,70,20,25,35",
+2,0,2,Clever,23000,03.avi,03.bmp,,"150,90,25,25,40",Geen toegang: je hebt 23.000 DM nodig om deze auto vrij te maken.
+2,0,3,Clever,23000,04.avi,04.bmp,,"150,90,25,25,40",Geen toegang: je hebt 23.000 DM nodig om deze auto vrij te maken.
+2,0,4,Krokant,26000,05.avi,05.bmp,,"200,120,25,30,25",Geen toegang: je hebt 26.000 DM nodig om deze auto vrij te maken.
+2,0,5,Krokant,26000,06.avi,06.bmp,,"200,120,25,30,25",Geen toegang: je hebt 26.000 DM nodig om deze auto vrij te maken.
+2,0,6,Mercator A,31000,b1.avi,b1.bmp,cul1bcar,"200,150,45,40,45",Geen toegang: je moet de 1e 2e of 3de plaats in deze groep bereiken om de bonusauto vrij te maken.
+2,0,7,LotLorian,300000,b4.avi,b4.bmp,wontour,"1100,240,80,90,80",Geen toegang: je moet de totaaloverwinning behalen om de ultieme bonusauto vrij te maken.
+2,0,8,Magma,20000,x1.avi,x1.bmp,winqrcar,"200,150,45,40,45",Geen toegang: je moet alle gouden bekers in de Quick Race winnen om de bonusauto vrij te maken.
+2,0,9,Mercator Jeep,20000,x2.avi,x2.bmp,winttcar,"200,150,45,40,45",Geen toegang: je moet alle kwalificatietijden verbeteren om de bonusauto vrij te maken.
+2,1,0,Opal Aster,60000,07.avi,07.bmp,fplace_nleague,"200,150,40,45,55",
+2,1,1,Opal Aster,60000,08.avi,08.bmp,,"200,150,40,45,55",
+2,1,2,Rolf GTI,69000,09.avi,09.bmp,,"300,155,40,45,55",Geen toegang: je hebt 69.000 DM nodig om deze auto vrij te maken.
+2,1,3,Rolf GTI,69000,10.avi,10.bmp,,"300,155,40,45,55",Geen toegang: je hebt 69.000 DM nodig om deze auto vrij te maken.
+2,1,4,Neuer Bietl,78000,11.avi,11.bmp,,"350,160,50,48,60",Geen toegang: je hebt 78.000 DM nodig om deze auto vrij te maken.
+2,1,5,Neuer Bietl,78000,12.avi,12.bmp,,"350,160,50,48,60",Geen toegang: je hebt 78.000 DM nodig om deze auto vrij te maken.
+2,1,6,COX Z3,93000,b2.avi,b2.bmp,cul2bcar,"550,160,60,55,65",Geen toegang: je moet de 1e 2e of 3de plaats in deze groep bereiken om de bonusauto vrij te maken.
+2,1,7,LotLorian,200000,b4.avi,b4.bmp,wontour,"1100,240,80,90,80",Geen toegang: je moet de totaaloverwinning behalen om de ultieme bonusauto vrij te maken.
+2,1,8,Magma,200000,x1.avi,x1.bmp,winqrcar,"550,160,60,55,65",Geen toegang: je moet alle gouden bekers in de Quick Race winnen om de bonusauto vrij te maken.
+2,1,9,Mercator Jeep,200000,x2.avi,x2.bmp,winttcar,"550,165,60,50,60",Geen toegang: je moet alle kwalificatietijden verbeteren om de bonusauto vrij te maken.
+2,2,0,Prescher 912,180000,13.avi,13.bmp,fplace_wl3car,"400,160,60,55,65",
+2,2,1,Prescher 912,180000,14.avi,14.bmp,,"400,160,60,55,65",
+2,2,2,Panther XLR,207000,15.avi,15.bmp,,"400,180,65,55,65",Geen toegang: je hebt 207.000 DM nodig om deze auto vrij te maken.
+2,2,3,Panther XLR,207000,16.avi,16.bmp,,"400,180,65,55,65",Geen toegang: je hebt 207.000 DM nodig om deze auto vrij te maken.
+2,2,4,Horch DD,234000,17.avi,17.bmp,,"500,200,70,65,70",Geen toegang: je hebt 234.000 DM nodig om deze auto vrij te maken.
+2,2,5,Horch DD,234000,18.avi,18.bmp,,"500,200,70,65,70",Geen toegang: je hebt 234.000 DM nodig om deze auto vrij te maken.
+2,2,6,Mercator SLR,279000,b3.avi,b3.bmp,cul3bcar,"550,205,65,60,75",Geen toegang: je moet de 1e 2e of 3de plaats in deze groep bereiken om de bonusauto vrij te maken.
+2,2,7,LotLorian,200000,b4.avi,b4.bmp,wontour,"1100,240,80,90,80",Geen toegang: je moet de totaaloverwinning behalen om de ultieme bonusauto vrij te maken.
+2,2,8,Magma,20000,x1.avi,x1.bmp,winqrcar,"550,205,65,60,75",Geen toegang: je moet alle gouden bekers in de Quick Race winnen om de bonusauto vrij te maken.
+2,2,9,Mercator Jeep,20000,x2.avi,x2.bmp,winttcar,"550,200,55,65,70",Geen toegang: je moet alle kwalificatietijden verbeteren om de bonusauto vrij te maken.

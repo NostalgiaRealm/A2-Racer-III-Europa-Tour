@@ -1,0 +1,55 @@
+{
+  "exe": "release/linux-unpacked/a2racer3",
+  "errors": [],
+  "http": [],
+  "checks": {
+    "chooser": [
+      "A2 Racer III Europa Tour",
+      "Tour 1 Engeland",
+      "Tour 2 Duitsland",
+      "Einde"
+    ],
+    "race1": {
+      "tour": 1,
+      "stats": {
+        "verts": 4726,
+        "indices": 24360,
+        "batches": 13,
+        "matrices": 208,
+        "ticksCaptured": 1805,
+        "calls": 85
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "bot": {
+        "chunk": 109,
+        "speed": 38.049522399902344
+      },
+      "rcsRangeReads": 46,
+      "otherTour": 0
+    },
+    "race2": {
+      "tour": 2,
+      "stats": {
+        "verts": 3618,
+        "indices": 15744,
+        "batches": 10,
+        "matrices": 154,
+        "ticksCaptured": 1805,
+        "calls": 105
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "bot": {
+        "chunk": 475,
+        "speed": 37.42125701904297
+      },
+      "rcsRangeReads": 41,
+      "otherTour": 0
+    }
+  },
+  "packaged": true,
+  "version": "1.1.0",
+  "name": "A2 Racer III Europa Tour",
+  "electron": "44.9.2",
+  "chrome": "152.0.7977.167",
+  "pass": true
+}

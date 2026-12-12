@@ -1,0 +1,80 @@
+object frmHelp: TfrmHelp
+  Left = 240
+  Top = 161
+  Caption = 'frmHelp'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 157
+    Top = 75
+    Width = 445
+    Height = 331
+    Picture.Data = {binary 149378 bytes 07544269746d617076470200424d76470200000000003604000028000000bd01}
+  end
+  object Shape1: TShape
+    Left = 168
+    Top = 88
+    Width = 169
+    Height = 305
+    Brush.Color = clBlack
+  end
+  object grdHelpTopics: TDaviGraphicGrid
+    Left = 176
+    Top = 90
+    Width = 157
+    Height = 300
+    BorderColor = clSilver
+    ColCount = 1
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 12
+    Row = 0
+    RowHeight = 24
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdHelpTopicsDrawCell
+    OnClick = grdHelpTopicsClick
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Visible = False
+  end
+  object btnHelp: TDaviGraphicButton
+    Visible = False
+  end
+  object btnExit: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Back'
+    TabOrder = 3
+    OnClick = btnExitClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object memHelpText: TMemo
+    Left = 368
+    Top = 88
+    Width = 225
+    Height = 305
+    BorderStyle = bsNone
+    Color = clBlack
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 4
+  end
+end

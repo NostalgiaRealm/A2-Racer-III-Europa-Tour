@@ -1,0 +1,27 @@
+{
+ "tour": 2,
+ "track": "Dortmund",
+ "league": 1,
+ "steps": [
+  "intro plays",
+  "new player, race menu",
+  "quick race: league 1 track 0 laps 3",
+  "start info",
+  "menu hand-off game.ini {\"etappe\":\"3\",\"league\":\"1\",\"car\":\"0\",\"laps\":\"3\",\"traffic\":\"1\",\"police\":\"1\",\"opponents\":\"1\"}",
+  "race running",
+  "left the race with Esc, J",
+  "race ended after 22 s real time; 93 sounds and 124 loops started; audio running",
+  "race wrote game.ini [PLAYER] finished=0 damage=0 money=0 radarbonus=1 checkpoint_money=0 tracktime=175604 lapcount=0 position=4",
+  "after the race: TfrmQuickRaceMenu",
+  "money 0"
+ ],
+ "errors": [],
+ "race": {
+  "realSeconds": 22,
+  "sounds": 93,
+  "loops": 124,
+  "audioContext": "running",
+  "messages": []
+ },
+ "ok": true
+}

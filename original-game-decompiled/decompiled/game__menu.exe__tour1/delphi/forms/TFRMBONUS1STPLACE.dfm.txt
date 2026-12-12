@@ -1,0 +1,42 @@
+object frmBonus1stPlace: TfrmBonus1stPlace
+  Left = 248
+  Top = 191
+  Caption = 'frmBonus1stPlace'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+  end
+  object imgBackGround: TImage
+  end
+  object imgCup: TImage
+    Left = 190
+    Top = 20
+    Width = 411
+    Height = 441
+    AutoSize = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object lblCongratulations: TLabel
+    Left = 205
+    Top = 412
+    Width = 377
+    Height = 57
+    AutoSize = False
+    Caption = 'Congratulations'
+    Transparent = True
+    WordWrap = True
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 2
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

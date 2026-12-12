@@ -1,0 +1,66 @@
+{
+  "source": "original-game-decompiled/decompiled/game__tour-launcher/resources/ICON/ICON_1_1043.ico.raw",
+  "sourceSha256": "d693f13e479094a2a9ca3c7318d6ac9c3c0baeb1bc9e62fa990a9dd94bd49935",
+  "sourceBytes": 744,
+  "sourceImage": {
+    "width": 32,
+    "height": 32,
+    "bitsPerPixel": 4,
+    "format": "uncompressed paletted DIB plus 1-bit AND mask",
+    "transparentPixels": 20,
+    "opaquePixels": 1004,
+    "rgbaSha256": "540b5fcba6c32198a320ef11cdcb1d6acce73eff0de6c94a7fa0bb6bfdb93cd3"
+  },
+  "conversion": "Original palette RGB and binary transparency preserved. Nearest-neighbor pixel replication only; no smoothing, padding, redrawing, or synthesized detail. Original 32px DIB retained byte-for-byte inside ICO.",
+  "formats": {
+    "icon.png": {
+      "width": 512,
+      "height": 512
+    },
+    "icon.ico": {
+      "sizes": [
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    },
+    "icon.icns": {
+      "records": [
+        {
+          "type": "ic08",
+          "size": 256
+        },
+        {
+          "type": "ic09",
+          "size": 512
+        },
+        {
+          "type": "ic10",
+          "size": 1024
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "icon.png": {
+      "bytes": 4526,
+      "sha256": "2b9d35c7b727adc7e9927aa243fdceaeeeea538191c2f142d43544563db22e5a"
+    },
+    "icon.ico": {
+      "bytes": 3590,
+      "sha256": "3c1a5830d14b6f905414f803ae6fdcd757c60c41bf757a772511f4252bc5a7e7"
+    },
+    "icon.icns": {
+      "bytes": 21906,
+      "sha256": "96da7614ecf0accced6447136fd5f02f5f36eec9c9051855117b0c405d6c33a6"
+    }
+  },
+  "favicon": {
+    "path": "source/assets/favicon.ico",
+    "source": "tour launcher (A2 Racer III Tour 1.exe and Tour 2.exe), GROUP_ICON 101 and ICON 1, language 1043",
+    "bytes": 766,
+    "sha256": "1cb9b8e9aa5c3fa462f1e7dbe1f3782976c5917edb8dff5492e31a825e57b784"
+  }
+}

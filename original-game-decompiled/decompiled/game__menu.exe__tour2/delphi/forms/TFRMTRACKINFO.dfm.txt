@@ -1,0 +1,46 @@
+object frmTrackInfo: TfrmTrackInfo
+  Left = 198
+  Top = 160
+  Caption = 'frmTrackInfo'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 7
+    Top = 73
+    Width = 473
+    Height = 220
+  end
+  object lblTrackInfoText: TLabel
+    Left = 156
+    Top = 65
+    Width = 361
+    Height = 113
+    AutoSize = False
+    Caption = 'lblTrackInfoText'
+    Transparent = True
+    WordWrap = True
+  end
+  object lblTitle: TLabel
+    Left = 169
+    Top = 34
+  end
+  object btnBack: TDaviGraphicButton
+    Left = 10
+    Top = 410
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Back'
+    TabOrder = 0
+    OnClick = btnBackClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Caption = 'btnContextHelp'
+  end
+  object btnHelp: TDaviGraphicButton
+    Caption = 'btnHelp'
+    TabOrder = 2
+  end
+end

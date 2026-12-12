@@ -1,0 +1,22 @@
+
+/* ==== TMenuActionLink.vmt_03c @ 00435250 ==== 
+ * signature: undefined TMenuActionLink.vmt_03c(void)
+ * body: 00435250-0043526d
+ * note: Name source: Delphi VMT slot
+ */
+
+/* Name source: Delphi VMT slot */
+
+void TMenuActionLink_vmt_03c(int *param_1,uint *param_2)
+
+{
+  char cVar1;
+  
+  cVar1 = (**(code **)(*param_1 + 0x1c))();
+  if (cVar1 != '\0') {
+    TMenuItem_set_Caption((int *)param_1[4],param_2);
+  }
+  return;
+}
+
+

@@ -1,0 +1,31 @@
+tour,league,slot,name,price,menu_avi,menu_bmp,unlock_bitmap,stats,locked_text
+1,0,0,Nimi,20000,mini_1.avi,mini_1.bmp,,"100,70,20,25,35",
+1,0,1,Nimi,20000,mini_2.avi,mini_2.bmp,,"100,70,20,25,35",
+1,0,2,Snart,23000,smart_1.avi,smart_1.bmp,,"150,90,25,25,40",Geen toegang: je hebt 23.000 pond nodig om deze auto vrij te maken.
+1,0,3,Snart,23000,smart_2.avi,smart_2.bmp,,"150,90,25,25,40",Geen toegang: je hebt 23.000 pond nodig om deze auto vrij te maken.
+1,0,4,GM,26000,mg_1.avi,mg_1.bmp,,"200,120,25,30,25",Geen toegang: je hebt 26.000 pond nodig om deze auto vrij te maken.
+1,0,5,GM,26000,mg_2.avi,mg_2.bmp,,"200,120,25,30,25",Geen toegang: je hebt 26.000 pond nodig om deze auto vrij te maken.
+1,0,6,BWM,31000,z3.avi,z3.bmp,cul1bcar,"200,150,45,40,45",Geen toegang: je moet de 1e 2e of 3de plaats in deze groep bereiken om de bonusauto vrij te maken.
+1,0,7,Deelorian,300000,delorean.avi,delorean.bmp,wontour,"1100,240,80,90,80",Geen toegang: je moet de totaaloverwinning behalen om de ultieme bonusauto vrij te maken.
+1,0,8,Police car,20000,mpolizei.avi,mpolizei.bmp,winqrcar,"200,150,45,40,45",Geen toegang: je moet alle gouden bekers in de Quick Race winnen om de bonusauto vrij te maken.
+1,0,9,Taxi,20000,londtaxi.avi,londtaxi.bmp,winttcar,"200,150,45,40,45",Geen toegang: je moet alle kwalificatietijden verbeteren om de bonusauto vrij te maken.
+1,1,0,Trafalguar,60000,jaguar_1.avi,jaguar_1.bmp,fplace_nleague,"200,150,40,45,55",
+1,1,1,Trafalguar,60000,jaguar_2.avi,jaguar_2.bmp,,"200,150,40,45,55",
+1,1,2,Astan Mortin,69000,aston_1.avi,aston_1.bmp,,"300,155,40,45,55",Geen toegang: je hebt 69.000 pond nodig om deze auto vrij te maken.
+1,1,3,Astan Mortin,69000,aston_2.avi,aston_2.bmp,,"300,155,40,45,55",Geen toegang: je hebt 69.000 pond nodig om deze auto vrij te maken.
+1,1,4,Trv,78000,tvr_1.avi,tvr_1.bmp,,"350,160,50,48,60",Geen toegang: je hebt 78.000 pond nodig om deze auto vrij te maken.
+1,1,5,Trv,78000,tvr_2.avi,tvr_2.bmp,,"350,160,50,48,60",Geen toegang: je hebt 78.000 pond nodig om deze auto vrij te maken.
+1,1,6,Rocks Rolls,93000,rolls.avi,rolls.bmp,cul2bcar,"550,160,60,55,65",Geen toegang: je moet de 1e 2e of 3de plaats in deze groep bereiken om de bonusauto vrij te maken.
+1,1,7,Deelorian,200000,delorean.avi,delorean.bmp,wontour,"1100,240,80,90,80",Geen toegang: je moet de totaaloverwinning behalen om de ultieme bonusauto vrij te maken.
+1,1,8,Police car,200000,mpolizei.avi,mpolizei.bmp,winqrcar,"550,160,60,55,65",Geen toegang: je moet alle gouden bekers in de Quick Race winnen om de bonusauto vrij te maken.
+1,1,9,Taxi,200000,londtaxi.avi,londtaxi.bmp,winttcar,"550,165,60,50,60",Geen toegang: je moet alle kwalificatietijden verbeteren om de bonusauto vrij te maken.
+1,2,0,Porza,180000,porsch_1.avi,porsch_1.bmp,fplace_wl3car,"400,160,60,55,65",
+1,2,1,Porza,180000,porsch_2.avi,porsch_2.bmp,,"400,160,60,55,65",
+1,2,2,Lotazz,207000,lotus_1.avi,lotus_1.bmp,,"400,180,65,55,65",Geen toegang: je hebt 207.000 pond nodig om deze auto vrij te maken.
+1,2,3,Lotazz,207000,lotus_2.avi,lotus_2.bmp,,"400,180,65,55,65",Geen toegang: je hebt 207.000 pond nodig om deze auto vrij te maken.
+1,2,4,McLoran,234000,mclar_1.avi,mclar_1.bmp,,"500,200,70,65,70",Geen toegang: je hebt 234.000 pond nodig om deze auto vrij te maken.
+1,2,5,McLoran,234000,mclar_2.avi,mclar_2.bmp,,"500,200,70,65,70",Geen toegang: je hebt 234.000 pond nodig om deze auto vrij te maken.
+1,2,6,Diobla,279000,lamborg.avi,lamborg.bmp,cul3bcar,"550,205,65,60,75",Geen toegang: je moet de 1e 2e of 3de plaats in deze groep bereiken om de bonusauto vrij te maken.
+1,2,7,Deelorian,200000,delorean.avi,delorean.bmp,wontour,"1100,240,80,90,80",Geen toegang: je moet de totaaloverwinning behalen om de ultieme bonusauto vrij te maken.
+1,2,8,Police car,20000,mpolizei.avi,mpolizei.bmp,winqrcar,"550,205,65,60,75",Geen toegang: je moet alle gouden bekers in de Quick Race winnen om de bonusauto vrij te maken.
+1,2,9,Taxi,20000,londtaxi.avi,londtaxi.bmp,winttcar,"550,200,55,65,70",Geen toegang: je moet alle kwalificatietijden verbeteren om de bonusauto vrij te maken.

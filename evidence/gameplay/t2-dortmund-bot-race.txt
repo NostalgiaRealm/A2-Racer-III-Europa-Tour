@@ -1,0 +1,32 @@
+0 s st460 1 pause 0 fuel? 0.0 chunk 8 speed 0.0 angle -152.9
+30 s st460 0 pause 0 fuel? 26.0 chunk 6 speed 3.8 angle 37.4
+60 s st460 0 pause 0 fuel? 56.0 chunk 6 speed -6.9 angle 4.8
+90 s st460 0 pause 0 fuel? 86.0 chunk 6 speed 11.3 angle -3.0
+120 s st460 0 pause 0 fuel? 116.0 chunk 6 speed -0.0 angle -14.7
+150 s st460 0 pause 0 fuel? 146.0 chunk 6 speed 1.3 angle -59.1
+180 s st460 0 pause 0 fuel? 176.0 chunk 451 speed 37.5 angle -9.2
+210 s st460 0 pause 0 fuel? 206.0 chunk 429 speed -3.0 angle -55.5
+240 s st460 0 pause 0 fuel? 236.0 chunk 429 speed 0.2 angle -84.8
+270 s st460 0 pause 0 fuel? 266.0 chunk 430 speed 0.2 angle -24.5
+300 s st460 0 pause 0 fuel? 296.0 chunk 430 speed -1.5 angle -1.8
+330 s st460 0 pause 0 fuel? 326.0 chunk 430 speed 0.6 angle -64.9
+360 s st460 0 pause 0 fuel? 356.0 chunk 430 speed -4.4 angle -27.7
+390 s st460 0 pause 0 fuel? 386.0 chunk 429 speed 14.3 angle -2.7
+420 s st460 0 pause 0 fuel? 416.0 chunk 430 speed 1.1 angle 103.9
+450 s st460 0 pause 0 fuel? 445.9 chunk 430 speed 0.3 angle 107.1
+480 s st460 0 pause 0 fuel? 475.9 chunk 430 speed -5.0 angle 8.3
+510 s st460 0 pause 0 fuel? 505.9 chunk 429 speed -1.7 angle -54.7
+540 s st460 0 pause 0 fuel? 535.9 chunk 429 speed -2.0 angle -59.0
+570 s st460 0 pause 0 fuel? 565.9 chunk 430 speed 9.2 angle -7.3
+600 s st460 0 pause 0 fuel? 595.9 chunk 429 speed 0.6 angle -89.3
+630 s st460 0 pause 0 fuel? 625.9 chunk 429 speed 0.4 angle -82.0
+660 s st460 0 pause 0 fuel? 655.9 chunk 429 speed 1.0 angle -77.5
+690 s st460 0 pause 0 fuel? 685.9 chunk 429 speed 0.5 angle -76.3
+720 s st460 0 pause 0 fuel? 715.9 chunk 430 speed -0.5 angle -41.0
+750 s st460 0 pause 0 fuel? 745.9 chunk 429 speed 1.2 angle -97.5
+780 s st460 0 pause 0 fuel? 775.9 chunk 430 speed 12.0 angle -154.8
+810 s st460 0 pause 0 fuel? 805.9 chunk 430 speed 1.5 angle -63.7
+840 s st460 0 pause 0 fuel? 835.9 chunk 429 speed 7.3 angle 11.3
+870 s st460 0 pause 0 fuel? 865.8 chunk 429 speed 9.2 angle -8.2
+ended false exit null after 900 s game time, 18 s real
+finished=0 damage=0 money=0 radarbonus=1 checkpoint_money=0 tracktime=175604 lapcount=0 position=2 lap_1_time=175604 lap_2_time=364033

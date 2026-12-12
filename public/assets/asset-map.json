@@ -1,0 +1,37 @@
+[
+{
+"source": "original-game-decompiled/extracted/root-launcher__wise/dialog-bitmaps/stream_007_0001edc3.bmp",
+"sha256": "48da1e2d0665ada4ebfac8058ccf1a3e1699db6b069347d89b333b1622cf0d95",
+"output": "chooser/stream_007.png"
+},
+{
+"source": "original-game-decompiled/extracted/root-launcher__wise/dialog-bitmaps/stream_008_00032c88.bmp",
+"sha256": "c4e5b8f3cffc6ea9795d1245b46e939ce565097f84cfb41b0f843129c19b3754",
+"output": "chooser/stream_008.png"
+},
+{
+"source": "original-game-decompiled/extracted/root-launcher__wise/dialog-bitmaps/stream_009_00049b80.bmp",
+"sha256": "814f6350161cbc9d8e982484a797ea5ca4b06f000b120bf84f97f5dedc5f744c",
+"output": "chooser/stream_009.png"
+},
+{
+"source": "original-game-decompiled/extracted/root-launcher__wise/dialog-bitmaps/stream_010_0006004e.bmp",
+"sha256": "23f96c5e2e4c05e16dd222fd5161351619b85d7a458c0b3b95196fb17493522d",
+"output": "chooser/stream_010.png"
+},
+{
+"source": "original-game-decompiled/extracted/root-launcher__wise/dialog-bitmaps/stream_011_00073480.bmp",
+"sha256": "0ae8aaba7e6764e589b5c30918f5cb1fcad2cc4d0860d03ecd3597929b96202e",
+"output": "chooser/stream_011.png"
+},
+{
+"source": "original-game-decompiled/original/disc1/Data/intro.avi",
+"sha256": "b7fc85bcacb11d4dc1f2229c1e430558db5cda530c5cf2c8c67613309415a8a6",
+"output": "tour1/media/intro.mp4"
+},
+{
+"source": "original-game-decompiled/original/disc2/Data/intro.avi",
+"sha256": "7e1221bcf002370ab0cd7e0838dcdf1add53b7f8c06793c40295c390a0a7e3b9",
+"output": "tour2/media/intro.mp4"
+}
+]

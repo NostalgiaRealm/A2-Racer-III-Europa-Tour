@@ -1,0 +1,116 @@
+
+/* ==== TDaviGraphicButton.vmt_0c4 @ 0044ad08 ==== 
+ * signature: undefined __register TDaviGraphicButton.vmt_0c4(int * param_1, int param_2)
+ * body: 0044ad08-0044aec2
+ * note: Name source: Delphi VMT slot
+ */
+
+/* Name source: Delphi VMT slot */
+
+void TDaviGraphicButton_vmt_0c4(int *param_1,int param_2)
+
+{
+  char cVar1;
+  HDC pHVar2;
+  int *piVar3;
+  LPCSTR lpchText;
+  undefined4 extraout_ECX;
+  undefined4 extraout_EDX;
+  undefined3 uVar5;
+  undefined4 extraout_EDX_00;
+  undefined4 extraout_EDX_01;
+  undefined4 extraout_EDX_02;
+  undefined4 extraout_EDX_03;
+  undefined4 extraout_EDX_04;
+  undefined4 uVar4;
+  undefined4 extraout_EDX_05;
+  undefined4 *in_FS_OFFSET;
+  tagRECT *ptVar6;
+  int cchText;
+  UINT UVar7;
+  UINT UVar8;
+  undefined4 uStack_50;
+  code *pcStack_4c;
+  code *pcStack_48;
+  RECT local_3c;
+  undefined *local_2c;
+  tagRECT local_28;
+  tagRECT local_18;
+  char local_6;
+  char local_5;
+  
+  pcStack_48 = (code *)&stack0xfffffffc;
+  local_2c = (undefined *)0x0;
+  pcStack_4c = thunk_FUN_004034e0;
+  uStack_50 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_50;
+  FUN_00417ae8((int *)param_1[0x7e],*(int *)(param_2 + 0x18));
+  (**(code **)(*param_1 + 0x44))(param_1,&local_18);
+  if (param_1[0x80] == 0) {
+    UVar8 = 0x10;
+    UVar7 = 4;
+    ptVar6 = &local_18;
+    pHVar2 = (HDC)FUN_00417a68((int *)param_1[0x7e]);
+    DrawFrameControl(pHVar2,ptVar6,UVar7,UVar8);
+  }
+  else {
+    local_5 = (*(uint *)(param_2 + 0x10) & 1) != 0;
+    local_6 = (*(uint *)(param_2 + 0x10) & 0x10) != 0;
+    cVar1 = (**(code **)(*param_1 + 0x50))();
+    uVar5 = (undefined3)((uint)extraout_EDX >> 8);
+    if (cVar1 == '\0') {
+      FUN_0044ab80((int)param_1,CONCAT31(uVar5,4));
+      uVar4 = extraout_EDX_00;
+    }
+    else if (local_5 == '\0') {
+      if ((char)param_1[0x82] == '\0') {
+        if ((local_6 == '\0') && ((char)param_1[0x7f] == '\0')) {
+          FUN_0044ab80((int)param_1,0);
+          uVar4 = extraout_EDX_04;
+        }
+        else {
+          FUN_0044ab80((int)param_1,CONCAT31(uVar5,2));
+          uVar4 = extraout_EDX_03;
+        }
+      }
+      else {
+        FUN_0044ab80((int)param_1,CONCAT31(uVar5,3));
+        uVar4 = extraout_EDX_02;
+      }
+    }
+    else {
+      FUN_0044ab80((int)param_1,CONCAT31(uVar5,1));
+      uVar4 = extraout_EDX_01;
+    }
+    piVar3 = (int *)FUN_0044a530(param_1[0x80],
+                                 CONCAT31((int3)((uint)uVar4 >> 8),(char)param_1[0x84]));
+    FUN_004175b8((int *)param_1[0x7e],0,0,piVar3);
+    TCanvas_set_Font(param_1[0x7e]);
+    if ((char)param_1[0x84] == '\x04') {
+      TFont_set_Color(*(int **)(param_1[0x7e] + 0xc),param_1[0x81],extraout_ECX);
+    }
+    TBrush_set_Style(*(int **)(param_1[0x7e] + 0x14),'\x01');
+    FUN_0044a4e8(param_1[0x80],CONCAT31((int3)((uint)extraout_EDX_05 >> 8),(char)param_1[0x84]),
+                 &local_28.left);
+    UVar7 = 0x25;
+    ptVar6 = &local_28;
+    cchText = -1;
+    TLabel_get_Caption((int)param_1,(int *)&local_2c);
+    lpchText = FUN_00403e7c(local_2c);
+    pHVar2 = (HDC)FUN_00417a68((int *)param_1[0x7e]);
+    DrawTextA(pHVar2,lpchText,cchText,ptVar6,UVar7);
+    if ((*(byte *)(param_1 + 8) & 0x10) != 0) {
+      TBrush_set_Color(*(int **)(param_1[0x7e] + 0x14),0xffffff);
+      (**(code **)(*param_1 + 0x44))(param_1,&local_3c);
+      FUN_004176e8((int *)param_1[0x7e],&local_3c);
+    }
+    FUN_00417ae8((int *)param_1[0x7e],0);
+  }
+  *in_FS_OFFSET = uStack_50;
+  pcStack_48 = FUN_0044aeca;
+  pcStack_4c = (code *)0x44aec2;
+  FUN_00403a3c((int *)&local_2c);
+  return;
+}
+
+

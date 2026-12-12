@@ -1,0 +1,77 @@
+object frmLeagueResults2Flow: TfrmLeagueResults2Flow
+  Left = 208
+  Top = 171
+  Caption = 'frmLeagueResults2Flow'
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object grdPlayerTimes: TDaviGraphicGrid
+    Left = 222
+    Top = 261
+    Width = 194
+    Height = 138
+  end
+  object lblTitle: TLabel
+    Top = 26
+  end
+  object grdBonus: TDaviGraphicGrid
+    Left = 429
+    Top = 261
+    Width = 196
+    Height = 137
+    BorderColor = clSilver
+    ColCount = 2
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 5
+    Row = 0
+    RowHeight = 24
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdBonusDrawCell
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 3
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 4
+  end
+  object btnBack: TDaviGraphicButton
+    Top = 360
+    Cancel = True
+    TabOrder = 6
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 0
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 270
+    TabOrder = 1
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 510
+    TabOrder = 2
+  end
+  object btnHallOfFame: TDaviGraphicButton
+    Top = 305
+  end
+end

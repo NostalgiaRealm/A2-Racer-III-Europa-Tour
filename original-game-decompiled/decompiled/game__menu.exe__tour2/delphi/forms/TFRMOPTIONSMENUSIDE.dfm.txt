@@ -1,0 +1,57 @@
+object frmOptionsMenuSide: TfrmOptionsMenuSide
+  Left = 261
+  Top = 186
+  Caption = 'frmOptionsMenuSide'
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object grdKeys: TDaviGraphicGrid
+    Left = 230
+  end
+  object lblControl: TLabel
+    Left = 230
+  end
+  object imgControl: TImage
+    Left = 425
+    Top = 249
+  end
+  object lblStaticHeader: TLabel
+    Left = 219
+    Top = 77
+  end
+  object lblStaticVideoMode: TLabel
+    Left = 230
+  end
+  object lblVideoMode: TLabel
+    Left = 430
+  end
+  object btnBack: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Back'
+    TabOrder = 0
+    OnClick = btnBackClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 5
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 4
+    TabStop = False
+  end
+  object btnControls: TDaviGraphicButton
+    Top = 250
+  end
+  object btnSettings: TDaviGraphicButton
+    Top = 305
+  end
+  object btnPlayer: TDaviGraphicButton
+    Top = 360
+  end
+end

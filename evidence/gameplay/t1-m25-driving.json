@@ -1,0 +1,285 @@
+{
+ "tour": 1,
+ "etappe": 1,
+ "hz": 60,
+ "carIndex": 693,
+ "phases": [
+  {
+   "label": "countdown",
+   "seconds": 6,
+   "keys": [],
+   "gas": 0,
+   "steer": 0,
+   "brake": 0,
+   "forward": [
+    0,
+    0
+   ],
+   "lateral": [
+    0,
+    0
+   ],
+   "samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -0.01,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "accelerate",
+   "seconds": 8,
+   "keys": [
+    "UP"
+   ],
+   "gas": 100,
+   "steer": 0,
+   "brake": 0,
+   "forward": [
+    0,
+    17.19
+   ],
+   "lateral": [
+    0,
+    -0.08
+   ],
+   "samples": [
+    0.91,
+    2.68,
+    6.05,
+    9.46,
+    12.61,
+    15.54,
+    17.88,
+    19.67,
+    21.44,
+    -0.54,
+    1.47,
+    4.18,
+    8.11,
+    11.48,
+    14.63,
+    17.19
+   ]
+  },
+  {
+   "label": "accelerate + left",
+   "seconds": 0.5,
+   "keys": [
+    "UP",
+    "LEFT"
+   ],
+   "gas": 100,
+   "steer": -61,
+   "brake": 0,
+   "forward": [
+    17.19,
+    19.47
+   ],
+   "lateral": [
+    -0.08,
+    0.35
+   ],
+   "samples": [
+    19.47
+   ]
+  },
+  {
+   "label": "accelerate",
+   "seconds": 0.5,
+   "keys": [
+    "UP"
+   ],
+   "gas": 100,
+   "steer": 0,
+   "brake": 0,
+   "forward": [
+    19.47,
+    21.21
+   ],
+   "lateral": [
+    0.35,
+    0.05
+   ],
+   "samples": [
+    21.21
+   ]
+  },
+  {
+   "label": "accelerate + right",
+   "seconds": 0.5,
+   "keys": [
+    "UP",
+    "RIGHT"
+   ],
+   "gas": 100,
+   "steer": 54,
+   "brake": 0,
+   "forward": [
+    21.21,
+    22.86
+   ],
+   "lateral": [
+    0.05,
+    -1.36
+   ],
+   "samples": [
+    22.86
+   ]
+  },
+  {
+   "label": "coast",
+   "seconds": 1,
+   "keys": [],
+   "gas": 0,
+   "steer": 0,
+   "brake": 0,
+   "forward": [
+    22.86,
+    21.71
+   ],
+   "lateral": [
+    -1.36,
+    0
+   ],
+   "samples": [
+    22.15,
+    21.71
+   ]
+  },
+  {
+   "label": "brake",
+   "seconds": 3,
+   "keys": [
+    "DOWN"
+   ],
+   "gas": 0,
+   "steer": 0,
+   "brake": 100,
+   "forward": [
+    21.71,
+    0.43
+   ],
+   "lateral": [
+    0,
+    0
+   ],
+   "samples": [
+    19,
+    15.21,
+    11.4,
+    7.63,
+    4,
+    0.43
+   ]
+  },
+  {
+   "label": "reverse",
+   "seconds": 3,
+   "keys": [
+    "DOWN"
+   ],
+   "gas": 0,
+   "steer": 0,
+   "brake": 100,
+   "forward": [
+    0.43,
+    -15.11
+   ],
+   "lateral": [
+    0,
+    0
+   ],
+   "samples": [
+    -2.84,
+    -6.09,
+    -9.47,
+    -12.9,
+    -15.11,
+    -15.11
+   ]
+  },
+  {
+   "label": "reverse + left",
+   "seconds": 1,
+   "keys": [
+    "DOWN",
+    "LEFT"
+   ],
+   "gas": 0,
+   "steer": -78,
+   "brake": 100,
+   "forward": [
+    -15.11,
+    -10.69
+   ],
+   "lateral": [
+    0,
+    4.64
+   ],
+   "samples": [
+    -14.43,
+    -10.69
+   ]
+  },
+  {
+   "label": "forward again",
+   "seconds": 5,
+   "keys": [
+    "UP"
+   ],
+   "gas": 100,
+   "steer": 0,
+   "brake": 0,
+   "forward": [
+    -10.69,
+    13.98
+   ],
+   "lateral": [
+    4.64,
+    0.63
+   ],
+   "samples": [
+    -3.56,
+    1.92,
+    7.54,
+    12.65,
+    15.99,
+    17.94,
+    19.63,
+    21.03,
+    12.72,
+    13.98
+   ]
+  }
+ ],
+ "checks": {
+  "inputReachesOriginal": true,
+  "accelerates": true,
+  "steeringMovesCarSideways": true,
+  "coastSlows": true,
+  "brakes": true,
+  "reverses": true,
+  "forwardAgain": true
+ },
+ "traced": {
+  "FUN_00431e40": 1495,
+  "FUN_00465740 vk=0x25": 1495,
+  "FUN_00465740 vk=0x27": 1495,
+  "FUN_00465740 vk=0x26": 1495,
+  "FUN_00465740 vk=0x28": 1495,
+  "FUN_00465740 vk=0x11": 1495,
+  "FUN_00465740 vk=0x12": 1495,
+  "FUN_00465740 vk=0x48": 1495,
+  "FUN_00465740 vk=0x0": 1495,
+  "FUN_00418660": 1495
+ }
+}

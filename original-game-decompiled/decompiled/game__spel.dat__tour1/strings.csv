@@ -1,0 +1,4199 @@
+address,length,type,value,referenced_from_functions
+00481730,11,string,Fatal Exit,0049ba18
+0048173c,61,string,A fatal error has occurred the program has stopped execution,0049ba1c
+0048177c,38,string,Choose one of the options given below,0049ba20
+004817a4,57,string,&Start Davi-ServiceChoose one of the options given below,0049ba24
+004817e0,18,string,&Close Fatal Exit,0049ba28
+004817f4,12,string,&Details >>,0049ba2c
+00481804,29,string,Error executing Davi-Service,0049ba34
+00481824,11,string,Fatal Exit,0049ba38
+00481830,199,string,Er is een onverwachte fout opgetreden in Davi-Example.  Controleer met Davi-Service of er een oplossing is voor dit probleem.  Het is raadzaam om programma nu af te sluiten en opnieuw op te starten.,0049ba3c
+004818f8,38,string,Maak een keeze uitonderstaande opties,0049ba40
+00481920,54,string,Davi-Service starten (progamma zal worden afgesloten),0049ba44
+00481958,20,string,Programma afsluiten,0049ba48
+0048196c,11,string,Details >>,0049ba4c
+0048197c,32,string,Fout opgetreden in Davi-Service,0049ba54
+0048199c,11,string,Fatal Exit,0049ba58
+004819a8,12,string,German text,0049ba5c
+004819b4,15,string,German options,0049ba60
+004819c4,29,string,German Davi-Service &starten,0049ba64
+004819e4,28,string,German Fatal Exit &afsuiten,0049ba68
+00481a00,19,string,German &Details >>,0049ba6c
+00481a14,11,string,German &Ok,0049ba70
+00481a20,36,string,German Error executing Davi-Service,0049ba74
+00481a44,11,string,Fatal Exit,0049ba78
+00481a50,8,string,FR text,0049ba7c
+00481a58,11,string,fr options,0049ba80
+00481a64,25,string,fr Davi-Service &starten,0049ba84
+00481a80,24,string,fr Fatal Exit &afsuiten,0049ba88
+00481a98,15,string,fr &Details >>,0049ba8c
+00481aa8,7,string,fr &Ok,0049ba90
+00481ab0,36,string,French Error executing Davi-Service,0049ba94
+00481c14,16,string,string too long,00471292
+00481c44,24,string,invalid string position,004714be
+00481c78,16,string,ios::eofbit set,004715e8
+00481c88,17,string,ios::failbit set,004715e8
+00481c9c,16,string,ios::badbit set,004715e8
+00481d58,20,string,Unknown exception,00474a8f
+00481d7e,30,string,GAIsProcessorFeaturePresent,
+00481d9c,9,string,KERNEL32,00474ce5
+00481da8,6,string,e+000,00474e0c
+00481e3e,12,unicode,null),004753ed
+00481e4d,6,string,null),004753ed
+00481ee4,16,string,runtime error ,
+00481ef8,16,string,"TLOSS error
+",
+00481f08,16,string,"SING error
+",
+00481f18,16,string,"DOMAIN error
+",
+00481f28,40,string,"R6028
+- unable to initialize heap
+",
+00481f50,56,string,"R6027
+- not enough space for lowio initialization
+",
+00481f88,56,string,"R6026
+- not enough space for stdio initialization
+",
+00481fc0,40,string,"R6025
+- pure virtual function call
+",
+00481fe8,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+00482020,44,string,"R6019
+- unable to open console device
+",
+0048204c,36,string,"R6018
+- unexpected heap error
+",
+00482070,48,string,"R6017
+- unexpected multithread lock error
+",
+004820a0,44,string,"R6016
+- not enough space for thread data
+",
+004820cc,36,string,"
+abnormal program termination
+",
+004820f0,44,string,"R6009
+- not enough space for environment
+",00479726;004a003c
+0048211c,44,string,"R6008
+- not enough space for arguments
+",
+00482148,40,string,"R6002
+- floating point not loaded
+",
+00482170,37,string,Microsoft Visual C++ Runtime Library,00479726
+0048219c,26,string,"Runtime Error!
+
+Program: ",00479726
+004821bc,23,string,<program name unknown>,00479726
+00482218,8,string,floor,
+00482288,24,string,SunMonTueWedThuFriSat,004778e2
+004822a0,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,004778e2
+004822e4,19,string,GetLastActivePopup,0047d4af
+004822f8,16,string,GetActiveWindow,0047d4af
+00482308,12,string,MessageBoxA,0047d4af
+00482314,11,string,user32.dll,0047d4af
+00482350,7,string,1#QNAN,0047e370
+00482358,6,string,1#INF,0047e370
+00482360,6,string,1#IND,0047e370
+00482368,7,string,1#SNAN,0047e370
+00484746,10,TerminatedCString,wsprintfA,
+00484752,17,TerminatedCString,DispatchMessageA,
+00484766,17,TerminatedCString,TranslateMessage,
+0048477a,12,TerminatedCString,WaitMessage,
+00484788,13,TerminatedCString,PeekMessageA,
+00484798,12,TerminatedCString,MessageBeep,
+004847a4,11,TerminatedCString,USER32.dll,
+004847b2,19,TerminatedCString,DirectInputCreateA,
+004847c6,11,TerminatedCString,DINPUT.dll,
+004847d2,12,string,SHELL32.dll,
+004847e0,13,TerminatedCString,GetTickCount,
+004847f0,26,TerminatedCString,QueryPerformanceFrequency,
+0048480c,24,TerminatedCString,QueryPerformanceCounter,
+00484826,19,TerminatedCString,OutputDebugStringA,
+0048483c,11,TerminatedCString,LocalAlloc,
+0048484a,12,TerminatedCString,ExitProcess,
+00484858,18,TerminatedCString,GetCurrentProcess,
+0048486c,27,TerminatedCString,WritePrivateProfileStringA,
+0048488a,22,TerminatedCString,GetPrivateProfileIntA,
+004848a2,25,TerminatedCString,GetPrivateProfileStringA,
+004848be,9,TerminatedCString,lstrlenA,
+004848ca,13,TerminatedCString,LocalReAlloc,
+004848da,14,TerminatedCString,GetDriveTypeA,
+004848ea,14,TerminatedCString,GetSystemInfo,
+004848fa,19,TerminatedCString,GlobalMemoryStatus,
+00484910,17,TerminatedCString,GetComputerNameA,
+00484924,10,TerminatedCString,LocalFree,
+00484930,20,TerminatedCString,MultiByteToWideChar,
+00484946,10,TerminatedCString,RtlUnwind,
+00484952,13,TerminatedCString,GetLastError,
+00484962,15,TerminatedCString,FindFirstFileA,
+00484974,10,TerminatedCString,FindClose,
+00484980,21,TerminatedCString,FileTimeToSystemTime,
+00484998,24,TerminatedCString,FileTimeToLocalFileTime,
+004849b2,24,TerminatedCString,GetSystemTimeAsFileTime,
+004849cc,15,TerminatedCString,RaiseException,
+004849de,10,TerminatedCString,HeapAlloc,
+004849ea,23,TerminatedCString,GetTimeZoneInformation,
+00484a04,14,TerminatedCString,GetSystemTime,
+00484a14,13,TerminatedCString,GetLocalTime,
+00484a24,17,TerminatedCString,GetModuleHandleA,
+00484a38,16,TerminatedCString,GetStartupInfoA,
+00484a4a,16,TerminatedCString,GetCommandLineA,
+00484a5c,11,TerminatedCString,GetVersion,
+00484a6a,17,TerminatedCString,TerminateProcess,
+00484a7e,9,TerminatedCString,HeapFree,
+00484a8a,12,TerminatedCString,HeapReAlloc,
+00484a98,9,TerminatedCString,HeapSize,
+00484aa4,15,TerminatedCString,GetProcAddress,
+00484ab6,12,TerminatedCString,CloseHandle,
+00484ac4,10,TerminatedCString,WriteFile,
+00484ad0,9,TerminatedCString,ReadFile,
+00484adc,28,TerminatedCString,SetUnhandledExceptionFilter,
+00484afa,12,TerminatedCString,HeapDestroy,
+00484b08,11,TerminatedCString,HeapCreate,
+00484b16,12,TerminatedCString,VirtualFree,
+00484b24,13,TerminatedCString,VirtualAlloc,
+00484b34,14,TerminatedCString,IsBadWritePtr,
+00484b44,25,TerminatedCString,UnhandledExceptionFilter,
+00484b60,19,TerminatedCString,GetModuleFileNameA,
+00484b76,24,TerminatedCString,FreeEnvironmentStringsA,
+00484b90,24,TerminatedCString,FreeEnvironmentStringsW,
+00484baa,20,TerminatedCString,WideCharToMultiByte,
+00484bc0,22,TerminatedCString,GetEnvironmentStrings,
+00484bd8,23,TerminatedCString,GetEnvironmentStringsW,
+00484bf2,15,TerminatedCString,SetHandleCount,
+00484c04,13,TerminatedCString,GetStdHandle,
+00484c14,12,TerminatedCString,GetFileType,
+00484c22,15,TerminatedCString,SetFilePointer,
+00484c34,10,TerminatedCString,GetCPInfo,
+00484c40,7,TerminatedCString,GetACP,
+00484c4a,9,TerminatedCString,GetOEMCP,
+00484c56,17,TerminatedCString,FlushFileBuffers,
+00484c6a,13,TerminatedCString,IsBadReadPtr,
+00484c7a,13,TerminatedCString,IsBadCodePtr,
+00484c8a,13,TerminatedCString,SetStdHandle,
+00484c9a,12,TerminatedCString,CreateFileA,
+00484ca8,15,TerminatedCString,GetStringTypeA,
+00484cba,15,TerminatedCString,GetStringTypeW,
+00484ccc,13,TerminatedCString,LoadLibraryA,
+00484cdc,15,TerminatedCString,CompareStringA,
+00484cee,15,TerminatedCString,CompareStringW,
+00484d00,24,TerminatedCString,SetEnvironmentVariableA,
+00484d1a,13,TerminatedCString,LCMapStringA,
+00484d2a,13,TerminatedCString,LCMapStringW,
+00484d3a,13,TerminatedCString,SetEndOfFile,
+00484d48,13,TerminatedCString,KERNEL32.dll,
+00484d58,13,TerminatedCString,GetUserNameA,
+00484d66,13,TerminatedCString,ADVAPI32.dll,
+00484d76,13,TerminatedCString,SelectObject,
+00484d86,22,TerminatedCString,GetTextExtentPoint32A,
+00484d9e,9,TerminatedCString,TextOutA,
+00484daa,12,TerminatedCString,ExtTextOutA,
+00484db8,10,TerminatedCString,SetBkMode,
+00484dc4,11,TerminatedCString,SetBkColor,
+00484dd2,13,TerminatedCString,SetTextColor,
+00484de0,10,TerminatedCString,GDI32.dll,
+00484dec,14,TerminatedCString,MessageBoxExA,
+00484dfc,11,TerminatedCString,ShowWindow,
+00484e0a,13,TerminatedCString,PostMessageA,
+00484e1a,10,TerminatedCString,LoadIconA,
+00484e26,13,TerminatedCString,UpdateWindow,
+00484e36,16,TerminatedCString,CreateWindowExA,
+00484e48,17,TerminatedCString,GetSystemMetrics,
+00484e5c,15,TerminatedCString,RegisterClassA,
+00484e6e,12,TerminatedCString,LoadCursorA,
+00484e7c,17,TerminatedCString,GetAsyncKeyState,
+00484e90,8,TerminatedCString,SetRect,
+00484e9a,11,TerminatedCString,ShowCursor,
+00484ea8,13,TerminatedCString,GetCursorPos,
+00484eb8,10,TerminatedCString,SetCursor,
+00484ec4,15,TerminatedCString,DefWindowProcA,
+00484ed6,16,TerminatedCString,PostQuitMessage,
+00484ee8,9,TerminatedCString,EndPaint,
+00484ef4,11,TerminatedCString,BeginPaint,
+00484f02,14,TerminatedCString,GetUpdateRect,
+00484f12,10,TerminatedCString,KillTimer,
+00484f1e,12,TerminatedCString,timeGetTime,
+00484f2c,12,TerminatedCString,joyGetPosEx,
+00484f3a,15,TerminatedCString,joyGetDevCapsA,
+00484f4c,11,TerminatedCString,mixerClose,
+00484f5a,24,TerminatedCString,mixerGetControlDetailsA,
+00484f74,18,TerminatedCString,mixerGetLineInfoA,
+00484f88,10,TerminatedCString,mixerOpen,
+00484f94,22,TerminatedCString,mixerGetLineControlsA,
+00484fac,16,TerminatedCString,mixerGetNumDevs,
+00484fbe,23,TerminatedCString,mixerSetControlDetails,
+00484fd6,10,TerminatedCString,WINMM.dll,
+00484fe2,17,TerminatedCString,DirectDrawCreate,
+00484ff6,21,TerminatedCString,DirectDrawEnumerateA,
+0048500c,10,TerminatedCString,DDRAW.dll,
+00485018,22,TerminatedCString,DirectSoundEnumerateA,
+00485030,18,TerminatedCString,DirectSoundCreate,
+00485042,11,TerminatedCString,DSOUND.dll,
+00485050,21,TerminatedCString,GetCurrentDirectoryA,
+00485068,17,TerminatedCString,GetFullPathNameA,
+0048507c,19,TerminatedCString,GetFileAttributesA,
+0048672f,53,string,@Out of FSM array index. Function: CalculateStearing,
+00486764,34,string,C:\work\M25\game\prog\ai_carc.cpp,004018b0
+00486788,36,string,%s:%d Illegal entry %d in FSM table,004018b0
+004867ac,17,string,"delta x:%f z:%f
+",00401c00
+004867c0,10,string,"hoek: %f
+",00401c00
+004867cc,10,string,"Diff: %f
+",00401c00
+004867d8,10,string,"Diff: %f
+",00401c00
+004867e4,36,string,C:\work\M25\game\prog\ai_cfun.cpp,0040211a
+00486808,36,string,Racer not found! File:%s Line:%d,0040211a
+0048682c,36,string,C:\work\M25\game\prog\ai_cfun.cpp,004022d0
+00486850,36,string,%s (%d) Invalid racer index (%d).,004022d0
+00486878,8,string,BESIDE,00403360
+00486890,12,string,ROAD_BLOCK,00403360
+0048689c,8,string,FRONT,00403360
+004868a4,12,string,MEGAPHONE,00403360
+004868b0,12,string,HANDBRAKE,00403360
+004868bc,8,string,PUSHING,00403360
+004868c4,8,string,STATUS,00403360
+004868cc,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403360
+004868f0,29,string,"%s:%d Unrecognized state %s
+",00403360
+00486910,12,string,CAR_CFG.INI,004035d0
+0048691c,6,string,COUNT,004035d0
+00486924,8,string,TRAFFIC,004035d0
+0048692c,12,string,CAR_CFG.INI,004035d0
+0048693c,8,string,TRAFFIC,004035d0
+00486944,34,string,C:\work\M25\game\prog\ai_cops.cpp,004035d0
+00486968,43,string,%s:%d Not enough parameters in CAR_CFG.INI,004035d0
+00486994,28,string,"Too many cop types defined
+",004035d0
+004869b0,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403790
+004869d4,39,string,%s:%d There are no default cop tactics,00403790
+004869fc,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403790
+00486a20,66,string,%s:%d Cop type %d has no tactics and there are no default tactics,00403790
+00486a64,17,string,"Assigning %d %d
+",00403790
+00486a78,36,string,C:\work\M25\game\prog\ai_cops.cpp,
+00486a9c,32,string,%s:%d Reached unreachable code,
+00486abc,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403860
+00486ae0,35,string,%s (%d) Cop names not initted yet!,00403860
+00486b04,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403860
+00486b28,88,string,"%s (%d) Minimal %d cops need to be defined (first is default, second is roadblock cop)!",00403860
+00486b80,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403ad0
+00486ba4,35,string,%s (%d) Cop names not initted yet!,00403ad0
+00486bc8,10,string,INTEL.INI,00403b70
+00486bd8,12,string,AI BEHAVIOR,00403b70
+00486be4,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403b70
+00486c08,59,string,%s (%d) Cannot find filename entry for track %d in file %s,00403b70
+00486c44,6,string,COUNT,00403b70
+00486c4c,10,string,COP NAMES,00403b70
+00486c58,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403b70
+00486c7c,61,string,%s (%d) Too many entries (%d of %d) for cop names in file %s,00403b70
+00486cc0,10,string,COP NAMES,00403b70
+00486ccc,34,string,C:\work\M25\game\prog\ai_cops.cpp,00403b70
+00486cf0,56,string,%s (%d) Cannot find copName entry for cop %d in file %s,00403b70
+00486d28,10,string,INTEL.INI,00403d60
+00486d38,12,string,AI BEHAVIOR,00403d60
+00486d44,6,string,COUNT,00403d60
+00486d4c,16,string,DEFAULT TACTICS,00403d60
+00486d60,16,string,DEFAULT TACTICS,00403d60
+00486d70,19,string,COPTYPE_%d TACTICS,00403d60
+00486d84,6,string,COUNT,00403d60
+00486d90,34,string,C:\work\M25\game\prog\ai_cops.cpp,00405000
+00486db4,40,string,%s:%d Invalid entry in the FSM table %d,00405000
+00486ddc,34,string,C:\work\M25\game\prog\ai_cops.cpp,00405000
+00486e00,30,string,%s:%d Unknown tactic stage %d,00405000
+00486e20,34,string,C:\work\M25\game\prog\ai_cops.cpp,00405260
+00486e44,35,string,%s:%d Target object is not a racer,00405260
+00486e68,34,string,C:\work\M25\game\prog\ai_cops.cpp,004054d0
+00486e8c,39,string,An illegal racer was arrested in %s %d,004054d0
+00486eb4,56,string,"Could not place roadblock cop %d with target object %d
+",00405fa0
+00486eec,33,string,C:\work\M25\game\prog\ai_fsm.cpp,00406450
+00486f10,36,string,"Illegal cop, this is a racer: %s %d",00406450
+00486f38,14,string,t_ai_behavior,004065e0
+00486f48,13,string,AI Behaviors,004065e0
+00486f58,11,string,t_ai_state,00406730
+00486f64,10,string,AI_States,00406730
+00486f70,34,string,C:\work\M25\game\prog\ai_main.CPP,00407a30
+00486f94,40,string,"%s(%d): obj_side(%d) = %d is illegal!.
+",00407a30
+00486fbc,70,string,"Adding ai to object %d, at waypoint %d. AI-INDEX = %d, behavior = %d
+",00407a30
+00487004,32,string,"bh_top_speed(p_behavior) = %f.
+",00407a30
+00487024,29,string,"ai_chosen_speed(l_ai) = %f.
+",00407a30
+00487044,34,string,C:\work\M25\game\prog\ai_main.CPP,00407df0
+00487068,40,string,"%s(%d): obj_side(%d) = %d is illegal!.
+",00407df0
+00487090,10,string,"my fault
+",00407df0
+0048709c,43,string,"START --> check_for_new_target_waypoint()
+",00408020
+004870c8,48,string,"p_range = %f, p_next_wp = %d, p_interval = %f.
+",00408020
+004870f8,15,string,"l_delta = %f.
+",00408020
+00487108,15,string,"l_delta = %f.
+",00408020
+00487118,15,string,"l_delta = %f.
+",00408020
+00487128,16,string,"l_factor = %f.
+",00408020
+00487138,15,string,"p_range = %f.
+",00408020
+00487148,29,string,"Switching to next waypoint.
+",00408020
+00487168,43,string,"FINISH -> check_for_new_target_waypoint()
+",00408020
+00487194,25,string,"
+START --> calc_speed()
+",00408450
+004871b0,51,string,"p_object = %d, p_target_wp = %d, p_ai_index = %d.
+",00408450
+004871e4,23,string,"l_current_speed = %f.
+",00408450
+004871fc,22,string,"object3d index = %d.
+",00408450
+00487214,22,string,"behavior index = %d.
+",00408450
+0048722c,21,string,"cross product = %f.
+",00408450
+00487244,30,string,"absolute cross product = %f.
+",00408450
+00487264,103,string,"Calculating desired speed:
+	ai_chosen_speed    = %f
+	bh_brake_speed     = %f
+	bh_preferred_speed = %f
+",00408450
+004872cc,21,string,"desired speed = %f.
+",00408450
+004872e4,70,string,"After clipping against ai_max_speed_allowed -> l_desired_speed = %f.
+",00408450
+0048732c,31,string,"Not equal to l_current_speed.
+",00408450
+0048734c,34,string,"Accelerating, acceleration = %f.
+",00408450
+00487370,17,string,"new speed = %f.
+",00408450
+00487384,32,string,"Checking against top speed %f.
+",00408450
+004873a4,29,string,"Setting speed to top-speed.
+",00408450
+004873c4,29,string,"Braking, deceleration = %f.
+",00408450
+004873e4,20,string,"Speed set to zero.
+",00408450
+004873f8,60,string,"l_new_speed = %f, l_current_speed = %f.
+Return-value = %f.
+",00408450
+00487434,24,string,"FINISH -> calc_speed()
+",00408450
+0048744c,28,string,"calc_target_pos() START
+",00408940
+00487468,12,string,"No switch.
+",00408940
+00487474,20,string,"Timer value = %f.
+",00408940
+00487488,30,string,"
+START --> handle_basic_ai()
+",00408bc0
+004874a8,20,string,"Object index = %d.
+",00408bc0
+004874bc,18,string,"AI - index = %d.
+",00408bc0
+004874d0,53,string,"Chunk %d, EINDE_WEG trigger, turning off object %d.
+",00408bc0
+00487508,66,string,"SANITY CHECK ENTERING handle_basic_ai()
+	Car (object %d) is off.
+",00408bc0
+0048754c,121,string,"SANITY CHECK ENTERING handle_basic_ai()
+	Car (object %d) is invisible.
+	ai = %d. behavior = %d.
+	visible = %d. on = %d.
+",00408bc0
+004875c8,29,string,"Current waypoint (ai) = %d.
+",00408bc0
+004875e8,21,string,"Next waypoint = %d.
+",00408bc0
+00487600,64,string,"###
+ai_chosen_lane(l_ai_index) = %d, l_lane_modifier = %d.
+###
+",00408bc0
+00487640,23,string,"Target waypoint = %d.
+",00408bc0
+00487658,22,string,"End of road: quiting
+",00408bc0
+00487670,29,string,"Braking, deceleration = %f.
+",00408bc0
+00487690,20,string,"Speed set to zero.
+",00408bc0
+004876a4,29,string,"FINISH -> handle_basic_ai()
+",00408bc0
+004876c4,10,string,"
+1-baans
+",00409040
+004876d0,10,string,"
+2-baans
+",00409040
+004876dc,10,string,"
+3-baans
+",00409040
+004876e8,10,string,"
+4-baans
+",00409040
+004876f4,10,string,"
+1-baans
+",00409040
+00487700,10,string,"
+2-baans
+",00409040
+0048770c,10,string,"
+3-baans
+",00409040
+00487718,10,string,"
+4-baans
+",00409040
+00487724,10,string,"
+1-baans
+",00409294
+00487730,10,string,"
+2-baans
+",004092c9
+0048773c,10,string,"
+3-baans
+",004092fa
+00487748,10,string,"
+4-baans
+",0040932e
+00487754,10,string,"
+1-baans
+",00409376
+00487760,10,string,"
+2-baans
+",00409380
+0048776c,10,string,"
+3-baans
+",0040938a
+00487778,10,string,"
+4-baans
+",00409394
+00487784,48,string,"Current ai_state = %d. Max speed allowed = %f.
+",004093f0
+004877b4,26,string,"
+BACKTRACK_SPEED_TRIGGER
+",004094c0
+004877d0,13,string,"Chunk = %d.
+",004094c0
+004877e0,12,string,"Side = %d.
+",004094c0
+004877ec,15,string,"Side is left.
+",004094c0
+004877fc,15,string,"Side is left.
+",004094c0
+0048780c,16,string,"Side is right.
+",004094c0
+0048781c,16,string,"Side is right.
+",004094c0
+0048782c,18,string,"Starting loop...
+",004094c0
+00487840,20,string,"Checking chunk %d.
+",004094c0
+00487854,38,string,"Illegal chunk, returning defaults...
+",004094c0
+0048787c,31,string,"(%04d) No lane trigger found.
+",004094c0
+0048789c,22,string,"Checking trigger %d.
+",004094c0
+004878b4,26,string,"Speed trigger found: %d.
+",004094c0
+004878d0,24,string,"*p_speed_trigger = %d.
+",004094c0
+004878e8,18,string,"NO_TRIGGER = %d.
+",004094c0
+004878fc,28,string,"Speed trigger not yet set.
+",004094c0
+00487918,32,string,"All triggers found, returning.
+",004094c0
+00487938,25,string,"Lane trigger found: %d.
+",004094c0
+00487954,23,string,"*p_lane_trigger = %d.
+",004094c0
+0048796c,18,string,"NO_TRIGGER = %d.
+",004094c0
+00487980,27,string,"Lane trigger not set yet.
+",004094c0
+0048799c,32,string,"All triggers found, returning.
+",004094c0
+004879bc,25,string,"Lane trigger found: %d.
+",004094c0
+004879d8,23,string,"*p_lane_trigger = %d.
+",004094c0
+004879f0,18,string,"NO_TRIGGER = %d.
+",004094c0
+00487a04,27,string,"Lane trigger not set yet.
+",004094c0
+00487a20,32,string,"All triggers found, returning.
+",004094c0
+00487a40,8,string,"Error!
+",
+00487a48,16,string,"FRAME: %06d.
+",00409860
+00487a58,36,string,"Handling collision for object %d.
+",00409860
+00487a7c,28,string,"Object speed: (%f,%f,%f).
+",00409860
+00487a98,20,string,"After handling:
+",00409860
+00487aac,28,string,"Object speed: (%f,%f,%f).
+",00409860
+00487ac8,16,string,"FRAME: %06d.
+",00409960
+00487ad8,36,string,"Finishing collision for object %d.
+",00409960
+00487afc,16,string,"FRAME: %06d.
+",004099c3
+00487b0c,36,string,"Checking collisions for object %d.
+",004099c3
+00487b30,36,string,"AI Collision (object %d) is true.
+",004099c3
+00487b54,16,string,"Ontrack = %d.
+",004099c3
+00487b64,28,string,"Object collision is false.
+",004099c3
+00487b80,24,string,"New timer value = %f.
+",004099c3
+00487b98,48,string,"Object %d collision is true. Resetting timer.
+",004099c3
+00487bc8,50,string,"T_ARRAY : init  %-16.16s %-16.16s[%d] (no alloc)
+",004065e0;00406730;004453f0;00449200;00449ce0;0044ba90;0044d520;0044da70;004502d0;00451e50;004522c0;00454a80;00456240;00456390;004564d0;00459a00;0045b9e0;0045f810;00460f90;00461240;00463300;00463750
+00487bfc,27,string,"  - done deleting T_ARRAY
+",004065e0;004066c0;00406730;00406810;004453f0;004454d0;004455f0;00445740;00448db0;00448ec0;00448f20;00449200;004492e0;00449350;00449ce0;00449dc0;00449e30;0044ba90;0044bb50;0044d290;0044d520;0044d630;0044d800;0044dd90;004502d0;004503b0;00450410;004505f0;00451e50;00451f30;00451fa0;004522c0;004523a0;00452410;00454a80;00454b80;00454f00;00455f30;00456240;00456320;00456390;00456470;004564d0;004566f0;00456850;00456990;00458540;00459a00;00459b00;0045b7e0;0045b9e0;0045bae0;0045e530;0045f810;0045f8f0;0045f950;0045fbf0;00460970;00460ac0;00460f90;00461070;004610d0;004611d0;00461240;00461320;004614b0;00461580;00463300;00463500;00463620;00463750;00463830;00463890;00463990
+00487c18,42,string,"T_ARRAY : deleting %-16.16s %-16.16s[%d]
+",004065e0;004066c0;00406730;00406810;004453f0;004454d0;004455f0;00445740;00448db0;00448ec0;00448f20;00449200;004492e0;00449350;00449ce0;00449dc0;00449e30;0044ba90;0044bb50;0044d290;0044d520;0044d630;0044d800;0044dd90;004502d0;004503b0;00450410;004505f0;00451e50;00451f30;00451fa0;004522c0;004523a0;00452410;00454a80;00454b80;00454f00;00455f30;00456240;00456320;00456390;00456470;004564d0;004566f0;00456850;00456990;00458540;00459a00;00459b00;0045b7e0;0045b9e0;0045bae0;0045e530;0045f810;0045f8f0;0045f950;0045fbf0;00460970;00460ac0;00460f90;00461070;004610d0;004611d0;00461240;00461320;004614b0;00461580;00463300;00463500;00463620;00463750;00463830;00463890;00463990
+00487c44,42,string,"T_ARRAY : alloc %-16.16s %-16.16s[%d] ok
+",00406e30;004455f0;00448db0;00448f20;00449350;00449e30;0044c210;0044d800;0044da70;00450410;00451fa0;00452410;00455f30;00456990;00458540;0045b7e0;0045e530;0045f950;00460970;004610d0;00461580;00463300;00463890
+00487c70,65,string," %s(%d) : T_ARRAY(construction) illegal array size %s %s[0..%d]
+",00406e30;004455f0;00449350;00449e30;0044c210;0044d800;00450410;00451fa0;00452410;00455f30;00456990;00458540;0045b7e0;0045e530;0045f950;00460970;004610d0;00463300;00463890
+00487cb4,38,string,..\..\Libs\Win3DLib\Include\array.hpp,00406e30;00407a30;004455f0;004457b0;004458c0;00447130;004472f0;004474f0;00447930;00449350;00449e30;00449f90;0044a3f0;0044c210;0044d800;0044d9b0;0044eb30;00450410;004506e0;00450ad0;00451fa0;00452110;00452410
+00487cdc,73,string," %s(%d) : T_ARRAY::new array %s[0..%d] of type %s : not enough elements
+",00407a30;004457b0;004458c0;00449350;00449f90;0044c210;0044d9b0;0044eb30;00450410;00452110;00452410;00454f90;00456ca0;00457090;00457a00;00457dc0;00458620;0045a450;0045bb70;0045fc50;00460b40;00461730;00462f50
+00487d28,62,string," %s(%d) : T_ARRAY::get_new %s[%d] of type %s not initialized
+",00407a30;004457b0;004458c0;00449350;00449f90;0044c210;0044d9b0;0044eb30;00450410;00452110;00452410;00454f90;00456ca0;00457090;00457a00;00457dc0;00458620;0045a450;0045bb70;0045fc50;00460b40;00461730;00462f50
+00487d68,33,string,C:\work\M25\game\prog\ai_new.cpp,0040a190
+00487d8c,36,string,(%s):%d. Illegal entry in FSM Table,0040a190
+00487db0,40,string,Illegal state. Function: HandleAIObject,0040a190
+00487de0,12,string,TOO_SLOW,0040ade0
+00487dec,12,string,TOO_FAST,0040ade0
+00487df8,12,string,SPEED_FREAK,0040ade0
+00487e04,8,string,GRANNY,0040ade0
+00487e0c,8,string,SLOPPY,0040ade0
+00487e14,8,string,BLIND,0040ade0
+00487e24,8,string,RIGHT,0040ade0
+00487e2c,8,string,DRUNK,0040ade0
+00487e34,12,string,RED_LIGHT,0040ade0
+00487e40,16,string,VLUCHTSTROOK,0040ade0
+00487e50,10,string,INTEL.INI,0040af10
+00487e60,12,string,AI BEHAVIOR,0040af10
+00487e6c,7,string,RANDOM,0040af10
+00487e74,14,string,TRAFFIC TYPES,0040af10
+00487e84,6,string,COUNT,0040af10
+00487e8c,14,string,TRAFFIC TYPES,0040af10
+00487e9c,18,string,MAX_TRAFFIC_RIGHT,0040af10
+00487eb0,14,string,TRAFFIC TYPES,0040af10
+00487ec0,17,string,MAX_TRAFFIC_LEFT,0040af10
+00487ed4,14,string,TRAFFIC TYPES,0040af10
+00487ee8,14,string,TRAFFIC TYPES,0040af10
+00487ef8,35,string,C:\work\M25\game\prog\ai_nwtrf.cpp,0040af10
+00487f1c,60,string,(%s):%d Not enough parameters used to describe traffic type,0040af10
+00487f58,35,string,C:\work\M25\game\prog\ai_nwtrf.cpp,0040af10
+00487f7c,72,string,"%s (%d) Incorrect length or argument not found!Argument: %d, length: %d",0040af10
+00487fc4,35,string,C:\work\M25\game\prog\ai_nwtrf.cpp,0040b110
+00487fe8,51,string,(%s):%d Total traffic types do not sum 100 percent,0040b110
+0048801c,18,string,"Trying new entry
+",0040b110
+00488030,35,string,C:\work\M25\game\prog\ai_nwtrf.cpp,0040b110
+00488054,53,string,(%s):%d Total traffic types do not sum total of cars,0040b110
+0048808c,15,string,"Added %d cars
+",0040b110
+0048809c,7,string,TOETER,0040b320
+004880a4,35,string,C:\work\M25\game\prog\ai_nwtrf.cpp,0040d450
+004880c8,41,string,(%s):%d Traffic object has illegal state,0040d450
+004880f4,35,string,C:\work\M25\game\prog\ai_nwtrf.cpp,0040d510
+00488118,41,string,(%s):%d Traffic object has illegal state,0040d510
+00488148,34,string,C:\work\M25\game\prog\ai_path.cpp,0040dab0
+0048816c,57,string,(%s):%d A illegal waypoint (%d) was given as entry point,0040dab0
+004881a8,34,string,C:\work\M25\game\prog\ai_path.cpp,0040e0f0
+004881cc,49,string,%s:%d Waypoint %d near chunk %d has no successor,0040e0f0
+00488200,34,string,C:\work\M25\game\prog\ai_path.cpp,0040e0f0
+00488224,49,string,%s:%d Waypoint %d near chunk %d has no successor,0040e0f0
+00488258,34,string,C:\work\M25\game\prog\ai_path.cpp,0040e400
+0048827c,49,string,%s:%d Waypoint %d near chunk %d has no successor,0040e400
+004882b0,36,string,C:\work\M25\game\prog\ai_path.cpp,0040e4a0
+004882d4,36,string,%s:%d Waypoint %d has no successor,0040e4a0
+004882f8,43,string,Illegal waypoint %d. Function ScanPath: %d,0040e530
+00488324,34,string,C:\work\M25\game\prog\ai_path.cpp,0040e63f
+00488348,39,string,Invalid waypoint: %d File: %s Line: %d,0040e63f
+00488370,53,string,Illegal waypoint in het laatste stukkie van ScanPath,0040e63f
+004883a8,54,string,Could not initialize the world mapper: Error value %d,0040ebb0
+004883e0,54,string,Could not initialize the world mapper: Error value %d,0040edc0
+00488418,66,string,Could not initialize the world mapper with twp %d: Error value %d,0040efc0
+0048845c,66,string,Could not initialize the world mapper with twp %d: Error value %d,0040f180
+004884a0,68,string,Could not initialize the world mapper with twp %d: Error value %d,0040f500
+004884e4,66,string,Could not initialize the world mapper with twp %d: Error value %d,0040f610
+00488528,35,string,C:\work\M25\game\prog\ai_racer.cpp,0040fc50
+0048854c,73,string,"(%s):%d. Given racer object is not active in Finite State Machine table
+",0040fc50
+00488598,42,string,"(%s):%d Given index is not a racer index
+",0040ffc0
+004885c4,8,string,NOVICE,0040ffc0
+004885cc,8,string,NORMAL,0040ffc0
+004885d4,8,string,SKILLED,0040ffc0
+004885dc,12,string,IRRITATING,0040ffc0
+004885e8,12,string,AGGRESSIVE,0040ffc0
+004885f4,8,string,PUSHING,0040ffc0
+004885fc,16,string,UNCONTROLLED,0040ffc0
+0048860c,12,string,SLOW_START,0040ffc0
+00488618,12,string,FINAL_LAP,0040ffc0
+00488624,35,string,C:\work\M25\game\prog\ai_racer.cpp,0040ffc0
+00488648,35,string,(%s):%d Unknown racer parameter %s,0040ffc0
+0048866c,35,string,C:\work\M25\game\prog\ai_racer.cpp,00410200
+00488690,42,string,%s:%d Too many boost entries for racer %d,00410200
+004886bc,10,string,INTEL.INI,00410280
+004886cc,12,string,AI BEHAVIOR,00410280
+004886dc,12,string,RACER TYPES,00410280
+004886e8,8,string,BOOST,00410280
+004886f0,36,string,C:\work\M25\game\prog\ai_racer.cpp,
+00488714,40,string,(%s):%d No quality set for this racer,
+0048873c,13,string,DISTANCE%d%d,00410280
+0048874c,16,string,RACER DISTANCES,00410280
+0048875c,35,string,C:\work\M25\game\prog\ai_racer.cpp,00410280
+00488780,60,string,(%s):%d Could not find maximum distance for positions %d-%d,00410280
+004887bc,42,string,"Ready loading track specific AI settings
+",00410280
+004887e8,9,string,RACER_%d,00410bb0
+004887f4,28,string,"COPRADIO:original wav = %s
+",00410bb0
+00488810,35,string,C:\work\M25\game\prog\ai_radio.cpp,00410bb0
+00488834,39,string,"%s (%d) illegal wav name for car (%s)
+",00410bb0
+0048885c,20,string,"COPRADIO:index= %d
+",00410bb0
+00488870,22,string,"COPRADIO:carname= %s
+",00410bb0
+00488888,6,string,R%d%d,00410bb0
+00488890,28,string,"COPRADIO: new typename= %s
+",00410bb0
+004888ac,9,string,%s%d.wav,00410bb0
+004888b8,26,string,"COPRADIO:new wavname= %s
+",00410bb0
+004888d4,29,string,"COPRADIO:Adding new cartype
+",00410bb0
+004888f4,31,string,"COPRADIO:Creating soundsource
+",00410bb0
+00488914,42,string,"%s:[%d]: Location (%d) out of range (%d)
+",00411080
+00488940,36,string,"COPRADIO: location allready loaded
+",00411080
+00488964,8,string,CE%dL%d,00411080
+0048896c,12,string,CE%dL%d.wav,00411080
+00488978,46,string,"COPRADIO:Loading location type %s and wav %s
+",00411080
+004889a8,9,string,COPRADIO,00411080
+004889b4,27,string,"COPRADIO:Got default type
+",00411080
+004889d0,26,string,"COPRADIO:Adding new type
+",00411080
+004889ec,31,string,"COPRADIO:Creating soundsource
+",00411080
+00488a0c,32,string,"COPRADIO:done with location %d
+",00411080
+00488a2c,16,string,"COPRADIO: Init
+",00411380
+00488a3c,17,string,START_PURSUIT_%d,00411380
+00488a50,32,string,"COPRADIO:Looking for sample %s
+",00411380
+00488a70,41,string,"COPRADIO:didn't find sample %s max = %d
+",00411380
+00488a9c,26,string,"COPRADIO:found sample %s
+",00411380
+00488ab8,9,string,CSTAY_%d,00411380
+00488ac4,32,string,"COPRADIO:Looking for sample %s
+",00411380
+00488ae4,41,string,"COPRADIO:didn't find sample %s max = %d
+",00411380
+00488b10,26,string,"COPRADIO:found sample %s
+",00411380
+00488b2c,9,string,BLOCK_%d,00411380
+00488b38,32,string,"COPRADIO:Looking for sample %s
+",00411380
+00488b58,41,string,"COPRADIO:didn't find sample %s max = %d
+",00411380
+00488b84,26,string,"COPRADIO:found sample %s
+",00411380
+00488ba0,9,string,CBLOK_%d,00411380
+00488bac,32,string,"COPRADIO:Looking for sample %s
+",00411380
+00488bcc,41,string,"COPRADIO:didn't find sample %s max = %d
+",00411380
+00488bf8,26,string,"COPRADIO:found sample %s
+",00411380
+00488c14,8,string,MEGA_%d,00411380
+00488c1c,32,string,"COPRADIO:Looking for sample %s
+",00411380
+00488c3c,42,string,"COPRADIO:didn't found sample %s max = %d
+",00411380
+00488c68,26,string,"COPRADIO:found sample %s
+",00411380
+00488c84,48,string,"COPRADIO:found trigger %d which is location %d
+",00411380
+00488cb4,25,string,"COPRADIO:Creating sound
+",00411380
+00488cd8,11,string,MUSIC|COPS,00411a80
+00488ce4,6,string,MUSIC,00411a80
+00488cec,28,string,"CRS_START_PURSUIT (num=%d)
+",00411ae0
+00488d08,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488d2c,38,string,%s (%d) No startpursuit samples found,00411ae0
+00488d54,32,string,"CRS_START_PURSUIT (index = %d)
+",00411ae0
+00488d74,24,string,"CRS_START_CAR (num=%d)
+",00411ae0
+00488d8c,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488db0,29,string,%s (%d) No car samples found,00411ae0
+00488dd0,28,string,"CRS_START_CAR (index = %d)
+",00411ae0
+00488dec,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488e10,57,string,"%s[%d]: Illegal locationsample %d for playerlocation %d
+",00411ae0
+00488e4c,23,string,"CRS_RESPONSE (num=%d)
+",00411ae0
+00488e64,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488e88,40,string,%s (%d) No resonsepursuit samples found,00411ae0
+00488eb0,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488ed4,44,string,"%s[%d]: Illegal Response pursuit sample %d
+",00411ae0
+00488f00,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488f24,31,string,%s (%d) No block samples found,00411ae0
+00488f44,30,string,"CRS_START_BLOCK (index = %d)
+",00411ae0
+00488f64,29,string,"CRS_BLOCK_RESPONSE (num=%d)
+",00411ae0
+00488f84,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488fa8,46,string,%s (%d) No block resonsepursuit samples found,00411ae0
+00488fd8,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00488ffc,50,string,"%s[%d]: Illegal Block Response pursuit sample %d
+",00411ae0
+00489030,35,string,C:\work\M25\game\prog\ai_radio.cpp,00411ae0
+00489054,30,string,%s (%d) No mega samples found,00411ae0
+00489074,29,string,"CRS_START_MEGA (index = %d)
+",00411ae0
+00489094,34,string,C:\work\M25\game\prog\ai_wmap.cpp,00412ae0
+004890b8,26,string,"%s(%d): Illegal side %d.
+",00412ae0
+004890d4,36,string,"Chunk = %d, Position = (%f,%f,%f).
+",00412ae0
+004890f8,28,string,"%d waypoints on the RIGHT.
+",00412ae0
+00489114,20,string,"Checking index %d.
+",00412ae0
+00489128,20,string,"Waypoint %d found.
+",00412ae0
+0048913c,27,string,"WP Position = (%f,%f,%f).
+",00412ae0
+00489158,26,string,"Difference = (%f,%f,%f).
+",00412ae0
+00489174,16,string,"Distance = %f.
+",00412ae0
+00489184,15,string,"Closest = %f.
+",00412ae0
+00489194,53,string,"Setting closest wp index to %d, and distance to %f.
+",00412ae0
+004891cc,27,string,"%d waypoints on the LEFT.
+",00412ae0
+004891e8,20,string,"Checking index %d.
+",00412ae0
+004891fc,20,string,"Waypoint %d found.
+",00412ae0
+00489210,27,string,"WP Position = (%f,%f,%f).
+",00412ae0
+0048922c,26,string,"Difference = (%f,%f,%f).
+",00412ae0
+00489248,16,string,"Distance = %f.
+",00412ae0
+00489258,15,string,"Closest = %f.
+",00412ae0
+00489268,53,string,"Setting closest wp index to %d, and distance to %f.
+",00412ae0
+004892a0,21,string,"Return WP index %d.
+",00412ae0
+004892b8,61,string,%d: SIDESWITCH FROM LEFT SIDE BACKWARD TO RIGHT SIDE FORWARD,004130f0
+004892f8,61,string,%d: SIDESWITCH FROM RIGHT SIDE BACKWARD TO LEFT SIDE FORWARD,004130f0
+00489338,61,string,%d: SIDESWITCH FROM RIGHT SIDE FORWARD TO LEFT SIDE BACKWARD,004130f0
+00489378,34,string,C:\work\M25\game\prog\ai_wmap.cpp,00413a50
+0048939c,44,string,(%s):%d Illegal current waypoint given (%d),00413a50
+004893c8,36,string,C:\work\M25\game\prog\ai_wmap.cpp,00413ba0
+004893ec,36,string,(%s):%d Illegal waypoint %d passed,00413ba0
+00489410,35,string,C:\work\M25\game\prog\Car_cops.cpp,00413f70
+00489434,47,string,"
+%s (%d) Array of active cops not initted yet!",00413f70
+00489464,35,string,C:\work\M25\game\prog\Car_cops.cpp,00413fb0
+00489488,47,string,"
+%s (%d) Array of active cops not initted yet!",00413fb0
+004894b8,35,string,C:\work\M25\game\prog\Car_cops.cpp,00413ff0
+004894dc,47,string,"
+%s (%d) Array of active cops not initted yet!",00413ff0
+0048950c,35,string,C:\work\M25\game\prog\Car_cops.cpp,00414100
+00489530,35,string,%s (%d) Cop names not initted yet!,00414100
+00489554,35,string,C:\work\M25\game\prog\Car_cops.cpp,00414100
+00489578,88,string,"%s (%d) Minimal %d cops need to be defined (first is default, second is roadblock cop)!",00414100
+004895d0,15,string,POLITIE_SIRENE,00414100
+004895e0,24,string,"Number of vehicles: %d
+",00414380
+004895f8,12,string,"Vehicle %d
+",00414380
+00489604,12,string,"RefName %s
+",00414380
+00489610,16,string,"AnimName %s
+",00414380
+00489620,16,string,"DriverName%s
+",00414380
+00489630,16,string,"SoundType %s
+",00414380
+00489640,12,string,"Mass %.2f
+",00414380
+0048964c,12,string,"CarType %d
+",00414380
+00489658,12,string,"Price%d
+",00414380
+00489664,6,string,COUNT,004144a0
+00489670,35,string,C:\work\M25\game\prog\car_data.cpp,004144a0
+00489694,46,string,"%s (%d) No settings for vehicle %d, header %s",004144a0
+004896c4,35,string,C:\work\M25\game\prog\car_data.cpp,004144a0
+004896e8,64,string,"%s (%d) Nr args incorrect. 
+Ini:%s
+Header:%s
+Car:%d
+Nr args: %d",004144a0
+00489728,9,string,league%d,004149c0
+00489734,8,string,traffic,004149c0
+0048973c,35,string,C:\work\M25\game\prog\car_data.cpp,00414b70
+00489760,59,string,%s (%d) Cannot find vehicle named %s in vehicle data list!,00414b70
+00489808,48,string,"Traffic is disabled!, not initialising traffic
+",004159a0
+00489838,65,string,Number of vehicles on left side of the road isn't an even number,004159a0
+0048987c,66,string,Number of vehicles on right side of the road isn't an even number,004159a0
+004898e0,12,string,PICTURE.PCX,00416e80
+004898ec,36,string,C:\work\M25\game\prog\Car_main.cpp,00418af0
+00489910,36,string,%s (%d) Incorrect index car : %d,00418af0
+00489934,35,string,C:\work\M25\game\prog\Car_main.cpp,00418b80
+00489958,34,string,%s (%d) Could not find vehicle %s,00418b80
+0048997c,9,string,S_SHADOW,00418e50
+00489988,47,string,(get_free_car_list_entry) no more free entry's,00418f30
+004899e6,38,string,`@C:\work\M25\game\prog\car_phys.cpp,
+00489a0c,67,string,(%s):%d Request for wheels on ground by a non-player and non-racer,0041a820
+00489d50,25,string,"Opponents are disabled!
+",0041aeb0
+00489d6c,9,string,RACER_%d,0041aeb0
+00489d78,35,string,"racer car added, object nr. = %d.
+",0041aeb0
+00489d9c,27,string,"Racer %d not yet finished
+",0041b3e0
+00489db8,30,string,"Total travelled distance: %d
+",0041b3e0
+00489dd8,27,string,"Total chunks:%d Player:%d
+",0041b3e0
+00489df4,17,string,"Chunks to go:%d
+",0041b3e0
+00489e08,20,string,"Timer per chunk:%d
+",0041b3e0
+00489e1c,31,string,"Extra time to finish track:%d
+",0041b3e0
+00489e3c,15,string,"Final time:%d
+",0041b3e0
+00489e4c,34,string,C:\work\M25\game\prog\car_snd.cpp,0041b850
+00489e70,61,string,"%s(%d) Can't find car sound settings.
+ Header: %s, Field: %s",0041b850
+00489eb0,34,string,C:\work\M25\game\prog\car_snd.cpp,0041b850
+00489ed4,100,string,"%s (%d) Incorrect number of arguments found for car sound. Field: %sArgs=%d, Correct nr. of args:%d",0041b850
+00489f38,34,string,C:\work\M25\game\prog\car_snd.cpp,0041b850
+00489f5c,65,string,"%s (%d) Incorrect value for minimum volume!
+Volume:%d, header:%s",0041b850
+00489fa0,34,string,C:\work\M25\game\prog\car_snd.cpp,0041b850
+00489fc4,65,string,"%s (%d) Incorrect value for maximum volume!
+Volume:%d, header:%s",0041b850
+0048a014,8,string,NrGears,0041b9b0
+0048a01c,34,string,C:\work\M25\game\prog\car_snd.cpp,0041b9b0
+0048a040,85,string,"%s (%d) Incorrect value for nr of Gears!
+Filename:%s, Car:%d, NrGears: %d, header:%s",0041b9b0
+0048a098,34,string,C:\work\M25\game\prog\car_snd.cpp,0041b9b0
+0048a0bc,39,string,%s (%d) Gear sounds already allocated!,0041b9b0
+0048a0e4,83,string,"%s (%d) Couldn't allocate structures! NrGears=%d
+C:\work\M25\game\prog\car_snd.cpp",0041b9b0
+0048a148,6,string,Motor,0041b9b0
+0048a150,6,string,Start,0041b9b0
+0048a158,57,string,%s (%d) No sound type name found for start sound. Car=%d,0041b9b0
+0048a194,11,string,SwitchGear,0041b9b0
+0048a1a0,63,string,%s (%d) No sound type name found for switch gear sound. Car=%d,0041b9b0
+0048a1e0,7,string,MinRpm,0041b9b0
+0048a1e8,7,string,MaxRpm,0041b9b0
+0048a1f0,9,string,MinSpeed,0041b9b0
+0048a1fc,9,string,MaxSpeed,0041b9b0
+0048a208,34,string,C:\work\M25\game\prog\car_snd.cpp,0041be10
+0048a22c,55,string,"%s (%d) Invalid gear given.
+Nr. of gears: %d, gear: %d",0041be10
+0048a268,63,string,                                                              ,0041bfc0
+0048a2a8,85,string,                                                                                    ,0041c020
+0048a304,7,string,%s: %f,0041c050
+0048a320,25,string,Car Characteristics Menu,0041c240
+0048a33c,13,string,- Car weight,0041c240
+0048a34c,21,string,- Weight share front,0041c240
+0048a364,20,string,- Weight share rear,0041c240
+0048a378,15,string,- Wheel radius,0041c240
+0048a388,21,string,- Distance front->CG,0041c240
+0048a3a0,20,string,- Distance rear->CG,0041c240
+0048a3b4,14,string,- Air surface,0041c240
+0048a3c4,18,string,- Max steer angle,0041c240
+0048a3d8,18,string,- Max brake force,0041c240
+0048a3ec,21,string,Escape to leave menu,0041c240
+0048a404,15,string,Current weight,0041c310
+0048a414,18,string,Adjust car weight,0041c310
+0048a428,20,string,Current share value,0041c310
+0048a43c,30,string,Adjust car weight share front,0041c310
+0048a45c,20,string,Current share value,0041c310
+0048a470,29,string,Adjust car weight share rear,0041c310
+0048a490,21,string,Current wheel radius,0041c310
+0048a4a8,20,string,Adjust wheel radius,0041c310
+0048a4bc,17,string,Current distance,0041c310
+0048a4d0,33,string,Adjust distance GC->front wheels,0041c310
+0048a4f4,17,string,Current distance,0041c310
+0048a508,32,string,Adjust distance GC->rear wheels,0041c310
+0048a528,16,string,Current surface,0041c310
+0048a538,39,string,Adjust surface exposed to air friction,0041c310
+0048a560,14,string,Current angle,0041c310
+0048a570,30,string,Adjust maximum steering angle,0041c310
+0048a590,14,string,Current force,0041c310
+0048a5a0,27,string,Adjust maximum brake force,0041c310
+0048a5bc,39,string,Transmission menu for upgraded gearbox,0041c550
+0048a5e4,38,string,Transmission menu for default gearbox,0041c550
+0048a60c,14,string,- Gear 1:  %f,0041c550
+0048a61c,14,string,- Gear 2:  %f,0041c550
+0048a62c,14,string,- Gear 3:  %f,0041c550
+0048a63c,14,string,- Gear 4:  %f,0041c550
+0048a64c,14,string,- Gear 5:  %f,0041c550
+0048a65c,14,string,- Gear 6:  %f,0041c550
+0048a670,21,string,Escape to leave menu,0041c550
+0048a698,15,string,- Gear %d:  %f,0041c710
+0048a6a8,15,string,- Gear %d:  %f,0041c710
+0048a6b8,15,string,- Gear %d:  %f,0041c710
+0048a6c8,12,string,Engine menu,0041c940
+0048a6d4,27,string,- Engine power parameter A,0041c940
+0048a6f0,27,string,- Engine power parameter B,0041c940
+0048a70c,27,string,- Engine power parameter C,0041c940
+0048a728,24,string,- Gearbox transmissions,0041c940
+0048a740,23,string,- Maximum RPM per gear,0041c940
+0048a758,21,string,Escape to leave menu,0041c940
+0048a770,14,string,Current value,0041c9c0
+0048a780,23,string,Parameter A: max power,0041c9c0
+0048a798,14,string,Current value,0041c9c0
+0048a7a8,27,string,Parameter B: peak position,0041c9c0
+0048a7c4,14,string,Current value,0041c9c0
+0048a7d4,27,string,Parameter C: default force,0041c9c0
+0048a7f0,16,string,Current maximum,0041c9c0
+0048a800,20,string,Maximum RPM in gear,0041c9c0
+0048a814,16,string,Front tire menu,0041cb10
+0048a824,31,string,- Magic Formula II Parameter A,0041cb10
+0048a844,31,string,- Magic Formula II Parameter B,0041cb10
+0048a864,31,string,- Magic Formula II Parameter C,0041cb10
+0048a884,18,string,- Friction factor,0041cb10
+0048a898,21,string,Escape to leave menu,0041cb10
+0048a8b0,15,string,Rear tire menu,0041cb80
+0048a8c0,31,string,- Magic Formula II Parameter A,0041cb80
+0048a8e0,31,string,- Magic Formula II Parameter B,0041cb80
+0048a900,31,string,- Magic Formula II Parameter C,0041cb80
+0048a920,18,string,- Friction factor,0041cb80
+0048a934,21,string,Escape to leave menu,0041cb80
+0048a94c,14,string,Current value,0041cbf0
+0048a95c,23,string,Parameter A: steepness,0041cbf0
+0048a974,14,string,Current value,0041cbf0
+0048a984,22,string,Parameter B: fall off,0041cbf0
+0048a99c,14,string,Current value,0041cbf0
+0048a9ac,29,string,Parameter C: fall off moment,0041cbf0
+0048a9cc,15,string,Current factor,0041cbf0
+0048a9dc,25,string,Friction factor of tires,0041cbf0
+0048a9f8,14,string,Current value,0041cd40
+0048aa08,23,string,Parameter A: steepness,0041cd40
+0048aa20,14,string,Current value,0041cd40
+0048aa30,22,string,Parameter B: fall off,0041cd40
+0048aa48,14,string,Current value,0041cd40
+0048aa58,29,string,Parameter C: fall off moment,0041cd40
+0048aa78,15,string,Current factor,0041cd40
+0048aa88,25,string,Friction factor of tires,0041cd40
+0048aaa4,20,string,Tweak settings menu,0041ce90
+0048aab8,16,string,- Upgrade motor,0041ce90
+0048aad4,18,string,- Upgrade gearbox,0041ce90
+0048aaf4,8,string,- Tires,0041ce90
+0048ab08,13,string,- Player car,0041ce90
+0048ab1c,29,string,- Copy current to car(F12!!],0041ce90
+0048ab40,21,string,Escape to leave menu,0041ce90
+0048aba0,19,string,Physics Tweak Menu,0041d2e0
+0048abb4,17,string,- Save and leave,0041d2e0
+0048abc8,13,string,- Just leave,0041d2e0
+0048abd8,17,string,- Tweak settings,0041d2e0
+0048abec,22,string,- Car characteristics,0041d2e0
+0048ac04,25,string,- Engine characteristics,0041d2e0
+0048ac20,29,string,- Front tire characteristics,0041d2e0
+0048ac40,28,string,- Rear tire characteristics,0041d2e0
+0048ac5c,29,string,- Suspension characteristics,0041d2e0
+0048ac7c,11,string,PHYS%d.DAT,0041d390
+0048ac8c,34,string,C:\work\M25\game\prog\car_twk.cpp,0041d390
+0048acb0,31,string,(%s):%d Could not save %s file,0041d390
+0048acd0,13,string,Select Racer,0041d560
+0048ace0,18,string,Current racer: %d,0041d560
+0048acf4,21,string,Current racer: %d   ,0041d560
+0048ad0c,21,string,Current racer: %d   ,0041d560
+0048ad24,20,string,Current steer speed,0041d630
+0048ad38,12,string,Steer Speed,0041d630
+0048ad44,17,string,Current friction,0041d670
+0048ad58,9,string,Friction,0041d670
+0048ad64,20,string,Current brake power,0041d6b0
+0048ad78,12,string,Brake power,0041d6b0
+0048ad84,14,string,Current value,0041d6f0
+0048ad94,15,string,Gear up moment,0041d6f0
+0048ada4,14,string,Current value,0041d730
+0048adb4,17,string,Gear down moment,0041d730
+0048adc8,23,string,Racer Speed Tweak Menu,0041d770
+0048ade0,21,string,Max speed gear 1: %f,0041d770
+0048adf8,21,string,Max speed gear 2: %f,0041d770
+0048ae10,21,string,Max speed gear 3: %f,0041d770
+0048ae28,21,string,Max speed gear 4: %f,0041d770
+0048ae40,21,string,Max speed gear 5: %f,0041d770
+0048ae58,21,string,Max speed gear 6: %f,0041d770
+0048ae74,22,string,Max speed gear %d: %f,0041d890
+0048ae8c,22,string,Max speed gear %d: %f,0041d890
+0048aea4,22,string,Max speed gear %d: %f,0041d890
+0048aebc,22,string,Max speed gear %d: %f,0041d890
+0048aee4,24,string,Racer Acceleration Menu,0041daf0
+0048aefc,24,string,Acceleration gear 1: %f,0041daf0
+0048af14,24,string,Acceleration gear 2: %f,0041daf0
+0048af2c,24,string,Acceleration gear 3: %f,0041daf0
+0048af44,24,string,Acceleration gear 4: %f,0041daf0
+0048af5c,24,string,Acceleration gear 5: %f,0041daf0
+0048af74,24,string,Acceleration gear 6: %f,0041daf0
+0048af90,25,string,Acceleration gear %d: %f,0041dc10
+0048afac,25,string,Acceleration gear %d: %f,0041dc10
+0048afd8,17,string,Racer Tweak Menu,0041de20
+0048afec,13,string,Select racer,0041de20
+0048affc,12,string,Steer speed,0041de20
+0048b008,15,string,Friction power,0041de20
+0048b018,12,string,Brake power,0041de20
+0048b024,14,string,Gear up value,0041de20
+0048b034,16,string,Gear down value,0041de20
+0048b044,23,string,Maximum speed per gear,0041de20
+0048b05c,22,string,Acceleration per gear,0041de20
+0048b074,18,string,Increase speed 5%,0041de20
+0048b088,18,string,Decrease speed 5%,0041de20
+0048b09c,12,string,Resume game,0041de20
+0048b0a8,21,string,Save and resume game,0041de20
+0048b0c0,11,string,CARS%d.DAT,0041dfdc
+0048b0d0,34,string,C:\work\M25\game\prog\car_twk.cpp,0041e083
+0048b0f4,31,string,(%s):%d Could not save %s file,0041e083
+0048b118,12,string,CAR_CFG.INI,0041e2e0
+0048b128,16,string,WHEEL_POSITIONS,0041e2e0
+0048b138,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e2e0
+0048b15c,60,string,(car_cfg.ini) %s(%d) : No valid ini settings for cartype %d,0041e2e0
+0048b198,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e2e0
+0048b1bc,86,string,(car_cfg.ini) %s(%d) : Not the right number of args (wheels or lights) for cartype %d,0041e2e0
+0048b214,12,string,CAR_CFG.INI,0041e3d0
+0048b224,16,string,LIGHT_POSITIONS,0041e3d0
+0048b234,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e3d0
+0048b258,60,string,(car_cfg.ini) %s(%d) : No valid ini settings for cartype %d,0041e3d0
+0048b294,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e3d0
+0048b2b8,73,string,(car_cfg.ini) %s(%d) : Not the right number of wheel-args for cartype %d,0041e3d0
+0048b304,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e4c0
+0048b328,33,string,"%s[%d] : Illegal car type (%d) 
+",0041e4c0
+0048b34c,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e4c0
+0048b370,45,string,"%s[%d] : car type (%d) doesn't have wheels 
+",0041e4c0
+0048b3a0,34,string,C:\work\M25\game\prog\car_whl.CPP,0041e7d0
+0048b3c4,52,string,"%s[%d] : object (%d) doesn't have wheel subobjects
+",0041e7d0
+0048b3f8,34,string,C:\work\M25\game\prog\car_whl.CPP,0041eb70
+0048b41c,52,string,"%s[%d] : object (%d) doesn't have wheel subobjects
+",0041eb70
+0048b450,34,string,C:\work\M25\game\prog\car_whl.CPP,0041ee90
+0048b474,33,string,"%s[%d] : Illegal car type (%d) 
+",0041ee90
+0048b498,34,string,C:\work\M25\game\prog\car_whl.CPP,0041ee90
+0048b4bc,51,string,"%s[%d] : car type (%d) doesn't have front lights 
+",0041ee90
+0048b4f0,34,string,C:\work\M25\game\prog\car_whl.CPP,0041ee90
+0048b514,50,string,"%s[%d] : car type (%d) doesn't have rear lights 
+",0041ee90
+0048b548,34,string,C:\work\M25\game\prog\car_whl.CPP,0041f200
+0048b56c,53,string,"%s[%d] : object (%d) doesn't have lights subobjects
+",0041f200
+0048b5a4,34,string,C:\work\M25\game\prog\car_whl.CPP,0041f560
+0048b5c8,53,string,"%s[%d] : object (%d) doesn't have lights subobjects
+",0041f560
+0048b600,10,string,COPLIGHTS,0041f8c0
+0048b60c,10,string,COPLIGHTS,0041f8c0
+0048b618,34,string,C:\work\M25\game\prog\car_whl.CPP,0041fae0
+0048b63c,53,string,"%s[%d] : object (%d) doesn't have lights subobjects
+",0041fae0
+0048b674,12,string,CAR_REFLECT,0041fe10
+0048b680,34,string,C:\work\M25\game\prog\car_whl.CPP,0041fe10
+0048b6a4,47,string,"%s[%d] : car type (%d) doesn't have a window 
+",0041fe10
+0048b6d4,34,string,C:\work\M25\game\prog\car_whl.CPP,00420080
+0048b6f8,52,string,"%s[%d] : object (%d) doesn't have window subobject
+",00420080
+0048b72c,9,string,GAME.INI,00420360
+0048b738,7,string,DRAWWP,00420360
+0048b740,8,string,OPTIONS,00420360
+0048b748,11,string,TEST_PILON,004204a0
+0048b754,11,string,TEST_PILON,004204a0
+0048b760,34,string,C:\work\M25\game\prog\car_whl.CPP,004204a0
+0048b784,38,string,"%s[%d] : D3DError DrawPrimitive
+[%s]
+",004204a0
+0048b7ac,11,string,TEST_PILON,004204a0
+0048b7b8,11,string,TEST_PILON,004204a0
+0048b7c4,34,string,C:\work\M25\game\prog\car_whl.CPP,004204a0
+0048b7e8,38,string,"%s[%d] : D3DError DrawPrimitive
+[%s]
+",004204a0
+0048b810,52,string," %s(%d) : *FOG* error setting transform state <%s>
+",004204a0;00421a60;00428200;0042be40;0042cc21;0042d980;00431730;00432700;0043b320;0043c0a0;0043c8c0;0043e380;0043e990;0043f560;00440440;00440ed0;0044c940;00455bb0;0045ef50
+0048b844,38,string,..\..\Libs\Win3DLib\Include\d3dev.inl,004204a0;00421a60;004240e0;00425e00;00428200;0042a680;0042a9f0;0042be40;0042cc21;0042d980;004312c0;00431730;00432700;00432ad0;00439380;00439630;00439960;00439ce0;0043b320;0043c0a0;0043c8c0;0043e380;0043e990;0043f560;00440440;00440ed0;0044c940
+0048b880,9,string,game.ini,00420dd0
+0048b898,34,string,C:\work\M25\game\prog\cm_main.cpp,00420dd0
+0048b8bc,47,string, %s(%d) : No (valid) ini settings for Cameras ,00420dd0
+0048b8ec,34,string,C:\work\M25\game\prog\cm_main.cpp,00420dd0
+0048b910,50,string,%s(%d) : Not the right number of args for cameras,00420dd0
+0048b944,9,string,game.ini,00420eb0
+0048b954,9,string,"%f,%f,%f",00420eb0
+0048b968,9,string,game.ini,00420f30
+0048b980,34,string,C:\work\M25\game\prog\cm_main.cpp,00420f30
+0048b9a4,47,string, %s(%d) : No (valid) ini settings for Cameras ,00420f30
+0048b9d4,34,string,C:\work\M25\game\prog\cm_main.cpp,00420f30
+0048b9f8,50,string,%s(%d) : Not the right number of args for cameras,00420f30
+0048ba50,9,string,game.ini,00421170
+0048ba60,12,string,"%f,%f,%f,%f",00421170
+0048ba78,12,string,"%f,%f,%f,%f",00421170
+0048ba90,12,string,"%f,%f,%f,%f",00421170
+0048baa8,12,string,"%f,%f,%f,%f",00421170
+0048babc,9,string,game.ini,00421330
+0048bad4,34,string,C:\work\M25\game\prog\cm_main.cpp,00421330
+0048baf8,47,string, %s(%d) : No (valid) ini settings for Cameras ,00421330
+0048bb28,34,string,C:\work\M25\game\prog\cm_main.cpp,00421330
+0048bb4c,50,string,%s(%d) : Not the right number of args for cameras,00421330
+0048bb80,24,string,"Calling 'init_cameras'
+",004213e0
+0048bb98,30,string,"Calling 'init_player_camera'
+",004213e0
+0048bbb8,29,string,"Calling 'init_start_camera'
+",004213e0
+0048bbd8,28,string,"Calling 'init_temp_camera'
+",004213e0
+0048bbf4,34,string,"Calling 'init_ai_cockpit_camera'
+",004213e0
+0048bc18,31,string,"Calling 'init_topview_camera'
+",004213e0
+0048bc38,35,string,"Calling 'init_tankstation_camera'
+",004213e0
+0048bc5c,27,string,"Calling 'init_any_camera'
+",004213e0
+0048bc78,22,string,"Calling 'add_camera'
+",004213e0
+0048bc90,32,string,"Calling 'change_active_camera'
+",004213e0
+0048bcb0,29,string,"Exiting 'init_game_cameras'
+",004213e0
+0048bcd0,55,string,"(init_temp_camera) illegal camera index(%d) max. (%d)
+",00421500
+0048bd08,61,string,"(init_ai_cockpit_camera) illegal camera index(%d) max. (%d)
+",00421600
+0048bd48,58,string,"(init_topview_camera) illegal camera index(%d) max. (%d)
+",004216a0
+0048bd84,59,string,"(change_active_camera) illegal camera index(%d) max. (%d)
+",00421810
+0048bdd0,10,string,ARREST_1A,00423aa0
+0048be18,10,string,ARREST_2A,00423aa0
+0048be60,10,string,ARREST_3A,00423aa0
+0048bea4,12,string,ARREST_3B,
+0048bee8,12,string,ARREST_3C,
+0048bf2c,12,string,ARREST_3D,
+0048bf70,14,string,START_CHASE_1,00423aa0
+0048bfb4,16,string,START_CHASE_2,
+0048bff8,16,string,START_CHASE_3,
+0048c03c,16,string,START_CHASE_4,
+0048c080,16,string,START_CHASE_5,
+0048c0c4,16,string,START_CHASE_6,
+0048c108,16,string,START_CHASE_7,
+0048c14c,16,string,START_CHASE_8,
+0048c190,16,string,START_CHASE_9,
+0048c1d4,16,string,START_CHASE_10,
+0048c218,16,string,START_CHASE_11,
+0048c25c,16,string,START_CHASE_12,
+0048c2a0,16,string,START_CHASE_13,
+0048c2e8,13,string,QUIT_CHASE_1,00423aa0
+0048c32c,16,string,QUIT_CHASE_2,
+0048c370,16,string,QUIT_CHASE_3,
+0048c3b4,16,string,QUIT_CHASE_4,
+0048c3f8,16,string,QUIT_CHASE_5,
+0048c440,34,string,C:\work\M25\game\prog\ev_cops.cpp,00423630
+0048c464,45,string,%s (%d) Illegal value for g_times_caught: %d,00423630
+0048c494,34,string,C:\work\M25\game\prog\ev_cops.cpp,004239b0
+0048c4b8,51,string,%s (%d) Illegal mode for cop sequence! Mode was:%d,004239b0
+0048c4ec,34,string,C:\work\M25\game\prog\ev_cops.cpp,00423a50
+0048c510,36,string,%s (%d) Static sample %s not found!,00423a50
+0048c538,15,string,FINISH_JUICHEN,00423b10
+0048c548,36,string,C:\work\M25\game\prog\ev_flits.cpp,00423e67
+0048c56c,44,string,"%s (%d) Illegal focus for fade-out
+Focus=%d",00423e67
+0048c598,49,string," %s(%d) : *FOG* error setting render state <%s>
+",004240e0;00439380;00439630;00439960;00439ce0;0045ef50
+0048c5d4,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,00424570
+0048c5f8,40,string,%s (%d) Text structure not initted yet!,00424570
+0048c620,28,string,Error setting color key %s!,004245a0
+0048c63c,28,string,Error setting color key %s!,004245a0
+0048c658,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,004245a0
+0048c67c,39,string,%s (%d) Unknown renderfocus. Focus: %d,004245a0
+0048c6a4,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,004245a0
+0048c6c8,44,string,"%s (%d) String too long for gfx
+ Length: %d",004245a0
+0048c6f4,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,004247b0
+0048c718,40,string,%s (%d) Text structure not initted yet!,004247b0
+0048c740,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,00424990
+0048c764,30,string,%s (%d) Text not initted yet!,00424990
+0048c784,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,004249d0
+0048c7a8,31,string,%s (%d) No game over mode set!,004249d0
+0048c7c8,35,string,C:\work\M25\game\prog\ev_g_ovr.cpp,004249d0
+0048c7ec,40,string,%s (%d) Illegal game over mode set: %d!,004249d0
+0048c814,34,string,C:\work\M25\game\prog\ev_main.cpp,00424da0
+0048c838,34,string,C:\work\M25\game\prog\ev_main.cpp,00424da0
+0048c85c,34,string,C:\work\M25\game\prog\ev_main.cpp,00424da0
+0048c880,34,string,C:\work\M25\game\prog\ev_main.cpp,00424da0
+0048c8a4,34,string,C:\work\M25\game\prog\ev_main.cpp,00424e20
+0048c8c8,34,string,C:\work\M25\game\prog\ev_main.cpp,00424e20
+0048c8ec,52,string,%s (%d) NULL pointer for command function. Index=%d,00424e20
+0048c920,34,string,C:\work\M25\game\prog\ev_main.cpp,00424e20
+0048c944,34,string,C:\work\M25\game\prog\ev_main.cpp,00424e80
+0048c968,34,string,C:\work\M25\game\prog\ev_main.cpp,00424e80
+0048c98c,34,string,C:\work\M25\game\prog\ev_main.cpp,00424ec0
+0048c9b0,34,string,C:\work\M25\game\prog\ev_main.cpp,00424ec0
+0048c9d4,38,string,%s (%d) Illegal game action index:%d!,00424f00
+0048c9fc,34,string,C:\work\M25\game\prog\ev_main.cpp,00424f50
+0048ca20,34,string,%s (%d) Game actions not initted!,00424f50
+0048ca44,34,string,C:\work\M25\game\prog\ev_main.cpp,00424f50
+0048ca68,34,string,C:\work\M25\game\prog\ev_main.cpp,00424fb0
+0048ca8c,34,string,%s (%d) Game Actions not initted!,00424fb0
+0048cab0,34,string,C:\work\M25\game\prog\ev_main.cpp,00424fb0
+0048cad4,34,string,C:\work\M25\game\prog\ev_main.cpp,00424fb0
+0048caf8,34,string,C:\work\M25\game\prog\ev_main.cpp,00424fb0
+0048cb1c,34,string,C:\work\M25\game\prog\ev_main.cpp,00424fb0
+0048cb40,34,string,C:\work\M25\game\prog\ev_main.cpp,00424fb0
+0048cb64,34,string,C:\work\M25\game\prog\ev_main.cpp,00425080
+0048cb88,34,string,%s (%d) Game Actions not initted!,00425080
+0048cbac,34,string,C:\work\M25\game\prog\ev_main.cpp,00425080
+0048cbd0,34,string,C:\work\M25\game\prog\ev_main.cpp,00425080
+0048cbf4,59,string,%s (%d) Trying to delete a free game action slot! Index=%d,00425080
+0048cc30,34,string,C:\work\M25\game\prog\ev_main.cpp,004250f0
+0048cc54,34,string,%s (%d) Game actions not initted!,004250f0
+0048cc78,34,string,C:\work\M25\game\prog\ev_main.cpp,004250f0
+0048cc9c,14,string,START_ENGINES,00425160
+0048ccb0,36,string,C:\work\M25\game\prog\ev_tank.cpp,004257bd
+0048ccd4,44,string,%s (%d) Illegal mode for fuel station: %d,004257bd
+0048cd00,12,string,lo_fnt3.fnt,004249d0;00425910;004261b0;004263c0;00426750;004269b0;00426a10;00426d10;00427360;004275b0;004276c0;00427810;00427ba0;00427db0
+0048cd94,12,string,lomid.fnt,
+0048ce28,12,string,logeel.fnt,
+0048cebc,12,string,lo_geld.fnt,
+0048cf50,12,string,lo_vlag.fnt,
+0048d1a0,16,string,slider13.fnt,
+0048d234,16,string,slider15.fnt,
+0048d768,12,string,himid.fnt,
+0048d7fc,12,string,higeel.fnt,
+0048d890,12,string,hi_geld.fnt,
+0048db74,16,string,slider13.fnt,
+0048dc08,16,string,slider15.fnt,
+0048e0a8,35,string,C:\work\M25\game\prog\gfx_asci.cpp,00425870
+0048e0cc,33,string,%s (%d) Incorrect font index: %d,00425870
+0048e0f0,35,string,C:\work\M25\game\prog\gfx_asci.cpp,004258a0
+0048e114,39,string,%s (%d) Incorrect resolution index: %d,004258a0
+0048e13c,35,string,C:\work\M25\game\prog\gfx_asci.cpp,00425910
+0048e160,43,string,%s (%d): Cannot open font file! Index = %d,00425910
+0048e198,9,string,game.ini,00425e00
+0048e1a4,7,string,FILTER,00425e00
+0048e1ac,8,string,options,00425e00
+0048e1b4,54,string," %s(%d) : *FILTERING* error setting light state <%s>
+",00425e00;00428200;004312c0
+0048e1ec,54,string," %s(%d) : *BLENDING* error setting render state <%s>
+",00425e00;004312c0;0045ef50
+0048e22c,13,string,%02d:%02d:%d,004263c0
+0048e23c,13,string,%02d:%02d:%d,004263c0
+0048e24c,13,string,%02d:%02d:%d,004263c0
+0048e26c,13,string,%02d:%02d:%d,00426750
+0048e28c,13,string,%02d:%02d:%d,00426a10
+0048e29c,8,string,--:--:-,00426a10
+0048e2a4,13,string,%02d:%02d:%d,00426a10
+0048e2b4,6,string,%d/%d,00426a10
+0048e2bc,13,string,%02d:%02d:%d,00426d10
+0048e2cc,13,string,%02d:%02d:%d,00426d10
+0048e2dc,8,string,--:--:-,00426d10
+0048e2e4,13,string,%02d:%02d:%d,00426d10
+0048e2f4,8,string,--:--:-,00426d10
+0048e2fc,13,string,%02d:%02d:%d,00426d10
+0048e30c,6,string,%d/%d,00426d10
+0048e314,6,string,%d/%d,00426d10
+0048e330,11,string,CHECKPOINT,004275b0
+0048e33c,29,string,"%s[%d]: countdown speed = 0
+",004275b0
+0048e360,9,string,-%02d.%d,004276c0
+0048e36c,9,string,+%02d.%d,004276c0
+0048e378,35,string,C:\work\M25\game\prog\Gfx_dasb.cpp,004278c0
+0048e39c,62,string,%s (%d) Trying to get position of racer while racer == player,004278c0
+0048e3e0,9,string,Racer_%d,00427910
+0048e3f4,9,string,Racer_%d,00427910
+0048e404,18,string,"draw_dashboard()
+",00427b20
+0048e418,25,string,"end of draw_dashboard()
+",00427b20
+0048e440,10,string,S_SFX.PCX,004281d0
+0048e44c,35,string,C:\work\M25\game\prog\gfx_flag.cpp,00428200
+0048e470,29,string,"%s (%d) DramPrimitive error
+",00428200
+0048e490,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",00428200;00440ed0;00445270;0045ef50
+0048e4c8,53,string," %s(%d) : *TEXTURE* error setting render state <%s>
+",00428200;0042a680;0042a9f0;0042be40;0042cc21;0042d980;00432ad0;0043f560;00440ed0;0044c940;00459c50;0045bfd0;0045ef50
+0048ece0,35,string,C:\work\M25\game\prog\gfx_main.cpp,00428a90
+0048ed04,37,string,"%s (%d) Unknown surface : focus=%d!
+",00428a90
+0048ed2c,31,string,"	Loading anims for 8 bit mode
+",00428ad0
+0048ed4c,32,string,"	Loading anims for 16 bit mode
+",00428ad0
+0048ed6c,30,string,"Freeing anims for 8 bit mode
+",00428b10
+0048ed8c,31,string,"Freeing anims for 16 bit mode
+",00428b10
+0048edac,35,string,C:\work\M25\game\prog\gfx_main.cpp,00428b50
+0048edd0,32,string,%s (%d) Incorrect pcx index: %d,00428b50
+0048edf0,35,string,C:\work\M25\game\prog\gfx_main.cpp,00428b50
+0048ee14,47,string,%s (%d) Illegal value for game_info_display:%d,00428b50
+0048ee44,36,string,"Loading wait screen for 8-bit mode
+",00428b50
+0048ee68,37,string,"Loading wait screen for 16-bit mode
+",00428b50
+0048ee9c,50,string,"%s(%d), (Anim: %d, Frame:%d ) : Illegal index %d
+",00428c90
+0048eed0,35,string,C:\work\M25\game\prog\gfx_main.cpp,00428ce0
+0048eef4,42,string,%s (%d) (draw_2d_text) illegal info index,00428ce0
+0048ef20,35,string,C:\work\M25\game\prog\gfx_main.cpp,00428ce0
+0048ef44,37,string,%s (%d) (draw_2d_text) illegal focus,00428ce0
+0048ef6c,34,string,(draw_2d_item) illegal info index,00428e30
+0048ef90,29,string,(draw_2d_item) illegal focus,00428e30
+0048efb0,49,string,(draw_2d_item) Frame(%d) is not in the anim (%d),00428e30
+0048efe4,48,string,(draw_2d_translucent_item) illegal info index,00429129
+0048f014,64,string,(draw_2d_translucent_item) Frame(%d) is not in the anim (%d),00429129
+0048f054,10,string,raser.ini,00429470
+0048f060,10,string,CALCULATE,00429470
+0048f06c,9,string,PROGRESS,00429470
+0048f078,6,string,COUNT,00429470
+0048f080,9,string,PROGRESS,00429470
+0048f08c,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,00429470
+0048f0b0,40,string,%s (%d) nr_percents read incorrect: %d!,00429470
+0048f0d8,10,string,percent%d,00429470
+0048f0e4,9,string,PROGRESS,00429470
+0048f0f0,10,string,raser.ini,00429510
+0048f0fc,6,string,COUNT,00429510
+0048f104,9,string,PROGRESS,00429510
+0048f110,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,00429510
+0048f134,41,string,%s (%d) g_nr_times_called incorrect: %d!,00429510
+0048f160,10,string,percent%d,00429510
+0048f16c,9,string,PROGRESS,00429510
+0048f178,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,004295e0
+0048f19c,39,string,%s (%d) Progress clock wasn't initted!,004295e0
+0048f1c4,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,004295e0
+0048f1e8,41,string,%s (%d) g_nr_times_called incorrect: %d!,004295e0
+0048f214,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,004296b0
+0048f238,41,string,%s (%d) g_nr_times_called incorrect: %d!,004296b0
+0048f264,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,004296b0
+0048f288,41,string,%s (%d) g_nr_times_called incorrect: %d!,004296b0
+0048f2b4,35,string,C:\work\M25\game\prog\gfx_pbar.cpp,00429760
+0048f2d8,35,string,C:\work\M25\game\prog\gfx_radr.cpp,00429fd0
+0048f2fc,39,string,%s (%d) Road bounding box not initted!,00429fd0
+0048f324,12,string,loradar.pcx,0042a0e0
+0048f330,12,string,hiradar.pcx,0042a220
+0048f33c,35,string,C:\work\M25\game\prog\gfx_radr.cpp,0042a680
+0048f360,28,string,"%s(%d) DramPrimitive error
+",0042a680
+0048f37c,11,string,RadarItems,0042a8f0
+0048f388,35,string,C:\work\M25\game\prog\gfx_radr.cpp,0042a8f0
+0048f3ac,74,string,%s (%d) Number of vertices of radar item object != NR_RADAR_ITEM_VERTICES,0042a8f0
+0048f3f8,35,string,C:\work\M25\game\prog\gfx_radr.cpp,0042a9f0
+0048f41c,28,string,"%s(%d) DramPrimitive error
+",0042a9f0
+0048f438,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f45c,63,string,"%s[%d] : Object (%d) has a shadow mesh (%d) that's not square
+",0042afc0
+0048f49c,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f4c0,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",0042afc0
+0048f4f8,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f51c,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",0042afc0
+0048f554,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f578,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",0042afc0
+0048f5b0,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f5d4,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",0042afc0
+0048f60c,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f630,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",0042afc0
+0048f668,35,string,C:\work\M25\game\prog\gfx_shdw.cpp,0042afc0
+0048f68c,53,string," %s(%d) : *ZBUFFER* error setting render state <%s>
+",0042afc0
+0048f6c8,35,string,C:\work\M25\game\prog\gfx_skid.cpp,0042b540
+0048f6ec,47,string,%s (%d) skidmark index incorrect! Index was:%d,0042b540
+0048f71c,35,string,C:\work\M25\game\prog\gfx_skid.cpp,0042b570
+0048f740,54,string,%s (%d) skidmark vertex index incorrect! Index was:%d,0042b570
+0048f778,35,string,C:\work\M25\game\prog\gfx_skid.cpp,0042baa0
+0048f79c,29,string,%s (%d) No current skidmark!,0042baa0
+0048f7bc,10,string,S_SFX.PCX,0042bc10
+0048f7c8,35,string,C:\work\M25\game\prog\gfx_skid.cpp,0042be40
+0048f7ec,29,string,"%s (%d) DramPrimitive error
+",0042be40
+0048f80c,35,string,C:\work\M25\game\prog\gfx_skid.cpp,0042be40
+0048f830,29,string,"%s (%d) DramPrimitive error
+",0042be40
+0048f850,34,string,C:\work\M25\game\prog\gfx_sky.cpp,0042c0e0
+0048f874,47,string,(init_moving_sky) %s(%d) : Invalid screen size,0042c0e0
+0048f8a4,34,string,C:\work\M25\game\prog\gfx_sky.cpp,0042c1f0
+0048f8c8,31,string, %s(%d) : blitting error (%s).,0042c1f0
+0048f8e8,34,string,C:\work\M25\game\prog\gfx_sky.cpp,0042c1f0
+0048f90c,31,string, %s(%d) : blitting error (%s).,0042c1f0
+0048f92c,35,string,C:\work\M25\game\prog\gfx_sprk.cpp,0042c4b0
+0048f950,44,string,%s (%d) Spark index incorrect! Index was:%d,0042c4b0
+0048f97c,35,string,C:\work\M25\game\prog\gfx_sprk.cpp,0042c4e0
+0048f9a0,45,string,%s (%d) vertex index incorrect! Index was:%d,0042c4e0
+0048f9d0,10,string,S_SFX.PCX,0042cc00
+0048f9dc,36,string,C:\work\M25\game\prog\gfx_sprk.cpp,0042cc21
+0048fa00,32,string,"%s (%d) DramPrimitive error
+",0042cc21
+0048faaf,37,string,>C:\work\M25\game\prog\gfx_wolk.cpp,
+0048fad4,44,string,%s (%d) Cloud index incorrect! Index was:%d,0042ce60
+0048fb00,35,string,C:\work\M25\game\prog\gfx_wolk.cpp,0042ce90
+0048fb24,45,string,%s (%d) vertex index incorrect! Index was:%d,0042ce90
+0048fb54,19,string,"Entry init_clouds
+",0042d830
+0048fb68,60,string,"Clouds disabled: Hardware doesn't support used alpha modes
+",0042d830
+0048fba4,10,string,S_SFX.PCX,0042d830
+0048fbb0,35,string,C:\work\M25\game\prog\gfx_wolk.cpp,0042d980
+0048fbd4,29,string,"%s (%d) DramPrimitive error
+",0042d980
+0048fbfc,13,string,Davilex Game,0042dc60;0042dca0;0042e240
+0048fc1d,15,string,Resource.ind,0042dcb0;0042e410
+0048fc2d,15,string,Resource.img,0042dcb0;0042dd60;0042e410
+0048fc4c,11,string,Pallow.pcx,0042dee0;0042df30;0042e560
+0048fc5c,12,string,Palhigh.pcx,0042dee0;0042e560
+0048fd9c,26,string,skelet2d_set_resolution(),0042dc10
+0048fdb8,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dc10
+0048fddc,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042dc10
+0048fe30,28,string,skelet2d_set_program_name(),0042dc60
+0048fe4c,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dc60
+0048fe70,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042dc60
+0048fec4,30,string,skelet2d_set_image_filename(),0042dcb0
+0048fee4,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dcb0
+0048ff08,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042dcb0
+0048ff6c,26,string,skelet2d_set_mouse_type(),0042dd70
+0048ff88,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dd70
+0048ffac,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042dd70
+00490000,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dd70
+00490024,88,string,"%s(%d) - Function: %s - Illegal mouse type %d. Legal values are in the range [%d..%d].
+",0042dd70
+0049007c,21,string,skelet2d_set_sound(),0042dde0
+00490094,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dde0
+004900b8,79,string,"%s(%d) - Function: %s - Illegal sound setting %d. Legal values are %d and %d.
+",0042dde0
+00490108,29,string,skelet2d_set_sound_buffers(),0042de30
+00490128,34,string,C:\work\M25\game\prog\gm_body.cpp,0042de30
+0049014c,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042de30
+004901a0,28,string,skelet2d_set_music_volume(),
+004901bc,28,string,skelet2d_set_sfx_volume(),
+004901d8,32,string,skelet2d_set_police_volume(),
+004901f8,32,string,skelet2d_set_palette_filename(),0042dee0
+00490218,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dee0
+0049023c,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042dee0
+00490290,28,string,skelet2d_set_show_palette(),0042df40
+004902ac,34,string,C:\work\M25\game\prog\gm_body.cpp,0042df40
+004902d0,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042df40
+00490324,34,string,C:\work\M25\game\prog\gm_body.cpp,0042df40
+00490348,78,string,"%s(%d) - Function: %s - Illegal show setting %d. Legal values are %d and %d.
+",0042df40
+00490398,21,string,skelet2d_set_debug(),0042dfb0
+004903b0,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dfb0
+004903d4,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042dfb0
+00490428,34,string,C:\work\M25\game\prog\gm_body.cpp,0042dfb0
+0049044c,79,string,"%s(%d) - Function: %s - Illegal debug setting %d. Legal values are %d and %d.
+",0042dfb0
+0049049c,27,string,skelet2d_set_renderfocus(),0042e020
+004904b8,34,string,C:\work\M25\game\prog\gm_body.cpp,0042e020
+004904dc,84,string,"%s(%d) - Function: %s - Unable to adjust settings, 'skelet2d_init' already called.
+",0042e020
+00490530,34,string,C:\work\M25\game\prog\gm_body.cpp,0042e020
+00490554,47,string,"%s(%d) - Function: %s - Illegal parameter %d.
+",0042e020
+00490584,21,string,skelet_set_resolutie,0042e0a0
+0049059c,26,string,"set xvga vars allowmodex
+",0042e0a0
+004905b8,26,string,"set xvga vars RESOLUTION
+",0042e0a0
+004905d4,34,string,C:\work\M25\game\prog\gm_body.cpp,0042e0a0
+004905f8,48,string,"%s(%d) - Function: %s - Illegal resolution %d.
+",0042e0a0
+00490628,23,string,skelet2d_init_2d_lib(),0042e240
+00490640,15,string,"init xvga lib
+",0042e240
+00490650,22,string,Davilex Entertainment,0042e240
+00490668,37,string,"error : couldn't initialize program
+",0042e240
+00490690,34,string,C:\work\M25\game\prog\gm_body.cpp,0042e240
+004906b4,49,string,"%s(%d) : Function: %s - 'init_xvga_lib' failed.
+",0042e240
+004906e8,6,string,x:\%s,0042e2b0
+004906f0,39,string,"[Looking for file:[%s] and path [%s]]
+",0042e2b0
+00490718,24,string,"[Check file not found]
+",0042e2b0
+00490730,17,string,"[%s file info]
+
+",0042e2b0
+00490744,47,string,"
+RDO HID SYS ARC  FILE         DATE %25c SIZE
+",0042e2b0
+00490774,46,string,"--- --- --- ---  ----         ---- %25c ----
+",0042e2b0
+004907e4,20,string," %-12s %.24s  %9ld
+",0042e2b0
+004907f8,22,string,"[CD check succeeded
+]",0042e2b0
+00490810,19,string,"[CD check failed
+]",0042e2b0
+00490824,8,string,rcs.img,0042e410
+0049082c,6,string,\DATA,0042e410
+00490834,13,string,"init fileio
+",0042e410
+00490844,9,string,GAME.INI,0042e410
+00490858,8,string,CDCHECK,0042e410
+00490868,8,string,CDCHECK,0042e410
+00490870,18,string,"[Checking cdrom]
+",0042e410
+00490884,22,string,"[Not checking cdrom]
+",0042e410
+0049089c,23,string,"Calibrating joysticks
+",0042e500
+004908b4,16,string,"set mouse type
+",0042e500
+004908c4,12,string,"init mouse
+",0042e500
+004908d0,11,string,"mouse off
+",0042e500
+004908dc,26,string,"loading lowres pallet %s
+",0042e560
+004908f8,25,string,"loading hires pallet %s
+",0042e560
+00490914,18,string,"Locking Pallette
+",0042e560
+00490928,8,string,PROGRAM,0042e600
+00490930,6,string,SOUND,0042e600
+00490938,9,string,HELPDESK,0042e600
+00490944,6,string,PALET,0042e600
+00490950,6,string,MOUSE,0042e600
+00490958,7,string,ETAPPE,0042e600
+00490960,9,string,game.ini,0042e600
+0049096c,7,string,ETAPPE,0042e600
+00490974,11,string,RESOLUTION,0042e600
+00490988,6,string,FOCUS,0042e600
+00490998,8,string,BUFFERS,0042e600
+004909a4,12,string,MUSICVOLUME,0042e600
+004909b0,10,string,SFXVOLUME,0042e600
+004909bc,13,string,POLICEVOLUME,0042e600
+004909cc,8,string,RCSFILE,0042e600
+004909d4,9,string,etappe%d,0042e600
+004909e0,34,string,C:\work\M25\game\prog\gm_body.cpp,0042e600
+00490a04,68,string,(load_palette_info) %s(%d) : Invalid number of arguments for palets,0042e600
+00490a48,40,string,"etappe nummer for palet = %d (%s) (%s)
+",0042e600
+00490a78,8,string,DEBUGON,0042e600
+00490a80,6,string,INDEX,0042e600
+00490a88,8,string,DIRECTX,0042e600
+00490a98,8,string,DIRECTX,0042e600
+00490aa8,8,string,DIRECTX,0042e600
+00490ab0,20,string,init_2d_skelet(),
+00490ac4,16,string,"handle win msg
+",0042e8e0
+00490ad4,16,string,"Flipping pages
+",0042e8e0
+00490ae4,21,string,"Stopping all sounds
+",0042e950
+00490afc,22,string,"Clear screen on exit
+",0042e950
+00490b14,13,string,"Exit fileio
+",0042e950
+00490b24,15,string,"Exit xvga lib
+",0042e950
+00490b34,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042e9d0
+00490b58,34,string,%s (%d) Incorrect timer index: %d,0042e9d0
+00490b7c,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ea00
+00490ba0,36,string,%s (%d) Timer not initted! index=%d,0042ea00
+00490bc4,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ea70
+00490be8,36,string,%s (%d) Timer not initted! index=%d,0042ea70
+00490c0c,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042eae0
+00490c30,36,string,%s (%d) Timer not initted! index=%d,0042eae0
+00490c54,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ebb0
+00490c78,36,string,%s (%d) Timer not initted! index=%d,0042ebb0
+00490c9c,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ecb0
+00490cc0,36,string,%s (%d) Timer not initted! index=%d,0042ecb0
+00490ce4,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ecb0
+00490d08,42,string,%s (%d) Illegal value for timer:%d msecs!,0042ecb0
+00490d34,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ed50
+00490d58,42,string,%s (%d) Illegal value for timer:%d msecs!,0042ed50
+00490d84,35,string,C:\work\M25\game\prog\gm_clock.cpp,0042ede0
+00490da8,36,string,%s (%d) Timer not initted! index=%d,0042ede0
+00490dcc,21,string,"release_anim_config
+",0042ef20
+00490de4,9,string,GAME.INI,0042f050
+00490df0,9,string,finished,0042f050
+00490dfc,7,string,PLAYER,0042f050
+00490e04,9,string,game.ini,0042f070
+00490e10,7,string,Police,0042f070
+00490e18,8,string,Options,0042f070
+00490e20,8,string,traffic,0042f070
+00490e28,8,string,Options,0042f070
+00490e30,15,string,BonusCountDown,0042f070
+00490e40,8,string,Options,0042f070
+00490e48,13,string,Invulnerable,0042f070
+00490e58,8,string,Options,0042f070
+00490e60,10,string,opponents,0042f070
+00490e6c,8,string,Options,0042f070
+00490e74,12,string,car_cfg.ini,0042f0f0
+00490e80,9,string,game.ini,0042f270
+00490e8c,7,string,league,0042f270
+00490e94,7,string,league,0042f270
+00490e9c,10,string,raser.ini,0042f2a0
+00490ea8,11,string,tweak_mode,0042f2a0
+00490eb4,9,string,helpdesk,0042f2a0
+00490ec0,9,string,GAME.INI,0042f2d0
+00490ecc,8,string,british,0042f2d0
+00490ed4,7,string,ETAPPE,0042f2d0
+00490edc,9,string,GAME.INI,0042f300
+00490ef0,8,string,OPTIONS,0042f300
+00490ef8,9,string,GAME.INI,0042f330
+00490f04,8,string,dif_mod,0042f330
+00490f0c,8,string,OPTIONS,0042f330
+00490f14,9,string,GAME.INI,0042f360
+00490f20,12,string,stuur_model,0042f360
+00490f2c,8,string,OPTIONS,0042f360
+00490f34,9,string,GAME.INI,0042f390
+00490f40,9,string,ai_model,0042f390
+00490f4c,8,string,OPTIONS,0042f390
+00490f54,10,string,INTEL.INI,0042f3c0
+00490f60,10,string,StopSpeed,0042f3c0
+00490f6c,8,string,GENERAL,0042f3c0
+00490f74,14,string,ChaseTimeEasy,0042f3c0
+00490f84,8,string,GENERAL,0042f3c0
+00490f8c,14,string,ChaseTimeHard,0042f3c0
+00490f9c,8,string,GENERAL,0042f3c0
+00490fa4,11,string,GiveUpDist,0042f3c0
+00490fb0,8,string,GENERAL,0042f3c0
+00490fb8,18,string,CopsPerPlayerEasy,0042f3c0
+00490fcc,8,string,GENERAL,0042f3c0
+00490fd4,18,string,CopsPerPlayerHard,0042f3c0
+00490fe8,8,string,GENERAL,0042f3c0
+00490ff0,13,string,CopsPerRacer,0042f3c0
+00491000,8,string,GENERAL,0042f3c0
+00491008,11,string,MaxSpeed60,0042f3c0
+00491014,11,string,VIOLATIONS,0042f3c0
+00491020,11,string,MaxSpeed80,0042f3c0
+0049102c,11,string,VIOLATIONS,0042f3c0
+00491038,12,string,MaxSpeed120,0042f3c0
+00491044,11,string,VIOLATIONS,0042f3c0
+00491050,11,string,NoMaxSpeed,0042f3c0
+0049105c,11,string,VIOLATIONS,0042f3c0
+00491068,9,string,GAME.INI,0042f550
+00491074,17,string,traffic_ai_model,0042f550
+00491088,8,string,OPTIONS,0042f550
+00491090,9,string,GAME.INI,0042f580
+0049109c,7,string,clouds,0042f580
+004910a4,12,string,GFX OPTIONS,0042f580
+004910b0,12,string,finish_flag,0042f580
+004910bc,12,string,GFX OPTIONS,0042f580
+004910c8,10,string,skidmarks,0042f580
+004910d4,12,string,GFX OPTIONS,0042f580
+004910e0,13,string,fade_skmarks,0042f580
+004910f0,12,string,GFX OPTIONS,0042f580
+004910fc,10,string,particles,0042f580
+00491108,12,string,GFX OPTIONS,0042f580
+00491114,10,string,part_rain,0042f580
+00491120,12,string,GFX OPTIONS,0042f580
+0049112c,16,string,disable_overlay,0042f580
+0049113c,12,string,GFX OPTIONS,0042f580
+00491148,15,string,overlay_detail,0042f580
+00491158,12,string,GFX OPTIONS,0042f580
+00491164,14,string,object_lights,0042f580
+00491174,12,string,GFX OPTIONS,0042f580
+00491180,6,string,gamma,0042f580
+00491188,12,string,GFX OPTIONS,0042f580
+00491194,15,string,alpha_blending,0042f580
+004911a4,12,string,GFX OPTIONS,0042f580
+004911b0,6,string,radar,0042f580
+004911b8,12,string,GFX OPTIONS,0042f580
+004911c4,8,string,wait_lo,0042f690
+004911cc,8,string,wait_hi,0042f690
+004911d4,10,string,RASER.INI,0042f690
+004911e0,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042f690
+00491204,48,string,"%s (%d) Unknown resolution! 
+ Resolution was %d",0042f690
+00491238,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042f690
+0049125c,59,string,"%s (%d) No fname found for PCX! 
+ Etappe:%d Resolution: %d",0042f690
+00491298,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042f690
+004912bc,50,string,%s (%d) Filename too long in ini-file! Length: %d,0042f690
+004912f0,9,string,GAME.INI,0042f7d0
+004912fc,7,string,NRLAPS,0042f7d0
+00491304,8,string,OPTIONS,0042f7d0
+0049130c,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042f7d0
+00491330,49,string,"%s (%d) Incorrect value for nr of laps!
+Value %d",0042f7d0
+00491364,9,string,GAME.INI,0042f840
+00491370,19,string,LAP_RECORD_E%d_L%d,0042f840
+00491384,11,string,BEST TIMES,0042f840
+00491390,20,string,RACE_RECORD_E%d_L%d,0042f840
+004913a4,11,string,BEST TIMES,0042f840
+004913b0,25,string,TIME_CHECK_COUNT_E%d_L%d,0042f840
+004913cc,11,string,BEST TIMES,0042f840
+004913d8,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042f840
+004913fc,53,string,%s (%d) Incorrect nr of time checks! Time checks: %d,0042f840
+00491434,23,string,TIME_CHECK_E%d_C%d_L%d,0042f840
+0049144c,11,string,BEST TIMES,0042f840
+00491458,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042f840
+0049147c,66,string,"%s (%d) Value not found for checkpoint! Track: %d, Checkpoint: %d",0042f840
+004914c0,9,string,GAME.INI,0042f990
+004914cc,8,string,WAITVBL,0042f990
+004914d4,8,string,OPTIONS,0042f990
+004914dc,9,string,GAME.INI,0042f9c0
+004914e8,7,string,filter,0042f9c0
+004914f0,8,string,OPTIONS,0042f9c0
+004914f8,9,string,GAME.INI,0042f9f0
+00491508,8,string,OPTIONS,0042f9f0
+00491510,9,string,GAME.INI,0042fa20
+0049151c,11,string,difficulty,0042fa20
+00491528,8,string,OPTIONS,0042fa20
+00491530,9,string,GAME.INI,0042fa50
+0049153c,6,string,motor,0042fa50
+00491544,7,string,PLAYER,0042fa50
+0049154c,7,string,banden,0042fa50
+00491554,7,string,PLAYER,0042fa50
+0049155c,6,string,turbo,0042fa50
+00491564,7,string,PLAYER,0042fa50
+00491570,7,string,PLAYER,0042fa50
+00491578,16,string,versnellingsbak,0042fa50
+00491588,7,string,PLAYER,0042fa50
+00491590,9,string,injectie,0042fa50
+0049159c,7,string,PLAYER,0042fa50
+004915a4,9,string,GAME.INI,0042fae0
+004915b0,13,string,collisionoff,0042fae0
+004915c0,8,string,OPTIONS,0042fae0
+004915c8,9,string,GAME.INI,0042fb10
+004915d4,12,string,texturecopy,0042fb10
+004915e0,8,string,OPTIONS,0042fb10
+004915e8,9,string,GAME.INI,0042fb40
+004915f4,6,string,COUNT,0042fb40
+004915fc,7,string,RACERS,0042fb40
+00491604,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+00491628,56,string,(load_racer_info) %s(%d) : Invalid nmb of racers %d (3),0042fb40
+00491664,7,string,RACERS,0042fb40
+0049166c,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+00491690,62,string,(load_racer_info) %s(%d) : No valid ini settings for racer %d,0042fb40
+004916d0,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+004916f4,68,string,(load_racer_info) %s(%d) : Invalid number of arguments for racer %d,0042fb40
+00491738,6,string,DAM%d,0042fb40
+00491740,7,string,RACERS,0042fb40
+00491748,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+0049176c,62,string,(load_racer_info) %s(%d) : No valid ini settings for racer %d,0042fb40
+004917ac,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+004917d0,68,string,(load_racer_info) %s(%d) : Invalid number of arguments for racer %d,0042fb40
+00491814,6,string,VAL%d,0042fb40
+0049181c,7,string,RACERS,0042fb40
+00491824,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+00491848,62,string,(load_racer_info) %s(%d) : No valid ini settings for racer %d,0042fb40
+00491888,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fb40
+004918ac,68,string,(load_racer_info) %s(%d) : Invalid number of arguments for racer %d,0042fb40
+004918f0,19,string,"set_benzine_prijs
+",0042fd90
+00491904,9,string,GAME.INI,0042fd90
+00491910,13,string,BENZINEPRIJS,0042fd90
+00491920,8,string,OPTIONS,0042fd90
+00491928,19,string,"set_3dsound_onoff
+",0042fdc0
+0049193c,9,string,GAME.INI,0042fdc0
+00491948,8,string,3DSOUND,0042fdc0
+00491950,8,string,OPTIONS,0042fdc0
+00491958,27,string,"set_game_background_onoff
+",0042fdf0
+00491974,9,string,GAME.INI,0042fdf0
+00491980,11,string,BACKGROUND,0042fdf0
+0049198c,8,string,OPTIONS,0042fdf0
+00491994,26,string,"set_resize_texture_onoff
+",0042fe20
+004919b0,9,string,GAME.INI,0042fe20
+004919bc,14,string,RESIZETEXTURE,0042fe20
+004919cc,8,string,OPTIONS,0042fe20
+004919d4,20,string,"set_starting_chunk
+",0042fe50
+004919e8,9,string,GAME.INI,0042fe50
+004919f4,11,string,STARTCHUNK,0042fe50
+00491a00,8,string,OPTIONS,0042fe50
+00491a08,20,string,"set_visible_chunks
+",0042fe80
+00491a1c,9,string,GAME.INI,0042fe80
+00491a28,14,string,VISIBLECHUNKS,0042fe80
+00491a38,8,string,OPTIONS,0042fe80
+00491a40,17,string,"load_track_info
+",0042fec0
+00491a54,10,string,RASER.INI,0042fec0
+00491a60,6,string,COUNT,0042fec0
+00491a70,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fec0
+00491a94,52,string,(load_track_info) %s(%d) : Invalid nmb of tracks %d,0042fec0
+00491ad4,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fec0
+00491af8,62,string,(load_track_info) %s(%d) : No valid ini settings for track %d,0042fec0
+00491b38,33,string,C:\work\M25\game\prog\Gm_ini.cpp,0042fec0
+00491b5c,68,string,(load_track_info) %s(%d) : Invalid number of arguments for track %d,0042fec0
+00491ba0,7,string,%s.pcx,0042fec0
+00491ba8,7,string,%s.pcx,0042fec0
+00491bb0,7,string,%s.pcx,0042fec0
+00491bb8,7,string,%s.pcx,0042fec0
+00491bc0,7,string,%s.pcx,0042fec0
+00491bc8,7,string,%s.pcx,0042fec0
+00491bd0,24,string,"Entry load_player_info
+",004301c0
+00491be8,9,string,GAME.INI,004301c0
+00491bf4,20,string,"set_game_playercar
+",004301c0
+00491c0c,7,string,PLAYER,004301c0
+00491c14,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004301c0
+00491c38,42,string,(set_player_info) %s(%d) : Invalid car %d,004301c0
+00491c64,8,string,copland,004301c0
+00491c6c,7,string,PLAYER,004301c0
+00491c74,9,string,position,004301c0
+00491c80,7,string,PLAYER,004301c0
+00491c88,7,string,DAMAGE,004301c0
+00491c90,7,string,PLAYER,004301c0
+00491c98,12,string,DAMAGE_MESH,004301c0
+00491ca4,7,string,PLAYER,004301c0
+00491cac,18,string,"Buffer read: %s.
+",004301c0
+00491cc0,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004301c0
+00491ce4,61,string,(load_player_info) %s(%d) : No valid ini settings for damage,004301c0
+00491d24,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004301c0
+00491d48,74,string,(load_player_info) %s(%d) : Invalid number of arguments for player damage,004301c0
+00491d94,22,string,"Region %d: value %d.
+",004301c0
+00491dac,13,string,DAMAGE_VALUE,004301c0
+00491dbc,7,string,PLAYER,004301c0
+00491dc4,18,string,"Buffer read: %s.
+",004301c0
+00491dd8,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004301c0
+00491dfc,61,string,(load_player_info) %s(%d) : No valid ini settings for damage,004301c0
+00491e3c,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004301c0
+00491e60,74,string,(load_player_info) %s(%d) : Invalid number of arguments for player damage,004301c0
+00491eac,22,string,"Region %d: value %f.
+",004301c0
+00491ec4,17,string,"set_game_etappe
+",00430430
+00491ed8,9,string,GAME.INI,00430430
+00491ee4,7,string,ETAPPE,00430430
+00491eec,7,string,ETAPPE,00430430
+00491ef4,33,string,C:\work\M25\game\prog\Gm_ini.cpp,00430430
+00491f18,46,string,(load_etappe_info) %s(%d) : Invalid etappe %d,00430430
+00491f48,10,string,DIRECTION,00430430
+00491f54,7,string,ETAPPE,00430430
+00491f5c,17,string,"load_music_info
+",004304a0
+00491f70,10,string,RASER.INI,004304a0
+00491f7c,6,string,COUNT,004304a0
+00491f84,6,string,MUSIC,004304a0
+00491f8c,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004304a0
+00491fb0,52,string,(load_music_info) %s(%d) : Invalid nmb of musics %d,004304a0
+00491fe8,6,string,MUSIC,004304a0
+00491ff0,33,string,C:\work\M25\game\prog\Gm_ini.cpp,004304a0
+00492014,62,string,(load_music_info) %s(%d) : No valid ini settings for music %d,004304a0
+0049205c,6,string,MUSIC,004304a0
+0049206c,6,string,MUSIC,004304a0
+00492074,9,string,GAME.INI,004305c0
+00492080,19,string,LAP_RECORD_E%d_L%d,004305c0
+00492094,11,string,BEST TIMES,004305c0
+004920a0,20,string,RACE_RECORD_E%d_L%d,004305c0
+004920b4,11,string,BEST TIMES,004305c0
+004920c0,25,string,TIME_CHECK_COUNT_E%d_L%d,004305c0
+004920dc,11,string,BEST TIMES,004305c0
+004920e8,23,string,TIME_CHECK_E%d_C%d_L%d,004305c0
+00492100,11,string,BEST TIMES,004305c0
+0049210c,9,string,GAME.INI,004306f0
+0049211c,9,string,"%d,%d,%d",004306f0
+00492128,7,string,RACERS,004306f0
+00492130,6,string,DAM%d,004306f0
+00492138,24,string,"%d,%d,%d,%d,%d,%d,%d,%d",004306f0
+00492150,7,string,RACERS,004306f0
+00492158,6,string,VAL%d,004306f0
+00492160,24,string,"%f,%f,%f,%f,%f,%f,%f,%f",004306f0
+00492178,7,string,RACERS,004306f0
+00492180,25,string,"Entry write_player_info
+",00430870
+0049219c,9,string,GAME.INI,00430870
+004921a8,9,string,finished,00430870
+004921b4,7,string,PLAYER,00430870
+004921bc,12,string,lap_%d_time,00430870
+004921c8,7,string,PLAYER,00430870
+004921d0,9,string,lapcount,00430870
+004921dc,7,string,PLAYER,00430870
+004921e4,6,string,money,00430870
+004921ec,7,string,PLAYER,00430870
+004921f4,11,string,radarbonus,00430870
+00492200,7,string,PLAYER,00430870
+00492208,17,string,checkpoint_money,00430870
+0049221c,7,string,PLAYER,00430870
+00492224,7,string,damage,00430870
+0049222c,7,string,PLAYER,00430870
+00492234,10,string,tracktime,00430870
+00492240,7,string,PLAYER,00430870
+00492248,9,string,position,00430870
+00492254,7,string,PLAYER,00430870
+0049225c,12,string,DAMAGE_MESH,00430870
+00492268,24,string,"%d,%d,%d,%d,%d,%d,%d,%d",00430870
+00492280,7,string,PLAYER,00430870
+00492288,13,string,DAMAGE_VALUE,00430870
+00492298,24,string,"%f,%f,%f,%f,%f,%f,%f,%f",00430870
+004922b0,7,string,PLAYER,00430870
+004922d4,10,string,back1.pcx,004922b8
+004922e0,10,string,back2.pcx,004922bc
+004922ec,10,string,back3.pcx,004922c0
+004922f8,10,string,back4.pcx,004922c4
+00492304,10,string,back5.pcx,004922c8
+00492310,10,string,back6.pcx,004922cc
+0049231c,10,string,back7.pcx,004922d0
+00492328,16,string,BOTHINVSRCALPHA,00430b60
+00492338,16,string,BOTHSRCALPHA,00430b60
+00492348,12,string,DESTALPHA,00430b60
+00492354,12,string,DESTCOLOR,00430b60
+00492360,16,string,INVDESTALPHA,00430b60
+00492370,16,string,INVDESTCOLOR,00430b60
+00492380,12,string,INVSRCALPHA,00430b60
+0049238c,12,string,INVSRCCOLOR,00430b60
+0049239c,12,string,SRCALPHA,00430b60
+004923a8,12,string,SRCALPHASAT,00430b60
+004923b4,12,string,SRCCOLOR,00430b60
+004923c8,33,string,"%s source blend mode supported.
+",00430b60
+004923ec,37,string,"%s source blend mode not supported.
+",00430b60
+00492414,38,string,"%s destination blend mode supported.
+",00430b60
+0049243c,42,string,"%s destination blend mode not supported.
+",00430b60
+00492468,41,string,"Checking alpha blending capabalities...
+",00430fc0
+00492494,48,string,"Can't get alpha caps: alpha blending disabled.
+",00430fc0
+004924c4,52,string,"No source or destination alpha blending supported.
+",00430fc0
+004924f8,27,string,"Alpha blending supported.
+",00430fc0
+00492514,21,string,"Initing textures %d
+",004310b0
+0049252c,24,string,"loading background pic
+",004310b0
+00492544,9,string,init.pcx,004310b0
+00492550,20,string,"Initing objects %d
+",004310b0
+00492564,18,string,"load_anim_config
+",004311b0
+00492578,16,string,"set_game_input
+",004311d0
+00492588,9,string,GAME.INI,004311d0
+00492594,7,string,DEVICE,004311d0
+0049259c,6,string,INPUT,004311d0
+004925ac,6,string,INPUT,004311d0
+004925b4,6,string,RIGHT,004311d0
+004925bc,6,string,INPUT,004311d0
+004925c8,6,string,INPUT,004311d0
+004925d8,6,string,INPUT,004311d0
+004925e0,7,string,EXTRA1,004311d0
+004925e8,6,string,INPUT,004311d0
+004925f0,7,string,EXTRA2,004311d0
+004925f8,6,string,INPUT,004311d0
+00492600,7,string,EXTRA3,004311d0
+00492608,6,string,INPUT,004311d0
+00492610,12,string,SENSITIVITY,004311d0
+0049261c,6,string,INPUT,004311d0
+00492624,24,string,"set_game_render_states
+",004312c0
+0049263c,9,string,game.ini,004312c0
+00492648,7,string,FILTER,004312c0
+00492650,8,string,OPTIONS,004312c0
+00492658,34,string,C:\work\M25\game\prog\gm_init.cpp,004314a0
+0049267c,85,string,(set_game_display) %s(%d) : Invalid resolution GAME supports only 320x200 OR 640x480,004314a0
+004926d4,9,string,GAME.INI,004315d0
+004926e0,17,string,checkpoint_speed,004315d0
+004926f4,7,string,PLAYER,004315d0
+004926fc,17,string,checkpoint_value,004315d0
+00492710,7,string,PLAYER,004315d0
+00492718,12,string,LORADAR.PCX,00431660
+00492724,12,string,HIRADAR.PCX,00431660
+00492730,28,string,Error setting color key %s!,004316d0
+0049274c,27,string,"==== Entry init_game ====
+",00431730
+00492768,22,string,"set_game_display ( )
+",00431730
+00492780,18,string,"ini_load_all ( )
+",00431730
+00492794,21,string,"init_3d_library ( )
+",00431730
+004927ac,28,string,"set_game_render_states ( )
+",00431730
+004927c8,20,string,"set_game_input ( )
+",00431730
+004927dc,18,string,"init_game_info()
+",00431730
+004927f0,22,string,"init_2d_graphics ( )
+",00431730
+00492808,31,string,"init_color_key_bufferscreen()
+",00431730
+00492828,20,string,"init_ascii_fonts()
+",00431730
+0049283c,20,string,"init_moving_sky( )
+",00431730
+00492850,21,string,"init_game_actions()
+",00431730
+00492868,19,string,"InitSndFxEngine()
+",00431730
+0049287c,9,string,RACER_%d,00431730
+00492888,12,string,CAR_SND.INI,00431730
+00492894,25,string,"init_3d_anim_config ( )
+",00431730
+004928b0,13,string,anmtypes.ini,00431730
+004928c0,24,string,"check_texture_copy ( )
+",00431730
+004928d8,23,string,"rceng_init_engine ( )
+",00431730
+004928f0,27,string,"init_track_object_types()
+",00431730
+0049290c,21,string,"init_all_triggers()
+",00431730
+00492924,20,string,"clear_car_list ( )
+",00431730
+00492938,28,string,"init_car_shadow_object ( )
+",00431730
+00492954,20,string,"init_ai_states(  )
+",00431730
+00492968,23,string,"init_cop_ai_states( )
+",00431730
+00492980,23,string,"rceng_load_etappe ( )
+",00431730
+00492998,26,string,"init_particle_emitters()
+",00431730
+004929b4,14,string,"init_radar()
+",00431730
+004929c4,15,string,"init_sparks()
+",00431730
+004929d4,15,string,"init_clouds()
+",00431730
+004929e4,20,string,"init_finish_flag()
+",00431730
+004929f8,18,string,"init_skidmarks()
+",00431730
+00492a0c,13,string,"init_bkg ()
+",00431730
+00492a1c,20,string,"init_game_cars ( )
+",00431730
+00492a30,17,string,"init_3d_paths()
+",00431730
+00492a44,21,string,"init_etappe_timer()
+",00431730
+00492a5c,23,string,"init_game_cameras ( )
+",00431730
+00492a74,55,string," %s(%d) : *SHADE MODE* error setting light state <%s>
+",004312c0
+00492aac,69,string,(set_input_devices) input module not inited (call init_input_module),00431d20
+00492af4,40,string,(set_input_devices) invalid device (%d),00431d20
+00492b1c,71,string,(handle_input_module) input module not inited (call init_input_module),00431e40
+00492b64,74,string,(handle_input_module) trying to read wrong input device (device is STEAR),00431e40
+00492bb0,71,string,(handle_input_module) input module not inited (call init_input_module),00431f70
+00492bf8,78,string,(handle_input_module) trying to read wrong input device (device is not STEAR),00431f70
+00492c4b,13,string,>TIME_TICK,
+00492c58,15,string,"handle_game()
+",00432380
+00492c68,30,string,"calling -> gt_update_timer()
+",00432380
+00492c88,35,string,"calling -> rceng_handle_objects()
+",00432380
+00492cac,51,string,"calling -> ai_check_cars_outside_handling_range()
+",00432380
+00492ce0,34,string,"calling -> handle_game_cameras()
+",00432380
+00492d04,26,string,"calling -> render_game()
+",00432380
+00492d20,30,string,"calling -> check_game_keys()
+",00432380
+00492d40,34,string,"calling -> handle_game_actions()
+",00432380
+00492d64,34,string,"calling -> check_player_damage()
+",00432380
+00492d88,30,string,"calling -> draw_2d_display()
+",00432380
+00492da8,33,string,"calling -> update_game_screen()
+",00432380
+00492dcc,22,string,"end of handle_game()
+",00432380
+00492de4,34,string,C:\work\M25\game\prog\Gm_main.cpp,00432ad0
+00492e08,37,string," %s(%d) : D3DError Begin Scene : %s
+",00432ad0
+00492e30,34,string,C:\work\M25\game\prog\Gm_main.cpp,00432ad0
+00492e54,35,string," %s(%d) : D3DError End Scene : %s
+",00432ad0
+00492e78,23,string,frameRate: %f Real: %f,00432ad0
+00492e90,12,string,vchunks: %d,00432ad0
+00492e9c,27,string,road tris/verts: [%d]/[%d],00432ad0
+00492eb8,29,string,object tris/verts: [%d]/[%d],00432ad0
+00492ed8,34,string,C:\work\M25\game\prog\Gm_main.cpp,00432e10
+00492efc,43,string,"%s(%d) - (winmain) - Illegal renderfocus.
+",00432e10
+00492f28,22,string,"(%d) frames (%f) sec
+",00433010
+00492f40,10,string,"fps = %f
+",00433010
+00492f4c,9,string,[fps:%f],00433080
+00492f64,36,string,C:\work\M25\game\prog\plr_car.cpp,00433190
+00492f88,30,string,%s (%d) Could not find car %s,00433190
+00492fa8,9,string,RACER_%d,00433190
+00492fb4,34,string,C:\work\M25\game\prog\plr_car.cpp,00433190
+00492fd8,67,string,(init_player_car) %s(%d) : Illegal start chunk %d with position %d,00433190
+0049301c,19,string,"cur: %d, next: %d
+",00433190
+00493030,11,string,CARS%d.DAT,00433190
+00493040,34,string,C:\work\M25\game\prog\plr_car.cpp,00433190
+00493064,50,string,(init_player_car) %s(%d) : Could not open file %s,00433190
+00493098,11,string,PHYS%d.DAT,00433190
+004930a8,34,string,C:\work\M25\game\prog\plr_car.cpp,00433190
+004930cc,31,string,(%s):%d Could not open file %s,00433190
+004930ec,34,string,C:\work\M25\game\prog\plr_car.cpp,00433b80
+00493110,50,string,(handle_player_car) %s(%d) : Invalid input device,00433b80
+00493144,6,string,%3.3f,00433b80
+0049314c,6,string,HORN2,00433fa0
+00493154,6,string,TURBO,004349d0
+00493164,34,string,"Entering handle_mesh_damage(%d).
+",00434a40
+00493188,43,string,"Object has no damage frames, returning...
+",00434a40
+004931b4,50,string,"Checking for previous update in current frame...
+",00434a40
+004931e8,31,string,"Storing current frame number.
+",00434a40
+00493208,24,string,"Getting original mesh.
+",00434a40
+00493220,16,string,"Finding edges.
+",00434a40
+00493230,64,string,"Edges: l_x_max = %f, l_x_min = %f, l_z_max = %f, l_z_min = %f.
+",00434a40
+00493270,14,string,"Other stuff.
+",00434a40
+00493280,34,string,"Collision point: x = %f, z = %f.
+",00434a40
+004932a4,53,string,"l_width_zone = %d, l_height_zone = %d, l_zone = %d.
+",00434a40
+004932dc,19,string,"Determining area.
+",00434a40
+004932f0,14,string,"l_zone = %d.
+",00434a40
+00493300,14,string,"l_zone = %d.
+",00434a40
+00493310,14,string,"l_zone = %d.
+",00434a40
+00493320,14,string,"l_zone = %d.
+",00434a40
+00493330,14,string,"l_zone = %d.
+",00434a40
+00493340,14,string,"l_zone = %d.
+",00434a40
+00493350,83,string,%s(%d): Impossible collision! (Center of object).C:\work\M25\game\prog\plr_car.cpp,00434a40
+004933a4,14,string,"l_zone = %d.
+",00434a40
+004933b4,14,string,"l_zone = %d.
+",00434a40
+004933c4,14,string,"l_zone = %d.
+",00434a40
+004933d4,14,string,"l_zone = %d.
+",00434a40
+004933e4,14,string,"l_zone = %d.
+",00434a40
+004933f4,34,string,C:\work\M25\game\prog\plr_car.cpp,00434a40
+00493418,56,string,%s(%d): Something went really wrong here! (l_zone = %d),00434a40
+00493450,61,string,"Applying regional damage to object %d, region %d, level %d.
+",00434a40
+00493490,35,string,"-> Inverting collision structure.
+",00434f60
+004934b4,38,string,"Source: object1 = %d, object 2 = %d.
+",00434f60
+004934dc,31,string,"Source: point = (%f, %f, %f).
+",00434f60
+004934fc,23,string,"Object1 y-angle = %f.
+",00434f60
+00493514,34,string,"Rotating: vector = (%f, %f, %f).
+",00434f60
+00493538,62,string,"Translating: position = (%f, %f, %f), vector = (%f, %f, %f).
+",00434f60
+00493578,63,string,"Translating: position2 = (%f, %f, %f), vector = (%f, %f, %f).
+",00434f60
+004935b8,46,string,"Rotating: angle = %f, vector = (%f, %f, %f).
+",00434f60
+004935e8,46,string,"
+Entering -> mesh_damage_collision_func(%d).
+",00435330
+00493618,34,string,C:\work\M25\game\prog\plr_car.cpp,00435330
+0049363c,36,string,"%s(%d) :collision not active error
+",00435330
+00493660,24,string,"Object-type collision.
+",00435330
+00493678,43,string,"Struct.object1 = %d, Struct.object2 = %d.
+",00435330
+004936a4,35,string,"Handling damage for object1 [%d].
+",00435330
+004936c8,35,string,"Object2 has collision function...
+",00435330
+004936ec,35,string,"Handling damage for object2 [%d].
+",00435330
+00493710,42,string,"Passing control to player_car_collision.
+",00435330
+0049373c,23,string,"World-type collision.
+",00435330
+00493754,32,string,"Handling damage for object %d.
+",00435330
+00493774,42,string,"Passing control to player_car_collision.
+",00435330
+004937a0,12,string,"Returning.
+",00435330
+004937ac,36,string,C:\work\M25\game\prog\plr_car.cpp,004355d0
+004937d0,36,string,"%s(%d) :collision not active error
+",004355d0
+004937f4,14,string,SOFT_CAR_HIT1,00435620
+00493804,14,string,SOFT_CAR_HIT2,00435620
+00493814,13,string,MID_CAR_HIT1,00435620
+00493824,13,string,MID_CAR_HIT2,00435620
+00493834,14,string,HARD_CAR_HIT1,00435620
+00493844,14,string,HARD_CAR_HIT2,00435620
+00493854,7,string,SCHUUR,00435620
+0049385c,68,string,"%s (%d) incorrect value set
+value=%d, (min_value:%d, max_value:%d)!",00435920
+004938a0,35,string,C:\work\M25\game\prog\plr_main.cpp,00435ab0
+004938c4,55,string,"%s (%d) Illegal index player position! 
+ Index was: %d",00435ab0
+004938fc,36,string,C:\work\M25\game\prog\plr_main.cpp,00435d20
+00493920,36,string,"%s(%d) :collision not active error
+",00435d20
+00493944,77,string,Warning: Could not init SndEngine (sound card busy?) -> disabling all sound.,00436090
+00493994,10,string,SOUND.INI,00436090
+004939a0,35,string,C:\work\M25\game\prog\snd_main.cpp,00436090
+004939c4,77,string,%s (%d) Couldn't allocate static sound sources!Number trying to allocate: %d,00436090
+00493a14,35,string,C:\work\M25\game\prog\snd_main.cpp,00436090
+00493a38,43,string,%s (%d) Sound type name too long! Type: %d,00436090
+00493a64,11,string,MUSIC|COPS,004361f0
+00493a70,6,string,MUSIC,00436220
+00493a78,35,string,C:\work\M25\game\prog\snd_main.cpp,004362d0
+00493a9c,36,string,%s (%d) Static sample %s not found!,004362d0
+00493ac0,33,string,"Handling sound source object %d
+",004364a0
+00493ae4,33,string,"Handling sound source object %d
+",004365e0
+00493b08,35,string,C:\work\M25\game\prog\snd_main.cpp,00436720
+00493b2c,40,string,%s (%d) Illegal index music (%d of %d)!,00436720
+00493b54,57,string,"%d total memory: %d needed for music -> disabling music
+",00436720
+00493b90,35,string,C:\work\M25\game\prog\snd_main.cpp,004367b0
+00493bb4,57,string,"%s (%d) Static sound source for music not found!
+Name:%s",004367b0
+00493bf0,48,string,"(object_flyup_check_collision) massa is zero
+",00436b50
+00493c20,48,string,"(object_flyup_check_collision) massa is zero
+",00436fe0
+00493d84,40,string,"Handle object %d with type play sample
+",00437e90
+00493dac,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+00493dd0,47,string,"%s[%d] : Cached object CACHE_PIPELINE_1 found
+",00437f80
+00493e00,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+00493e24,58,string,"%s[%d] : First time, filling the cache CACHE_PIPELINE_1 
+",00437f80
+00493e60,39,string,"Texture cache CACHE_PIPELINE_1 filled
+",00437f80
+00493e88,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+00493eac,73,string,"%s[%d] : Cache CACHE_PIPELINE_1 allready filled, loading only to sysmem
+",00437f80
+00493ef8,42,string,"Added texture to cache CACHE_PIPELINE_1 
+",00437f80
+00493f24,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+00493f48,47,string,"%s[%d] : Cached object CACHE_PIPELINE_2 found
+",00437f80
+00493f78,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+00493f9c,58,string,"%s[%d] : First time, filling the cache CACHE_PIPELINE_2 
+",00437f80
+00493fd8,39,string,"Texture cache CACHE_PIPELINE_2 filled
+",00437f80
+00494000,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+00494024,73,string,"%s[%d] : Cache CACHE_PIPELINE_2 allready filled, loading only to sysmem
+",00437f80
+00494070,42,string,"Added texture to cache CACHE_PIPELINE_2 
+",00437f80
+0049409c,35,string,C:\work\M25\game\prog\tob_main.cpp,00437f80
+004940c0,47,string,(%s):%d. Anim %s not found in etappe?.ini file,00437f80
+004940f0,17,string,Creating object ,00437f80
+00494104,18,string,"based on 3D anim
+",00437f80
+00494118,23,string,"based on mesh/texture
+",00437f80
+00494130,28,string,"Object created succesfully
+",00437f80
+0049414c,13,string,PION_HIT_CAR,00437f80
+0049415c,13,string,PAAL_HIT_CAR,00437f80
+0049416c,13,string,PAAL_HIT_CAR,00437f80
+0049417c,26,string,"Loading start anim= [%s]
+",00437f80
+00494198,16,string,PAAL_HIT_GROUND,00437f80
+004941a8,13,string,PION_HIT_CAR,00437f80
+004941b8,41,string,"Adding object %d with type play sample!
+",00438590
+004941e4,19,string,"init_ot_animation
+",00438810
+004941f8,20,string,"init_ot_start_anim
+",00438850
+0049420c,35,string,C:\work\M25\game\prog\Tr_finis.cpp,004390c0
+00494230,53,string,%s (%d) Incorrect nr of time checks! Time checks: %d,004390c0
+00494268,17,string,"car is finished
+",004391c0
+0049427c,33,string,"car is trying to finish illegal
+",004391c0
+004942a0,67,string,(trigger_find_start_position) unable to find finish trigger in map,004392a0
+004942e4,53,string," %s(%d) : error setting material as background <%s>
+",00439c00;00439d30
+0049431c,41,string,..\..\Libs\Win3DLib\Include\viewport.inl,00439c00;00439d30
+00494750,28,string,Undefined trigger called!,00439e20
+0049476c,6,string,FLITS,00439e40
+00494778,7,string,REPAIR,0043a130
+00494788,36,string,C:\work\M25\game\prog\tr_tchk.cpp,0043a1c0
+004947ac,56,string,"%s (%d) Index current time check incorrect!
+Index: %d",0043a1c0
+004947e4,12,string,CHECKPOINT,0043a240
+004947f0,10,string,raser.ini,0043a560
+004947fc,19,string,"Initing 2d skelet
+",0043a560
+00494810,31,string,C:\work\M25\game\prog\Main.cpp,0043a560
+00494830,45,string,"%s(%d) - (init_main) - Illegal renderfocus.
+",0043a560
+00494860,14,string,"Initing game
+",0043a560
+00494870,21,string,"Initing game timer.
+",0043a560
+00494888,30,string,Calling 'handle_progress_bar',0043a560
+004948a8,27,string,Calling 'end_progress_bar',0043a560
+004948c4,34,string,Calling 'start_framecount_timing',0043a560
+004948e8,14,string,"Exiting game
+",0043a680
+004948f8,25,string,"Exiting race engine lib
+",0043a680
+00494914,17,string,"Exiting objects
+",0043a680
+00494928,16,string,"Exiting 3d lib
+",0043a680
+00494938,19,string,"Exiting 2d skelet
+",0043a680
+0049494c,7,string,"Ready
+",0043a680
+00494954,24,string,"'init_main' completed.
+",0043a6e0
+0049496c,21,string,Calling 'start_game',0043a6e0
+00494984,20,string,"Entering main loop
+",0043a6e0
+00494998,23,string,"Calling 'handle_game'
+",0043a6e0
+004949b0,36,string,"Calling 'handle_framecount_timing'
+",0043a6e0
+004949d4,29,string,"Calling 'my_handle_win_msg'
+",0043a6e0
+004949f4,31,string,C:\work\M25\game\prog\Main.cpp,0043a6e0
+00494a14,54,string,"%s(%d) : (winmain) - Emergency exit, CTRL-Q pressed.
+",0043a6e0
+00494a4c,18,string,Exiting main loop,0043a6e0
+00494a60,21,string,"Calling 'exit main'
+",0043a6e0
+00494a78,21,string,Unhandled exception!,0043a820
+00494a90,19,string,lvl%2.2d_%2.2d.bmp,0043a840
+004952e8,36,string,not enough memory for animations,0043a8b0
+0049530c,7,string,rc.img,0043a8b0
+00495314,40,string,not enough memory for animation data,0043a8b0
+0049533c,33,string,not enough memory for animations,0043a920
+00495360,7,string,rc.img,0043a920
+00495368,37,string,not enough memory for animation data,0043a920
+00495390,35,string,C:\work\M25\game\prog\Menuanim.cpp,0043a990
+004953b4,42,string, %s(%d) : please call init_anims () first,0043a990
+004953e0,7,string,rc.ind,0043a990
+004953e8,7,string,rc.img,0043a990
+004953f0,35,string,C:\work\M25\game\prog\Menuanim.cpp,0043aa20
+00495414,42,string, %s(%d) : please call init_anims () first,0043aa20
+00495440,35,string,C:\work\M25\game\prog\Menuanim.cpp,0043aa70
+00495464,42,string, %s(%d) : please call init_anims () first,0043aa70
+00495490,7,string,rc.ind,0043aa70
+00495498,7,string,rc.img,0043aa70
+004954a0,35,string,C:\work\M25\game\prog\Menuanim.cpp,0043ab00
+004954c4,42,string, %s(%d) : please call init_anims () first,0043ab00
+004954f0,36,string,C:\work\M25\game\prog\Menuanim.cpp,0043ab50
+00495514,44,string, %s(%d) : please call init_anims () first,0043ab50
+00495540,7,string,rc.ind,0043ab50
+00495548,7,string,rc.img,0043ab50
+00495550,36,string,C:\work\M25\game\prog\Menuanim.cpp,0043abde
+00495574,44,string, %s(%d) : please call init_anims () first,0043abde
+004955a0,36,string,C:\work\M25\game\prog\Menuanim.cpp,0043ac24
+004955c4,44,string, %s(%d) : please call init_anims () first,0043ac24
+004955f0,7,string,rc.ind,0043ac24
+004955f8,7,string,rc.img,0043ac24
+00495600,36,string,C:\work\M25\game\prog\Menuanim.cpp,0043acbe
+00495624,44,string, %s(%d) : please call init_anims () first,0043acbe
+00495650,35,string,C:\work\M25\game\prog\lan_main.cpp,0043ad10
+00495674,57,string,"%s (%d) Text index incorrect! 
+Index :%d, texts read: %d",0043ad10
+004956b0,13,string,LANGUAGE.INI,0043ad40
+004956c0,9,string,language,0043ad40
+004956cc,9,string,SETTINGS,0043ad40
+004956d8,11,string,NEDERLANDS,0043ad40
+004956e4,7,string,ENGELS,0043ad40
+004956ec,8,string,DUITS,0043ad40
+004956f4,35,string,C:\work\M25\game\prog\lan_main.cpp,0043ad40
+00495718,63,string,"%s (%d) Illegal language set in language.ini 
+ Setting was: %d",0043ad40
+00495758,11,string,text_count,0043ad40
+00495764,9,string,SETTINGS,0043ad40
+00495770,35,string,C:\work\M25\game\prog\lan_main.cpp,0043ad40
+00495794,54,string,%s (%d) Illegal value for nr. of texts! Value was: %d,0043ad40
+004957d0,35,string,C:\work\M25\game\prog\lan_main.cpp,0043ad40
+004957f4,54,string,"%s (%d) Couldn't find text for index %d, language: %s",0043ad40
+00495838,8,char[8],.PAD,
+00495840,36,string,C:\work\M25\game\prog\Par_Birds.cpp,0043b3ff
+00495864,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043b3ff
+0049588c,36,string,C:\work\M25\game\prog\Par_Birds.cpp,0043b432
+004958b0,80,string,"GD EXCEPTION: Unknown exception in CBirdEmitter->Draw(). (File: %s, Line: %s)
+",0043b432
+00495900,9,string,par_Bird,0043b480
+0049590c,9,string,par_Leaf,0043bbe0
+00495918,36,string,C:\work\M25\game\prog\Par_Leafs.cpp,0043c1ba
+0049593c,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043c1ba
+00495964,36,string,C:\work\M25\game\prog\Par_Leafs.cpp,0043c1ed
+00495988,80,string,"GD EXCEPTION: Unknown exception in CLeafEmitter->Draw(). (File: %s, Line: %s)
+",0043c1ed
+004959d8,9,string,par_mail,0043c510
+004959e4,35,string,C:\work\M25\game\prog\Par_Mail.cpp,0043c9da
+00495a08,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043c9da
+00495a30,35,string,C:\work\M25\game\prog\Par_Mail.cpp,0043ca0d
+00495a54,80,string,"GD EXCEPTION: Unknown exception in CMailEmitter->Draw(). (File: %s, Line: %s)
+",0043ca0d
+00495ab0,8,char[8],.PAX,
+00495ab8,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043cc10
+00495adc,41,string,%s (%d) Not enough mem for new particle.,0043cc10
+00495b08,25,string,CreateSparkSystem failed,0043cc10
+00495b24,24,string,CreateLeafSystem failed,0043cc10
+00495b3c,24,string,CreateMailSystem failed,0043cc10
+00495b54,25,string,CreatePaperSystem failed,0043cc10
+00495b70,25,string,CreateTrashSystem failed,0043cc10
+00495b8c,24,string,CreateBirdSystem failed,0043cc10
+00495ba4,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d223
+00495bc8,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043d223
+00495bf0,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d255
+00495c14,79,string,"GD EXCEPTION: Unknown exception in CreateParticleSystem (File: %s, Line: %s)
+",0043d255
+00495c64,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d30c
+00495c88,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043d30c
+00495cb0,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d33f
+00495cd4,80,string,"GD EXCEPTION: Unknown exception in UpdateParticleSystems (File: %s, Line: %s)
+",0043d33f
+00495d24,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d43c
+00495d48,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043d43c
+00495d70,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d46f
+00495d94,78,string,"GD EXCEPTION: Unknown exception in DrawParticleSystems (File: %s, Line: %s)
+",0043d46f
+00495de4,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d4e1
+00495e08,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043d4e1
+00495e30,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d514
+00495e54,80,string,"GD EXCEPTION: Unknown exception in DeleteParticleSystems (File: %s, Line: %s)
+",0043d514
+00495ea4,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d600
+00495ec8,41,string,%s (%d) Not enough mem for new particle.,0043d600
+00495ef4,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d680
+00495f18,39,string,%s (%d) Can not insert particle (NULL),0043d680
+00495f40,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d755
+00495f64,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043d755
+00495f8c,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043d788
+00495fb0,75,string,"GD EXCEPTION: Unknown exception in CParticle.Remove (File: %s, Line: %s)
+",0043d788
+00495ffc,12,string,par_spark,0043da50
+00496008,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043da90
+0049602c,40,string,%s (%d) Not enough mem for new Particle,0043da90
+00496054,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043dda0
+00496078,40,string,%s (%d) Not enough mem for new Emitter.,0043dda0
+004960a0,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043df69
+004960c4,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043df69
+004960ec,35,string,C:\work\M25\game\prog\Par_Main.cpp,0043df9c
+00496110,74,string,"GD EXCEPTION: Unknown exception in CEmitter.Remove (File: %s, Line: %s)
+",0043df9c
+0049615c,38,string,CEmitter.Add: Can not add NULL system,0043e020
+00496184,10,string,par_paper,0043e5a0
+00496190,36,string,C:\work\M25\game\prog\Par_Paper.cpp,0043eaaa
+004961b4,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043eaaa
+004961dc,36,string,C:\work\M25\game\prog\Par_Paper.cpp,0043eadd
+00496200,81,string,"GD EXCEPTION: Unknown exception in CPaperEmitter->Draw(). (File: %s, Line: %s)
+",0043eadd
+00496254,10,string,S_SFX.PCX,0043f030
+00496260,36,string,C:\work\M25\game\prog\par_spark.cpp,0043f6a5
+00496284,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043f6a5
+004962ac,36,string,C:\work\M25\game\prog\par_spark.cpp,0043f6d8
+004962d0,81,string,"GD EXCEPTION: Unknown exception in CSparkEmitter->Draw(). (File: %s, Line: %s)
+",0043f6d8
+00496324,36,string,C:\work\M25\game\prog\par_spark.cpp,0043f870
+00496348,29,string,"%s (%d) DramPrimitive error
+",0043f870
+00496368,36,string,C:\work\M25\game\prog\par_spark.cpp,0043f9b1
+0049638c,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0043f9b1
+004963b4,36,string,C:\work\M25\game\prog\par_spark.cpp,0043f9e4
+004963d8,84,string,"GD EXCEPTION: Unknown exception in CSparkParticle->DoDraw(). (File: %s, Line: %s)
+",0043f9e4
+0049642c,10,string,par_trash,00440060
+00496438,36,string,C:\work\M25\game\prog\Par_Trash.cpp,0044055a
+0049645c,40,string,"GD EXCEPTION: %s (File: %s, Line: %s)
+",0044055a
+00496484,36,string,C:\work\M25\game\prog\Par_Trash.cpp,0044058d
+004964a8,81,string,"GD EXCEPTION: Unknown exception in CTrashEmitter->Draw(). (File: %s, Line: %s)
+",0044058d
+004964fc,8,string,Emitter,00440910
+00496504,35,string,C:\work\M25\game\prog\prt_main.cpp,00440d90
+00496528,20,string,%s (%d) No emitter!,00440d90
+0049653c,35,string,C:\work\M25\game\prog\prt_main.cpp,00440d90
+00496560,56,string,"%s (%d) Incorrect index current vertex! 
+cur_vertex: %d",00440d90
+00496598,35,string,C:\work\M25\game\prog\prt_main.cpp,00440d90
+004965bc,56,string,"%s (%d) Incorrect index current vertex! 
+cur_vertex: %d",00440d90
+004965f4,35,string,C:\work\M25\game\prog\prt_main.cpp,00440ed0
+00496618,29,string,"%s (%d) DramPrimitive error
+",00440ed0
+00496638,9,string,MPOLIZEI,00441700
+00496644,15,string,POLITIE_SIRENE,00441700
+00496654,34,string,C:\work\M25\game\prog\pth_cop.cpp,00441700
+00496678,60,string,"%s (%d) Path does not exist! 
+Path: %d, paths available: %d",00441700
+004966b4,29,string,"Handling init_cop_path_type
+",00441880
+004966d4,7,string,C_HELI,004419c0
+004966dc,9,string,C_LBLADE,004419c0
+004966e8,9,string,C_SBLADE,004419c0
+004966fc,35,string,C:\work\M25\game\prog\pth_heli.cpp,004419c0
+00496720,60,string,"%s (%d) Path does not exist! 
+Path: %d, paths available: %d",004419c0
+0049675c,35,string,C:\work\M25\game\prog\pth_heli.cpp,00441ba0
+00496780,60,string,"%s (%d) Path does not exist! 
+Path: %d, paths available: %d",00441ba0
+004968c8,35,string,C:\work\M25\game\prog\pth_main.cpp,00442080
+004968ec,40,string,"%s (%d) Path does not exist! 
+Index: %d",00442080
+00496914,13,string,etappe%d.pth,004420b0
+00496928,35,string,C:\work\M25\game\prog\pth_main.cpp,004420b0
+0049694c,60,string,"%s (%d) Incorrect version path file.
+version: %d track: %d ",004420b0
+00496988,105,string,"%s (%d) Not enough memory allocated for path points!n						Path nr: %d Path type: %d, Nr path points: %d",004420b0
+004969f4,35,string,C:\work\M25\game\prog\pth_main.cpp,00442400
+00496a18,49,string,"%s (%d) Path contains no points! 
+Index path: %d",00442400
+00496a4c,35,string,C:\work\M25\game\prog\pth_main.cpp,00442810
+00496a70,49,string, (%d) [%s] t(%d) bigger then number of steps(%d),00442810
+00496aa4,35,string,C:\work\M25\game\prog\pth_main.cpp,00442930
+00496ac8,60,string,"%s (%d) Path does not exist! 
+Path: %d, paths available: %d",00442930
+00496b04,35,string,C:\work\M25\game\prog\pth_main.cpp,00442930
+00496b28,52,string,"%s (%d) Unknown path type! 
+Path: %d, path type: %d",00442930
+00496b5c,35,string,C:\work\M25\game\prog\pth_main.cpp,00442930
+00496b80,74,string,"%s (%d) NULL pointer for path handling function! 
+Path: %d, path type: %d",00442930
+00496bcc,35,string,C:\work\M25\game\prog\pth_main.cpp,00442a10
+00496bf0,33,string,%s (%d) Time not set for path %d,00442a10
+00496c14,35,string,C:\work\M25\game\prog\pth_main.cpp,00442ad0
+00496c38,46,string,"%s (%d) Illegal index active path! 
+Index: %d",00442ad0
+00496c68,35,string,C:\work\M25\game\prog\pth_main.cpp,00442ad0
+00496c8c,32,string,%s (%d) Incorrect path type: %d,00442ad0
+00496cac,35,string,C:\work\M25\game\prog\pth_main.cpp,00442bb0
+00496cd0,32,string,%s (%d) Incorrect path type: %d,00442bb0
+00496cf0,9,string,a_VLIEGT,00442ca0
+00496cfc,6,string,PLANE,00442ca0
+00496d04,9,string,e00_rond,00443030
+00496d10,8,string,C_TREIN,
+00496d18,6,string,TRAIN,00443352
+00496d20,35,string,C:\work\M25\game\prog\pth_trfc.cpp,00443760
+00496d44,35,string,%s (%d) No traffic types available,00443760
+00496d68,6,string,HOOG4,00443760
+00496d70,35,string,C:\work\M25\game\prog\pth_trfc.cpp,00443a30
+00496d94,35,string,%s (%d) No traffic types available,00443a30
+00496db8,35,string,C:\work\M25\game\prog\pth_trfc.cpp,00443e40
+00496ddc,35,string,%s (%d) No traffic types available,00443e40
+00496e00,6,string,HOOG4,00443e40
+00496e08,6,string,COUNT,004443d0
+00496e10,7,string,CONFIG,004443d0
+00496e1c,7,string,CONFIG,004443d0
+00496e24,35,string,C:\work\M25\game\prog\anm_main.cpp,004443d0
+00496e48,65,string,%s (%d) Couldn't find animation name for animation %d in INI %s!,004443d0
+00496e8c,6,string,COUNT,004443d0
+00496e98,35,string,C:\work\M25\game\prog\anm_main.cpp,004443d0
+00496ebc,59,string,%s (%d) Couldn't find frame %d for animation %s in INI %s!,004443d0
+00496ef8,35,string,C:\work\M25\game\prog\anm_main.cpp,004443d0
+00496f1c,69,string,"%s (%d) Illegal number of arguments!
+File:%s, animation:%s, frame:%d",004443d0
+00496f64,67,string,"File:%s, Animation:%s, Adding frame %d with object %s, texture:%s
+",004443d0
+00496fa8,10,string,raser.ini,004445c0
+00496fb4,9,string,3D Anims,004445c0
+00496fc0,35,string,C:\work\M25\game\prog\anm_main.cpp,004445c0
+00496fe4,67,string,"%s (%d) Couldn't find filename for 3D-animations!
+Searching key:%s",004445c0
+00497028,8,string,general,00444630
+00497034,9,string,League%d,00444630
+00497040,35,string,C:\work\M25\game\prog\anm_type.cpp,00444770
+00497064,71,string,%s (%d) Could not allocate nuber of names!Trying to allocate %d names.,00444770
+004970ac,35,string,C:\work\M25\game\prog\anm_type.cpp,00444770
+004970d0,69,string,"%s (%d) Could not allocate name!
+Trying to allocate %d bytes. Arg=%d",00444770
+00497118,35,string,C:\work\M25\game\prog\anm_type.cpp,004448f0
+0049713c,38,string,%s (%d) Illegal index frame! Frame:%d,004448f0
+00497164,36,string,C:\work\M25\game\prog\anm_type.cpp,00444940
+00497188,40,string,%s (%d) Illegal index frame! Frame:%d,00444940
+004971b0,35,string,C:\work\M25\game\prog\anm_type.cpp,00444990
+004971d4,35,string,Could not allocate %d frame types!,00444990
+004971f8,35,string,C:\work\M25\game\prog\anm_type.cpp,00444a90
+0049721c,42,string,%s (%d) Could not allocate %d anim types!,00444a90
+00497248,8,string,NrAnims,00444b80
+00497250,8,string,General,00444b80
+00497268,10,string,AnimNames,00444b80
+00497274,35,string,C:\work\M25\game\prog\anm_type.cpp,00444b80
+00497298,43,string,%s (%d) AnimName not found for animtype %d,00444b80
+004972c4,9,string,NrFrames,00444b80
+004972d0,6,string,Frame,00444b80
+004972e0,35,string,C:\work\M25\game\prog\anm_type.cpp,00444b80
+00497304,50,string,"%s (%d) Value not found for animtype %d, frame %d",00444b80
+00497338,98,string,"%s (%d) Incorrect number of arguments for animtype %d, frame %dC:\work\M25\game\prog\anm_type.cpp",00444b80
+0049739c,36,string,C:\work\M25\game\prog\anm_type.cpp,00444d73
+004973c0,40,string,Could not find static animation object!,00444d73
+004973e8,33,string,"Adding animation type object %d
+",00444ed0
+0049740c,35,string,C:\work\M25\game\prog\anm_type.cpp,00444ed0
+00497430,69,string,"%s (%d) Illegal index number of object anims!
+m_NrAnimTypeObjects:%d",00444ed0
+00497478,35,string,C:\work\M25\game\prog\anm_type.cpp,00444ed0
+0049749c,48,string,%s (%d) Can't find animation type for object %d,00444ed0
+004974cc,32,string,C:\work\M25\game\prog\input.CPP,00445170
+004974ec,32,string,"%s[%d] : Mouse not initialised
+",00445170
+0049750c,32,string,C:\work\M25\game\prog\input.CPP,00445170
+0049752c,50,string,"%s[%d] : DIError : Failed to get Mouse data
+[%s]
+",00445170
+00497578,36,string,%s;(%d) num alphaobjects > max = %d,00445220
+0049759c,32,string,C:\m25\engine\prog\obj_main.CPP,00445220;00445270;004459f0;004462b0;00446310;00446da0;004480b0;004481c0;004482c0
+004975bc,11,string,c_obj_main,004453f0
+004975c8,13,string,main_objects,004453f0
+004975d8,21,string,"	mesh %d texture %d
+",004458c0
+004975f0,25,string,"Adding main object (%d)
+",004458c0
+0049760c,44,string,"%s[%d] : Invalid coef. of restitution [%f]
+",004459f0
+00497638,35,string,"Init physics for main-object (%d)
+",004459f0
+0049765c,29,string,(%s):%d Invalid object type.,00445ff0;004468e0;00446940;004474f0
+0049767c,46,string,"%s[%d] : Sub-object not yet initialized (%d)
+",004462b0;004482c0
+004976ac,40,string,"%s[%d] : illegal sub-object index (%d)
+",004480b0;004481c0
+004976d4,54,string,"%s(%d): Cannot apply damage to uninitialised object.
+",00446310
+0049770c,9,string,"Hmmm %d
+",00446310
+00497718,53,string," %s(%d) : index %d is out of LVERTEX bounds [0..%d]
+",00446310;0045e9d0
+00497750,49,string," %s(%d) : mesh is not of requested LVERTEX type
+",00446310;0045e9d0
+00497784,11,string,"Hmmm %d C
+",00446310
+00497790,61,string," %s(%d) : error %d out of mesh LVERTEX array bounds [0..%d]
+",00446310;0045dde0;0045e7b0;0045e8c0
+004977d0,52,string," %s(%d) : index %d is out of VERTEX bounds [0..%d]
+",00446310;0045e730
+00497804,45,string," %s(%d) : vertices were not (yet) allocated
+",00446310;0045e730;0045e9d0
+00497834,48,string," %s(%d) : mesh is not of requested VERTEX type
+",00446310;0045e730
+00497864,37,string,..\..\Libs\Win3DLib\Include\mesh.inl,00446310
+0049788c,11,string,"Hmmm %d B
+",00446310
+00497898,11,string,"Hmmm %d A
+",00446310
+004978a4,37,string,"l_changes->get_change_count() = %d.
+",00446310
+004978cc,13,string,"Euh, hallo?
+",00446310
+004978dc,8,string,"Hmmm 2
+",00446310
+004978e4,71,string,"%s(%d): Invalid parameter: m_levels = %d, p_level = %d, p_region = %d.",00446310
+0049792c,31,string,C:\m25\engine\prog\obj_dmg.inl,00446310
+0049794c,8,string,"Hmmm 1
+",00446310
+00497954,41,string,%s(%d): Mesh used by object has changed!,00446310
+00497980,6,string,"Hmmm
+",00446310
+00497988,11,string,"Standard.
+",00446310
+00497994,7,string,"Anim.
+",00446310
+0049799c,25,string,"Checking object type...
+",00446310
+004979b8,44,string,"%s[%d] : Illegal dt [%f] while integrating
+",00446da0
+004979e4,73,string," %s(%d) : T_ARRAY::get_used : illegal index %d, array %s[%d] of type %s
+",00447130;004472f0;004474f0;00447930;004506e0;00450ad0;00457490;00457630;00457770;004578a0;00457a00;00457dc0;00459f00;00463990
+00497a30,15,string,"Ready drawing
+",00447270
+00497a40,16,string,"drawing normal
+",00447270
+00497a50,25,string,"drawing object textured
+",00447270
+00497a6c,40,string,"%s[%d] : No more sub-objects available
+",004480b0;004481c0
+00497a94,51,string,"%s[%d] : Illegal amount of subobjects(%d) to free
+",004482c0
+00497ac8,18,string,Assertion failure,004483d0;00454910
+00497ae0,32,string," settings textures: %d, %d, %d
+",00448460
+00497b00,21,string," loading etappe: %s
+",00448530
+00497b18,43,string,(rceng_load_etappe) engine not initialised,00448530
+00497b44,45,string, trying to set an illegal static handler: %d,004485b0
+00497b74,52,string, trying to get an illegal static object handler: %d,004485f0
+00497ba8,55,string, trying to get an illegal static collision handler: %d,00448620
+00497be0,46,string, trying to set an illegal trigger handler: %d,00448650
+00497c10,48,string,(rceng_get_waypoint_position) illegal chunk: %d,00448700
+00497c40,47,string,(rceng_get_waypoint_position) illegal lane: %d,00448760
+00497c70,47,string,(rceng_get_waypoint_position) illegal side: %d,00448760
+00497ca0,45,string,(rceng_get_waypoint_index) illegal chunk: %d,00448760
+00497cd0,46,string,(rceng_get_chunk_angle) illegal direction: %d,00448850
+00497d00,52,string,(rceng_set_object_to_chunk_angle) illegal chunk: %d,00448850
+00497d34,75,string,"(rceng_add_object_in_waypoint_obstacle_list) object not placed in a chunk
+",00448af0
+00497d80,86,string,"(rceng_remove_object_in_waypoint_obstacle_list) illegal waypoint (%d) for object(%d)
+",00448b70
+00497dd8,31,string,"Object chunk = %d, type = %d 
+",00448b70
+00497df8,61,string,"(rceng_check_chunk_triggers) object has illegal chunk index
+",00448be0
+00497e38,51,string,(get_free_physics_list_entry) no more free entry's,00448cd0
+00497e6c,6,string,float,00448db0
+00497e74,17,string,g_elapsed_buffer,00448db0
+00497e88,38,string,"%s(%d) - %s() -
+HiRes timer failure.
+",00449040;00449170
+00497eb0,32,string,C:\m25\engine\prog\tmg_main.cpp,00449040;00449170
+00497ed0,12,string,UpdateTimes,00449040
+00497edc,6,string,reset,00449170
+00497ee4,11,string,c_waypoint,00449200
+00497ef0,13,string,g_driver_map,00449200
+00497f00,47,string,"Loaded type %d and trigger: %d on waypoint %d
+",00449350
+00497f30,40,string,"%s(%d) - File open failed for file %s.
+",00449350;0044c210;0044c740;00452410
+00497f58,32,string,C:\m25\engine\prog\rd_drmap.cpp,00449350;004496d0;00449b70
+00497f78,21,string,"Return WP index %d.
+",004496d0
+00497f90,27,string,"%d waypoints on the LEFT.
+",004496d0
+00497fac,53,string,"Setting closest wp index to %d, and distance to %f.
+",004496d0
+00497fe4,15,string,"Closest = %f.
+",004496d0
+00497ff4,16,string,"Distance = %f.
+",004496d0
+00498004,26,string,"Difference = (%f,%f,%f).
+",004496d0
+00498020,27,string,"WP Position = (%f,%f,%f).
+",004496d0
+0049803c,20,string,"Waypoint %d found.
+",004496d0
+00498050,20,string,"Checking index %d.
+",004496d0
+00498064,28,string,"%d waypoints on the RIGHT.
+",004496d0
+00498080,36,string,"Chunk = %d, Position = (%f,%f,%f).
+",004496d0
+004980a4,26,string,"%s(%d): Illegal side %d.
+",004496d0
+004980c0,26,string,"
+Object = %d, Side = %d.
+",004496d0
+004980dc,51,string,"%s(%d) - obstacle (%d) waypoint overflow (max %d)
+",00449b70
+00498110,28,string,"adding object: %d to list.
+",00449bb0
+0049812c,27,string,"clearing last in list %d.
+",00449be0
+00498148,33,string,"found object in list: index %d.
+",00449be0
+00498174,19,string,"search for object
+",00449be0
+00498188,29,string,"clear object: %d from list.
+",00449be0
+004981a8,8,string,c_chunk,00449ce0
+004981b0,9,string,g_chunks,00449ce0
+004981bc,19,string,"loading chunk: %d
+",00449f90
+004981d0,39,string,"%s(%d) - chunk waypoint left overflow
+",0044a090
+004981f8,32,string,C:\m25\engine\prog\Rd_chunk.cpp,0044a090;0044a3f0
+00498218,63,string," %s(%d) : T_ARRAY::free_all %s[%d] of type %s not initialized
+",0044a3f0
+00498258,49,string,"%s(%d) - Too many rail-planes (%d) of max (%d).
+",0044a3f0
+0049828c,50,string,"%s(%d) - Too many extra-planes (%d) of max (%d).
+",0044a3f0
+004982c0,49,string,"%s(%d) - Too many land-planes (%d) of max (%d).
+",0044a3f0
+004982f4,49,string,"%s(%d) - Too many road-planes (%d) of max (%d).
+",0044a3f0
+00498328,8,string,"End:%d
+",0044a610
+00498330,10,string,"Start:%d
+",0044a610
+0049833c,26,string,"Found extra plane: %d %d
+",0044b6b0
+00498358,25,string,"Found road plane: %d %d
+",0044b6b0
+00498378,9,string,m_chunks,0044ba90
+00498394,6,string,%s.%s,0044c130
+004983a0,19,string,"m_chunks alloc %d
+",0044c210
+004983b4,82,string,"%s(%d) -
+Data-chunk count does not match draw-chunk count %d (draw) !=%d (data).
+",0044c210
+00498408,51,string,"%s(%d) - %s::%s() - File open failed for file %s.
+",0044c210
+0049843c,46,string,"%s(%d) - Textures not set. Cannot load road.
+",0044c210
+0049846c,31,string,C:\m25\engine\prog\Rd_main.cpp,0044c210;0044c740;0044c940;0044cea0
+0049848c,36,string,"Currently loaded objects: %d of %d
+",0044c740
+004984b0,18,string,"start %d, end %d
+",0044c940
+004984c4,39,string," %s(%d) : D3DError DrawPrimitive : %s
+",0044c940;0045dc10
+004984ec,35,string,"%s[%d] : Illegal start chunk [%d]
+",0044cea0
+00498510,51,string,(calc_start_and_end_chunk) illegal start chunk: %d,0044d180
+00498554,9,string,c_camera,0044d520
+00498560,8,string,cameras,0044d520
+00498568,28,string,"CAMERA: %d cameras inited.
+",0044d800
+00498584,30,string,"Initing T_ARRAY for cameras.
+",0044d800
+004985a4,39,string,"Camera %d added. This-pointer = %08X.
+",0044d9b0
+004985cc,10,string,D3DMATRIX,0044da70
+004985d8,20,string,Follow orientations,0044da70
+004985ec,10,string,D3DVECTOR,0044da70
+004985f8,17,string,Follow positions,0044da70
+0049860c,155,string,"%s(%d) : Cannot set position in current camera mode.
+	Mode flags:
+		m_dampening      %d
+		m_position_lock  %d
+		m_target_lock    %d
+		m_follow         %d
+",0044df30
+004986a8,32,string,C:\m25\engine\prog\cam_main.cpp,0044df30;0044df80;0044e0e0;0044e130;0044e1e0
+004986c8,158,string,"%s(%d) : Cannot set orientation in current camera mode.
+	Mode flags:
+		m_dampening      %d
+		m_position_lock  %d
+		m_target_lock    %d
+		m_follow         %d
+",0044df80
+00498768,62,string,"CAMERA: This-pointer = %08X, Dampening enabled, factor = %f.
+",0044dfe0
+004987a8,167,string,"%s(%d) : Cannot get position lock offset in current camera mode.
+	Mode flags:
+		m_dampening      %d
+		m_position_lock  %d
+		m_target_lock    %d
+		m_follow         %d
+",0044e0e0
+00498850,167,string,"%s(%d) : Cannot set position lock offset in current camera mode.
+	Mode flags:
+		m_dampening      %d
+		m_position_lock  %d
+		m_target_lock    %d
+		m_follow         %d
+",0044e130
+004988f8,165,string,"%s(%d) : Cannot get target lock offset in current camera mode.
+	Mode flags:
+		m_dampening      %d
+		m_position_lock  %d
+		m_target_lock    %d
+		m_follow         %d
+",0044e1e0
+004989a0,9,string,"DONE!!!
+",0044e260
+004989ac,18,string,"DAMPENING is ON.
+",0044e260
+004989c0,20,string,"TARGET LOCK is ON.
+",0044e260
+004989d4,22,string,"POSITION LOCK is ON.
+",0044e260
+004989ec,20,string,"FOLLOW-MODE is ON.
+",0044e260
+00498a00,42,string,"CAMERA: This = %08X. Function: 'update'.
+",0044e260
+00498a30,35,string,"%s[%d] : Max nb of bboxs reached!
+",0044ec00;0044edc0
+00498a54,28,string,C:\m25\engine\prog\Bbox.cpp,0044ec00;0044edc0;0044f670;004501d0
+00498a70,30,string,"%s[%d] : Clip cannot be [%f]
+",0044f670
+00498a90,9,string,"NO CLIP
+",00450060
+00498a9c,44,string,"clip min = %f col_point = %d col_edge = %d
+",00450060
+00498ac8,27,string,"%s[%d] : Division by zero
+",004501d0
+00498ae4,10,string,g_damages,004502d0
+00498af0,10,string,c_damage*,004502d0
+00498afc,7,string,"Done.
+",00450410
+00498b04,17,string,"Initialising...
+",00450410
+00498b18,28,string,"Initing %d damage objects.
+",00450410
+00498b34,31,string,"Need to create new texture %s
+",004506e0
+00498b54,10,string,"Found %s
+",004506e0
+00498b60,37,string," %s(%d) : string is not initialised
+",004506e0;00450ad0;0045c870;0045d9c0
+00498b88,34,string,..\..\Libs\Win3DLib\Include\str.h,004506e0;00450ad0
+00498bb4,16,string,Compare %s with,004506e0
+00498bc4,17,string,"Zoeken naar: %s
+",004506e0
+00498bd8,19,string,"Found texture: %s
+",004508a0
+00498bec,15,string,Found mesh: %s,004508a0
+00498bfc,10,string,"Name: %s
+",004508a0;00453aa0
+00498c08,37,string,(%s):%d. Illegal entry in %s:%d file,004508a0
+00498c30,32,string,C:\m25\engine\prog\obj_mstx.cpp,004508a0;00450ad0;00450dc0
+00498c58,18,string,"Anim to find: %s
+",004508a0
+00498c6c,8,string,objects,004508a0
+00498c74,6,string,count,004508a0;00454290;00454410
+00498c7c,51,string,"Created ANIM %s with index %d: Mesh:%d Texture:%d
+",00450ad0
+00498cb4,8,string,"(%s)%d
+",00450ad0
+00498cbc,37,string,Error during object loading. (%s):%d,00450dc0
+00498ce4,38,string,"%s[%d] : Unknown collision type [%d]
+",00451a30
+00498d0c,32,string,C:\m25\engine\prog\obj_phys.CPP,00451a30;00451a80
+00498d2c,35,string,"%s[%d] : Two rails cannot collide
+",00451a80
+00498d50,34,string,"TXTCACHE Filling with texture %d
+",00451d40
+00498d74,58,string,"Texture cache width (%d) not equal to texture width (%d)
+",00451c70
+00498db0,43,string,"Texture cache not yet filled while adding
+",00451c70
+00498ddc,28,string,"TXTCACHE Adding texture %d
+",00451c70
+00498df8,30,string,"TXTCACHE Filling pipeline %d
+",00451d40
+00498e18,32,string,"TXTCACHE Adding to pipeline %d
+",00451d90
+00498e38,8,string,c_plane,00451e50
+00498e40,9,string,g_planes,00451e50
+00498e4c,7,string,c_rail,004522c0
+00498e54,8,string,g_rails,004522c0
+00498e5c,31,string,C:\m25\engine\prog\rd_rail.cpp,00452410
+00498e80,10,string,debug.txt,00463b40
+00498e8c,20,string,"Current panning %d
+",004528f0
+00498ea0,21,string,"PreMaster volume %d
+",004528f0
+00498eb8,19,string,"Current volume %d
+",004528f0
+00498ecc,19,string,"Current pitch: %d
+",004528f0
+00498ee0,13,string,"Created: %d
+",004528f0
+00498ef0,8,string,"ID: %d
+",004528f0
+00498ef8,24,string,"Original frequency: %d
+",004528f0
+00498f10,17,string,"m_SndBuffer: %d
+",004528f0
+00498f24,35,string,"=== Dump of object CSndSource ===
+",004528f0
+00498f48,43,string,%s (%d) Illegal value for Sound source id!,00452a90
+00498f74,12,string,.\csndsrc.h,00452a90;00452e90;00453040;00454760
+00498f80,50,string,"%s (%d) Sound source already created!
+Filename:%s",00452a90
+00498fb4,30,string,C:\work\sound_lib\csndsrc.cpp,00452a90;00452b70;00452ba0;00452c90;00452ce0;00452dd0;00452e90
+00498fd4,42,string,%s (%d) ID not set for this sound source!,00452ce0
+00499000,40,string,"%s (%d) Getting sound status failed %d
+",00452dd0
+00499028,55,string,%s (%d) Sound engine not yet attached to sound source.,00452e90;00453040
+00499060,88,string,"%s (%d) Couldn't allocate sound sources!
+Number of sound sources trying to allocate: %d",004532c0
+004990b8,30,string,C:\work\sound_lib\csslist.cpp,004532c0;00453310;00453380;004533d0
+004990d8,57,string,"%s (%d) Trying to delete a NULL pointer!
+ Sound source%d",00453310
+00499114,71,string,"%s (%d) Sound sources not allocated yet!
+C:\work\sound_lib\csslist.cpp",00453380
+0049915c,43,string,%s (%d) Couldn't allocate sound source %d!,004533d0
+00499188,72,string,%s (%d) Sound source list not initted. Missing sound engine attachment!,004533d0;004534e0;00453520
+004991d0,12,string,.\csslist.h,004533d0;004534e0;00453520
+004991dc,56,string,"%s (%d) Illegal index number of sound sources!
+Index:%d",004533d0
+00499214,42,string,"%s (%d) Sound sources not allocated yet!
+",004533d0
+00499240,84,string,"%s (%d) Couldn't allocate sound types!
+Number of sound types trying to allocate: %d",004535c0
+00499294,30,string,C:\work\sound_lib\cstlist.cpp,004535c0;004536f0;00453750;00453800
+004992b4,39,string,%s (%d) Sound types not allocated yet!,004536f0;00453750
+004992dc,33,string,%s (%d) Sound type %s not found!,00453750
+00499300,63,string,%s (%d) Can't find filename %s while trying to add sound type!,00453800
+00499340,88,string,"%s (%d) Sound types not allocated yet!
+Use CSndEngine::Init() before adding sound types",00453800
+00499398,20,string,"Doppler amount: %d
+",00453aa0
+004993ac,11,string,"Range: %d
+",00453aa0
+004993b8,13,string,"Preload: %d
+",00453aa0
+004993c8,11,string,"Group: %d
+",00453aa0
+004993d4,18,string,"Local volume: %d
+",00453aa0
+004993e8,14,string,"Filename: %s
+",00453aa0
+004993f8,36,string,===== Dump of object CSndType =====,00453aa0
+0049941c,56,string,"======================Source:%2d======================
+",00453d40
+00499454,29,string,"Number of sound sources: %d
+",00453d40
+00499474,56,string,"======================================================
+",00453d40
+004994ac,54,string,"======================Type:%2d======================
+",00453d40
+004994e4,27,string,"Number of sound types: %d
+",00453d40
+00499500,15,string,"Group %d : %s
+",00453d40
+00499510,34,string,"Number of sample groups read: %d
+",00453d40
+00499534,31,string,"Listener velocity: %f, %f, %f
+",00453d40
+00499554,31,string,"Listener position: %f, %f, %f
+",00453d40
+00499574,19,string,"Master volume: %d
+",00453d40
+00499588,35,string,"=== Dump of object CSndEngine ===
+",00453d40
+004995ac,35,string,"=================================
+",00453d40
+004995d0,64,string,%s (%d) Can't create multiple instances of sound engine object!,00453eb0
+00499610,30,string,C:\work\sound_lib\csndeng.cpp,00453eb0;00454050;00454170;00454290;00454410
+00499630,30,string,"-===CSndEngine Exit done===-
+",00453fb0
+00499650,30,string,"-===Exitting CSndEngine ===-
+",00453fb0
+00499670,63,string,"%s (%d) Trying to set an illegal number of sound sources: %d!
+",00454050
+004996b0,47,string,"-===Initting CSndEngine version %.2f (%s)===-
+",00454050
+004996e0,12,string,Sep  1 1999,00454050
+004996ec,63,string,%s (%d) Sample group %s not found while parsing sample groups.,00454170
+0049972c,32,string,%s(%d) Can't find sound type %d,00454290
+0049974c,10,string,SndGroups,00454290
+00499758,13,string,.\csndtype.h,00454410
+00499768,94,string,"%s (%d) Incorrect number of arguments found for sample type %dArgs=%d, Correct nr. of args:%d",00454410
+004997c8,41,string,%s(%d) Can't find sound type %d settings,00454410
+004997f4,9,string,SndTypes,00454410
+00499800,69,string,"Value out of range in 
+File: %s
+Line %d.
+ Value:%d, Range: (%d - %d)",00454880
+00499848,42,string,%s (%d) NULL pointer passed to ClipValue!,00454970
+00499874,27,string,C:\work\sound_lib\misc.cpp,00454970
+00499894,11,string,c_3dobject,00454a80
+004998a0,13,string,_d3d_objects,00454a80
+004998b0,67,string," %s(%d) : T_ARRAY::free illegal index %d, array %s[%d] of type %s
+",00454c30
+004998f4,59,string," %s(%d) : T_ARRAY::free %s[%d] of type %s not initialized
+",00454c30
+00499930,63,string," %s(%d) : T_ARRAY::get_data %s[%d] of type %s not initialized
+",00454c30;00455030;00455360;00455bb0;00456090;00456120;004561b0;00459c50;00459f00;0045a140;0045a4f0;0045a800;0045af50;0045b470;0045b940;0045bc10;0045bd60;0045bfd0;0045c3c5;0045c870;0045d320;0045d640;0045f950;0045fcf0;00460740;00460800;00460bf0;00460cf0;00463990
+00499970,31,string,C:\libraries\dx3d\Object3d.cpp,00454c30;00455030;00455360;00455bb0
+00499990,47,string," %s(%d) : array element not registered %s[%d]
+",00454c30;00455030;00455360;00455bb0;00456090;00456120;004561b0;00456ca0;00457090;00457490;00457630;00457770;004578a0;00457a00;00457dc0;004581e0;00458380;00458410;004584a0;004586b0;00459c50;00459f00;0045a140;0045a4f0;0045a800;0045af50;0045b470;0045b940;0045bc10;0045bd60;0045bfd0;0045c3c5;0045c870;0045d320;0045d640;0045f950;0045fcf0;00460740;00460800;00460bf0;00460cf0;00461730;00462320;004623c0;00462500;004625a0;00462f50;004636a0;00463990
+004999c0,64,string," %s(%d) : out of boundaries %s[%d] while definition is [0..%d]
+",00454c30;00455030;00455360;00455bb0;00456090;00456120;004561b0;00456ca0;00457090;00457490;00457630;00457770;004578a0;00457a00;00457dc0;004581e0;00458380;00458410;004584a0;004586b0;00459c50;00459f00;0045a140;0045a4f0;0045a800;0045af50;0045b470;0045b940;0045bc10;0045bd60;0045bfd0;0045c3c5;0045c870;0045d320;0045d640;0045f950;0045fcf0;00460740;00460800;00460bf0;00460cf0;00461730;00462320;004623c0;00462500;004625a0;00462f50;004636a0;00463990
+00499a00,57,string," %s(%d) : T_ARRAY::[] %s[%d] of type %s not initialized
+",00454c30;00456ca0;00457090;00457490;00457630;00457770;004578a0;00457a00;00457dc0;004581e0;00458380;00458410;004584a0;004586b0;00461730;00462320;004623c0;00462500;004625a0;00462f50;004636a0
+00499a3c,12,string,.\array.hpp,00454c30;00454f90;00455f30;00456990;00456ca0;00457090;00457490;00457630;00457770;004578a0;00457a00;00457dc0;004581e0;00458380;00458410;004584a0;00458540;00458620;004586b0;00459f00;0045a450;0045b7e0;0045bb70;0045e530;0045f950;0045fc50;00460970;00460b40;004610d0;00461730;00462320;004623c0;00462500;004625a0;00462f50;00463300;004636a0;00463890;00463990
+00499a48,12,string,.\d3dev.inl,00455bb0;00459c50;0045bfd0;0045d9c0;0045dc10;0045ef50;0045f950
+00499a54,38,string," %s(%d) : device was not initialised
+",00455bb0;00459c50;0045d990;0045d9c0;0045dc10;0045ef50;0045f760;0045f950
+00499a7c,10,string,.\d3dev.h,00455bb0;00459c50;0045d990;0045d9c0;0045dc10;0045ef50;0045f760;0045f950
+00499a88,15,string,.\material.inl,00459c50;0045bfd0
+00499a98,10,string,frame3d_t,00456240
+00499aa4,12,string,frame3d_ptr,00456240
+00499ab0,9,string,anim3d_t,00456390
+00499abc,12,string,anims3d_ptr,00456390
+00499ac8,12,string,anim_name_t,004564d0
+00499ad4,13,string,Animnamelist,004564d0
+00499ae4,11,string,textures_t,004564d0
+00499af0,12,string,Texturelist,004564d0
+00499afc,9,string,meshes_t,004564d0
+00499b08,9,string,Meshlist,004564d0
+00499b14,14,string,"Exit animsys
+",00456850
+00499b24,59,string,"init animsys: meshes %d, textures %d, frames %d, anims %d
+",00456990
+00499b60,38,string,"%s[%d] anim name is to long max [%d]
+",00456ca0
+00499b88,22,string,"  - add name to list
+",00456ca0
+00499ba0,67,string,"%s[%d] not enough memory to allocated frame index table (anim %d)
+",00456ca0
+00499be4,30,string,C:\libraries\dx3d\Animsys.cpp,00456ca0;004578a0;004581e0;00458350
+00499c04,39,string,"  - allocate memory for frame indices
+",00456ca0
+00499c2c,19,string,"  - anim index %d
+",00456ca0
+00499c40,28,string,"adding anim: %s, frames %d
+",00456ca0
+00499c5c,25,string,"  - indexlist: index %d
+",00457090
+00499c78,30,string,"  - framelist: ld_texture %d
+",00457090
+00499c98,30,string,"  - framelist: ld_mesh    %d
+",00457090
+00499cb8,30,string,"  - framelist: texture    %d
+",00457090
+00499cd8,30,string,"  - framelist: mesh       %d
+",00457090
+00499cf8,25,string,"  - framelist: frame %d
+",00457090
+00499d14,44,string,"adding frame: anim %d, mesh %s, texture %s
+",00457090
+00499d40,46,string,"find_texture_index : texture <%s> not found.
+",00457490
+00499d70,45,string,"find_anim_name_index : anim <%s> not found.
+",00457630
+00499da0,11,string,"%s[%d] : 
+",004578a0
+00499dac,37,string,"  - not yet used: adding to list %d
+",00457a00;00457dc0
+00499dd4,28,string,"  - already used: index %d
+",00457a00;00457dc0
+00499df0,21,string," get mesh index: %s
+",00457a00
+00499e08,24,string," get texture index: %s
+",00457dc0
+00499e20,74,string,"(%s[%d]) no free index in index frame list for anim [%d] max frames (%d)
+",004581e0
+00499e6c,37,string,"Animsystem not initialised (%s[%d])
+",00458350
+00499ea0,42,string," %s(%d) : error allocating cos/sin table
+",00458850
+00499ecc,29,string,C:\libraries\dx3d\Math3d.cpp,00458850
+00499eec,69,string,"nb_table_entries (%d) moet een macht zijn van 2! (256,512,1024,etc)
+",00458850
+00499f34,36,string,"%s[%d] : Divide by zero (at==from)
+",00458a80;00458da0
+00499f58,31,string,C:\libraries\dx3d\D3dutils.cpp,00458a80;00458da0
+00499f80,17,string,_d3d_texture_ptr,00459a00
+00499f94,10,string,c_texture,00459a00
+00499fa0,43,string,"%s[%d] : Unknown texture source type (%d)
+",00459b80;0045a9e0
+00499fcc,27,string,C:\libraries\dx3d\text.cpp,00459b80;00459be0;00459c50;00459f00;0045a140;0045a4f0;0045a800;0045a9e0;0045ab20;0045af50;0045b470
+00499fe8,38,string," %s(%d) : illegal texture partion %f
+",00459be0
+0049a010,86,string," %s(%d) : main accummulator texture is not index 0 (must be the first texture added)
+",00459c50
+0049a068,8,string,.\str.h,0045c870;0045d9c0
+0049a084,43,string," %s(%d) : D3DError get texturehandle : %s
+",0045ab20;0045b470
+0049a0b0,38,string," %s(%d) : D3DError SetColorKey : %s 
+",0045ab20
+0049a0d8,46,string," %s(%d) : failed to set memory color key(%s)
+",0045ab20
+0049a108,56,string," %s(%d) : D3DError setting device texture palette : %s
+",0045ab20
+0049a140,25,string,"Setting texture palette
+",0045ab20
+0049a15c,38,string,"************** NO HAL **************
+",0045ab20
+0049a184,38,string," %s(%d) : D3DError texture load : %s
+",0045ab20
+0049a1ac,49,string," %s(%d) : D3DError query texture interface : %s
+",0045ab20
+0049a1e0,42,string,"************** HAL EXISTS **************
+",0045ab20
+0049a20c,25,string," %s(%d) : D3DError : %s
+",0045ab20;00460420
+0049a228,47,string, %s(%d) : blt_surf_2_surf blitting error (%s).,0045ab20;0045af50;0046a5a0
+0049a258,62,string,"%s[%d] : out of main texture space for software texture <%s>
+",0045af50
+0049a298,18,string,"src %d,%d: %d,%d
+",0045af50
+0049a2ac,19,string,"dest %d,%d: %d,%d
+",0045af50
+0049a2c0,48,string," %s(%d) : Illegal texturenumber (%d) to reload
+",0045b470
+0049a2f4,14,string,_d3d_mesh_ptr,0045b9e0
+0049a304,7,string,c_mesh,0045b9e0
+0049a30c,27,string,C:\libraries\dx3d\Mesh.cpp,0045bc10;0045bd60;0045bfd0;0045c3c5;0045c620;0045c680;0045c870;0045d320;0045d640;0045d9c0;0045dc10;0045dde0;0045e350
+0049a328,39,string," %s(%d) : illegal change of mesh type
+",0045bc10;0045bd60
+0049a350,11,string,.\mesh.inl,0045bc10;0045bd60;0045c870;0045dde0;0045e6c0;0045e730;0045e7b0;0045e8c0;0045e9d0
+0049a35c,10,string,copy mesh,0045bd60
+0049a368,63,string," %s(%d) : getting index [ %d ] is out of INDEX bounds [0..%d]
+",0045c870;0045e6c0
+0049a3a8,40,string," %s(%d) : error unknown mesh type init
+",0045c620;0045e350
+0049a3d0,59,string," %s(%d) : trying to allocate negative or zero vertices %d
+",0045c680
+0049a40c,74,string," %s(%d) : corrupt mesh type, during copy : filename[%s] mesh number [%d]
+",0045c870
+0049a458,31,string," %s(%d) : illegal index count
+",0045cd50
+0049a478,48,string," %s(%d) : D3DError DrawPrimitive (mesh:%s): %s
+",0045d9c0
+0049a4a8,54,string," %s(%d) : *FILL MODE* error setting light state <%s>
+",0045d9c0;0045dc10
+0049a4e0,25,string,"loading triangle data {
+",0045dde0
+0049a500,30,string," %s(%d) : error reading <%s>
+",0045dde0
+0049a520,41,string," %s(%d) : mesh has not been initialised
+",0045dde0;0045e690;0045e6c0;0045e7b0;0045e8c0
+0049a54c,51,string," %s(%d) : unsupported version number (%d) in <%s>
+",0045dde0
+0049a580,20,string,"load vertex data {
+",0045dde0
+0049a594,16,string,"triangles : %d
+",0045dde0
+0049a5a4,16,string,"vertices  : %d
+",0045dde0
+0049a5b4,51,string,"%s(%d) : Unable to load object, can't open file %s",0045dde0
+0049a5e8,18,string,"mesh      : [%s]
+",0045dde0
+0049a5fc,24,string,"**** LOADING MESH ****
+",0045dde0
+0049a614,31,string,D3DERR_ZBUFF_NEEDS_VIDEOMEMORY,0045ea60
+0049a634,32,string,D3DERR_ZBUFF_NEEDS_SYSTEMMEMORY,0045ea60
+0049a654,27,string,D3DERR_VIEWPORTHASNODEVICE,0045ea60
+0049a670,26,string,D3DERR_VIEWPORTDATANOTSET,0045ea60
+0049a68c,23,string,D3DERR_TEXTURE_BADSIZE,0045ea60
+0049a6a4,26,string,D3DERR_SURFACENOTINVIDMEM,0045ea60
+0049a6c0,19,string,D3DERR_NOVIEWPORTS,0045ea60
+0049a6d4,18,string,D3DERR_NOTINBEGIN,0045ea60
+0049a6e8,30,string,D3DERR_LIGHTNOTINTHISVIEWPORT,0045ea60
+0049a708,24,string,D3DERR_LIGHTHASVIEWPORT,0045ea60
+0049a720,25,string,D3DERR_INVALIDVERTEXTYPE,0045ea60
+0049a73c,28,string,D3DERR_INVALIDPRIMITIVETYPE,0045ea60
+0049a758,22,string,D3DERR_INVALIDPALETTE,0045ea60
+0049a770,30,string,D3DERR_INVALIDCURRENTVIEWPORT,0045ea60
+0049a790,22,string,D3DERR_INVALID_DEVICE,0045ea60
+0049a7a8,15,string,D3DERR_INBEGIN,0045ea60
+0049a7b8,18,string,D3DERR_INITFAILED,0045ea60
+0049a7cc,24,string,D3DERR_DEVICEAGGREGATED,0045ea60
+0049a7e4,22,string,Texture unlock failed,0045ea60
+0049a7fc,20,string,Texture swap failed,0045ea60
+0049a810,19,string,Texture not locked,0045ea60
+0049a824,19,string,No texture support,0045ea60
+0049a838,15,string,Texture locked,0045ea60
+0049a848,20,string,Texture lock failed,0045ea60
+0049a85c,20,string,Texture load failed,0045ea60
+0049a870,27,string,Get texture surface failed,0045ea60
+0049a88c,23,string,Destroy texture failed,0045ea60
+0049a8a4,22,string,Create texture failed,0045ea60
+0049a8bc,20,string,Set viewport failed,0045ea60
+0049a8d0,25,string,Scene not in scene error,0045ea60
+0049a8ec,21,string,Scene in scene error,0045ea60
+0049a904,17,string,Scene end failed,0045ea60
+0049a918,19,string,Scene begin failed,0045ea60
+0049a92c,23,string,Matrix set data failed,0045ea60
+0049a944,23,string,Matrix get data failed,0045ea60
+0049a95c,22,string,Matrix destroy failed,0045ea60
+0049a974,21,string,Matrix create failed,0045ea60
+0049a98c,25,string,Material set data failed,0045ea60
+0049a9a8,25,string,Material get data failed,0045ea60
+0049a9c4,24,string,Material destroy failed,0045ea60
+0049a9dc,23,string,Material create failed,0045ea60
+0049a9f4,17,string,Light set failed,0045ea60
+0049aa08,22,string,execute unlock failed,0045ea60
+0049aa20,19,string,execute not locked,0045ea60
+0049aa34,15,string,execute locked,0045ea60
+0049aa44,20,string,execute lock failed,0045ea60
+0049aa58,15,string,execute failed,0045ea60
+0049aa68,23,string,destroy execute failed,0045ea60
+0049aa80,22,string,create execute failed,0045ea60
+0049aa98,23,string,clipped execute failed,0045ea60
+0049aab0,18,string,Bad minor version,0045ea60
+0049aac4,18,string,Bad major version,0045ea60
+0049aad8,54,string," %s(%d) : *COLORKEY* error setting render state <%s>
+",0045ef50
+0049ab10,28,string,C:\libraries\dx3d\D3dev.cpp,0045ef50;0045f3d0;0045f620;0045f760
+0049ab2c,39,string," %s(%d) : Illegal focus for 3d device
+",0045f3d0
+0049ab54,34,string,"Creating d3d_device with GUID:%d
+",0045f3d0
+0049ab78,41,string," %s(%d) : requested unknown device type
+",0045f620
+0049aba4,42,string," %s(%d) : error getting device caps <%s>
+",0045f760
+0049abd0,15,string,.\viewport.inl,00460cf0
+0049abe8,11,string,material_t,0045f810
+0049abf4,13,string,material_ptr,0045f810
+0049ac04,53,string," %s(%d) : *MATERIAL* error setting light state <%s>
+",0045f950
+0049ac3c,31,string,C:\libraries\dx3d\Material.cpp,0045f950;0045fcf0;0045ff70
+0049ac5c,44,string," %s(%d) : error getting material handle %s
+",0045ff70
+0049ac88,37,string," %s(%d) : error setting material %s
+",0045ff70
+0049acb0,38,string," %s(%d) : error creating material %s
+",0045ff70
+0049acd8,24,string,"creating surface %d,%d
+",00460070;004667e0;00466be0
+0049acf0,53,string,"ERROR: load_tga - not a 32 or 24 - bit TGA file(%d)
+",00460070
+0049ad28,39,string,"%s[%d] : No RGB uncompressed TGA!(%d)
+",00460070
+0049ad50,36,string,"%s[%d] : TGA cannot be colormapped
+",00460070
+0049ad74,26,string,C:\libraries\dx3d\Tga.cpp,00460070
+0049ad90,18,string,"Reading TGA file
+",00460070
+0049ada4,22,string,"Bshift: %d, Bpos: %d
+",00460070
+0049adbc,22,string,"Gshift: %d, Gpos: %d
+",00460070
+0049add4,22,string,"Rshift: %d, Rpos: %d
+",00460070
+0049adec,29,string,C:\libraries\dx3d\D3dlib.cpp,00460420;00460470;004605d0;00460740;00460800
+0049ae0c,19,string,"clear z-buffer ok
+",00460470
+0049ae20,16,string,"clear z-buffer
+",00460470
+0049ae30,18,string,"init viewport ok
+",00460470
+0049ae44,16,string,"add a viewport
+",00460470
+0049ae54,15,string,"init viewport
+",00460470
+0049ae64,16,string,"init materials
+",00460470
+0049ae74,13,string,"init lights
+",00460470
+0049ae84,22,string,"enum texture formats
+",00460470
+0049ae9c,17,string,"setting palette
+",00460470
+0049aeb0,17,string,"init d3d device
+",00460470
+0049aec4,27,string,"z-buffer initialized : %d
+",00460470
+0049aee0,42,string," %s(%d) : D3D : Error creating Z-buffer 
+",00460470
+0049af0c,15,string,"init z-buffer
+",00460470
+0049af1c,29,string,"init 3d library: version %d
+",00460470
+0049af3c,12,string,Jul 21 1999,00460470;00464ff0
+0049af48,54,string," %s(%d) : D3DError Z-buffer attachment to screen: %s
+",004605d0
+0049af80,58,string," %s(%d) : D3DError Z-buffer attachment to backscreen: %s
+",004605d0
+0049afbc,60,string," %s(%d) : D3DError Z-buffer attachment to bufferscreen: %s
+",004605d0
+0049aff8,38,string," %s(%d) : Illegal focus for z-buffer
+",004605d0
+0049b020,43,string," %s(%d) : D3DError Z-buffer creation : %s
+",004605d0
+0049b04c,23,string,"releasing d3dlib done
+",00460910
+0049b064,22,string,"releasing d3d device
+",00460910
+0049b07c,19,string,"releasing zbuffer
+",00460910
+0049b090,20,string,"releasing viewport
+",00460910
+0049b0a4,21,string,"releasing materials
+",00460910
+0049b0bc,18,string,"releasing lights
+",00460910
+0049b0d8,11,string,viewport_t,00460970
+0049b0e4,18,string,_d3d_viewport_ptr,00460970
+0049b0f8,42,string," %s(%d) : viewport array not initialised
+",00460b40;00460bf0;00460cf0
+0049b124,31,string,C:\libraries\dx3d\Viewport.cpp,00460b40;00460bf0;00460cf0;00460dd0;00460f10
+0049b144,41,string," %s(%d) :D3DError Setting viewport : %s
+",00460cf0;00460dd0
+0049b170,42,string," %s(%d) :D3DError Creating viewport : %s
+",00460dd0
+0049b19c,39,string," %s(%d) : error setting viewport : %s
+",00460dd0
+0049b1c4,43,string," %s(%d) : D3DError Creating viewport : %s
+",00460dd0
+0049b1f0,42,string," %s(%d) :D3DError Clearing z-buffer : %s
+",00460f10
+0049b21c,12,string,draw_info_t,00460f90
+0049b228,11,string,draw_order,00460f90
+0049b234,9,string,vertex_t,00461240
+0049b240,11,string,vertex_ptr,00461240
+0049b24c,33,string," %s(%d) : unknown string status
+",004613b0
+0049b270,43,string," %s(%d) : assignment to a nul size string
+",004613b0
+0049b29c,26,string,C:\libraries\dx3d\Str.cpp,004613b0
+0049b2b8,15,string,c_txf_drv_info,00461580
+0049b2c8,15,string,m_txf_drv_info,00461580
+0049b2d8,37,string,"TXFORMAT : END ENUM TEXTURE FORMATS
+",004616e0
+0049b300,36,string," %s(%d) : D3DError EnumDevice : %s
+",004616e0;00463300
+0049b324,31,string,C:\libraries\dx3d\Txformat.cpp,004616e0
+0049b344,42,string,"TXFORMAT : STARTING ENUM TEXTURE FORMATS
+",004616e0
+0049b370,46,string,"TXFORMAT : using this texture format for rgb
+",00461730
+0049b3a0,85,string," TXFORMAT : texture format %d, rgb %d:%d:%d (%d,%d,%d) screen = %d:%d:%d (%d,%d,%d)
+",00461730
+0049b3f8,107,string," TXFORMAT : Selected ALPHA texture format %d, rgba %d:%d:%d:%d (%d,%d,%d,%d) screen = %d:%d:%d (%d,%d,%d)
+",00461730
+0049b464,98,string," TXFORMAT : ALPHA texture format %d, rgba %d:%d:%d:%d (%d,%d,%d,%d) screen = %d:%d:%d (%d,%d,%d)
+",00461730
+0049b4c8,50,string,"THIS IS NOT A 16 bit RGB PIXELFORMAT = (%d) bits
+",00461730
+0049b4fc,48,string," TXFORMAT : texture format %d, 4bit palettized
+",00461730
+0049b52c,49,string,"  TXFORMAT : texture format %d, 8bit palettized
+",00461730
+0049b560,38,string,"%s[%d] : Illegal texture format type
+",00462460
+0049b588,31,string,"TXF_16BPP_ALPHA selected = %d
+",00462460
+0049b5a8,29,string,"TXF_16BPP_RGB selected = %d
+",00462460
+0049b5c8,29,string,"TXF_8BPP_RAMP selected = %d
+",00462460
+0049b5e8,29,string,"TXF_4BPP_RAMP selected = %d
+",00462460
+0049b608,46,string," %s(%d) : error description is not available
+",004626c0;00462700;00462740;00462780;004627c0;00462820;00462880;004628d0;00462930;00462990;00462aa0;00462af0;00462b50;00462bb0;00462c10
+0049b638,31,string,C:\libraries\dx3d\D3devdsc.cpp,004626c0;00462700;00462740;00462780;004627c0;00462820;00462880;004628d0;00462930;00462990;00462aa0;00462af0;00462b50;00462bb0;00462c10
+0049b658,48,string," %s(%d) : unknown render bitdepth value %d bpp
+",00462990
+0049b688,23,string,"Clipping         : %s
+",00462c70
+0049b6a8,25,string,"**** Miscellaneous ****
+",00462c70
+0049b6c4,28,string,"Max texture size : (%d,%d)
+",00462c70
+0049b6e0,28,string,"Min texture size : (%d,%d)
+",00462c70
+0049b6fc,26,string,"Texture memory   : VIDEO
+",00462c70
+0049b718,27,string,"Texture memory   : SYSTEM
+",00462c70
+0049b734,31,string,"**** Texture information ****
+",00462c70
+0049b754,8,string,"lights
+",00462c70
+0049b75c,22,string,", directional lights
+",00462c70
+0049b774,11,string,", parallel",00462c70
+0049b780,8,string,", point",00462c70
+0049b790,20,string,Allowed types    : ,00462c70
+0049b7a4,23,string,"Maximum lights   : %d
+",00462c70
+0049b7bc,29,string,"**** Light information ****
+",00462c70
+0049b7dc,27,string,"Zbuffer bitdepth : %d bpp
+",00462c70
+0049b7f8,32,string,"Render bitdepths : %s %s %s %s
+",00462c70
+0049b818,6,string,8 bpp,00462c70
+0049b820,7,string,16 bpp,00462c70
+0049b828,7,string,24 bpp,00462c70
+0049b830,7,string,32 bpp,00462c70
+0049b838,41,string,"Type             : SOFTWARE RAMP driver
+",00462c70
+0049b864,41,string,"Type             : HARDWARE RAMP driver
+",00462c70
+0049b890,40,string,"Type             : SOFTWARE RGB driver
+",00462c70
+0049b8b8,40,string,"Type             : HARDWARE RGB driver
+",00462c70
+0049b8e0,30,string,"**** Device description ****
+",00462c70
+0049b900,30,string,C:\libraries\dx3d\D3dinfo.cpp,00463300
+0049b920,15,string,c_d3d_drv_info,00463300
+0049b930,15,string,m_d3d_drv_info,00463300
+0049b940,21,string,"D3DDevice GUID : %d
+",00462f50
+0049b958,23,string,"D3DDevice Desc : <%s>
+",00462f50
+0049b970,23,string,"D3DDevice Name : <%s>
+",00462f50
+0049b988,39,string,"***** Enumerating Devices EINDE *****
+",00463300
+0049b9b0,39,string,"***** Enumerating Devices START *****
+",00463300
+0049b9d8,8,string,light_t,00463750
+0049b9e0,10,string,light_ptr,00463750
+0049b9ec,28,string,C:\libraries\dx3d\Light.cpp,00463990
+0049ba08,13,string,"exit lights
+",00463990
+0049bc28,32,string,C:\libraries\dxdraw\Initlib.cpp,00463d80;00463e70;00464890;00464940;00464ae0;00464ff0
+0049bc48,11,string,"post quit
+",00463be0
+0049bc54,21,string,"Releasing dd object
+",00463be0
+0049bc6c,25,string,"Releasing buffer screen
+",00463be0
+0049bc88,18,string,"Releasing screen
+",00463be0
+0049bca4,9,string,"[%d] %s
+",00463cf0
+0049bcb0,31,string, %s(%d) : blitting error (%s).,00463d80;00464890;00464940;00469524;00469800
+0049bcd0,35,string," %s(%d) : error flipping surfaces
+",00463d80
+0049bcf4,65,string, %s(%d) : error predefined screen mode variable is out of bounds,00463e70
+0049bd38,42,string, %s(%d) : unknown variable (%d) requested,00463e70
+0049bd64,19,string,unidentified error,00463f40
+0049bd78,38,string,surface was created in different mode,00463f40
+0049bda0,35,string,previous blit is still in progress,00463f40
+0049bdc4,45,string,display is currently in an unsuppported mode,00463f40
+0049bdf4,48,string,access to surface denied because memory is gone,00463f40
+0049be24,46,string,application already created a primary surface,00463f40
+0049be54,54,string,the surface being used is not a palette based surface,00463f40
+0049be8c,59,string,there is no hardware support for 16- or 256 color palettes,00463f40
+0049bec8,45,string,there was no palette attached to the surface,00463f40
+0049bef8,57,string,(hardware) no mipmap texture mapping hardware is present,00463f40
+0049bf34,58,string,there is no software emulation for the requested function,00463f40
+0049bf70,75,string,hardware only dd objects not allowed; driver does not support any hardware,00463f40
+0049bfbc,41,string,surface type incompatible with operation,00463f40
+0049bfe8,27,string,direct draw invalid gui id,00463f40
+0049c004,69,string,"this surface was implicitly created, therefore restore is impossible",00463f40
+0049c04c,90,string,dd is prevented from restoring state because of subclassing the HWND dd cooperative level,00463f40
+0049c0a8,110,string,cooperative level for HWND already set. It cannot be reset while the process has surfaces or palettes created,00463f40
+0049c118,31,string,exclusive mode was already set,00463f40
+0049c138,35,string,direct draw object already created,00463f40
+0049c15c,41,string,access to surface denied by other thread,00463f40
+0049c188,32,string,application out of video memory,00463f40
+0049c1a8,62,string,hardware needed for this operation has already been allocated,00463f40
+0049c1e8,57,string,(hardware) no hardware support for zbuffering is present,00463f40
+0049c224,57,string,(hardware) flipping of visible surfaces is not supported,00463f40
+0049c260,44,string,exclusive mode necessary for this operation,00463f40
+0049c28c,76,string,the setcooperativelevel must be called before attempting to create anything,00463f40
+0049c2d8,45,string,hardware does not support alpha acceleration,00463f40
+0049c308,74,string,"surface does not use an 8 bit palette, while the requested operation does",00463f40
+0049c354,49,string,one or more surfaces of the dd object are locked,00463f40
+0049c388,24,string,pixel format is invalid,00463f40
+0049c3a0,27,string,pointer is not a dd object,00463f40
+0049c3bc,26,string,screen mode not supported,00463f40
+0049c3d8,49,string,one or more of the capability bits are incorrect,00463f40
+0049c40c,79,string,primary surface creation request is incompatible with existing primary surface,00463f40
+0049c45c,31,string,one or more invalid parameters,00463f40
+0049c47c,31,string,application out of free memory,00463f40
+0049c49c,27,string,operation is not supported,00463f40
+0049c4b8,26,string,undefined error condition,00463f40
+0049c4d4,39,string," %s(%d) : could not lock surface (%s)
+",004642e0;00464350;00464430
+0049c4fc,32,string,C:\libraries\dxdraw\surface.cpp,004642e0;00464350;00464430;004644c0;00464560;004645c0;00464640;004646d0;00464770;00464830
+0049c51c,42,string," %s(%d) : unidentified focus error (%d).
+",00464350;004644c0;00464770;004663d0;00469524;00469800;00469ba0
+0049c548,41,string," %s(%d) : could not unlock surface (%s)
+",004644c0;00464560
+0049c574,41,string," %s(%d) : could not create surface (%s)
+",004645c0;00464640;004646d0
+0049c5a0,46,string, %s(%d) : clear surface blt error error (%s).,00464830
+0049c5d0,19,string,"init palette done
+",00464ae0
+0049c5e4,50,string, %s(%d) : query interface for surface 1 ptr (%s).,00464ae0
+0049c618,26,string,"back screen locking done
+",00464ae0
+0049c634,21,string,"back screen locking
+",00464ae0
+0049c64c,50,string, %s(%d) : unable to create attached surface (%s).,00464ae0
+0049c680,13,string,"back screen
+",00464ae0
+0049c690,39,string," %s(%d) : failed to set color key(%s)
+",00464ae0;0046ac50;0046b430;0046d3f0
+0049c6b8,22,string,"getting pixel format
+",00464ae0
+0049c6d0,14,string,"locking done
+",00464ae0
+0049c6e0,15,string,"locking inter
+",00464ae0
+0049c6f0,9,string,"locking
+",00464ae0
+0049c6fc,51,string," %s(%d) : could not create dd2 surface for screen
+",00464ae0
+0049c730,49,string, %s(%d) : could not create primary surface (%s).,00464ae0
+0049c764,10,string,"creating
+",00464ae0
+0049c770,13,string,"system info
+",00464ff0
+0049c780,12,string,"init input
+",00464ff0
+0049c78c,15,string,"screen update
+",00464ff0
+0049c79c,43,string, %s(%d) : could not set display mode (%s).,00464ff0
+0049c7c8,27,string,"set display mode %dx%dx%d
+",00464ff0
+0049c7e4,21,string,"could not find mode
+",00464ff0
+0049c7fc,52,string, %s(%d) : could not query interface dd object (%s).,00464ff0
+0049c830,48,string, %s(%d) : could not set cooperative level (%s).,00464ff0
+0049c860,23,string,"set cooperative level
+",00464ff0
+0049c878,43,string, %s(%d) : could not create dd object (%s).,00464ff0
+0049c8a4,27,string,"create direct draw object
+",00464ff0
+0049c8c0,17,string,"Finished search
+",00464ff0
+0049c8d4,36,string,"starting direct draw driver search
+",00464ff0
+0049c8f8,16,string,"window defined
+",00464ff0
+0049c908,24,string,"failure to make window
+",00464ff0
+0049c920,35,string,"*** init xvgalib *** : version %s
+",00464ff0
+0049c948,59,string,(set_ini_filename) %s(%d) : filename has incorrect lenght.,004652f0
+0049c984,32,string,C:\libraries\dxdraw\Inifile.cpp,004652f0;004653c0;00465400;00465460;004654a0;004654f0;00465650;004656a0
+0049c9a4,76,string,"(write_ini_string_setting) %s(%d) : No ini file set, use set_ini_filename .",004653c0
+0049c9f0,75,string,"(write_ini_value_setting) %s(%d) : No ini file set, use set_ini_filename .",00465400
+0049ca3c,74,string,"(read_ini_value_setting) %s(%d) : No ini file set, use set_ini_filename .",00465460
+0049ca88,75,string,"(read_ini_string_setting) %s(%d) : No ini file set, use set_ini_filename .",004654a0
+0049cad4,83,string,(get_ini_arguments_online) %s(%d) : the lenght of an argument is to big (max. %d).,004654f0
+0049cb28,75,string,(get_ini_arguments_online) %s(%d) : to many arguments on a line (max. %d).,004654f0
+0049cb7c,66,string,(get_ini_argument_value) %s(%d) : index is invalid (%d) (max.%d).,00465650;004656a0
+0049cbc0,45,string,(keyispressed) illegal device requested (%d),00465740
+0049cd18,37,string," %s(%d) : unidentified focus error.
+",004657d0
+0049cd40,29,string,C:\libraries\dxdraw\Font.cpp,004657d0
+0049cd60,43,string," %s(%d) : could not create a palette (%s)
+",00465cc0
+0049cd8c,48,string," %s(%d) : 16 bit screen mode -> ignore palette
+",00465cc0
+0049cdbc,57,string," %s(%d) : error not enough memory to allocate a palette
+",00465cc0
+0049cdf8,28,string,C:\libraries\dxdraw\Pal.cpp,00465cc0;00465d80;00465ea0;00465f60;00466020
+0049ce14,42,string," %s(%d) : could not set the palette (%s)
+",00465d80
+0049ce40,33,string," %s(%d) : unknown focus defined
+",00465d80
+0049ce64,39,string," %s(%d) : palette was not initialized
+",00465d80;00465ea0;00465f60;00466020
+0049ce8c,34,string," %s(%d) : could set entries (%s)
+",00465ea0;00465f60
+0049ceb0,61,string," %s(%d) : trying to reference an illegal palette entry (%d)
+",00465ea0;00465f60;00466020
+0049cef0,43,string," %s(%d) : illegal palette base entry (%d)
+",00465ea0;00465f60;00466020
+0049cf1c,33,string," %s(%d) : illegal flag value %d
+",00466020
+0049cf48,25,string," %s(%d) : error reading
+",00466100;004661e0
+0049cf64,30,string,C:\libraries\dxdraw\Rcpcx.cpp,00466100;004661e0;004663d0;004667e0;00466be0;004670c0;004671a0
+0049cf84,18,string,"bpl %d, width %d
+",004663d0
+0049cf98,20,string," %s(%d)  : closing
+",004667e0;00466be0
+0049cfac,21,string,"creation succesfull
+",004667e0;00466be0
+0049cfc4,34,string," %s(%d)  : no error header read]
+",004667e0;00466be0
+0049cfe8,25,string," %s(%d)  : header read]
+",004667e0;00466be0
+0049d004,34,string,"y = %d , xsize = %d , pitch = %d
+",004670c0
+0049d028,8,string,"%s[%d]
+",004670c0;004671a0
+0049d120,19,string,error unidentified,00467220
+0049d134,55,string,unitialized error ; call the initialize function first,00467220
+0049d16c,64,string,caller doesn't have the priority level needed for this function,00467220
+0049d1ac,39,string,no sound driver is installed/available,00467220
+0049d1d4,34,string,specified format is not supported,00467220
+0049d1f8,63,string,this function is not valid for the current state of the object,00467220
+0049d238,43,string,invalid parameters passed to this function,00467220
+0049d264,78,string,request failed because resources (like priority level) were already allocated,00467220
+0049d2b4,54,string,not enough memory free for the direct sound subsystem,00467220
+0049d2ec,44,string,this function is not supported at this time,00467220
+0049d318,35,string,object doesn't support aggregation,00467220
+0049d33c,53,string," %s(%d) : not enough memory to retrieve driver info
+",00467330;0046c530
+0049d374,27,string,"secondary driver found %d
+",004673b0;0046c670
+0049d398,22,string,"sb16 driver found %d
+",004673b0
+0049d3b0,9,string,SB16.VXD,004673b0
+0049d3bc,8,string,"%s, %s
+",004673b0;0046c670
+0049d3c4,52,string," %s(%d) : error starting primary sound buffer (%s)
+",004674f0
+0049d3f8,37,string," %s(%d) : error setting format (%s)
+",004674f0
+0049d420,44,string," %s(%d) : error creating sound buffer (%s)
+",004674f0;00467630;00467700
+0049d44c,30,string,C:\libraries\dxdraw\Sound.cpp,004674f0;00467630;00467700;00467800;00467840;004678e0;00467ac0;00467c20;00467e20;004680d0;00468190;00468220;004682e0;004683c0;00468680;004688c0;00468a90;00468ae0
+0049d46c,47,string," %s(%d) : error creating 3d sound buffer (%s)
+",00467700
+0049d49c,47,string," %s(%d) : error duplicating sound buffer (%s)
+",00467800
+0049d4cc,47,string," %s(%d) : getting sound status failed %d (%s)
+",00467840;004678e0
+0049d4fc,49,string," %s(%d) : illegal sound buffer index %d [0..%d]
+",00467840;004678e0;00467ac0
+0049d530,45,string," %s(%d) : error releasing sound buffer (%s)
+",004678e0;00467c20
+0049d560,12,string,"%d used %d
+",00467bc0
+0049d56c,13,string,"deleting %d
+",00467c20
+0049d57c,27,string,"Discard xvga_sound buffer
+",00467d40
+0049d598,23,string,"release sound buffers
+",00467d40
+0049d5b0,28,string,"Deleting all sound buffers
+",00467d40
+0049d5cc,19,string,"Exiting Sound Lib
+",00467d40
+0049d5e0,50,string,"Sound mode used (%d): freq %d, bps %d, stereo %d
+",00467dc0
+0049d614,37,string,"setting sound format %dHz %dbits %s
+",00467e20
+0049d644,7,string,STEREO,00467e20
+0049d64c,45,string," %s(%d) : error illegal sound mode selected
+",00467e20
+0049d67c,53,string," %s(%d) : not enough memory to create sound buffers
+",00467e20
+0049d6b4,45,string," %s(%d) : error setting the coop level (%s)
+",00467e20
+0049d6e4,40,string,"Default driver init failure : No sound
+",00467e20
+0049d70c,44,string," %s(%d) : error creating sound object (%s)
+",00467e20
+0049d738,22,string,"Using default driver
+",00467e20
+0049d750,56,string,"Attempting to use secondary (unknown) driver succesful
+",00467e20
+0049d788,36,string,"Attempting to use secondary driver
+",00467e20
+0049d7ac,41,string,"Attempting to use sb16 driver succesful
+",00467e20
+0049d7d8,31,string,"Attempting to use sb16 driver
+",00467e20
+0049d7f8,46,string," %s(%d) : sound buffer index illegal %d (%s)
+",004680d0;00468190;00468220;004682e0
+0049d828,72,string," %s(%d) : attempt at setting buffer %d to illegal sound frequency %dHz
+",004680d0
+0049d870,41,string," %s(%d) : sound buffer index illegal %d
+",004680d0;00468190;00468220;004682e0;00468a90;00468ae0
+0049d89c,63,string," %s(%d) : attempt at setting buffer %d to illegal volume %dDb
+",00468220
+0049d8dc,52,string," %s(%d) : attempt at setting buffer %d to pan %dDb
+",004682e0
+0049d910,59,string," %s(%d) : type sound buffer %d index illegal for panning 
+",004682e0
+0049d94c,50,string," %s(%d) : error unlocking sound buffer (%d) (%s)
+",004683c0
+0049d980,48,string," %s(%d) : error locking sound buffer (%d) (%s)
+",004683c0
+0049d9b0,27,string,"align       :%d stereo %d
+",004684f0
+0049d9cc,17,string,"bpps        :%d
+",004684f0
+0049d9e0,17,string,"samplerate  :%d
+",004684f0
+0049d9f4,17,string,"bufferlength:%d
+",004684f0
+0049da08,18,string,"file        : %s
+",004684f0
+0049da1c,6,string,"[%s]
+",004684f0
+0049da24,39,string," %s(%d) : error playing sound %d (%s)
+",00468680
+0049da4c,22,string,"playing %s buffer %d
+",00468680
+0049da64,19,string,"duplicate used %d
+",00468680;004688c0
+0049da78,29,string," %s(%d) : duplicate buffers
+",00468680;004688c0
+0049da98,20,string,"new buffer used %d
+",00468680;004688c0
+0049daac,32,string,C:\libraries\dxdraw\Pformat.cpp,00468b50;00468c90;00468e20;00468ff0;004691b0
+0049dacc,70,string,"%s (%d): Translation from 24 bits to 8 bit palettized not supported.
+",00468b50;00468c90
+0049db14,56,string," %s(%d) : error please use get_xvga_pixel_format first
+",00468b50;00468c90;00468e20;00468ff0
+0049db4c,19,string,"not yet supported
+",00468e20;00468ff0
+0049db60,60,string,"%s (%d): Translation from 24 bits to % bits not supported.
+",00468ff0
+0049db9c,42,string, %s(%d) : unable to get pixelformat (%s).,004691b0
+0049dbc8,16,string," RGB: %d:%d:%d
+",00469300
+0049dbd8,20,string," RGBA: %d:%d:%d:%d
+",00469300
+0049dbf0,43,string, %s(%d) : illegal clipping limit bottom y.,00469470
+0049dc1c,43,string, %s(%d) : illegal clipping limit bottom x.,00469470
+0049dc48,40,string, %s(%d) : illegal clipping limit top y.,00469470
+0049dc70,40,string, %s(%d) : illegal clipping limit top x.,00469470
+0049dc98,33,string,C:\libraries\dxdraw\Clipblit.cpp,00469470;00469524;00469800;00469ba0;0046a1d0;0046a5a0;0046a800
+0049dcbc,33,string," %s(%d) : no clipping limit set
+",00469ba0;0046a1d0
+0049dce0,96,string," %s(%d) : set mem image (%d) to screen blitting error (%d,%d) , (%d,%d) , (%d,%d) (%d,%d) (%s).",00469ba0;0046a1d0
+0049dd40,101,string," %s(%d) : set mem image (%d) to back screen blitting error (%d,%d) , (%d,%d) , (%d,%d) (%d,%d) (%s).",00469ba0;0046a1d0
+0049dda8,103,string," %s(%d) : set mem image (%d) to buffer screen blitting error (%d,%d) , (%d,%d) , (%d,%d) (%d,%d) (%s).",00469ba0;0046a1d0
+0049de10,29,string," %s(%d) : had to restore %d
+",00469ba0;0046a1d0
+0049de30,45,string," %s(%d) : blt with unallocated mem image %d
+",00469ba0
+0049de60,34,string," %s(%d) : illegal array index %d
+",00469ba0
+0049de84,79,string," %s(%d) : illegal character index %d (max=%d)
+C:\libraries\dxdraw\Clipblit.cpp",0046a1d0
+0049ded4,69,string, %s(%d) : DDError: blt_surf_2_surf : getting dest surface desc (%s).,0046a5a0;0046a800
+0049df1c,71,string, %s(%d) : DDError: blt_surf_2_surf : getting source surface desc (%s).,0046a5a0;0046a800
+0049df64,30,string,C:\libraries\dxdraw\ascii.cpp,0046a990;0046aa50;0046ac50
+0049df84,53,string," %s(%d) : locking ascii char that is unavailable %d
+",0046a990
+0049dfbc,51,string," %s(%d) : index out of mem_image array failure %d
+",0046a990;0046aa50;0046b430;0046b640;0046b700;0046b770
+0049dff0,41,string," %s(%d) : current ascii set not defined
+",0046a990;0046aa50
+0049e01c,55,string," %s(%d) : unlocking ascii char that is unavailable %d
+",0046aa50
+0049e054,22,string,"	Importing char data
+",0046ac50
+0049e06c,61,string,"	Largest buffer size of character set found, %d of char %d.
+",0046ac50
+0049e0ac,25,string,"Load_new_ascii_set(%s) 
+",0046ac50
+0049e0d0,31,string,C:\libraries\dxdraw\Sprite.cpp,0046b380;0046b430;0046b640;0046b700;0046b770;0046b7c0
+0049e0f0,51,string," %s(%d) : alloc_mem_images : unkown alloc type %d
+",0046b380
+0049e124,51,string," %s(%d) : error illegal mem image size %d (%d,%d)
+",0046b430
+0049e158,51,string," %s(%d) : illegal alloc type %d for mem image #%d
+",0046b430;0046b640
+0049e18c,41,string," %s(%d) : illegal mem_ysize ( %d ) = %d
+",0046b430
+0049e1b8,41,string," %s(%d) : illegal mem_xsize ( %d ) = %d
+",0046b430
+0049e1e4,9,string,"pf none
+",0046b7c0
+0049e1f0,23,string,"converting to 24 bits
+",0046b7c0
+0049e208,23,string,"converting to 16 bits
+",0046b7c0
+0049e220,31,string,"converting from 24 to 16 bits
+",0046b7c0;0046bc90
+0049e240,57,string,%s(%d) : index file seek error (probably wrong index %d),0046b7c0
+0049e280,27,string,"%s allocating images done
+",0046bc90
+0049e29c,24,string,"%s allocating image %d
+",0046bc90
+0049e2b4,22,string,"%s allocating images
+",0046bc90
+0049e2cc,22,string,"%s maxmemimages = %d
+",0046bc90
+0049e2f0,68,string," s(%d) : error attempting to find cdrom before drive list was made
+",0046c110
+0049e334,31,string,C:\libraries\dxdraw\Hwinfo.cpp,0046c110;0046c190;0046c5b0;0046c9c0;0046ca20
+0049e354,13,string,"%s = FLOPPY
+",0046c190
+0049e364,10,string,"%s = RAM
+",0046c190
+0049e370,10,string,"%s = HDD
+",0046c190
+0049e37c,12,string,"%s = CDROM
+",0046c190
+0049e388,14,string,"%s = NETWORK
+",0046c190
+0049e398,18,string,"%s = UNAVAILABLE
+",0046c190
+0049e3b4,60,string," %s(%d) : error not enough memory to allocate a drive list
+",0046c190
+0049e3f0,42,string,"Windows 95 thinks this is a slow machine
+",0046c320
+0049e41c,20,string,"Network is present
+",0046c320
+0049e430,18,string,"Mouse is present
+",0046c320
+0049e444,23,string,"Startup = Normal Boot
+",0046c320
+0049e45c,26,string,"Startup = Safe Mode Boot
+",0046c320
+0049e478,39,string,"Startup = Safe Mode Boot With Network
+",0046c320
+0049e4a0,25,string,"386 processor installed
+",0046c320
+0049e4bc,25,string,"486 processor installed
+",0046c320
+0049e4d8,29,string,"Pentium processor installed
+",0046c320
+0049e4f8,29,string,"Unknown processor installed
+",0046c320
+0049e518,32,string,"Memory Load (of total)    : %d
+",0046c320
+0049e538,35,string,"Available Physical Memory : %d Kb
+",0046c320
+0049e55c,35,string,"Total Physical Memory     : %d Kb
+",0046c320
+0049e580,15,string,"Username = %s
+",0046c320
+0049e590,19,string,"Computername = %s
+",0046c320
+0049e5a4,28,string,"Getting system information
+",0046c320
+0049e5c0,55,string,"%s[%d] : Unable to allocate new DD-driver info struct
+",0046c5b0
+0049e5f8,8,string,display,0046c670
+0049e600,27,string,"Monster 2 driver found %d
+",0046c670
+0049e61c,7,string,mnstr2,0046c670
+0049e624,35,string,"Righteous dd3ddfx driver found %d
+",0046c670
+0049e64c,25,string,"dd3ddfx driver found %d
+",0046c670
+0049e668,7,string,DD3Dfx,0046c670
+0049e670,22,string,"3dfx driver found %d
+",0046c670
+0049e690,30,string,"using user defined driver %d
+",0046c860
+0049e6b0,35,string,"using unknown secondary driver %d
+",0046c860
+0049e6d4,22,string,"using 3dfx driver %d
+",0046c860
+0049e6ec,15,string,"mode %d,%d,%d
+",0046c970
+0049e6fc,31,string,"done getting screen mode info
+",0046c9c0
+0049e71c,47,string," %s(%d) : could not get mode information (%s)
+",0046c9c0
+0049e74c,26,string,"getting screen mode info
+",0046c9c0
+0049e768,55,string," %s(%d) : illegal mode index, undefined internal mode
+",0046ca20
+0049e7a0,35,string,program installation check failed ,0046ca60;0046caa0
+0049e8a0,49,string,"%s[%d]: Null string as error string not allowed
+",0046ca60
+0049e8d4,33,string,C:\libraries\dxdraw\Filepath.cpp,0046ca60
+0049e900,6,string,x:\%s,0046caa0
+0049e908,8,string,x:%s\%s,0046caa0
+0049e910,21,string,"failed goto path=%s
+",0046cb90
+0049e92c,9,string,"path=%s
+",0046cb90
+0049e938,14,string," %-*.*s %-*d
+",0046cc50
+0049e948,8,string,"%-*.*s
+",0046cc50
+0049e950,49,string,------------------------------------------------,0046cc50
+0049e984,16,string," %-*.*s %-*.*s
+",0046cc50
+0049e994,8,string,Bestand,0046cc50
+0049e99c,8,string,Grootte,0046cc50
+0049e9ac,41,string," %s(%d) : error while reading file list
+",0046cc50
+0049e9d8,59,string," %s(%d) : error not enough memory to allocate a file list
+",0046cc50
+0049ea14,29,string,%s(%d) : could not open <%s>,0046cc50
+0049ea34,65,string," %s(%d) : warning : double call to init_fileio potential error.
+",0046cc50
+0049ea78,31,string,C:\libraries\dxdraw\Fileio.cpp,0046cc50;0046cf20;0046d080;0046d1f0;0046d320
+0049ea98,45,string,%s(%d) : fseeking past end or begin of file!,0046cf20
+0049eac8,44,string,"%s(%d) : fseeking past end file! (%d,%d,%d)",0046cf20
+0049eaf4,29,string,"%s(%d) : illegal fseek cmd.
+",0046cf20
+0049eb14,31,string,%s(%d) : null ptr assignment !,0046cf20;0046d1f0
+0049eb34,37,string," %s(%d)  : file open succeeded [%s]
+",0046d080
+0049eb5c,56,string," %s(%d)  : file open succeeded [%s] %d/%d pos %d %d %d
+",0046d080
+0049eb94,34,string," %s(%d)  : file open failed [%s]
+",0046d080
+0049ebb8,41,string, %s(%d) : unopened resource file access!,0046d1f0
+0049ebe4,23,string," %s(%d)  : file close
+",0046d1f0
+0049ebfc,37,string," %s(%d) : failure to free file list
+",0046d320
+0049ec4c,49,string, %s(%d) : (get_mouse_type) mouse not initialised,0046d370
+0049ec80,30,string,C:\libraries\dxdraw\Mouse.cpp,0046d370;0046d3a0;0046d3f0;0046d560;0046d5a0;0046d620;0046d8a0;0046daf0;0046db80;0046dc30
+0049eca0,50,string, %s(%d) : (set_mouse_type) Unknow mouse type (%d),0046d3a0
+0049ecd4,77,string, %s(%d) : (set_mouse_type) Can't change type if mouse is already initialised,0046d3a0
+0049ed24,61,string, %s(%d) : (init_mouse) Unable to load default windows cursor,0046d3f0
+0049ed64,49,string, %s(%d) : (init_mouse) No mouse_anim initialised,0046d3f0
+0049ed98,47,string, %s(%d) : (mouse_off) Mouse is not initialised,0046d560
+0049edc8,51,string, %s(%d) : (get_mouse_pos) Mouse is not initialised,0046d5a0
+0049edfc,129,string," %s(%d) : (store_mouse_button) blitting error %s (source -> x: %d, y: %d, bx: %d, by: %d : dest -> x: %d, y: %d, bx: %d, by: %d)",0046d620
+0049ee80,131,string," %s(%d) : (restore_mouse_button) blitting error %s (source -> x: %d, y: %d, bx: %d, by: %d : dest -> x: %d, y: %d, bx: %d, by: %d)",0046d8a0
+0049ef04,49,string, %s(%d) : (draw_mouse) No mouse animation is set,0046daf0;0046db80
+0049ef38,66,string, %s(%d) : (draw_mouse) You can't change the windows default mouse,0046daf0;0046db80
+0049ef7c,48,string, %s(%d) : (draw_mouse) Mouse is not initialised,0046daf0;0046db80
+0049efac,50,string, %s(%d) : (handle_mouse) Mouse is not initialised,0046dc30
+0049efe7,29,string,"?Joystick invalid params
+",
+0049f004,14,string,"(2)Ymax : %d
+",0046dcd0
+0049f014,14,string,"(2)Ymin : %d
+",0046dcd0
+0049f024,14,string,"(2)Xmax : %d
+",0046dcd0
+0049f034,14,string,"(2)Xmin : %d
+",0046dcd0
+0049f044,15,string,"(2)Ybase : %d
+",0046dcd0
+0049f054,15,string,"(2)Xbase : %d
+",0046dcd0
+0049f064,20,string,"Joystick Two Found
+",0046dcd0
+0049f078,24,string,"Joystick invalid param
+",0046dcd0
+0049f090,14,string,"(1)Ymax : %d
+",0046dcd0
+0049f0a0,14,string,"(1)Ymin : %d
+",0046dcd0
+0049f0b0,14,string,"(1)Xmax : %d
+",0046dcd0
+0049f0c0,14,string,"(1)Xmin : %d
+",0046dcd0
+0049f0d0,15,string,"(1)Ybase : %d
+",0046dcd0
+0049f0e0,15,string,"(1)Xbase : %d
+",0046dcd0
+0049f0f0,20,string,"Joystick One Found
+",0046dcd0
+0049f104,53,string,"(set_joystick_keys) invalid joystick key type. (%d)
+",0046e270
+0049f13c,50,string,"(set_joystick_keys) invalid joystick number (%d)
+",0046e270
+0049f170,54,string,"(get_joystick_position) invalid joystick number (%d)
+",0046e380
+0049f1a8,24,string," %s(%d) : QUIT MESSAGE
+",0046e740
+0049f1c0,27,string," %s(%d) : DESTROY MESSAGE
+",0046e740
+0049f1dc,28,string,C:\libraries\dxdraw\Msg.cpp,0046e740
+0049f227,37,string,Pone or more parameters are invalid,
+0049f24c,19,string,invalid audio line,0046ed20
+0049f260,33,string,the control reference is invalid,0046ed20
+0049f284,34,string,unknown error or warning by Win95,0046ed20
+0049f2a8,30,string,one or more flags are invalid,0046ed20
+0049f2c8,35,string,invalid mixer devive id (mixerobj),0046ed20
+0049f2ec,28,string,invalid mixer object handle,0046ed20
+0049f308,42,string,no driver available for this mixer device,0046ed20
+0049f334,43,string," %s(%d) : error opening mixer device (%s)
+",0046ed80
+0049f360,39,string," %s(%d) : error geting line info (%s)
+",0046ed80
+0049f388,48,string," %s(%d) : error get mixer control details (%s)
+",0046ed80
+0049f3b8,49,string," %s(%d) : control type out of bounds error (%d)
+",0046ed80
+0049f3ec,30,string,C:\libraries\dxdraw\Mixer.cpp,0046ed80;0046f030;0046f0d0
+0049f40c,64,string," %s(%d) : error setting volume value out of bounds %d [%d..%d]
+",0046f030
+0049f44c,37,string, %s(%d) : unknown device selected %d,0046f030;0046f0d0
+0049f474,43,string, %s(%d) : (save_bmp) can't create file %s.,0046f140
+0049f4a0,28,string,C:\libraries\dxdraw\Bmp.cpp,0046f140
+0049f544,66,string, %s(%d) : (dispatch_form_message) Unused control type found (%d) ,0046f600
+0049f588,30,string,C:\libraries\dxdraw\Forms.cpp,0046f600;0046f690
+0049f5a8,59,string, %s(%d) : (get_control_index) window isn't a control (%d) ,0046f690
+0049f5f0,20,char[20],.?AVios_base@std@@,
+0049f610,48,char[48],.?AV?$basic_ios@DU?$char_traits@D@std@@@std@@,
+0049f648,52,char[52],.?AV?$basic_istream@DU?$char_traits@D@std@@@std@@,
+0049f688,52,char[52],.?AV?$basic_ostream@DU?$char_traits@D@std@@@std@@,
+0049f6c8,52,char[52],.?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@,
+0049f708,52,char[52],.?AV?$basic_filebuf@DU?$char_traits@D@std@@@std@@,
+0049f748,48,char[48],.?AV?$basic_ios@GU?$char_traits@G@std@@@std@@,
+0049f780,52,char[52],.?AV?$basic_istream@GU?$char_traits@G@std@@@std@@,
+0049f7c0,52,char[52],.?AV?$basic_ostream@GU?$char_traits@G@std@@@std@@,
+0049f800,52,char[52],.?AV?$basic_filebuf@GU?$char_traits@G@std@@@std@@,
+0049f840,52,char[52],.?AV?$basic_streambuf@GU?$char_traits@G@std@@@std@@,
+0049f880,16,char[16],.?AVexception@@,
+0049f898,24,char[24],.?AVlogic_error@std@@,
+0049f8b8,24,char[24],.?AVlength_error@std@@,
+0049f8d8,24,char[24],.?AVout_of_range@std@@,
+0049f900,24,char[24],.?AVruntime_error@std@@,
+0049f920,28,char[28],.?AVfailure@ios_base@std@@,
+0049f948,24,char[24],.?AVfacet@locale@std@@,
+0049f968,28,char[28],.?AV_Locimp@locale@std@@,
+0049f9d8,16,char[16],.?AVtype_info@@,
+0049ff10,6,string," 	-]",00476c7f
+ffdff1ac,36,uchar[36],,
+ffdffc00,522,wchar16[261],,

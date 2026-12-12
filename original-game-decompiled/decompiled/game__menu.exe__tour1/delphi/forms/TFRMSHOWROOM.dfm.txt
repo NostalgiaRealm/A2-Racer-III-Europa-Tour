@@ -1,0 +1,270 @@
+object frmShowRoom: TfrmShowRoom
+  Left = 240
+  Top = 169
+  Caption = 'frmShowRoom'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 414
+    Height = 336
+    Picture.Data = {binary 140866 bytes 07544269746d617036260200424d362602000000000036040000280000009e01}
+  end
+  object lblPlayerMoney: TLabel
+    Left = 455
+    Top = 272
+    Width = 61
+    Height = 13
+    Alignment = taRightJustify
+    Caption = 'PlayerMoney'
+    Transparent = True
+  end
+  object lblStaticMoney: TLabel
+    Left = 335
+    Top = 272
+    Width = 66
+    Height = 13
+    Caption = 'Player money:'
+    Transparent = True
+  end
+  object lblCarPrice: TLabel
+    Left = 523
+    Top = 192
+    Width = 99
+    Height = 13
+    AutoSize = False
+    Caption = 'CarPrice'
+    Transparent = True
+  end
+  object lblStaticCarPrice: TLabel
+    Left = 523
+    Top = 172
+    Width = 45
+    Height = 13
+    Caption = 'Car price:'
+    Transparent = True
+  end
+  object stiSpeed: TDaviStatusIndicator
+    Left = 224
+    Top = 124
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 300
+    Position = 0
+    Delta = 0
+  end
+  object stiAcceleration: TDaviStatusIndicator
+    Left = 224
+    Top = 149
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object stiHandling: TDaviStatusIndicator
+    Left = 224
+    Top = 174
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object stiBrakes: TDaviStatusIndicator
+    Left = 224
+    Top = 199
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object lblStaticSpeed: TLabel
+    Left = 225
+    Top = 110
+    Width = 31
+    Height = 13
+    Caption = 'Speed'
+    Transparent = True
+  end
+  object lblStaticAccel: TLabel
+    Left = 225
+    Top = 135
+    Width = 59
+    Height = 13
+    Caption = 'Acceleration'
+    Transparent = True
+  end
+  object lblStaticHandling: TLabel
+    Left = 225
+    Top = 160
+    Width = 42
+    Height = 13
+    Caption = 'Handling'
+    Transparent = True
+  end
+  object lblStaticBrakes: TLabel
+    Left = 225
+    Top = 185
+    Width = 33
+    Height = 13
+    Caption = 'Brakes'
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object lblStaticBuyANewCar: TLabel
+    Left = 222
+    Top = 78
+    Width = 68
+    Height = 13
+    Caption = 'Buy a new car'
+    Transparent = True
+  end
+  object lblStaticCarName: TLabel
+    Left = 523
+    Top = 112
+    Width = 45
+    Height = 13
+    Caption = 'Car name'
+    Transparent = True
+  end
+  object lblCarName: TLabel
+    Left = 523
+    Top = 132
+    Width = 41
+    Height = 13
+    Caption = 'carname'
+    Transparent = True
+  end
+  object lblLocked: TLabel
+    Left = 341
+    Top = 116
+    Width = 150
+    Height = 86
+    AutoSize = False
+    Caption = 'lblLocked'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -32
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    WordWrap = True
+  end
+  object lblPound: TLabel
+    Left = 523
+    Top = 192
+    Width = 6
+    Height = 13
+    Caption = 'L'
+    Transparent = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 5
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 4
+    TabStop = False
+  end
+  object btnPrevCar: TDaviGraphicButton
+    Left = 266
+    Top = 221
+    Width = 64
+    Height = 24
+    Caption = '<'
+    TabOrder = 2
+    TabStop = False
+    OnClick = btnPrevCarClick
+    Definition = Data.btnScrLeft
+    DisabledFontColor = clSilver
+  end
+  object btnNextCar: TDaviGraphicButton
+    Left = 515
+    Top = 221
+    Width = 64
+    Height = 24
+    Caption = '>'
+    TabOrder = 3
+    TabStop = False
+    OnClick = btnNextCarClick
+    Definition = Data.btnScrRight
+    DisabledFontColor = clSilver
+  end
+  object aviCurrentCar: TAnimate
+    Left = 331
+    Top = 113
+    Width = 184
+    Height = 92
+    Active = False
+    AutoSize = False
+    StopFrame = 40
+  end
+  object btnOk: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Ok'
+    TabOrder = 0
+    OnClick = btnOkClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnCancel: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Cancel'
+    TabOrder = 1
+    OnClick = btnCancelClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnColor: TDaviGraphicButton
+    Left = 425
+    Top = 221
+    Width = 80
+    Height = 30
+    Caption = 'Colour'
+    TabOrder = 8
+    TabStop = False
+    OnClick = btnNextColorClick
+    Definition = Data.btnBeadBig
+    DisabledFontColor = clSilver
+  end
+  object btnBuyCar: TDaviGraphicButton
+    Left = 339
+    Top = 221
+    Width = 80
+    Height = 30
+    Caption = 'Buy car'
+    TabOrder = 9
+    TabStop = False
+    OnClick = btnBuyCarClick
+    Definition = Data.btnBeadBig
+    DisabledFontColor = clSilver
+  end
+end

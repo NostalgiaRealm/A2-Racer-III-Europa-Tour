@@ -1,0 +1,16 @@
+
+/* ==== FUN_00427744 @ 00427744 ==== 
+ * signature: bool __register FUN_00427744(HANDLE param_1)
+ * body: 00427744-00427752
+ */
+
+bool FUN_00427744(HANDLE param_1)
+
+{
+  HANDLE pvVar1;
+  
+  pvVar1 = FUN_00424ad8();
+  return param_1 == pvVar1;
+}
+
+

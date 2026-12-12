@@ -1,0 +1,100 @@
+object frmQuickRaceResultsMenu: TfrmQuickRaceResultsMenu
+  Left = 176
+  Top = 165
+  Caption = 'frmQuickRaceResultsMenu'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 414
+    Height = 330
+    Picture.Data = {binary 138370 bytes 07544269746d6170761c0200424d761c02000000000036040000280000009e01}
+  end
+  object grdPlayerTimes: TDaviGraphicGrid
+    Left = 224
+    Top = 253
+    Width = 191
+    Height = 140
+    BorderColor = clSilver
+    ColCount = 2
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 4
+    Row = 2
+    RowHeight = 18
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdPlayerTimesDrawCell
+  end
+  object imgCurrentTrack: TImage
+    Left = 339
+    Top = 125
+    Width = 163
+    Height = 77
+    AutoSize = True
+  end
+  object grdPositions: TDaviGraphicGrid
+    Left = 431
+    Top = 253
+    Width = 194
+    Height = 156
+    BorderColor = clSilver
+    ColCount = 3
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 7
+    Row = 0
+    RowHeight = 18
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdPositionsDrawCell
+  end
+  object lblTitle: TLabel
+    Top = 23
+  end
+  object btnHallOfFame: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Hall of Fame'
+    TabOrder = 2
+    OnClick = btnHallOfFameClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 3
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

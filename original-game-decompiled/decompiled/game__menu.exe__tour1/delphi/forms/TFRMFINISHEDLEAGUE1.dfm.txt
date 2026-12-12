@@ -1,0 +1,41 @@
+object frmFinishedLeague1: TfrmFinishedLeague1
+  Left = 204
+  Top = 157
+  Caption = 'frmFinishedLeague1'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgCar: TImage
+    Left = 190
+    Top = 20
+    Width = 339
+    Height = 373
+    AutoSize = True
+  end
+  object imgOverlay: TImage
+    Top = 84
+  end
+  object lblWinCar: TLabel
+    Left = 216
+    Top = 342
+    Width = 353
+    Height = 90
+    AutoSize = False
+    Caption = 'You win the 1st league 2 car'
+    Transparent = True
+    WordWrap = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 2
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 1
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

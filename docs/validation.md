@@ -1,0 +1,294 @@
+# Validation
+
+What was checked, how, and what it does and does not prove. The kinds of check are kept separate:
+
+- **Source/build checks:** the recompiler's own hash gate and report.
+- **Headless engine checks:** Node, no browser.
+- **Browser checks:** headless Chromium 145 on the owner's machine (AMD RX 6700 XT, Vulkan ANGLE).
+- **Public launch check:** the deployed site.
+
+None of these is a check on a real phone or tablet. Runs dated 2026-12-11, except the public launch and the overlay fix (2026-12-12).
+
+## Build (source check)
+
+`tools/recomp/build.py --tour N --no-ret-store` stops unless spel.dat and its function list match `config/tourN.json`.
+
+| Tour | spel.dat SHA-256 | Functions | Instructions | Wasm |
+|---|---|---|---|---|
+| 1 | `4754e7d6…0f8d` | 2677 | 153,470 | `90f8863b…5ada0` (2.36 MB) |
+| 2 | `17e8da1b…883e` | see `tools/recomp/out/tour2/report.json` | | `70f20d33…5c4f` |
+
+## Tour 1, M25 South (detailed)
+
+### Headless driving on the original code
+
+Command: `node tools/check-driving.mjs --tour 1`. Evidence: `evidence/gameplay/t1-m25-driving.json`. Result: PASS.
+
+Keys go in as a player's would (`GetAsyncKeyState` through the emulated keyboard). The check reads the values the original code computes:
+
+- gas 0x4DA6EC and steer 0x4DA6E8 (FUN_00434400)
+- brake 0x4DA874
+- the player's car record (*0x4E40E0 + i·0xC4): +0x98 forward and +0x90 lateral velocity
+
+| Phase | Result |
+|---|---|
+| Countdown 6 s | Car holds still |
+| Accelerate 8 s | Forward 0 → 17.19 (gas 100) |
+| Left / right 0.5 s | Steer −61 / +, lateral velocity changes sign |
+| Coast | Speed drops |
+| Brake 3 s | 21.71 → 0.43 |
+| Reverse 3 s | −15.11 (the original clamps reverse at −15) |
+| Forward again | Positive |
+
+Trace build (`build.py --tour 1 --trace 00431e40,00465740,00418660,0043ad10,00414100`), `--trace-dir`:
+
+- The input module FUN_00431E40 ran 1495 times.
+- FUN_00465740 polled VK 0x25/0x26/0x27/0x28/0x11/0x12/0x48, which are the game.ini `[INPUT]` keys.
+- Car_main's drive call FUN_00418660 ran 1495 times.
+
+**Confirmed:** keyboard input reaches the original input routine and the original physics in Wasm.
+
+### Headless whole race (bot)
+
+Command: `node tools/check-driving.mjs --tour 1 --bot`, with fixed date and clock. Evidence: `evidence/gameplay/t1-m25-bot-race.txt`.
+
+- With opponents, traffic and police: `finished=1`, position 6, tracktime 526,049, damage 70.
+- Texts traced through FUN_0043AD10 (LANGUAGE.INI `[NEDERLANDS]`): FINISHED, CHECKPOINT ×305, RADAR BONUS ×62, and the HUD labels.
+- FUN_00414100 set up 11 police cars.
+- The bot only presses the player's keys (docs/intentional-differences.md).
+
+### Browser flow
+
+Command: `node tools/check-flow.mjs --tour 1 --speed 4`. Evidence: `evidence/flow/tour1/`. Result: PASS, 0 page errors.
+
+1. Chooser → Tour 1 → intro (Esc skips it) → new player → race menu → Quick Race.
+2. M25 South → start info → race.
+3. Hand-off in game.ini: etappe 1, league 0, 1 lap, traffic, police and opponents on.
+4. Race result: `finished=1`, position 6, damage 53.
+5. Audio: 352 sounds and 945 loops started; AudioContext running.
+6. Results screen ("Ronde 1") → back to the Quick Race menu.
+
+### Menu
+
+Command: `tools/check-menu.mjs` step scripts. Evidence: `evidence/menu/`.
+
+- Screenshots of the league, garage, showroom, options, settings, controls, player and time-trial screens.
+- A synthetic Tour 1 league run (6+6 races) went through results, BonusCar, FinishedLeague1 and WelcomeLeague with 0 page errors.
+
+## Tour 2, Dortmund (short)
+
+**Headless driving.** Command: `node tools/check-driving.mjs --tour 2 --accel 3`. Evidence: `evidence/gameplay/t2-dortmund-driving.json`. Result: PASS.
+
+- Forward 0 → 15.21 in 3 s.
+- Steering moves the car sideways.
+- Braking slows it; reverse reaches −15.1.
+
+**Browser flow.** Command: `node tools/check-flow.mjs --tour 2 --league 1 --quit-after 20`. Evidence: `evidence/flow/tour2/`. Result: PASS, 0 page errors.
+
+1. Quick Race > Groep B > Dortmund.
+2. Hand-off: etappe 3, league 1, 3 laps.
+3. km/h HUD.
+4. Esc → Dutch quit question → J → Quick Race menu.
+5. Audio: 36 sounds and 84 loops; AudioContext running.
+
+**Not shown:** a finished Dortmund race. The dev bot follows highway waypoints and gets lost at city junctions (`evidence/gameplay/t2-dortmund-bot-race.txt`); that is a limit of the bot, not a game fault.
+
+## Mobile performance
+
+Command: `node tools/benchmark.mjs --tour N --gpu`. Settings:
+
+- 800×360 CSS px, DPR 2, 8× CPU throttle (CDP)
+- Resolution Auto, render scale 100%
+- 40 s measured after 12 s warm-up
+- opponents, police and traffic on
+
+| Run | Driver | Drawing buffer | Render size | MSAA | FPS mean | Worst second | Frame p95 | Tick mean / p95 | Tick rate at end |
+|---|---|---|---|---|---|---|---|---|---|
+| Tour 1 M25 South | dev bot along the route | 1600×720 | 1600×720 | off (0 samples) | 59.9 | 56.1 | 16.8 ms | 5.85 / 8.9 ms | 30 Hz |
+| Tour 1 M25 South | dev bot, 2nd run | 1600×720 | 1600×720 | off | 60.0 | 60 | 16.7 ms | 5.28 / 7.3 ms | 30 Hz |
+| Tour 1 M25 South | full throttle | 1600×720 | 1600×720 | off | 60.0 | 60 | 16.7 ms | 5.59 / 7.8 ms | 30 Hz |
+| Tour 2 Dortmund | full throttle | 1600×720 | 1600×720 | off | 60.0 | 59 | 16.7 ms | 5.33 / 7.0 ms | 30 Hz |
+| Tour 1 M25 South, 1.0.1 | dev bot | 1600×720 | 1600×720 | off | 60.0 | 59 | 16.8 ms | 8.83 / 12.9 ms | 30 Hz |
+| Tour 2 Dortmund, 1.0.1 | dev bot | 1600×720 | 1600×720 | off | 59.4 | 46 | 16.8 ms | 7.78 / 14.2 ms | 30 Hz |
+
+Evidence: `evidence/performance/*.json` and `.png`. The 1.0.1 runs replaced `tour{1,2}-800x360-dpr2-cpu8x.json`, so the 2026-12-11 rows for those files are now recorded only here.
+
+**1.0.1 runs (2026-12-12): unreliable tick times.** Another project's build (electron-builder plus a verification script) was using the CPU at the same time; the load average was 6.7. So the higher tick times in these rows are not from the change. The 1.0.1 shadow linking, timed directly, costs 0.011 ms a tick, over 135 matrices on average.
+
+The ≥30 FPS requirement is met and the 1600×720 backing buffer is confirmed.
+
+Under 8× throttle the adaptive tick drops to 30 game ticks a second; drawing stays at 60 with interpolation. Before the renderer's pairing fix (docs/platform-notes.md, Graphics), the bot run dropped to 13.5 FPS in skid-mark seconds.
+
+Not covered: a real phone GPU. The throttle slows the CPU only, and the GPU here is a desktop card.
+
+## Heap
+
+**Command:** `node tools/check-heap.mjs --cycles 3 --speed 8`, run in headless Chromium with the dev bot and fixed seeds. **Evidence:** `evidence/heap/report.json`.
+
+The sequence is:
+
+1. Tour 1: race menu, then 3 Quick Races on M25 South.
+2. Reload the page.
+3. Tour 2 in the same page: 3 Quick Races in Groep B on Dortmund, each quit after 20 s.
+4. Return to the chooser, then open Tour 1 again.
+
+Before every measurement the check forces a GC and reads the JavaScript heap figures through CDP (`Runtime.getHeapUsage`).
+
+### Capacity (both builds)
+
+| | Tour 1 | Tour 2 |
+|---|---|---|
+| Wasm memory, initial = maximum | 4096 pages, 256 MB (fixed; no `memory.grow`) | same |
+| Image, stack, thunks | up to 0x00C00000 (12 MB) | same |
+| Allocator region (`HeapAlloc`/`malloc`/`VirtualAlloc`) | 0x00C00000 to end: 244 MB | same |
+| Peak live allocations in a race | 23.9–24.3 MB | 20.0–21.0 MB |
+| Bump high-water | 24.7–25.2 MB | 20.9–21.9 MB |
+| Live at race end / on free lists | 16.2 / 8.5–8.9 MB | 12.5 / 8.3–9.3 MB |
+| Allocation calls per race | 5486 | 5501 |
+
+The peak use is under 10% of the region.
+
+### Growth
+
+| Point | JS heap used | Backing stores |
+|---|---|---|
+| Tour 1 race menu | 2.5 MB | 1.8 MB |
+| After races 1 / 2 / 3 | 6.2 / 6.2 / 6.3 MB | 83.2 / 84.9 / 84.9 MB |
+| After reload | 2.7 MB | 1.8 MB |
+| Tour 2 race menu | 2.8 MB | 1.8 MB |
+| After races 1 / 2 / 3 | 6.4 / 6.5 / 6.6 MB | 83.9 / 85.4 / 88.0 MB |
+| Chooser after Tour 1 / after Tour 2 / Tour 1 again | 2.2 / 5.6 / 6.1 MB | |
+
+Every race of Tour 1 finished (`finished=1`). Page errors: 0.
+
+Repeated races do not grow memory.
+
+What stays after a race is session data that is kept on purpose:
+
+- **Race files in the VFS:** 3.7 MB for Tour 1, 1.5 MB for Tour 2.
+- **The renderer's fixed staging arrays:** 25.9 MB.
+- **WebGL and audio objects (I):** the rest, about 55 MB, is not itemised.
+
+### Leak found and fixed by this check
+
+The race runner, renderer and audio live for the whole session. Before the fix, each race left its 256 MB Wasm memory reachable through these paths:
+
+- `D3DRenderer.m`
+- `Overlay2D.textures`, keyed by the race's DirectDraw surfaces
+- the captured frames' `blits[].src`
+- `GameAudio.m`
+- `RaceRunner.host`
+- the dev globals
+
+The result was 339 → 597 → 853 MB of backing stores after three races.
+
+Each path was found from heap-snapshot retainer chains (`--snapshot FILE [--snapshot-after N]`).
+
+The fix is `RaceRunner.cleanup()`, which now calls `renderer.detach()` and `audio.detach()` and drops its references. Only the allocator's statistics are kept, in `runner.lastHeapStats`.
+
+**Not covered:** a real phone, or Safari and Firefox. The figures come from Chromium's accounting.
+
+## Release build (package check)
+
+- **Reproducible build:** rebuilding both tours after all changes gave byte-identical Wasm (`90f8863b…`, `70f20d33…`). The checksums of every file in `dist/` are in `docs/releases/1.0.0-SHA256SUMS-dist.txt`.
+- **Minifier bug found:** the minified bundle renamed classes, and menu forms find their DFM tree by class name. The bundler now keeps names (`keepNames`).
+- **Local dist check:** `tools/check-live.mjs` run against the local `dist/` (`serve.mjs --dist`) in a fresh session took the chooser through Tour 1 M25 South, back to the chooser, and Tour 2 Dortmund. Results for both tours:
+  - each tour loaded only its own Wasm (`application/wasm`) and its own `rcs.img` (all reads 206), with 0 requests to the other tour's assets;
+  - gas reached 100 at 0x4DA6EC. The car record's forward speed peaked at 28.9 (Tour 1) and 26.2 (Tour 2); the check does not steer, so Tour 2 hits a wall after 5 s;
+  - sounds were started and the AudioContext was running;
+  - the chooser came back after each tour;
+  - 0 page errors.
+- **Overlay bug found by the public launch check:** in the first live run (2026-12-12), Tour 2's HUD was garbled: its labels were drawn at Tour 1's HUD places with the wrong glyph rectangles. The local dist check above had the same fault in its screenshot; it was missed because that check measures numbers, not the image.
+  - Run on its own (`--tours 2`), Tour 2 was correct. The fault came from a race of Tour 1 earlier in the same session.
+  - **Cause:** `Overlay2D` gave each mesh its own `BufferAttribute` over the shared quad arrays, and marked only mesh 0's attributes for upload. Meshes 1…n kept the quads from their first upload. The renderer lives for the whole session, so those were Tour 1's. The same fault also put a gap in Tour 1's checkpoint digits ("9 04" instead of "904").
+  - **Fix:** all meshes share one position attribute and one UV attribute, uploaded every frame (`source/render/overlay2d.js`). Checked locally (Tour 1 → Tour 2, screenshots), then redeployed.
+  - The Wasm modules are unchanged. `docs/releases/1.0.0-SHA256SUMS-dist.txt` was regenerated from the fixed `dist/` (781 files; `src/main.js` `cdf10198…`).
+
+## HUD counters and car shadows (1.0.1)
+
+### HUD counters
+
+**Reported:** the timer counters at the top centre did not show all digits all the time.
+
+**What the original does (C):** the top-centre elements come from the layout table at 0x0048E504, read from memory during a race:
+- 0x4A/0x4B: "CHECKPOINT" and its counter, `%d` of FUN_0042ebb0(0xB)/50 (FUN_004275b0).
+- 0x4C: a message.
+- 0x4D: a split time, `+%02d.%d` / `-%02d.%d`, shown for 2 s (FUN_004276c0).
+
+The message and the split time blink on GetTickCount/100 for 2 s, and so does the 0x1D icon on GetTickCount/300. Those blinks are the original's.
+
+**Capture:**
+- In both tours the game sends every digit on every frame: 2,544 presents logged on M25 South and 989 in Dortmund, with the split time forced on.
+- No glyph surface is freed during a race.
+
+**Cause:** the overlay bug fixed in 1.0.0 also hit a single race. Only mesh 0's quads were uploaded, so a centred counter that changed width (1000 → 999) drew some digits at old places. The first live run's Tour 1 screenshot shows it ("9 04").
+
+**Checks after the fix:**
+- A screenshot burst across 1000 → 985: every digit in place.
+- 24-frame grids in Chromium (headless, and the real GPU at 160 FPS) and in Firefox.
+- 640×360 at DPR 1.
+- The overlay now samples linearly when reduced, so strokes cannot drop out below 480 device pixels.
+
+### Car shadows
+
+**Cause:**
+- The renderer ignored ZFUNC, so the shadows were depth-tested against the road; the original draws them with ZFUNC ALWAYS.
+- Shadows were paired between ticks on their own. In 31 of 4,380 shadow draws (6 s, M25 South) a shadow missed its pair while its car did not. It was then drawn a tick ahead of the car, up to 2.9 units off.
+
+**After the fix (shadows linked to their car's row, `linkShadows`):**
+- M25 South: 6,500 of 6,500 shadow draws in 8 s linked, deviation from the car's blended pose 0.
+- Dortmund: 2,156 of 2,156 linked, deviation 0.
+- The player's shadow keeps its (1, 0, 1) offset from the car in every present.
+
+**Original references:** there are no captures of the original game, so the reference is the code (docs/platform-notes.md, Graphics).
+
+**Other checks (1.0.1):**
+- Browser flow: Tour 1 race finished, position 6, 225 sounds, results then the Quick Race menu; Tour 2 quit after 20 s back to the Quick Race menu. 0 errors in both.
+- Performance: see the 1.0.1 rows above.
+
+## Public launch (live site)
+
+`node tools/check-live.mjs` against <https://games.nostalgiarealm.com/a2racer3>, 2026-12-12. Figures below are from the run after the overlay fix (1.0.0). The 1.0.1 run (10:43 UTC) passed again: M25 South gas 100 and speed 28.8; Dortmund gas 100 and speed 26.2; own Wasm and assets only, 0 errors; HUD and shadows correct in the screenshots. Evidence: `evidence/live/live-check.json` and screenshots.
+
+- **First load:** HTTPS, status 200, redirected to `/a2racer3/`. The reload returned 200 with the title "A2 Racer III Europa Tour".
+- **Tour 1, M25 South:** league 0, 1 lap.
+  - Loaded `/a2racer3/game/tour1/spel.wasm` (200, `application/wasm`).
+  - `rcs.img`: 45 range reads, all 206.
+  - Assets: 252 of its own; 0 requests to Tour 2's.
+  - Input: gas 100 at 0x4DA6EC; forward speed peaked at 28.8.
+  - Audio: 29 sounds started, AudioContext running.
+  - The chooser came back.
+- **Tour 2, Groep B Dortmund**, in the same session: league 1, 3 laps.
+  - Loaded `/a2racer3/game/tour2/spel.wasm` (200, `application/wasm`).
+  - `rcs.img`: 45 range reads, all 206.
+  - Assets: 258 of its own; 0 requests to Tour 1's.
+  - Input: gas 100; forward speed peaked at 26.1.
+  - Audio: 26 sounds started, AudioContext running.
+  - The chooser came back.
+- **HUD:** correct for both tours in the screenshots.
+- **Errors:** 0 page errors and 0 failed requests. Only the skipped intro video was aborted, as intended.
+- **Live files match the build:** `index.html`, `src/main.js` and both `spel.wasm` (checked by `tools/deploy-website.sh`).
+
+**Not covered:** a real phone, touch and gamepad on the live site, and browsers other than Chromium.
+
+## Desktop packages (1.1.0)
+
+Built on Linux with `npm run desktop:linux` and `npm run desktop:win` (Electron 44.9.2, electron-builder 26.15.3); macOS on GitHub Actions (`.github/workflows/macos-release.yml`).
+
+**Package content.** `tools/verify-desktop-package.mjs` runs in each build. It compares every packaged game file with `dist/` and checks that `app.asar` holds only the wrapper. Linux x64 and Windows x64: 781 game files, game tree `9d879c86…e7eb`, 5 wrapper files (`integrity-linux-x64.json`, `integrity-win32-x64.json`).
+
+**Launch, Linux.** Command: `node tools/check-desktop.mjs --exe <a2racer3> --headless` (Chromium's headless platform, SwiftShader). Evidence: `evidence/desktop/linux/` (unpacked app) and `evidence/desktop/appimage/` (the app inside the AppImage).
+
+The check:
+
+- starts with no query and waits for the chooser;
+- starts `?tour=N&race=once&bot=1` for each tour and runs the bot for 30 s.
+
+| Build | Chooser | Tour 1 M25 South | Tour 2 Dortmund | Errors |
+|---|---|---|---|---|
+| `release/linux-unpacked` | "Tour 1 Engeland", "Tour 2 Duitsland", "Einde" | 1805 ticks, 46 range reads of `tour1/…/rcs.img`, 0 of tour 2 | 1805 ticks, 41 range reads of `tour2/…/rcs.img`, 0 of tour 1 | 0 |
+| AppImage, extracted | same | 1805 ticks, 46 reads, 0 other | 1805 ticks, 40 reads, 0 other | 0 |
+
+**Known limit (test path only).** When Tour 2 is started directly with `?race=` (league 0 or 1), the bot turns and drives Dortmund the wrong way (a U-turn sign; the track chunk counts down from 7 and wraps to about 480). RACE TIJD then stays at 00:00:0. The browser does the same with the same URL, so this is not the desktop wrapper. Through the menu (check-flow, the live check), the clock runs from the start. Why the clock stays at 0 is **U**: probably the start line is never crossed forwards, but this was not traced in the code.
+
+**Not checked:** the Windows package was not started, on Windows or under Wine. The macOS packages were not started. A race was not played through on any package.

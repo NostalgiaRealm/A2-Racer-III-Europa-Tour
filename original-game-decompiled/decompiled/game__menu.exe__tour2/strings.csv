@@ -1,0 +1,1597 @@
+address,length,type,value,referenced_from_functions
+0040110c,8,string,System,
+0040111a,10,string,IUnknown,
+00401138,8,string,System,
+00402d80,28,string,SOFTWARE\Borland\Delphi\RTL,00402ce8
+00402d9c,13,string,FPUMaskValue,00402ce8
+004039ca,39,string,"Portions Copyright (c) 1983,97 Borland",
+00404f58,25,string,Software\Borland\Locales,00404da0
+00404f74,32,string,Software\Borland\Delphi\Locales,00404da0
+004069a4,17,string,Magellan MSWHEEL,00406908
+004069b8,7,string,MouseZ,00406908
+004069c0,16,string,MSWHEEL_ROLLMSG,00406908
+004069d0,21,string,MSH_WHEELSUPPORT_MSG,00406908
+004069e8,21,string,MSH_SCROLL_LINES_MSG,00406908
+00406dee,14,string,	ExceptionDn@,
+00407111,15,string,ERangeErrorhq@,
+00409994,6,string,AM/PM,00409284
+0040bb50,7,string,m/d/yy,0040b868
+0040bb60,13,string,"mmmm d, yyyy",0040b868
+0040bba8,6,string, AMPM,0040b868
+0040bbb8,6,string,AMPM ,0040b868
+0040bbd4,7,string,:mm:ss,0040b868
+0040bd14,13,string,kernel32.dll,0040bcdc
+0040bd24,20,string,GetDiskFreeSpaceExA,0040bcdc
+0040cfc8,6,string,False,004732e0
+0040d596,13,string,TNotifyEvent,
+0040dc94,8,string,Classes,
+0040dccb,9,string,Classes,
+0040ddc5,8,string,Classes,
+0040dee8,8,string,Classes,
+0040e43f,9,string,Classes,
+0040e6f1,8,string,Classes,
+0040fcd8,8,string,Strings,0040fc94
+004119dc,6,string,OWNER,004117f4
+00411ed8,6,string,OWNER,00411de0
+00412828,6,string,False,0041275c
+004132d4,6,string,%s_%d,0041326c
+004150dc,9,string,Graphics,
+00415113,9,string,Graphics,
+004151d3,11,string,Charset MA,
+00415215,10,string,Height8NA,
+00415576,15,string,TProgressEvent,
+0041558f,8,string,TObject,
+0041559e,15,string,TProgressStage,
+004156ae,12,string,TGraphic4VA,
+004156c1,9,string,Graphics,
+00415769,9,string,Graphics,
+00415906,10,string,Graphics,
+00415a48,9,string,Graphics,
+00415b7a,10,string,Graphics,
+0041601c,8,string,clBlack,
+0041602c,12,string,clMaroon,
+00416040,8,string,clGreen,
+00416050,8,string,clOlive,
+00416070,12,string,clPurple,
+00416084,8,string,clTeal,
+00416094,8,string,clGray,
+004160a4,12,string,clSilver,
+004160b8,8,string,clRed,
+004160c8,8,string,clLime,
+004160d8,12,string,clYellow,
+004160ec,8,string,clBlue,
+004160fc,12,string,clFuchsia,
+00416120,8,string,clWhite,
+00416130,12,string,clScrollBar,
+00416144,16,string,clBackground,
+0041615c,16,string,clActiveCaption,
+00416174,20,string,clInactiveCaption,
+00416190,8,string,clMenu,
+004161a0,12,string,clWindow,
+004161b4,16,string,clWindowFrame,
+004161cc,12,string,clMenuText,
+004161e0,16,string,clWindowText,
+004161f8,16,string,clCaptionText,
+00416210,16,string,clActiveBorder,
+00416228,20,string,clInactiveBorder,
+00416244,16,string,clAppWorkSpace,
+0041625c,12,string,clHighlight,
+00416270,16,string,clHighlightText,
+00416288,12,string,clBtnFace,
+0041629c,12,string,clBtnShadow,
+004162b0,12,string,clGrayText,
+004162c4,12,string,clBtnText,
+004162d8,24,string,clInactiveCaptionText,
+004162f8,16,string,clBtnHighlight,
+00416310,16,string,cl3DDkShadow,
+00416328,12,string,cl3DLight,
+0041633c,12,string,clInfoText,
+00416350,12,string,clInfoBk,
+00416364,8,string,clNone,
+004163d8,16,string,ANSI_CHARSET,
+004163f0,16,string,DEFAULT_CHARSET,
+00416408,16,string,SYMBOL_CHARSET,
+00416420,12,string,MAC_CHARSET,
+00416434,20,string,SHIFTJIS_CHARSET,
+00416450,16,string,HANGEUL_CHARSET,
+00416468,16,string,JOHAB_CHARSET,
+00416480,16,string,GB2312_CHARSET,
+00416498,20,string,CHINESEBIG5_CHARSET,
+004164b4,16,string,GREEK_CHARSET,
+004164cc,16,string,TURKISH_CHARSET,
+004164e4,16,string,HEBREW_CHARSET,
+004164fc,16,string,ARABIC_CHARSET,
+00416514,16,string,BALTIC_CHARSET,
+0041652c,16,string,RUSSIAN_CHARSET,
+00416544,16,string,THAI_CHARSET,
+0041655c,20,string,EASTEUROPE_CHARSET,
+00416578,12,string,OEM_CHARSET,
+004169d4,8,string,Default,00416840
+0041abaa,10,string,Graphics,
+0041dc24,13,string,comctl32.dll,0041dbec
+0041dc34,21,string,InitCommonControlsEx,0041dbec
+0041de4c,16,string,GetMonitorInfoA,
+0041ded0,20,string,GetSystemMetrics,
+0041df60,16,string,MonitorFromRect,
+0041dff0,20,string,MonitorFromWindow,
+0041e080,20,string,MonitorFromPoint,
+0041e154,16,string,GetMonitorInfoA,
+0041e164,8,string,DISPLAY,
+0041e22c,16,string,GetMonitorInfoW,
+0041e23c,8,string,DISPLAY,
+0041e304,16,string,GetMonitorInfo,
+0041e314,8,string,DISPLAY,
+0041e438,20,string,EnumDisplayMonitors,
+0041e4ac,12,string,USER32.DLL,
+0041e8b4,13,string,comctl32.dll,0041e750
+0041e8c4,17,string,InitializeFlatSB,0041e750
+0041e8d8,19,string,UninitializeFlatSB,0041e750
+0041e8ec,21,string,FlatSB_GetScrollProp,0041e750
+0041e904,21,string,FlatSB_SetScrollProp,0041e750
+0041e91c,23,string,FlatSB_EnableScrollBar,0041e750
+0041e934,21,string,FlatSB_ShowScrollBar,0041e750
+0041e94c,22,string,FlatSB_GetScrollRange,0041e750
+0041e964,21,string,FlatSB_GetScrollInfo,0041e750
+0041e97c,20,string,FlatSB_GetScrollPos,0041e750
+0041e990,20,string,FlatSB_SetScrollPos,0041e750
+0041e9a4,21,string,FlatSB_SetScrollInfo,0041e750
+0041e9bc,22,string,FlatSB_SetScrollRange,0041e750
+0041eb79,9,string,StdCtrls,
+0041ecec,8,string,Anchors,
+0041ed54,11,string,Caption MA,
+0041ed96,15,string,"Constraintst,B",
+0041ee04,9,string,DragMode,
+0041ee27,11,string,Enabled@AB,
+0041ee8f,15,string,ParentBiDiMode,
+0041eeb8,12,string,ParentColor,
+0041eedd,12,string,"
+ParentFont",
+0041ef2b,11,string,	PopupMenu,
+0041ef4f,15,string,"ShowAccelChar",
+0041ef78,9,string,ShowHint,
+0041efc1,7,string,Layout,
+0041efe2,8,string,Visible,
+0041f170,15,string,OnStartDock`4B,
+0041f4f3,8,string,Anchors,
+0041f514,12,string,"
+AutoSelect",
+0041f5a6,12,string,CharCase MA,
+0041f5e9,12,string,Constraints,
+0041f677,9,string,DragMode,
+0041f703,11,string,ImeMode0=B,
+0041f746,11,string,	MaxLength,
+0041f76a,12,string,"
+OEMConvert",
+0041f790,15,string,ParentBiDiMode,
+0041f7b9,12,string,ParentColor,
+0041f7df,12,string,ParentCtl3D,
+0041f804,12,string,"
+ParentFont",
+0041f879,11,string,	PopupMenu,
+0041f89e,9,string,ReadOnly,
+0041f8e4,9,string,TabOrder,
+0041faa8,14,string,	OnKeyDownt3B,
+0041facc,15,string,"
+OnKeyPress43B",
+0041fb84,15,string,OnStartDock`4B,
+0041fd6c,9,string,StdCtrls,
+0041febe,10,string,StdCtrls3,
+0041ff6c,15,string,BorderStyle MA,
+0041ffb2,12,string,Constraints,
+00420040,9,string,DragMode,
+004200cc,11,string,ImeMode0=B,
+0042012f,11,string,	MaxLength,
+00420153,12,string,"
+OEMConvert",
+00420179,15,string,ParentBiDiMode,
+004201a2,12,string,ParentColor,
+004201c8,12,string,ParentCtl3D,
+004201ed,12,string,"
+ParentFont",
+0042023b,11,string,	PopupMenu,
+00420282,12,string,"
+ScrollBars",
+004202cb,9,string,TabOrder,
+004202ee,8,string,TabStop,
+00420310,8,string,Visible,
+00420332,12,string,WantReturns,
+00420358,9,string,WantTabs,
+004204dc,14,string,	OnKeyDownt3B,
+00420500,15,string,"
+OnKeyPress43B",
+004205b8,15,string,OnStartDock`4B,
+004207f7,9,string,StdCtrls,
+00420941,11,string,TButtonL	B,
+004209c8,9,string,BiDiMode,
+00420a2e,12,string,Constraints,
+00420a54,11,string,"Defaultt,B",
+00420abe,9,string,DragMode,
+00420b22,12,string,ModalResult,
+00420b48,15,string,ParentBiDiMode,
+00420b70,12,string,"
+ParentFont",
+00420bbe,11,string,	PopupMenu,
+00420c06,9,string,TabOrder,
+00420c29,8,string,TabStop,
+00420d63,14,string,	OnKeyDownt3B,
+00420d87,15,string,"
+OnKeyPress43B",
+00420e3f,15,string,OnStartDock`4B,
+00420f71,9,string,StdCtrls,
+004228d4,7,string,BUTTON,004228a0
+00422af4,15,string,Delphi Picture,00422ac0
+00422b04,17,string,Delphi Component,00422ac0
+00422bbe,15,string,THintActiond+B,
+00422f6e,18,string,TControlCanvas@/B,
+00422f87,9,string,Controls,
+00423209,14,string,"	MaxHeight,1B",
+00423250,14,string,"	MinHeight,1B",
+00423286,12,string,TMouseEvent,
+0042329c,8,string,TObject,
+004232ac,13,string,TMouseButton,
+004232c0,12,string,TShiftState,
+004232cf,8,string,Integer,
+004232ea,16,string,TMouseMoveEvent,
+00423304,8,string,TObject,
+00423313,12,string,TShiftState,
+00423322,8,string,Integer,
+0042332d,11,string,Integer83B,
+00423339,11,string,	TKeyEvent,
+0042337a,15,string,TKeyPressEvent,
+004233aa,15,string,TDragOverEvent,
+004233d3,8,string,TObject,
+004233de,8,string,Integer,
+004233e9,8,string,Integer,
+0042341a,15,string,TDragDropEvent,
+00423443,8,string,TObject,
+0042344e,8,string,Integer,
+00423459,11,string,Integerd4B,
+00423466,16,string,TStartDragEvent,
+004234a5,15,string,"TEndDragEvent",
+004234ce,8,string,TObject,
+004234d9,8,string,Integer,
+004234f2,15,string,TDockDropEvent,
+0042351b,16,string,TDragDockObject,
+0042352e,8,string,Integer,
+00423539,11,string,IntegerD5B,
+00423546,15,string,TDockOverEvent,
+0042356f,16,string,TDragDockObject,
+00423582,8,string,Integer,
+0042358d,8,string,Integer,
+004235be,13,string,TUnDockEvent,
+0042361a,16,string,TStartDockEvent,
+0042365e,18,string,TGetSiteInfoEvent,
+004236d6,16,string,TCanResizeEvent,
+00423732,24,string,TConstrainedResizeEvent,
+004237ae,17,string,TMouseWheelEvent,
+004237c9,8,string,TObject,
+004237d8,12,string,TShiftState,
+00423822,23,string,TMouseWheelUpDownEvent,
+00423843,8,string,TObject,
+00423b9b,10,string,"Heightt,B",
+00423d84,9,string,Controls,
+0042429c,9,string,Controls,
+004243e7,9,string,Controls,
+00424521,15,string,THintWindow0EB,
+00424532,15,string,THintWindow@DB,
+00424548,9,string,Controls,
+0042488c,12,string,crDefault,
+004248a0,8,string,crArrow,
+004248b0,8,string,crCross,
+004248c0,8,string,crIBeam,
+004248d0,12,string,crSizeNESW,
+004248e4,12,string,crSizeNS,
+004248f8,12,string,crSizeNWSE,
+0042490c,12,string,crSizeWE,
+00424920,12,string,crUpArrow,
+00424934,12,string,crHourGlass,
+00424948,8,string,crDrag,
+00424958,12,string,crNoDrop,
+0042496c,12,string,crHSplit,
+00424980,12,string,crVSplit,
+00424994,12,string,crMultiDrag,
+004249a8,12,string,crSQLWait,
+004249cc,12,string,crAppStart,
+004249e0,8,string,crHelp,
+004249f0,12,string,crHandPoint,
+00424a04,12,string,crSizeAll,
+00424a18,8,string,crSize,
+004265fc,8,string,%s (%s),00426520
+0042882c,10,string,IsControl,004287e8
+004316b4,7,string,USER32,00431540
+004316bc,16,string,WINNLSEnableIME,00431540
+004316cc,10,string,IMM32.DLL,00431540
+004316d8,14,string,ImmGetContext,00431540
+004316e8,18,string,ImmReleaseContext,00431540
+004316fc,23,string,ImmGetConversionStatus,00431540
+00431714,23,string,ImmSetConversionStatus,00431540
+0043172c,17,string,ImmSetOpenStatus,00431540
+00431740,24,string,ImmSetCompositionWindow,00431540
+00431758,23,string,ImmSetCompositionFontA,00431540
+00431770,25,string,ImmGetCompositionStringA,00431540
+0043178c,9,string,ImmIsIME,00431540
+00431798,13,string,ImmNotifyIME,00431540
+00431a14,11,string,Delphi%.8X,00431924
+00431a20,19,string,ControlOfs%.8X%.8X,00431924
+00431c9e,10,string,ActnList,
+00431d8a,10,string,ActnList,
+004329d2,20,string,TCustomImageListt)C,
+004329ed,8,string,ImgList,
+004338f4,7,string,Bitmap,004338a4
+004340aa,17,string,TMenuChangeEvent,
+004340ce,17,string,Source	TMenuItem,
+004340f6,19,string,TMenuDrawItemEvent,
+00434133,6,string,TRect,
+00434152,22,string,TMenuMeasureItemEvent,
+00434336,14,string,	TMenuItemDCC,
+0043437c,10,string,Action0ZA,
+004343de,8,string,Caption,
+00434400,8,string,Checked,
+00434422,8,string,Default,
+004344cf,12,string,"
+ImageIndex",
+00434519,9,string,ShortCut,
+0043457f,15,string,"
+OnDrawItemLAC",
+00434663,9,string,TMenulFC,
+004347bf,7,string,Images,
+004347df,11,string,	OwnerDraw,
+00434927,7,string,Menus	,
+00434948,11,string,	Alignment,
+004349da,7,string,Images,
+004349fa,11,string,	OwnerDraw,
+004359d0,13,string,ShortCutText,0043599c
+00438673,15,string,"
+ButtonSize MA",
+004386dd,7,string,Margin,
+00438747,6,string,Range,
+004387c6,11,string,	ThumbSize,
+004387eb,9,string,Tracking,
+00438be1,8,string,Anchors,
+00438c02,12,string,"
+AutoScroll",
+00438c94,12,string,Constraints,
+00438cba,12,string,"DockSitet,B",
+00438d25,9,string,DragMode,
+00438d48,11,string,Enabled MA,
+00438d6a,6,string,Color,
+00438dc9,15,string,ParentBiDiMode,
+00438df2,12,string,ParentColor,
+00438e18,12,string,ParentCtl3D,
+00438e3d,12,string,"
+ParentFont",
+00438e8b,11,string,	PopupMenu,
+00438ed3,9,string,TabOrder,
+00438ef6,8,string,TabStop,
+00438fd4,15,string,"
+OnDockDrop@5B",
+0043922a,15,string,OnStartDock`4B,
+004394ea,12,string,TCloseEvent,
+00439522,17,string,TCloseQueryEvent,
+0043955e,15,string,TShortCutEvent,
+004399c8,10,string,Action@AB,
+00439a31,8,string,Anchors,
+00439a52,12,string,"
+AutoScroll",
+00439ae4,15,string,BorderStyle@=B,
+00439b79,15,string,ClientWidth MA,
+00439bbf,12,string,Constraints,
+00439c2e,15,string,DefaultMonitor,
+00439c9d,9,string,DragMode,
+00439cc0,8,string,Enabled,
+00439d8d,18,string,"HorzScrollBard[A",
+00439dd4,15,string,"
+KeyPreview<GC",
+00439e19,18,string,OldCreateOrder@CC,
+00439e42,15,string,ObjectMenuItem,
+00439f02,12,string,"
+PrintScale",
+00439f28,7,string,Scaled,
+00439f6b,15,string,"VertScrollBar",
+00439fd6,15,string,WindowState@CC,
+0043a0b0,16,string,"OnCloseQuery,7B",
+0043a197,15,string,"
+OnDockDrop@5B",
+0043a22b,14,string,	OnEndDockX6B,
+0043a2b9,14,string,	OnKeyDownt3B,
+0043a2dd,15,string,"
+OnKeyPress43B",
+0043a8bd,12,string,	THintInfo@,
+0043ae50,12,string,CTL3D32.DLL,0043acec
+0043ae5c,14,string,Ctl3dRegister,0043acec
+0043ae6c,16,string,Ctl3dUnregister,0043acec
+0043ae7c,17,string,Ctl3dSubclassCtl,0043acec
+0043ae90,19,string,Ctl3dSubclassDlgEx,0043acec
+0043aea4,19,string,Ctl3dDlgFramePaint,0043acec
+0043aeb8,16,string,Ctl3dCtlColorEx,0043acec
+0043aec8,18,string,Ctl3dAutoSubclass,0043acec
+0043aedc,20,string,Ctl3dUnAutoSubclass,0043acec
+0043aef0,17,string,Ctl3DColorChange,0043acec
+0043af04,13,string,BtnWndProc3d,0043acec
+0043b014,13,string,TPUtilWindow,0043b024;004738f0
+0043cfa0,14,string,PixelsPerInch,0043cf34
+0043cfb8,11,string,TextHeight,0043cf34
+0043cfcc,19,string,IgnoreFontProperty,0043cf34
+0043eb00,10,string,MDICLIENT,0043e9cc
+004416b0,7,string,Height,004415ec
+004416c0,17,string,HorizontalOffset,004415ec
+004416dc,15,string,VerticalOffset,004415ec
+004416f4,6,string,Width,004415ec
+00441b34,8,string,Default,0044196c
+00441ff8,55,string,System\CurrentControlSet\Control\Keyboard Layouts\%.8x,00441e44
+00442030,12,string,layout text,00441e44
+004428e4,13,string,TApplication,00442b68;004739dc
+00442a7c,9,string,MAINICON,004428f4
+00443658,13,string,vcltest3.dll,00442fd0
+00443668,19,string,RegisterAutomation,00442fd0
+00444f6e,10,string,TShapexOD,
+0044505a,9,string,DragMode,
+0044509f,12,string,Constraints,
+004450ee,7,string,Pen ND,
+0044510c,6,string,Shape,
+0044512c,9,string,ShowHint,
+00445273,15,string,OnStartDock`4B,
+004453f0,8,string,Anchors,
+00445412,9,string,AutoSize,
+00445456,15,string,"Constraintst,B",
+004454c4,9,string,DragMode,
+004454e7,8,string,Enabled,
+00445509,19,string,IncrementalDisplay,
+00445536,18,string,ParentShowHintPWA,
+00445580,11,string,	PopupMenu,
+004455a5,9,string,ShowHint,
+004455c8,8,string,Stretch,
+004455ea,12,string,Transparent,
+00445756,14,string,	OnMouseUppUA,
+004457a0,15,string,OnStartDock`4B,
+0044612a,16,string,TMessageForm@`D,
+00446141,8,string,Dialogs,
+00446208,7,string,Cancel,00473a20
+00446218,6,string,Abort,00473a24
+00446228,6,string,Retry,00473a28
+00446238,7,string,Ignore,00473a2c
+00446254,8,string,NoToAll,00473a34
+00446264,9,string,YesToAll,00473a38
+004467d4,6,string,Image,00446280
+004467e4,8,string,Message,00446280
+0044694c,13,string,commdlg_help,004468e8
+0044695c,20,string,commdlg_FindReplace,004468e8
+00446970,19,string,WndProcPtr%.8X%.8X,004468e8
+00447bac,12,string,TDataObject,00447ad0
+00447c88,12,string,TDataObject,00447bb8
+00447d54,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,00447c94
+00447f10,25,string,Index [%d] out of range.,00447e7c
+00447f34,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,00447e7c
+00448034,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,00447ff4
+00448068,18,string,Assertion failure,00447ff4
+004480c4,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,0044807c
+004480f8,28,string,Cannot truncate below zero.,0044807c
+004481f4,25,string,Index [%d] out of range.,00448154
+00448218,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,00448154
+00448284,44,string,C:\frits\M25 Autobahn\Source\BaseData.pas,
+004482b8,20,string,Assertion failure,
+00448310,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,004482d4
+00448344,18,string,Assertion failure,004482d4
+004484bc,25,string,Index [%d] out of range.,00448428
+004484e0,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,00448428
+004485a4,25,string,Index [%d] out of range.,0044850c
+004485c8,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,0044850c
+00448840,25,string,Index [%d] out of range.,004487ac
+00448864,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,004487ac
+00448928,25,string,Index [%d] out of range.,00448890
+0044894c,42,string,C:\frits\M25 Autobahn\Source\BaseData.pas,00448890
+00448b00,14,string,MemReport.ini,00448a78
+004491b0,7,string,mrNone,00473ab4
+004491d0,9,string,mrCancel,00473abc
+004491e4,8,string,mrAbort,00473ac0
+004491f4,8,string,mrRetry,00473ac4
+00449204,9,string,mrIgnore,00473ac8
+00449218,6,string,mrYes,00473acc
+00449238,6,string,mrAll,00473ad4
+00449248,10,string,mrNoToAll,00473ad8
+0044925c,11,string,mrYesToAll,00473adc
+0044953c,12,string,WavFileData,00449508
+004495ec,37,string,c:\frits\m25\components\DaviWave.pas,00449574
+0044961c,26,string,Geen geldig wave bestand.,00449574
+004497a6,8,string,DirectX,
+004498a4,45,string,C:\frits\M25 Autobahn\Source\DirectSound.pas,004497f0
+00449960,26,string,CreateSoundBuffer failed.,004498d4
+00449a70,26,string,DirectSoundCreate failed.,0044997c
+00449a94,28,string,SetCooperativeLevel failed.,0044997c
+00449c50,23,string,Buffer locking failed.,00449b50
+00449cda,8,string,TObject,
+00449d0a,19,string,TButtonStateChange,
+00449d39,15,string,TButtonControl,
+00449d53,18,string,TDaviGraphicState,
+00449e30,23,string,"DaviGraphicDefinition
+",
+00449e9e,11,string,Focused0ZA,
+00449ec0,11,string,Hovered0ZA,
+00449ee2,12,string,Disabled0ZA,
+0044a498,50,string,c:\frits\m25\components\DaviGraphicDefinition.pas,0044a430
+0044a4d4,15,string,Unhandled case,0044a430
+0044a755,6,string,Align,
+0044a796,8,string,Caption,
+0044a7d9,15,string,"
+Definition MA",
+0044a7ff,18,string,DisabledFontColor,
+0044a84d,12,string,ModalResult,
+0044a873,15,string,ParentShowHint,
+0044a8bf,9,string,TabOrder,
+0044a8e2,8,string,TabStop,
+0044b2bc,34,string,"""%s"", Section [%s] does not exist",0044b1d4
+0044b2e8,43,string,"""%s"", [%s], Identifier ""%s"" does not exist",0044b1d4
+0044b50c,24,string,"""%s"", [%s], ""%s=%s"": %s",0044b460
+0044b890,12,string,FIRSTTIME,
+0044b8a4,12,string,-FIRSTTIME,
+0044b8b8,12,string,/FIRSTTIME,
+0044b8cc,12,string,EXITCODE,
+0044b8e0,8,string,GENERAL,
+0044b8f0,12,string,PREVIOUS,
+0044b914,8,string,FORMAT,
+0044b924,12,string,INTROAVI,
+0044b938,8,string,COUNT,
+0044b948,8,string,MUSIC,
+0044b9c4,12,string,PREVIOUS,
+0044b9d8,8,string,GENERAL,
+0044b9e8,12,string,EXITCODE,
+0044ba0c,8,string,MUSIC,
+0044beb4,7,string,ETAPPE,0044bb00
+0044bec4,7,string,DAMAGE,0044bb00
+0044bed4,7,string,PLAYER,0044bb00
+0044bee4,6,string,MONEY,0044bb00
+0044bef4,17,string,CHECKPOINT_MONEY,0044bb00
+0044bf10,11,string,RADARBONUS,0044bb00
+0044bf24,9,string,FINISHED,0044bb00
+0044bf38,10,string,TRACKTIME,0044bb00
+0044bf4c,9,string,POSITION,0044bb00
+0044bf60,9,string,LAPCOUNT,0044bb00
+0044bf74,6,string,COUNT,0044bb00
+0044bf84,7,string,RACERS,0044bb00
+0044bfa4,6,string,_TIME,0044bb00
+0044bfb4,30,string,racer index out of bounds: %d,0044bb00
+0044bfdc,41,string,C:\frits\M25 Autobahn\Source\MenuIni.pas,0044bb00
+0044c010,16,string,Illegal value.,
+0044c1bc,8,string,DEBUGON,
+0044c1cc,12,string,HELPDESK,
+0044c1e0,8,string,VERSION,
+0044c1f0,8,string,PROGRAM,
+0044c21c,8,string,SOUND,
+0044c22c,8,string,COUNT,
+0044c23c,8,string,MUSIC,
+0044c494,41,string,C:\frits\M25 Autobahn\Source\MenuIni.pas,0044c3cc
+0044c4c8,50,string,TMemoIniFile.FillStrings: aMemo must be assigned.,0044c3cc
+0044c656,16,string,TempFileName`m@,
+0044cad8,8,string,Arial,
+0044d024,47,string,C:\frits\M25 Autobahn\Source\HighScoreData.pas,0044cfa0
+0044d05c,32,string,BestLapList.Count out of range.,0044cfa0
+0044d57b,9,string,MusicL,
+0044d594,13,string,btnHelpLeftT,
+0044d5a6,14,string,btnHelpRightX,
+0044d5b9,15,string,btnCheckDef\,
+0044d5cb,13,string,btnRadioDef`,
+0044d5dd,15,string,btnValRightd,
+0044d5ee,14,string,"
+btnValLefth",
+0044d5ff,13,string,"
+btnScrLeftl",
+0044d611,15,string,btnScrRightp,
+0044d622,14,string,	btnBrakest,
+0044d850,12,string,wavWelcome3,
+0044d8ec,25,string,btnDefButtonStateChange#,
+0044d90a,30,string,btnHelpLeftButtonStateChange#,
+0044d92d,30,string,btnValRightButtonStateChange#,
+0044d950,30,string,btnRadioDefButtonStateChange!,
+0044d973,28,string,btnBrakesButtonStateChange ,
+0044d9b4,26,string,btnGearButtonStateChange ,
+0044da36,10,string,MenuData,
+0044ddec,9,string,MENU.INI,0044db9c
+0044de00,9,string,game.ini,0044db9c
+0044de14,10,string,raser.ini,0044db9c
+0044de28,11,string,Scores.dat,0044db9c
+0044dfac,12,string,MENU.INI,
+0044dfc0,12,string,game.ini,
+0044dfd4,12,string,raser.ini,
+0044dfe8,12,string,Current.rcr,
+0044dffc,12,string,Scores.dat,
+0044e270,13,string,Save%.4d.rcr,0044e1c4
+0044e9a4,6,string,motor,0044e738
+0044e9c4,7,string,brakes,0044e738
+0044e9d4,6,string,gears,0044e738
+0044e9e4,6,string,turbo,0044e738
+0044e9f4,6,string,tires,0044e738
+0044ea04,7,string,bturbo,0044e738
+0044ea14,9,string,welcome1,0044e738
+0044ea28,9,string,welcome2,0044e738
+0044ea3c,9,string,welcome3,0044e738
+0044ea50,8,string,finish1,0044e738
+0044ea60,8,string,finish2,0044e738
+0044ea70,8,string,finish3,0044e738
+0044ef36,12,string,"
+FormDialog",
+0044f41e,15,string,"FormSingleton",
+0044f62e,16,string,TOnGetHelpEvent,
+0044fd34,21,string,DaviGraphicScrollbar,
+0044feb6,22,string,DaviGraphicScrollbar*,
+00450046,12,string,"OnChanget,B",
+00450069,7,string,Cursor,
+00450197,11,string,	PopupMenu,
+004501df,9,string,TabOrder,
+0045039a,14,string,	OnKeyDownt3B,
+004503be,15,string,"
+OnKeyPress43B",
+00450451,14,string,	OnMouseUp`4B,
+00450500,49,string,c:\frits\m25\components\DaviGraphicScrollbar.pas,00450484
+0045053c,18,string,Assertion failure,00450484
+00450cd6,19,string,TDaviDrawCellEvent,
+00450d03,6,string,TRect,
+00450d14,8,string,Boolean,
+00450d22,8,string,Integer,
+00450e51,17,string,DaviGraphicGrid(,
+00450eed,15,string,"
+FontHeader MA",
+00450f12,15,string,"GridLineColor",
+00450fa3,11,string,	RowHeight,
+00450fc7,12,string,"
+ShowBorder",
+0045107b,10,string,"Cursort,B",
+0045109b,15,string,"
+DragCursorT0B",
+004510c1,9,string,DragMode,
+004511a3,12,string,ParentColor,
+004511c8,12,string,"
+ParentFont",
+00451216,11,string,	PopupMenu,
+004513be,14,string,	OnMouseUp`4B,
+00451ccd,9,string,FormHelp,
+00452054,16,string,MenuHelp.ini,
+0045206c,8,string,Count,
+0045207c,8,string,TOPICS,
+0045208c,16,string,Illegal value,
+00452526,19,string,TGameMenuScreen0#E,
+00452540,9,string,FormBase,
+004525d0,9,string,bkgr.bmp,0045254c
+00452b3a,6,string,Align,
+00452b7b,8,string,Anchors,
+00452b9d,12,string,AutoSize@=B,
+00452bc0,12,string,BorderWidth,
+00452be6,10,string,Center MA,
+00452c07,6,string,Color,
+00452c71,9,string,FileName,
+00452c94,12,string,ParentColor,
+00452ce3,12,string,Repetitions,
+00452d50,11,string,	StopFrame,
+00452d75,7,string,Timers,
+00452d96,12,string,Transparent,
+00452ef4,12,string,shell32.dll,00452e90
+00452ff0,13,string,comctl32.dll,00452f00
+004531ac,13,string,SysAnimate32,004530d4
+004531bc,13,string,%s.%.8X:%.8X,004530d4
+00453e61,15,string,dtWaveAudiop>E,
+00453e71,11,string,	EMPNotify,
+00453e86,8,string,TObject,
+00453eb9,15,string,"EMPPostNotify",
+00453ed2,8,string,TObject,
+0045410d,15,string,ColoredButtons,
+004541aa,8,string,Anchors,
+004541cb,12,string,"
+AutoEnable",
+004541f1,9,string,AutoOpen,
+0045425e,15,string,"
+DeviceType@AB",
+004542a6,9,string,FileName,
+004542c8,11,string,	Shareable,
+004542ed,8,string,Visible,
+0045430f,15,string,ParentShowHint,
+0045437f,9,string,TabOrder,
+004543a2,11,string,TabStopl>E,
+00454464,7,string,MPPLAY,00454614;00473b88
+0045446c,8,string,MPPAUSE,00473b8c
+00454474,7,string,MPSTOP,00473b90
+0045447c,7,string,MPNEXT,00473b94
+00454484,7,string,MPPREV,00473b98
+0045448c,7,string,MPSTEP,00473b9c
+00454494,7,string,MPBACK,00473ba0
+0045449c,9,string,MPRECORD,00473ba4
+004544a8,8,string,MPEJECT,00473ba8
+0045477c,6,string,%s_%s,00454614
+004554c8,9,string,AVIVideo,00473bb0
+004554d4,8,string,CDAudio,00473bb4
+004554e0,13,string,DigitalVideo,00473bbc
+004554f0,8,string,MMMovie,00473bc0
+004554f8,6,string,Other,00473bc4
+00455500,8,string,Overlay,00473bc8
+00455508,8,string,Scanner,00473bcc
+00455510,10,string,Sequencer,00473bd0
+00455520,10,string,Videodisc,00473bd8
+0045552c,10,string,WaveAudio,00473bdc
+00456dd8,24,string,DaviGraphicRadioButton,
+0045720e,18,string,DaviGraphicSlider,
+0045736a,22,string,TDaviGraphicSliderprE,
+00457387,19,string,DaviGraphicSlider*,
+00457514,12,string,"OnChanget,B",
+00457537,7,string,Cursor,
+00457665,11,string,	PopupMenu,
+004576ad,9,string,TabOrder,
+00457868,14,string,	OnKeyDownt3B,
+0045788c,15,string,"
+OnKeyPress43B",
+0045791f,14,string,	OnMouseUp`4B,
+004579cc,46,string,c:\frits\m25\components\DaviGraphicSlider.pas,00457950
+00457a04,18,string,Assertion failure,00457950
+00458340,20,string,FormOptionsMenuSide,
+00458592,12,string,optJoystick,
+00458715,17,string,FormControlsMenu,
+0045875c,6,string,RIGHT,00473bec
+0045876c,7,string,EXTRA1,00473bf0
+0045877c,7,string,EXTRA2,00473bf4
+0045878c,7,string,EXTRA3,00473bf8
+00458c2c,16,string,Numeric Keypad,
+00458ed0,12,string,MENU.INI,
+00458ee4,12,string,<No Value>,
+00458ef8,16,string,CONTROLNAMES,
+00458f10,8,string,count,
+00458f20,12,string,CONTROLKEYS,
+00458f34,52,string,C:\frits\M25 Autobahn\Source\FormControlsMenu.pas,
+00458f70,24,string,Too many available keys,
+00458f90,16,string,Illegal value.,
+004594c1,13,string,labSfxVolume,
+004596f9,17,string,FormSettingsMenu,
+00459cbd,12,string,chkDontShow,
+00459e0d,15,string,"FormStartInfo",
+00459e54,6,string,RIGHT,00473c08
+00459e64,7,string,EXTRA1,00473c0c
+00459e74,7,string,EXTRA2,00473c10
+00459e84,7,string,EXTRA3,00473c14
+0045a020,15,string,Numeric Keypad,00459ee0
+0045a038,6,string,(Num),00459ee0
+0045a4e8,16,string,keyboard1.bmp,
+0045a500,16,string,joystick1.bmp,
+0045a518,16,string,gamepad1.bmp,
+0045a530,12,string,steer1.bmp,
+0045a544,12,string,MENU.INI,
+0045a558,12,string,<No Value>,
+0045a56c,16,string,CONTROLNAMES,
+0045a584,8,string,count,
+0045a594,12,string,CONTROLKEYS,
+0045a5a8,48,string,C:\frits\M25 Autobahn\Source\FormStartInfo.pas,
+0045a5e0,24,string,Too many available keys,
+0045a600,16,string,Illegal value.,
+0045a8c3,15,string,FormPlayerName,
+0045abc0,16,string,lblStaticMoney1,
+0045ade3,15,string,FormPlayerMenu,
+0045b620,10,string,save*.rcr,0045b508
+0045bc01,12,string,"
+lblControl",
+0045bd28,20,string,FormOptionsMenuBase,
+0045bd74,6,string,RIGHT,00473c24
+0045bd84,7,string,EXTRA1,00473c28
+0045bd94,7,string,EXTRA2,00473c2c
+0045bda4,7,string,EXTRA3,00473c30
+0045be14,20,string,TfrmOptionsMenuBase,
+0045bf68,16,string,Numeric Keypad,
+0045c3fc,12,string,MENU.INI,
+0045c410,12,string,<No Value>,
+0045c424,16,string,CONTROLNAMES,
+0045c43c,8,string,count,
+0045c44c,12,string,CONTROLKEYS,
+0045c460,56,string,C:\frits\M25 Autobahn\Source\FormOptionsMenuBase.pas,
+0045c4a0,24,string,Too many available keys,
+0045c4c0,16,string,Illegal value.,
+0045c4d8,16,string,keyboard1.bmp,
+0045c4f0,16,string,joystick1.bmp,
+0045c508,16,string,gamepad1.bmp,
+0045c520,12,string,steer1.bmp,
+0045c6c0,14,string,	BackColor MA,
+0045c6e5,9,string,Color MA,
+0045cc25,15,string,"FormTrackInfo",
+0045cd70,13,string,TrackTxt.ini,0045cc44
+0045cdf4,20,string,trackinfo_bkgr.bmp,
+0045cfe7,19,string,FormHallOfFameSide,
+0045d1f1,13,string,lblCarLocked,
+0045d58e,18,string,FormTimeTrialMenu,
+0045de68,68,string,"The Game Menu salutes its makers Peter Aarsen and
+Frits Broekhuis.",
+0045e14d,21,string,FormTimeTrialResults,
+0045e5c5,13,string,FormTryAgain,
+0045e750,11,string,toobad.bmp,0045e660
+0045e979,13,string,FormBonusCar,
+0045eb3c,46,string,C:\frits\M25 Autobahn\Source\FormBonusCar.pas,0045ea7c
+0045eb74,52,string,"Entered Bonus Car screen, but car already unlocked.",0045ea7c
+0045ed8d,15,string,"btnHallOfFame",
+0045eea3,23,string,FormLeagueResults2Base,
+0045f344,24,string,TfrmLeagueResults2Base,
+0045f5b3,23,string,FormLeagueResults2Flow,
+0045fb0f,23,string,FormLeagueResults1Flow,
+0045fd4b,19,string,FormHallOfFameFlow,
+0046026b,15,string,FormTTBonusCar,
+00460701,25,string,FormQuickRaceResultsMenu,
+00460eaf,15,string,lblStaticMoney,
+0046130e,21,string,"TfrmQuickRaceMenudF",
+0046132a,18,string,FormQuickRaceMenu,
+00461f30,16,string,imgCurrentTrack,
+00461f9e,22,string,lblStaticHomeOfElite	,
+004620c3,19,string,FormHallOfFameBase,
+004626a0,20,string,TfrmHallOfFameBase,
+0046289d,11,string,	grdPoints,
+004628e8,24,string,lblStaticLeagueResults	,
+004629f2,26,string,TfrmLeagueResults1Base8'F,
+00462a13,23,string,FormLeagueResults1Base,
+004630f4,24,string,TfrmLeagueResults1Base,
+004632fb,23,string,FormLeagueResults2Side,
+0046354f,23,string,FormLeagueResults1Side,
+0046376c,15,string,lblStaticMoney,
+0046398a,16,string,TfrmShowRoom$6F,
+004639a1,13,string,FormShowRoom,
+004641a0,15,string,lblStaticMoney,
+004643aa,12,string,"	lblPound3",
+004644e5,15,string,"
+TfrmGarageX@F",
+004644fa,12,string,"
+FormGarage",
+00464a40,12,string,"
+debugger23",
+00464a54,20,string,freeing newgarage,
+00464a70,24,string,setting music volume,
+004658d2,8,string,btnExit,
+00465a06,10,string,"lblPound
+",
+00465b2f,15,string,FormLeagueMenu,
+0046658e,21,string,TfrmWelcomeLeague(dF,
+004665aa,18,string,FormWelcomeLeague,
+00466b8b,19,string,FormTournamentMenu,
+00467075,15,string,"grdPlayerInfo",
+004671b6,16,string,"TfrmRaceMenu,oF",
+004671cd,13,string,FormRaceMenu,
+00467590,20,string,FormFinishedLeague1,
+004679c7,23,string,FormFinishedTournament,
+00467dbd,14,string,	TfrmIntroD|F,
+00467dd1,11,string,	FormIntro,
+0046820e,19,string,FormBonus1stScreen,
+00468344,20,string,firstgoldcup.bmp,
+004685c5,9,string,FormMain,
+00468738,12,string,Current.rcr,
+00468e98,57,string,"GAME.INI lapcount = %d, while quickrace nr of laps = %d.",00468978
+00468edc,42,string,C:\frits\M25 Autobahn\Source\FormMain.pas,00468978
+00469280,12,string,"
+debugger23",
+00469294,16,string,lapcount = %d,
+00469c78,44,string,C:\frits\M25 Autobahn\Source\FormMain.pas,
+00469cac,44,string,"Back from league, but no cars in garage.",
+00469cd8,12,string,"
+debugger23",
+00469cec,20,string,add racerresults,
+00469d08,116,string,Nr of laps read out of GAME.INI (LAPCOUNT = %d) does not correspond to nr of laps for this track in league (= %d),
+00469d84,20,string,fill leaguepoints,
+00469da0,24,string,leaguestate = finished,
+00469dc0,28,string,leaguestate = not finished,
+00469de4,28,string,Damage from game.ini = %d],
+00469e08,36,string,Get trackhighscores [tracknr = %d],
+00469e34,36,string,before set to old. trackIdx = %d,
+00469e60,24,string,handle totalhighscores,
+0046a108,12,string,Current.rcr,00469fc8
+0046a11c,52,string,Playerfile was corrupt. Current playerdata is lost.,
+0046a18f,41,string,nnen nicht wieder hergestellt werden.,
+0046a1c0,72,string,De gegevens van de speler zijn beschadigd. De gegevens gaan verloren.,
+0046bbfc,44,string,C:\frits\M25 Autobahn\Source\PlayerData.pas,0046bb9c
+0046bc30,28,string,LeaguePointsList not filled,0046bb9c
+0046bdac,28,string,Trackindex out of bounds : ,0046bcfc
+0046bdd0,44,string,C:\frits\M25 Autobahn\Source\PlayerData.pas,0046bcfc
+0046c494,44,string,C:\frits\M25 Autobahn\Source\PlayerData.pas,0046c1d4
+0046c4c8,25,string,Player must have a name.,0046c1d4
+0046d0e0,12,string,Game.ini,
+0046d0f4,8,string,MONEY,
+0046d104,8,string,PLAYER,
+0046d114,8,string,POLICE,
+0046d124,8,string,OPTIONS,
+0046d134,8,string,DEVICE,
+0046d144,8,string,INPUT,
+0046d164,8,string,RIGHT,
+0046d1c0,12,string,SENSITIVITY,
+0046d1d4,16,string,INVULNERABLE,
+0046d1f8,8,string,DAMAGE,
+0046d208,8,string,TRAFFIC,
+0046d218,8,string,MOTOR,
+0046d228,8,string,BANDEN,
+0046d254,16,string,VERSNELLINGSBAK,
+0046d27c,8,string,ETAPPE,
+0046d28c,8,string,LEAGUE,
+0046d29c,12,string,OPPONENTS,
+0046d2b0,12,string,POSITION,
+0046d2c4,20,string,CHECKPOINT_VALUE,
+0046d2e0,12,string,Raser.ini,
+0046d2f4,12,string,RESOLUTION,
+0046d308,8,string,PROGRAM,
+0046d318,12,string,MUSICVOLUME,
+0046d32c,8,string,SOUND,
+0046d33c,12,string,SFXVOLUME,
+0046d350,16,string,POLICEVOLUME,
+0046d4e5,12,string,FormCaption,
+0046e43c,8,string,Caption,0046d58c
+0046e44c,9,string,FontSize,0046d58c
+0046e460,10,string,FontColor,0046d58c
+0046e474,18,string,DisabledFontColor,0046d58c
+0046e490,14,string,HighlightSize,0046d58c
+0046e4a8,15,string,HighlightColor,0046d58c
+0046e4c0,11,string,HeaderSize,0046d58c
+0046e4d4,12,string,HeaderColor,0046d58c
+0046e4e8,9,string,ColWidth,0046d58c
+0046e74c,13,string,MenuCaps.ini,0046e548
+0046e764,11,string,<No Value>,0046e548
+0046e778,8,string,Caption,0046e548
+0046e788,8,string,Default,0046e548
+0046e7b8,9,string,FontSize,0046e548
+0046e7cc,10,string,FontColor,0046e548
+0046e7e0,18,string,DisabledFontColor,0046e548
+0046e7fc,14,string,HighlightSize,0046e548
+0046e814,15,string,HighlightColor,0046e548
+0046e82c,11,string,HeaderSize,0046e548
+0046e840,12,string,HeaderColor,0046e548
+0046e854,9,string,ColWidth,0046e548
+0046ea48,9,string,MENU.INI,0046e8d0
+0046ea5c,12,string,MenuStrings,0046e8d0
+0046ea70,13,string,OrdinalWords,0046e8d0
+0046ea88,15,string,OrdinalNumbers,0046e8d0
+0046ecf8,20,string,Unable to load %s.,
+0046ed14,32,string,%s kann nicht geladen werden.,
+0046ed3c,28,string,Kan bestand %s niet laden.,
+004701a0,8,string,LEAGUE0,004702b8;00473c78
+004701b0,8,string,LEAGUE1,00473c7c
+00470270,7,string,_MOTOR,004702b8;00473cac
+00470280,7,string,_TIRES,004702b8;00473cb0
+00470290,7,string,_TURBO,00473cb4
+004702a0,8,string,_BRAKES,00473cb8
+004702b0,7,string,_GEARS,00473cbc
+004710a4,11,string,Static.ini,004702b8
+004710b8,12,string,Car_cfg.ini,004702b8
+004710cc,8,string,BMPFILE,004702b8
+004710dc,11,string,CupBitmaps,004702b8
+00471100,16,string,Illegal value.,
+00471118,6,string,CLOCK,004702b8
+00471128,11,string,PERCENTAGE,004702b8
+0047113c,15,string,CarDevaluation,004702b8
+00471154,9,string,STARTPOS,004702b8
+00471168,8,string,Initial,004702b8
+00471178,6,string,Count,004702b8
+00471188,13,string,LeaguePoints,004702b8
+004711a0,7,string,Tracks,004702b8
+004711bc,10,string,TTQualify,004702b8
+004711d0,8,string,QRPRIZE,004702b8
+004711e0,16,string,QuickRacePrizes,004702b8
+004711f8,16,string,CHECKPOINTVALUE,004702b8
+00471210,11,string,RADARBONUS,004702b8
+00471224,14,string,LeagueQualify,004702b8
+0047123c,11,string,DamageCost,004702b8
+00471250,6,string,PRIZE,004702b8
+0047158c,168,string,"An unexpected error has occured in %0:s.
+Check Davi-Service to obtain a solution for the problem.
+You are advised to shut down the game and restart before you go on.",00471468
+00471695,111,string,"r das Problem
+zu erhalten. Es ist ratsam, das Spiel zu beenden und erneut
+zu starten bevor Du weitermachst.",
+0047170c,209,string,"Er is een onverwachte fout opgetreden in %0:s.
+Controleer met Davi-Service of er een oplossing is voor dit probleem.
+Het is raadzaam om %0:s nu af te sluiten en opnieuw op te starten voordat u verder werkt.",00471468
+004717e8,18,string,.HandleException:,00471468
+00471999,19,string,Assertion of type ,
+004719c1,19,string,Exception of type ,
+00471c68,9,string,yyyymmdd,004719d4
+00471c88,9,string,hh:mm:ss,004719d4
+00471c9c,22,string,An error occurred in ,004719d4
+00471cbc,13,string,Exception : ,004719d4
+00471e24,11,string,ProgramLog,00471d60
+00471f98,11,string,ProgramLog,00471e30
+00471fdc,19,string,\Software\Davilex\,00471fa4
+004725c0,42,string,"Start het spel op met ""A2 Racer III.exe"".",004723ac
+004725f4,18,string,A2 Racer III Menu,004723ac
+00472628,20,string,A2 Racer III tour 2,004723ac
+00472644,9,string,/DEFAULT,004723ac
+00472658,11,string,/FIRSTTIME,004723ac
+0047266c,14,string,MenuFont2.dat,004723ac
+00472684,14,string,MenuFont1.dat,004723ac
+00473024,30,string,Runtime error     at 00000000,004038e0
+00473044,6,string,Error,004038e0
+00473353,17,string,"MS Sans Serif",00416840;0041d664
+00476750,13,TerminatedCString,kernel32.dll,
+00476760,19,TerminatedCString,GetCurrentThreadId,
+00476776,22,TerminatedCString,DeleteCriticalSection,
+0047678e,21,TerminatedCString,LeaveCriticalSection,
+004767a6,21,TerminatedCString,EnterCriticalSection,
+004767be,26,TerminatedCString,InitializeCriticalSection,
+004767da,12,TerminatedCString,VirtualFree,
+004767e8,13,TerminatedCString,VirtualAlloc,
+004767f8,10,TerminatedCString,LocalFree,
+00476804,11,TerminatedCString,LocalAlloc,
+00476812,21,TerminatedCString,InterlockedDecrement,
+0047682a,21,TerminatedCString,InterlockedIncrement,
+00476842,13,TerminatedCString,VirtualQuery,
+00476852,20,TerminatedCString,WideCharToMultiByte,
+00476868,20,TerminatedCString,MultiByteToWideChar,
+0047687e,9,TerminatedCString,lstrlenA,
+0047688a,9,TerminatedCString,lstrcpyA,
+00476896,15,TerminatedCString,LoadLibraryExA,
+004768a8,16,TerminatedCString,GetThreadLocale,
+004768ba,16,TerminatedCString,GetStartupInfoA,
+004768cc,19,TerminatedCString,GetModuleFileNameA,
+004768e2,15,TerminatedCString,GetLocaleInfoA,
+004768f4,13,TerminatedCString,GetLastError,
+00476904,16,TerminatedCString,GetCommandLineA,
+00476916,12,TerminatedCString,FreeLibrary,
+00476924,12,TerminatedCString,ExitProcess,
+00476932,10,TerminatedCString,WriteFile,
+0047693e,15,TerminatedCString,SetFilePointer,
+00476950,13,TerminatedCString,SetEndOfFile,
+00476960,10,TerminatedCString,RtlUnwind,
+0047696c,9,TerminatedCString,ReadFile,
+00476978,15,TerminatedCString,RaiseException,
+0047698a,13,TerminatedCString,GetStdHandle,
+0047699a,12,TerminatedCString,GetFileSize,
+004769a8,12,TerminatedCString,GetFileType,
+004769b6,12,TerminatedCString,CreateFileA,
+004769c4,12,TerminatedCString,CloseHandle,
+004769d0,11,TerminatedCString,user32.dll,
+004769de,16,TerminatedCString,GetKeyboardType,
+004769f0,12,TerminatedCString,LoadStringA,
+004769fe,12,TerminatedCString,MessageBoxA,
+00476a0a,13,TerminatedCString,advapi32.dll,
+00476a1a,17,TerminatedCString,RegQueryValueExA,
+00476a2e,14,TerminatedCString,RegOpenKeyExA,
+00476a3e,12,TerminatedCString,RegCloseKey,
+00476a4a,13,TerminatedCString,oleaut32.dll,
+00476a5a,20,TerminatedCString,VariantChangeTypeEx,
+00476a70,15,TerminatedCString,VariantCopyInd,
+00476a82,13,TerminatedCString,VariantClear,
+00476a92,13,TerminatedCString,SysStringLen,
+00476aa2,14,TerminatedCString,SysFreeString,
+00476ab2,20,TerminatedCString,SysReAllocStringLen,
+00476ac8,18,TerminatedCString,SysAllocStringLen,
+00476ada,13,TerminatedCString,kernel32.dll,
+00476aea,12,TerminatedCString,TlsSetValue,
+00476af8,12,TerminatedCString,TlsGetValue,
+00476b06,11,TerminatedCString,LocalAlloc,
+00476b14,17,TerminatedCString,GetModuleHandleA,
+00476b28,19,TerminatedCString,GetModuleFileNameA,
+00476b3c,13,TerminatedCString,advapi32.dll,
+00476b4c,15,TerminatedCString,RegSetValueExA,
+00476b5e,17,TerminatedCString,RegQueryValueExA,
+00476b72,14,TerminatedCString,RegOpenKeyExA,
+00476b82,12,TerminatedCString,RegFlushKey,
+00476b90,16,TerminatedCString,RegCreateKeyExA,
+00476ba2,12,TerminatedCString,RegCloseKey,
+00476bae,13,TerminatedCString,kernel32.dll,
+00476bbe,9,TerminatedCString,lstrcpyA,
+00476bca,27,TerminatedCString,WritePrivateProfileStringA,
+00476be8,10,TerminatedCString,WriteFile,
+00476bf4,20,TerminatedCString,WaitForSingleObject,
+00476c0a,13,TerminatedCString,VirtualQuery,
+00476c1a,13,TerminatedCString,VirtualAlloc,
+00476c2a,6,TerminatedCString,Sleep,
+00476c32,15,TerminatedCString,SizeofResource,
+00476c44,16,TerminatedCString,SetThreadLocale,
+00476c56,15,TerminatedCString,SetFilePointer,
+00476c68,9,TerminatedCString,SetEvent,
+00476c74,13,TerminatedCString,SetErrorMode,
+00476c84,13,TerminatedCString,SetEndOfFile,
+00476c94,9,TerminatedCString,ReadFile,
+00476ca0,7,TerminatedCString,MulDiv,
+00476caa,13,TerminatedCString,LockResource,
+00476cba,13,TerminatedCString,LoadResource,
+00476cca,13,TerminatedCString,LoadLibraryA,
+00476cda,21,TerminatedCString,LeaveCriticalSection,
+00476cf2,26,TerminatedCString,InitializeCriticalSection,
+00476d0e,13,TerminatedCString,GlobalUnlock,
+00476d1e,14,TerminatedCString,GlobalReAlloc,
+00476d2e,13,TerminatedCString,GlobalHandle,
+00476d3e,11,TerminatedCString,GlobalLock,
+00476d4c,11,TerminatedCString,GlobalFree,
+00476d5a,17,TerminatedCString,GlobalDeleteAtom,
+00476d6e,12,TerminatedCString,GlobalAlloc,
+00476d7c,15,TerminatedCString,GlobalAddAtomA,
+00476d8e,14,TerminatedCString,GetVersionExA,
+00476d9e,11,TerminatedCString,GetVersion,
+00476dac,13,TerminatedCString,GetTickCount,
+00476dbc,16,TerminatedCString,GetThreadLocale,
+00476dce,14,TerminatedCString,GetSystemInfo,
+00476dde,15,TerminatedCString,GetProcAddress,
+00476df0,25,TerminatedCString,GetPrivateProfileStringA,
+00476e0c,17,TerminatedCString,GetModuleHandleA,
+00476e20,19,TerminatedCString,GetModuleFileNameA,
+00476e36,15,TerminatedCString,GetLocaleInfoA,
+00476e48,13,TerminatedCString,GetLocalTime,
+00476e58,13,TerminatedCString,GetLastError,
+00476e68,18,TerminatedCString,GetDiskFreeSpaceA,
+00476e7c,15,TerminatedCString,GetDateFormatA,
+00476e8e,19,TerminatedCString,GetCurrentThreadId,
+00476ea4,20,TerminatedCString,GetCurrentProcessId,
+00476eba,10,TerminatedCString,GetCPInfo,
+00476ec6,13,TerminatedCString,FreeResource,
+00476ed6,12,TerminatedCString,FreeLibrary,
+00476ee4,15,TerminatedCString,FormatMessageA,
+00476ef6,14,TerminatedCString,FindResourceA,
+00476f06,14,TerminatedCString,FindNextFileA,
+00476f16,15,TerminatedCString,FindFirstFileA,
+00476f28,10,TerminatedCString,FindClose,
+00476f34,24,TerminatedCString,FileTimeToLocalFileTime,
+00476f4e,22,TerminatedCString,FileTimeToDosDateTime,
+00476f66,18,TerminatedCString,EnumCalendarInfoA,
+00476f7a,21,TerminatedCString,EnterCriticalSection,
+00476f92,12,TerminatedCString,DeleteFileA,
+00476fa0,22,TerminatedCString,DeleteCriticalSection,
+00476fb8,13,TerminatedCString,CreateThread,
+00476fc8,12,TerminatedCString,CreateFileA,
+00476fd6,13,TerminatedCString,CreateEventA,
+00476fe6,15,TerminatedCString,CompareStringA,
+00476ff8,12,TerminatedCString,CloseHandle,
+00477004,12,TerminatedCString,version.dll,
+00477012,15,TerminatedCString,VerQueryValueA,
+00477024,24,TerminatedCString,GetFileVersionInfoSizeA,
+0047703e,20,TerminatedCString,GetFileVersionInfoA,
+00477052,10,TerminatedCString,gdi32.dll,
+0047705e,16,TerminatedCString,UnrealizeObject,
+00477070,11,TerminatedCString,StretchBlt,
+0047707e,15,TerminatedCString,SetWindowOrgEx,
+00477090,19,TerminatedCString,SetWinMetaFileBits,
+004770a6,17,TerminatedCString,SetViewportOrgEx,
+004770ba,13,TerminatedCString,SetTextColor,
+004770ca,18,TerminatedCString,SetStretchBltMode,
+004770de,8,TerminatedCString,SetROP2,
+004770e8,9,TerminatedCString,SetPixel,
+004770f4,19,TerminatedCString,SetEnhMetaFileBits,
+0047710a,17,TerminatedCString,SetDIBColorTable,
+0047711e,14,TerminatedCString,SetBrushOrgEx,
+0047712e,10,TerminatedCString,SetBkMode,
+0047713a,11,TerminatedCString,SetBkColor,
+00477148,14,TerminatedCString,SelectPalette,
+00477158,13,TerminatedCString,SelectObject,
+00477168,7,TerminatedCString,SaveDC,
+00477172,10,TerminatedCString,RoundRect,
+0047717e,10,TerminatedCString,RestoreDC,
+0047718a,20,TerminatedCString,RemoveFontResourceA,
+004771a0,10,TerminatedCString,Rectangle,
+004771ac,12,TerminatedCString,RectVisible,
+004771ba,15,TerminatedCString,RealizePalette,
+004771cc,16,TerminatedCString,PlayEnhMetaFile,
+004771de,7,TerminatedCString,PatBlt,
+004771e8,9,TerminatedCString,MoveToEx,
+004771f4,8,TerminatedCString,MaskBlt,
+004771fe,7,TerminatedCString,LineTo,
+00477208,18,TerminatedCString,IntersectClipRect,
+0047721c,15,TerminatedCString,GetWindowOrgEx,
+0047722e,19,TerminatedCString,GetWinMetaFileBits,
+00477244,16,TerminatedCString,GetTextMetricsA,
+00477256,20,TerminatedCString,GetTextExtentPointA,
+0047726c,24,TerminatedCString,GetSystemPaletteEntries,
+00477286,15,TerminatedCString,GetStockObject,
+00477298,9,TerminatedCString,GetPixel,
+004772a4,18,TerminatedCString,GetPaletteEntries,
+004772b8,11,TerminatedCString,GetObjectA,
+004772c6,29,TerminatedCString,GetEnhMetaFilePaletteEntries,
+004772e6,21,TerminatedCString,GetEnhMetaFileHeader,
+004772fe,19,TerminatedCString,GetEnhMetaFileBits,
+00477314,14,TerminatedCString,GetDeviceCaps,
+00477324,10,TerminatedCString,GetDIBits,
+00477330,17,TerminatedCString,GetDIBColorTable,
+00477344,11,TerminatedCString,GetDCOrgEx,
+00477352,21,TerminatedCString,GetCurrentPositionEx,
+0047736a,11,TerminatedCString,GetClipBox,
+00477378,14,TerminatedCString,GetBrushOrgEx,
+00477388,14,TerminatedCString,GetBitmapBits,
+00477398,16,TerminatedCString,ExcludeClipRect,
+004773aa,11,TerminatedCString,EnumFontsA,
+004773b8,20,TerminatedCString,EnumFontFamiliesExA,
+004773ce,8,TerminatedCString,Ellipse,
+004773d8,13,TerminatedCString,DeleteObject,
+004773e8,18,TerminatedCString,DeleteEnhMetaFile,
+004773fc,9,TerminatedCString,DeleteDC,
+00477408,17,TerminatedCString,CreateSolidBrush,
+0047741c,28,TerminatedCString,CreateScalableFontResourceA,
+0047743a,14,TerminatedCString,CreateRectRgn,
+0047744a,18,TerminatedCString,CreatePenIndirect,
+0047745e,10,TerminatedCString,CreatePen,
+0047746a,14,TerminatedCString,CreatePalette,
+0047747a,22,TerminatedCString,CreateHalftonePalette,
+00477492,20,TerminatedCString,CreateFontIndirectA,
+004774a8,12,TerminatedCString,CreateFontA,
+004774b6,15,TerminatedCString,CreateDIBitmap,
+004774c8,17,TerminatedCString,CreateDIBSection,
+004774dc,19,TerminatedCString,CreateCompatibleDC,
+004774f2,23,TerminatedCString,CreateCompatibleBitmap,
+0047750c,20,TerminatedCString,CreateBrushIndirect,
+00477522,13,TerminatedCString,CreateBitmap,
+00477532,17,TerminatedCString,CopyEnhMetaFileA,
+00477546,11,TerminatedCString,CombineRgn,
+00477554,7,TerminatedCString,BitBlt,
+0047755e,17,TerminatedCString,AddFontResourceA,
+00477570,11,TerminatedCString,user32.dll,
+0047757e,16,TerminatedCString,WindowFromPoint,
+00477590,9,TerminatedCString,WinHelpA,
+0047759c,12,TerminatedCString,WaitMessage,
+004775aa,13,TerminatedCString,ValidateRect,
+004775ba,13,TerminatedCString,UpdateWindow,
+004775ca,17,TerminatedCString,UnregisterClassA,
+004775de,20,TerminatedCString,UnhookWindowsHookEx,
+004775f4,17,TerminatedCString,TranslateMessage,
+00477608,21,TerminatedCString,TranslateMDISysAccel,
+00477620,15,TerminatedCString,TrackPopupMenu,
+00477632,22,TerminatedCString,SystemParametersInfoA,
+0047764a,11,TerminatedCString,ShowWindow,
+00477658,14,TerminatedCString,ShowScrollBar,
+00477668,16,TerminatedCString,ShowOwnedPopups,
+0047767a,11,TerminatedCString,ShowCursor,
+00477688,13,TerminatedCString,SetWindowRgn,
+00477698,18,TerminatedCString,SetWindowsHookExA,
+004776ac,15,TerminatedCString,SetWindowTextA,
+004776be,13,TerminatedCString,SetWindowPos,
+004776ce,19,TerminatedCString,SetWindowPlacement,
+004776e4,15,TerminatedCString,SetWindowLongA,
+004776f6,9,TerminatedCString,SetTimer,
+00477702,15,TerminatedCString,SetScrollRange,
+00477714,13,TerminatedCString,SetScrollPos,
+00477724,14,TerminatedCString,SetScrollInfo,
+00477734,8,TerminatedCString,SetRect,
+0047773e,9,TerminatedCString,SetPropA,
+0047774a,17,TerminatedCString,SetMenuItemInfoA,
+0047775e,8,TerminatedCString,SetMenu,
+00477768,20,TerminatedCString,SetForegroundWindow,
+0047777e,9,TerminatedCString,SetFocus,
+0047778a,10,TerminatedCString,SetCursor,
+00477796,11,TerminatedCString,SetCapture,
+004777a4,16,TerminatedCString,SetActiveWindow,
+004777b6,13,TerminatedCString,SendMessageA,
+004777c6,13,TerminatedCString,ScrollWindow,
+004777d6,15,TerminatedCString,ScreenToClient,
+004777e8,12,TerminatedCString,RemovePropA,
+004777f6,11,TerminatedCString,RemoveMenu,
+00477804,10,TerminatedCString,ReleaseDC,
+00477810,15,TerminatedCString,ReleaseCapture,
+00477822,23,TerminatedCString,RegisterWindowMessageA,
+0047783c,25,TerminatedCString,RegisterClipboardFormatA,
+00477858,15,TerminatedCString,RegisterClassA,
+0047786a,9,TerminatedCString,PtInRect,
+00477876,16,TerminatedCString,PostQuitMessage,
+00477888,13,TerminatedCString,PostMessageA,
+00477898,13,TerminatedCString,PeekMessageA,
+004778a8,11,TerminatedCString,OffsetRect,
+004778b6,11,TerminatedCString,OemToCharA,
+004778c4,12,TerminatedCString,MessageBoxA,
+004778d2,16,TerminatedCString,MapWindowPoints,
+004778e4,15,TerminatedCString,MapVirtualKeyA,
+004778f6,12,TerminatedCString,LoadStringA,
+00477904,10,TerminatedCString,LoadIconA,
+00477910,12,TerminatedCString,LoadCursorA,
+0047791e,12,TerminatedCString,LoadBitmapA,
+0047792c,10,TerminatedCString,KillTimer,
+00477938,9,TerminatedCString,IsZoomed,
+00477944,16,TerminatedCString,IsWindowVisible,
+00477956,16,TerminatedCString,IsWindowEnabled,
+00477968,9,TerminatedCString,IsWindow,
+00477974,9,TerminatedCString,IsIconic,
+00477980,17,TerminatedCString,IsDialogMessageA,
+00477994,8,TerminatedCString,IsChild,
+0047799e,15,TerminatedCString,InvalidateRect,
+004779b0,14,TerminatedCString,IntersectRect,
+004779c0,16,TerminatedCString,InsertMenuItemA,
+004779d2,12,TerminatedCString,InsertMenuA,
+004779e0,12,TerminatedCString,InflateRect,
+004779ee,25,TerminatedCString,GetWindowThreadProcessId,
+00477a0a,15,TerminatedCString,GetWindowTextA,
+00477a1c,13,TerminatedCString,GetWindowRgn,
+00477a2c,14,TerminatedCString,GetWindowRect,
+00477a3c,19,TerminatedCString,GetWindowPlacement,
+00477a52,15,TerminatedCString,GetWindowLongA,
+00477a64,12,TerminatedCString,GetWindowDC,
+00477a72,13,TerminatedCString,GetTopWindow,
+00477a82,17,TerminatedCString,GetSystemMetrics,
+00477a96,14,TerminatedCString,GetSystemMenu,
+00477aa6,12,TerminatedCString,GetSysColor,
+00477ab4,11,TerminatedCString,GetSubMenu,
+00477ac2,15,TerminatedCString,GetScrollRange,
+00477ad4,13,TerminatedCString,GetScrollPos,
+00477ae4,14,TerminatedCString,GetScrollInfo,
+00477af4,9,TerminatedCString,GetPropA,
+00477b00,10,TerminatedCString,GetParent,
+00477b0c,10,TerminatedCString,GetWindow,
+00477b18,15,TerminatedCString,GetMenuStringA,
+00477b2a,13,TerminatedCString,GetMenuState,
+00477b3a,17,TerminatedCString,GetMenuItemInfoA,
+00477b4e,14,TerminatedCString,GetMenuItemID,
+00477b5e,17,TerminatedCString,GetMenuItemCount,
+00477b72,8,TerminatedCString,GetMenu,
+00477b7c,19,TerminatedCString,GetLastActivePopup,
+00477b92,17,TerminatedCString,GetKeyboardState,
+00477ba6,22,TerminatedCString,GetKeyboardLayoutList,
+00477bbe,18,TerminatedCString,GetKeyboardLayout,
+00477bd2,12,TerminatedCString,GetKeyState,
+00477be0,16,TerminatedCString,GetKeyNameTextA,
+00477bf2,12,TerminatedCString,GetIconInfo,
+00477c00,20,TerminatedCString,GetForegroundWindow,
+00477c16,9,TerminatedCString,GetFocus,
+00477c22,17,TerminatedCString,GetDesktopWindow,
+00477c36,8,TerminatedCString,GetDCEx,
+00477c40,6,TerminatedCString,GetDC,
+00477c48,13,TerminatedCString,GetCursorPos,
+00477c58,10,TerminatedCString,GetCursor,
+00477c64,17,TerminatedCString,GetClipboardData,
+00477c78,14,TerminatedCString,GetClientRect,
+00477c88,14,TerminatedCString,GetClassInfoA,
+00477c98,11,TerminatedCString,GetCapture,
+00477ca6,16,TerminatedCString,GetActiveWindow,
+00477cb8,10,TerminatedCString,FrameRect,
+00477cc4,12,TerminatedCString,FindWindowA,
+00477cd2,9,TerminatedCString,FillRect,
+00477cde,10,TerminatedCString,EqualRect,
+00477cea,12,TerminatedCString,EnumWindows,
+00477cf8,18,TerminatedCString,EnumThreadWindows,
+00477d0c,9,TerminatedCString,EndPaint,
+00477d18,13,TerminatedCString,EnableWindow,
+00477d28,16,TerminatedCString,EnableScrollBar,
+00477d3a,15,TerminatedCString,EnableMenuItem,
+00477d4c,10,TerminatedCString,DrawTextA,
+00477d58,12,TerminatedCString,DrawMenuBar,
+00477d66,9,TerminatedCString,DrawIcon,
+00477d72,17,TerminatedCString,DrawFrameControl,
+00477d86,14,TerminatedCString,DrawFocusRect,
+00477d96,9,TerminatedCString,DrawEdge,
+00477da2,17,TerminatedCString,DispatchMessageA,
+00477db6,14,TerminatedCString,DestroyWindow,
+00477dc6,12,TerminatedCString,DestroyMenu,
+00477dd4,12,TerminatedCString,DestroyIcon,
+00477de2,14,TerminatedCString,DestroyCursor,
+00477df2,11,TerminatedCString,DeleteMenu,
+00477e00,15,TerminatedCString,DefWindowProcA,
+00477e12,17,TerminatedCString,DefMDIChildProcA,
+00477e26,14,TerminatedCString,DefFrameProcA,
+00477e36,16,TerminatedCString,CreateWindowExA,
+00477e48,16,TerminatedCString,CreatePopupMenu,
+00477e5a,11,TerminatedCString,CreateMenu,
+00477e68,11,TerminatedCString,CreateIcon,
+00477e76,15,TerminatedCString,ClientToScreen,
+00477e88,14,TerminatedCString,CheckMenuItem,
+00477e98,16,TerminatedCString,CallWindowProcA,
+00477eaa,15,TerminatedCString,CallNextHookEx,
+00477ebc,11,TerminatedCString,BeginPaint,
+00477eca,15,TerminatedCString,CharLowerBuffA,
+00477edc,11,TerminatedCString,CharLowerA,
+00477eea,19,TerminatedCString,AdjustWindowRectEx,
+00477f00,23,TerminatedCString,ActivateKeyboardLayout,
+00477f18,10,TerminatedCString,ole32.dll,
+00477f24,12,TerminatedCString,IsEqualGUID,
+00477f30,13,TerminatedCString,comctl32.dll,
+00477f40,23,TerminatedCString,ImageList_GetImageInfo,
+00477f5a,22,TerminatedCString,ImageList_SetIconSize,
+00477f72,22,TerminatedCString,ImageList_GetIconSize,
+00477f8a,15,TerminatedCString,ImageList_Read,
+00477f9c,23,TerminatedCString,ImageList_GetDragImage,
+00477fb6,25,TerminatedCString,ImageList_DragShowNolock,
+00477fd2,29,TerminatedCString,ImageList_SetDragCursorImage,
+00477ff2,19,TerminatedCString,ImageList_DragMove,
+00478008,20,TerminatedCString,ImageList_DragLeave,
+0047801e,20,TerminatedCString,ImageList_DragEnter,
+00478034,18,TerminatedCString,ImageList_EndDrag,
+00478048,20,TerminatedCString,ImageList_BeginDrag,
+0047805e,17,TerminatedCString,ImageList_Remove,
+00478072,17,TerminatedCString,ImageList_DrawEx,
+00478086,15,TerminatedCString,ImageList_Draw,
+00478098,21,TerminatedCString,ImageList_GetBkColor,
+004780b0,21,TerminatedCString,ImageList_SetBkColor,
+004780c8,22,TerminatedCString,ImageList_ReplaceIcon,
+004780e0,14,TerminatedCString,ImageList_Add,
+004780f0,24,TerminatedCString,ImageList_GetImageCount,
+0047810a,18,TerminatedCString,ImageList_Destroy,
+0047811e,17,TerminatedCString,ImageList_Create,
+00478132,19,TerminatedCString,InitCommonControls,
+00478146,10,TerminatedCString,winmm.dll,
+00478152,16,TerminatedCString,mciSendCommandA,
+00478164,19,TerminatedCString,mciGetErrorStringA,
+00478178,11,TerminatedCString,DSound.dll,
+00478186,18,TerminatedCString,DirectSoundCreate,
+0048a8dc,32,PascalUnicode,Cannot open AVI,
+0048a8fc,38,PascalUnicode,No MCI device open,
+0048a922,38,PascalUnicode,Unknown error code,
+0048a948,64,PascalUnicode,Docked control must have a name,
+0048a988,76,PascalUnicode,Error removing control from dock tree,
+0048a9d4,46,PascalUnicode, - Dock zone not found,
+0048aa02,56,PascalUnicode, - Dock zone has no control,
+0048aa3a,36,PascalUnicode,Unknown exception,
+0048aa5e,2,PascalUnicode,,
+0048aa60,2,PascalUnicode,,
+0048aa62,2,PascalUnicode,,
+0048aa64,2,PascalUnicode,,
+0048aa66,2,PascalUnicode,,
+0048aa68,2,PascalUnicode,,
+0048aa6a,2,PascalUnicode,,
+0048aa6c,2,PascalUnicode,,
+0048aa80,6,PascalUnicode,Up,
+0048aa86,12,PascalUnicode,Right,
+0048aa92,10,PascalUnicode,Down,
+0048aa9c,8,PascalUnicode,Ins,
+0048aaa4,8,PascalUnicode,Del,
+0048aaac,14,PascalUnicode,Shift+,
+0048aaba,12,PascalUnicode,Ctrl+,
+0048aac6,10,PascalUnicode,Alt+,
+0048aad0,66,PascalUnicode,Clipboard does not support Icons,
+0048ab12,54,PascalUnicode,Text exceeds memo capacity,
+0048ab48,44,PascalUnicode,Unable to write to %s,
+0048ab74,48,PascalUnicode,Bits index out of range,
+0048aba4,54,PascalUnicode,Invalid data type for '%s',
+0048abda,56,PascalUnicode,Failed to set data for '%s',
+0048ac12,56,PascalUnicode,Failed to get data for '%s',
+0048ac4a,96,PascalUnicode,Menu '%s' is already being used by another form,
+0048accc,14,PascalUnicode,&Abort,
+0048acda,14,PascalUnicode,&Retry,
+0048ace8,16,PascalUnicode,&Ignore,
+0048acf8,10,PascalUnicode,&All,
+0048ad02,22,PascalUnicode,N&o to All,
+0048ad18,24,PascalUnicode,Yes to &All,
+0048ad30,10,PascalUnicode,BkSp,
+0048ad3a,8,PascalUnicode,Tab,
+0048ad42,8,PascalUnicode,Esc,
+0048ad4a,12,PascalUnicode,Enter,
+0048ad56,12,PascalUnicode,Space,
+0048ad62,10,PascalUnicode,PgUp,
+0048ad6c,10,PascalUnicode,PgDn,
+0048ad76,8,PascalUnicode,End,
+0048ad7e,10,PascalUnicode,Home,
+0048ad88,10,PascalUnicode,Left,
+0048adb4,12,PascalUnicode,Abort,
+0048adc0,10,PascalUnicode,&All,
+0048adca,38,PascalUnicode,Cannot drag a form,
+0048adf0,20,PascalUnicode,Metafiles,
+0048ae04,38,PascalUnicode,Enhanced Metafiles,
+0048ae2a,12,PascalUnicode,Icons,
+0048ae36,16,PascalUnicode,Bitmaps,
+0048ae46,16,PascalUnicode,Warning,
+0048ae56,12,PascalUnicode,Error,
+0048ae62,24,PascalUnicode,Information,
+0048ae7a,16,PascalUnicode,Confirm,
+0048ae8a,10,PascalUnicode,&Yes,
+0048ae94,8,PascalUnicode,&No,
+0048ae9c,6,PascalUnicode,OK,
+0048aea2,14,PascalUnicode,Cancel,
+0048aeb0,12,PascalUnicode,&Help,
+0048aedc,84,PascalUnicode,Cannot change Visible in OnShow or OnHide,
+0048af30,70,PascalUnicode,Cannot make a visible window modal,
+0048af76,48,PascalUnicode,Menu index out of range,
+0048afa6,40,PascalUnicode,Menu inserted twice,
+0048afce,48,PascalUnicode,Sub-menu is not in menu,
+0048affe,130,PascalUnicode,GroupIndex cannot be less than a previous menu item's GroupIndex,
+0048b080,108,PascalUnicode,Cannot create form. No MDI forms are currently active,
+0048b0ec,86,PascalUnicode,A control cannot have itself as its parent,
+0048b142,6,PascalUnicode,OK,
+0048b148,14,PascalUnicode,Cancel,
+0048b156,10,PascalUnicode,&Yes,
+0048b160,8,PascalUnicode,&No,
+0048b168,12,PascalUnicode,&Help,
+0048b174,14,PascalUnicode,&Close,
+0048b182,16,PascalUnicode,&Ignore,
+0048b192,14,PascalUnicode,&Retry,
+0048b1c0,48,PascalUnicode,Icon image is not valid,
+0048b1f0,44,PascalUnicode,Metafile is not valid,
+0048b21c,68,PascalUnicode,Cannot change the size of an icon,
+0048b260,74,PascalUnicode,Unknown picture file extension (.%s),
+0048b2aa,58,PascalUnicode,Unsupported clipboard format,
+0048b2e4,48,PascalUnicode,Out of system resources,
+0048b314,60,PascalUnicode,Canvas does not allow drawing,
+0048b350,38,PascalUnicode,Invalid image size,
+0048b376,36,PascalUnicode,Invalid ImageList,
+0048b39a,48,PascalUnicode,Invalid ImageList Index,
+0048b3ca,84,PascalUnicode,Failed to read ImageList data from stream,
+0048b41e,74,PascalUnicode,Error creating window device context,
+0048b468,56,PascalUnicode,Error creating window class,
+0048b4a0,88,PascalUnicode,Cannot focus a disabled or invisible window,
+0048b4f8,68,PascalUnicode,Control '%s' has no parent window,
+0048b53c,60,PascalUnicode,Cannot hide an MDI Child Form,
+0048b598,44,PascalUnicode,Resource %s not found,
+0048b5c4,60,PascalUnicode,List index out of bounds (%d),
+0048b600,66,PascalUnicode,List capacity out of bounds (%d),
+0048b642,60,PascalUnicode,List count out of bounds (%d),
+0048b67e,88,PascalUnicode,Operation not allowed on sorted string list,
+0048b6d6,76,PascalUnicode,String list does not allow duplicates,
+0048b722,72,PascalUnicode,A component named %s already exists,
+0048b76a,74,PascalUnicode,''%s'' is not a valid component name,
+0048b7b4,64,PascalUnicode,A class named %s already exists,
+0048b7f4,46,PascalUnicode,Invalid property value,
+0048b822,44,PascalUnicode,Invalid property path,
+0048b84e,48,PascalUnicode,Property does not exist,
+0048b87e,44,PascalUnicode,Property is read-only,
+0048b8aa,50,PascalUnicode,Error reading %s%s%s: %s,
+0048b8dc,56,PascalUnicode,Ancestor for '%s' not found,
+0048b914,52,PascalUnicode,Bitmap image is not valid,
+0048b968,14,PascalUnicode,Sunday,
+0048b976,14,PascalUnicode,Monday,
+0048b984,16,PascalUnicode,Tuesday,
+0048b994,20,PascalUnicode,Wednesday,
+0048b9a8,18,PascalUnicode,Thursday,
+0048b9ba,14,PascalUnicode,Friday,
+0048b9c8,18,PascalUnicode,Saturday,
+0048b9da,54,PascalUnicode,Cannot assign a %s to a %s,
+0048ba10,44,PascalUnicode,Cannot create file %s,
+0048ba3c,40,PascalUnicode,Cannot open file %s,
+0048ba64,36,PascalUnicode,Stream read error,
+0048ba88,38,PascalUnicode,Stream write error,
+0048baae,88,PascalUnicode,Out of memory while expanding memory stream,
+0048bb06,86,PascalUnicode,Can't write to a read-only resource stream,
+0048bb5c,38,PascalUnicode,Class %s not found,
+0048bb82,44,PascalUnicode,Invalid stream format,
+0048bbd0,12,PascalUnicode,April,
+0048bbdc,8,PascalUnicode,May,
+0048bbe4,10,PascalUnicode,June,
+0048bbee,10,PascalUnicode,July,
+0048bbf8,14,PascalUnicode,August,
+0048bc06,20,PascalUnicode,September,
+0048bc1a,16,PascalUnicode,October,
+0048bc2a,18,PascalUnicode,November,
+0048bc3c,18,PascalUnicode,December,
+0048bc4e,8,PascalUnicode,Sun,
+0048bc56,8,PascalUnicode,Mon,
+0048bc5e,8,PascalUnicode,Tue,
+0048bc66,8,PascalUnicode,Wed,
+0048bc6e,8,PascalUnicode,Thu,
+0048bc76,8,PascalUnicode,Fri,
+0048bc7e,8,PascalUnicode,Sat,
+0048bca8,56,PascalUnicode,A Win32 API function failed,
+0048bce0,8,PascalUnicode,Jan,
+0048bce8,8,PascalUnicode,Feb,
+0048bcf0,8,PascalUnicode,Mar,
+0048bcf8,8,PascalUnicode,Apr,
+0048bd00,8,PascalUnicode,May,
+0048bd08,8,PascalUnicode,Jun,
+0048bd10,8,PascalUnicode,Jul,
+0048bd18,8,PascalUnicode,Aug,
+0048bd20,8,PascalUnicode,Sep,
+0048bd28,8,PascalUnicode,Oct,
+0048bd30,8,PascalUnicode,Nov,
+0048bd38,8,PascalUnicode,Dec,
+0048bd40,16,PascalUnicode,January,
+0048bd50,18,PascalUnicode,February,
+0048bd62,12,PascalUnicode,March,
+0048bd90,56,PascalUnicode,No argument for format '%s',
+0048bdc8,64,PascalUnicode,Invalid variant type conversion,
+0048be08,52,PascalUnicode,Invalid variant operation,
+0048be3c,70,PascalUnicode,Variant method calls not supported,
+0048be82,10,PascalUnicode,Read,
+0048be8c,12,PascalUnicode,Write,
+0048be98,58,PascalUnicode,Error creating variant array,
+0048bed2,48,PascalUnicode,Variant is not an array,
+0048bf02,68,PascalUnicode,Variant array index out of bounds,
+0048bf46,44,PascalUnicode,External exception %x,
+0048bf72,34,PascalUnicode,Assertion failed,
+0048bf94,48,PascalUnicode,Interface not supported,
+0048bfc4,34,PascalUnicode,"%s (%s, line %d)",
+0048bfe6,30,PascalUnicode,Abstract Error,
+0048c004,128,PascalUnicode,Access violation at address %p in module '%s'. %s of address %p,
+0048c084,54,PascalUnicode,"Win32 Error.  Code: %d.
+%s",
+0048c0dc,34,PascalUnicode,Division by zero,
+0048c0fe,36,PascalUnicode,Range check error,
+0048c122,34,PascalUnicode,Integer overflow,
+0048c144,66,PascalUnicode,Invalid floating point operation,
+0048c186,64,PascalUnicode,Floating point division by zero,
+0048c1c6,48,PascalUnicode,Floating point overflow,
+0048c1f6,50,PascalUnicode,Floating point underflow,
+0048c228,52,PascalUnicode,Invalid pointer operation,
+0048c25c,46,PascalUnicode,Invalid class typecast,
+0048c28a,98,PascalUnicode,Access violation at address %p. %s of address %p,
+0048c2ec,30,PascalUnicode,Stack overflow,
+0048c30a,28,PascalUnicode,Control-C hit,
+0048c326,46,PascalUnicode,Privileged instruction,
+0048c354,76,PascalUnicode,"Exception %s in module %s at %p.
+%s%s",
+0048c3a0,36,PascalUnicode,Application Error,
+0048c3c4,100,PascalUnicode,Format '%s' invalid or incompatible with argument,
+0048c448,68,PascalUnicode,'%s' is not a valid integer value,
+0048c48c,82,PascalUnicode,'%s' is not a valid floating point value,
+0048c4de,50,PascalUnicode,'%s' is not a valid date,
+0048c510,50,PascalUnicode,'%s' is not a valid time,
+0048c542,68,PascalUnicode,'%s' is not a valid date and time,
+0048c586,64,PascalUnicode,Invalid argument to time encode,
+0048c5c6,64,PascalUnicode,Invalid argument to date encode,
+0048c606,28,PascalUnicode,Out of memory,
+0048c622,26,PascalUnicode,I/O error %d,
+0048c63c,30,PascalUnicode,File not found,
+0048c65a,34,PascalUnicode,Invalid filename,
+0048c67c,40,PascalUnicode,Too many open files,
+0048c6a4,38,PascalUnicode,File access denied,
+0048c6ca,48,PascalUnicode,Read beyond end of file,
+0048c6fa,20,PascalUnicode,Disk full,
+0048c70e,44,PascalUnicode,Invalid numeric input,

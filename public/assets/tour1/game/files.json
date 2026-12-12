@@ -1,0 +1,422 @@
+[
+{
+"name": "CAR_CFG.INI",
+"size": 4818
+},
+{
+"name": "Cars0.dat",
+"size": 2480
+},
+{
+"name": "Cars1.dat",
+"size": 2480
+},
+{
+"name": "Cars2.dat",
+"size": 2480
+},
+{
+"name": "ETAPPE4.HBP",
+"size": 8
+},
+{
+"name": "Etappe7.cmp",
+"size": 79372
+},
+{
+"name": "Etappe7.dmp",
+"size": 212620
+},
+{
+"name": "Etappe7.ini",
+"size": 30156
+},
+{
+"name": "Etappe7.omp",
+"size": 47536
+},
+{
+"name": "Etappe7.pmp",
+"size": 63928
+},
+{
+"name": "Etappe7.pth",
+"size": 80
+},
+{
+"name": "Etappe7.rmp",
+"size": 3181188
+},
+{
+"name": "Etappe8.cmp",
+"size": 28756
+},
+{
+"name": "Etappe8.dmp",
+"size": 91552
+},
+{
+"name": "Etappe8.ini",
+"size": 32126
+},
+{
+"name": "Etappe8.omp",
+"size": 52636
+},
+{
+"name": "Etappe8.pmp",
+"size": 32696
+},
+{
+"name": "Etappe8.pth",
+"size": 120
+},
+{
+"name": "Etappe8.rmp",
+"size": 1341836
+},
+{
+"name": "L0_anim.ini",
+"size": 1722
+},
+{
+"name": "L1_anim.ini",
+"size": 1735
+},
+{
+"name": "L2_anim.ini",
+"size": 1749
+},
+{
+"name": "Phys0.dat",
+"size": 3440
+},
+{
+"name": "Phys1.dat",
+"size": 3440
+},
+{
+"name": "Phys2.dat",
+"size": 3440
+},
+{
+"name": "RC.IMG",
+"size": 1259939
+},
+{
+"name": "RC.IND",
+"size": 746
+},
+{
+"name": "TBD.ini",
+"size": 861
+},
+{
+"name": "TRF_CNTY.INI",
+"size": 1239
+},
+{
+"name": "TRF_CTY1.ini",
+"size": 1304
+},
+{
+"name": "TRF_CTY2.ini",
+"size": 1282
+},
+{
+"name": "TRF_FRW.INI",
+"size": 2864
+},
+{
+"name": "anmtypes.ini",
+"size": 2535
+},
+{
+"name": "car_snd.ini",
+"size": 7109
+},
+{
+"name": "e00_anim.ini",
+"size": 1788
+},
+{
+"name": "e01_anim.ini",
+"size": 2624
+},
+{
+"name": "e02_anim.ini",
+"size": 2484
+},
+{
+"name": "e03_anim.ini",
+"size": 1096
+},
+{
+"name": "e04_anim.ini",
+"size": 1595
+},
+{
+"name": "e05_anim.ini",
+"size": 745
+},
+{
+"name": "e06_anim.ini",
+"size": 2154
+},
+{
+"name": "e07_anim.ini",
+"size": 2690
+},
+{
+"name": "e08_anim.ini",
+"size": 2423
+},
+{
+"name": "e09_anim.ini",
+"size": 561
+},
+{
+"name": "e10_anim.ini",
+"size": 561
+},
+{
+"name": "e11_anim.ini",
+"size": 561
+},
+{
+"name": "etappe0.cmp",
+"size": 33028
+},
+{
+"name": "etappe0.dmp",
+"size": 74308
+},
+{
+"name": "etappe0.ini",
+"size": 6736
+},
+{
+"name": "etappe0.omp",
+"size": 72
+},
+{
+"name": "etappe0.pmp",
+"size": 24772
+},
+{
+"name": "etappe0.pth",
+"size": 8
+},
+{
+"name": "etappe0.rmp",
+"size": 1326476
+},
+{
+"name": "etappe1.cmp",
+"size": 79372
+},
+{
+"name": "etappe1.dmp",
+"size": 212656
+},
+{
+"name": "etappe1.ini",
+"size": 30447
+},
+{
+"name": "etappe1.omp",
+"size": 47128
+},
+{
+"name": "etappe1.pmp",
+"size": 63932
+},
+{
+"name": "etappe1.pth",
+"size": 8
+},
+{
+"name": "etappe1.rmp",
+"size": 3181188
+},
+{
+"name": "etappe2.cmp",
+"size": 31852
+},
+{
+"name": "etappe2.dmp",
+"size": 82804
+},
+{
+"name": "etappe2.ini",
+"size": 36753
+},
+{
+"name": "etappe2.omp",
+"size": 54472
+},
+{
+"name": "etappe2.pmp",
+"size": 31568
+},
+{
+"name": "etappe2.pth",
+"size": 168
+},
+{
+"name": "etappe2.rmp",
+"size": 1184180
+},
+{
+"name": "etappe3.cmp",
+"size": 19588
+},
+{
+"name": "etappe3.dmp",
+"size": 53320
+},
+{
+"name": "etappe3.ini",
+"size": 27909
+},
+{
+"name": "etappe3.omp",
+"size": 36792
+},
+{
+"name": "etappe3.pmp",
+"size": 21800
+},
+{
+"name": "etappe3.pth",
+"size": 80
+},
+{
+"name": "etappe3.rmp",
+"size": 1015516
+},
+{
+"name": "etappe4.cmp",
+"size": 16996
+},
+{
+"name": "etappe4.dmp",
+"size": 29488
+},
+{
+"name": "etappe4.ini",
+"size": 33311
+},
+{
+"name": "etappe4.omp",
+"size": 44136
+},
+{
+"name": "etappe4.pmp",
+"size": 17120
+},
+{
+"name": "etappe4.pth",
+"size": 64
+},
+{
+"name": "etappe4.rmp",
+"size": 667436
+},
+{
+"name": "etappe5.cmp",
+"size": 20596
+},
+{
+"name": "etappe5.dmp",
+"size": 57244
+},
+{
+"name": "etappe5.ini",
+"size": 30366
+},
+{
+"name": "etappe5.omp",
+"size": 52840
+},
+{
+"name": "etappe5.pmp",
+"size": 22628
+},
+{
+"name": "etappe5.pth",
+"size": 184
+},
+{
+"name": "etappe5.rmp",
+"size": 968948
+},
+{
+"name": "etappe6.cmp",
+"size": 29188
+},
+{
+"name": "etappe6.dmp",
+"size": 96916
+},
+{
+"name": "etappe6.ini",
+"size": 46009
+},
+{
+"name": "etappe6.omp",
+"size": 71676
+},
+{
+"name": "etappe6.pmp",
+"size": 33140
+},
+{
+"name": "etappe6.pth",
+"size": 8
+},
+{
+"name": "etappe6.rmp",
+"size": 1355404
+},
+{
+"name": "game.ini",
+"size": 15204
+},
+{
+"name": "garage.ini",
+"size": 3263
+},
+{
+"name": "gen_anim.ini",
+"size": 2893
+},
+{
+"name": "ing_menu.ini",
+"size": 339
+},
+{
+"name": "intel.ini",
+"size": 2317
+},
+{
+"name": "language.ini",
+"size": 3267
+},
+{
+"name": "raser.ini",
+"size": 9214
+},
+{
+"name": "rcs.img",
+"size": 97091960
+},
+{
+"name": "rcs.ind",
+"size": 56570
+},
+{
+"name": "sound.ini",
+"size": 7771
+}
+]

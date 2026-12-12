@@ -1,0 +1,461 @@
+object Data: TData
+  OldCreateOrder = False
+  OnCreate = DataCreate
+  OnDestroy = DataDestroy
+  Left = 262
+  Top = 170
+  Height = 421
+  Width = 713
+  object Music: TDaviWave
+    Left = 24
+    Top = 16
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object btnDef: TDaviGraphicDef
+    Up.Data = {binary 6082 bytes be170000424dbe17000000000000360400002800000064000000320000000100}
+    Down.Data = {binary 6082 bytes be170000424dbe17000000000000360400002800000064000000320000000100}
+    Focused.Data = {binary 6082 bytes be170000424dbe17000000000000360400002800000064000000320000000100}
+    Hovered.Data = {binary 6082 bytes be170000424dbe17000000000000360400002800000064000000320000000100}
+    Disabled.Data = {binary 6082 bytes be170000424dbe17000000000000360400002800000064000000320000000100}
+    RegionBmp.Data = {binary 6082 bytes be170000424dbe17000000000000360400002800000064000000320000000100}
+    Width = 100
+    Height = 50
+    OnButtonStateChange = btnDefButtonStateChange
+    Left = 24
+    Top = 200
+  end
+  object btnHelpLeft: TDaviGraphicDef
+    Up.Data = {binary 4046 bytes ca0f0000424dca0f000000000000360400002800000033000000390000000100}
+    Down.Data = {binary 4046 bytes ca0f0000424dca0f000000000000360400002800000033000000390000000100}
+    Focused.Data = {binary 4046 bytes ca0f0000424dca0f000000000000360400002800000033000000390000000100}
+    Hovered.Data = {binary 4046 bytes ca0f0000424dca0f000000000000360400002800000033000000390000000100}
+    Disabled.Data = {binary 4046 bytes ca0f0000424dca0f000000000000360400002800000033000000390000000100}
+    RegionBmp.Data = {binary 4046 bytes ca0f0000424dca0f000000000000360400002800000033000000390000000100}
+    Width = 51
+    Height = 57
+    OnGetCaptionRect = btnGetCaptionRect
+    OnButtonStateChange = btnHelpLeftButtonStateChange
+    Left = 24
+    Top = 248
+  end
+  object btnHelpRight: TDaviGraphicDef
+    Up.Data = {binary 3134 bytes 3a0c0000424d3a0c000000000000360400002800000024000000390000000100}
+    Down.Data = {binary 3134 bytes 3a0c0000424d3a0c000000000000360400002800000024000000390000000100}
+    Focused.Data = {binary 3134 bytes 3a0c0000424d3a0c000000000000360400002800000024000000390000000100}
+    Hovered.Data = {binary 3134 bytes 3a0c0000424d3a0c000000000000360400002800000024000000390000000100}
+    Disabled.Data = {binary 3134 bytes 3a0c0000424d3a0c000000000000360400002800000024000000390000000100}
+    RegionBmp.Data = {binary 3134 bytes 3a0c0000424d3a0c000000000000360400002800000024000000390000000100}
+    Width = 36
+    Height = 57
+    OnGetCaptionRect = btnGetCaptionRect
+    OnButtonStateChange = btnHelpLeftButtonStateChange
+    Left = 88
+    Top = 248
+  end
+  object btnCheckDef: TDaviGraphicDef
+    Up.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Down.Data = {binary 1202 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Focused.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Hovered.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Disabled.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    RegionBmp.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Width = 30
+    Height = 30
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 408
+    Top = 200
+  end
+  object btnRadioDef: TDaviGraphicDef
+    Up.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Down.Data = {binary 1386 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Focused.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Hovered.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Disabled.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    RegionBmp.Data = {binary 2042 bytes f6070000424df60700000000000036040000280000001e0000001e0000000100}
+    Width = 30
+    Height = 30
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 280
+    Top = 200
+  end
+  object btnValRight: TDaviGraphicDef
+    Up.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Down.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Focused.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Hovered.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Disabled.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    RegionBmp.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Width = 21
+    Height = 14
+    OnGetCaptionRect = btnGetCaptionRect
+    OnButtonStateChange = btnValRightButtonStateChange
+    Left = 344
+    Top = 248
+  end
+  object btnValLeft: TDaviGraphicDef
+    Up.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Down.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Focused.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Hovered.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Disabled.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    RegionBmp.Data = {binary 1418 bytes 86050000424d86050000000000003604000028000000150000000e0000000100}
+    Width = 21
+    Height = 14
+    OnGetCaptionRect = btnGetCaptionRect
+    OnButtonStateChange = btnValRightButtonStateChange
+    Left = 280
+    Top = 248
+  end
+  object btnScrLeft: TDaviGraphicDef
+    Up.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Down.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Focused.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Hovered.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Disabled.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    RegionBmp.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Width = 64
+    Height = 24
+    OnGetCaptionRect = btnGetCaptionRect
+    OnButtonStateChange = btnValRightButtonStateChange
+    Left = 152
+    Top = 248
+  end
+  object btnScrRight: TDaviGraphicDef
+    Up.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Down.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Focused.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Hovered.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Disabled.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    RegionBmp.Data = {binary 2618 bytes 360a0000424d360a000000000000360400002800000040000000180000000100}
+    Width = 64
+    Height = 24
+    OnGetCaptionRect = btnGetCaptionRect
+    OnButtonStateChange = btnValRightButtonStateChange
+    Left = 216
+    Top = 248
+  end
+  object btnBrakes: TDaviGraphicDef
+    Up.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Down.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Focused.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Hovered.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Disabled.Data = {binary 6634 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Width = 80
+    Height = 80
+    OnButtonStateChange = btnBrakesButtonStateChange
+    Left = 24
+    Top = 296
+  end
+  object btnBig: TDaviGraphicDef
+    Up.Data = {binary 32582 bytes 427f0000424d427f00000000000036040000280000002b010000690000000100}
+    Down.Data = {binary 32582 bytes 427f0000424d427f00000000000036040000280000002b010000690000000100}
+    Focused.Data = {binary 32582 bytes 427f0000424d427f00000000000036040000280000002b010000690000000100}
+    Hovered.Data = {binary 32582 bytes 427f0000424d427f00000000000036040000280000002b010000690000000100}
+    Disabled.Data = {binary 32582 bytes 427f0000424d427f00000000000036040000280000002b010000690000000100}
+    RegionBmp.Data = {binary 16026 bytes ce3e0000424dce3e00000000000076000000280000002b010000690000000100}
+    Width = 299
+    Height = 105
+    OnButtonStateChange = btnDefButtonStateChange
+    Left = 88
+    Top = 200
+  end
+  object btnBead: TDaviGraphicDef
+    Up.Data = {binary 2522 bytes d6090000424dd60900000000000036040000280000002f0000001e0000000100}
+    Down.Data = {binary 2522 bytes d6090000424dd60900000000000036040000280000002f0000001e0000000100}
+    Focused.Data = {binary 2522 bytes d6090000424dd60900000000000036040000280000002f0000001e0000000100}
+    Hovered.Data = {binary 2522 bytes d6090000424dd60900000000000036040000280000002f0000001e0000000100}
+    Disabled.Data = {binary 2522 bytes d6090000424dd60900000000000036040000280000002f0000001e0000000100}
+    RegionBmp.Data = {binary 4378 bytes 16110000424d161100000000000036000000280000002f0000001e0000000100}
+    Width = 47
+    Height = 30
+    OnButtonStateChange = btnDefButtonStateChange
+    Left = 152
+    Top = 200
+  end
+  object btnTurbo: TDaviGraphicDef
+    Up.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Down.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Focused.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Hovered.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Disabled.Data = {binary 6710 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Width = 80
+    Height = 80
+    OnButtonStateChange = btnTurboButtonStateChange
+    Left = 88
+    Top = 296
+  end
+  object btnGear: TDaviGraphicDef
+    Up.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Down.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Focused.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Hovered.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Disabled.Data = {binary 6762 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Width = 80
+    Height = 80
+    OnButtonStateChange = btnGearButtonStateChange
+    Left = 152
+    Top = 296
+  end
+  object MenuFont1: TDaviEmbeddedFont
+    FaceName = 'HandelGotDLig'
+    TempFileName = 'MenuFont1'
+    TrueType = '..\\Output\\Fonts\\Handgotl.ttf'
+    Left = 384
+    Top = 16
+    Data = {binary 52660 bytes b0cd000000010000000d0080000300504f532f3272256117000000dc0000004e}
+  end
+  object btnMotor: TDaviGraphicDef
+    Up.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Down.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Focused.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Hovered.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Disabled.Data = {binary 6746 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Width = 80
+    Height = 80
+    OnButtonStateChange = btnMotorButtonStateChange
+    Left = 216
+    Top = 296
+  end
+  object btnTyre: TDaviGraphicDef
+    Up.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Down.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Focused.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Hovered.Data = {binary 7482 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Disabled.Data = {binary 6690 bytes 361d0000424d361d000000000000360400002800000050000000500000000100}
+    Width = 80
+    Height = 80
+    OnButtonStateChange = btnTyreButtonStateChange
+    Left = 280
+    Top = 296
+  end
+  object btnSlider: TDaviGraphicDef
+    Up.Data = {binary 1338 bytes 36050000424d360500000000000036040000280000000e000000100000000100}
+    Down.Data = {binary 1338 bytes 36050000424d360500000000000036040000280000000e000000100000000100}
+    Focused.Data = {binary 1338 bytes 36050000424d360500000000000036040000280000000e000000100000000100}
+    Hovered.Data = {binary 1338 bytes 36050000424d360500000000000036040000280000000e000000100000000100}
+    Disabled.Data = {binary 1338 bytes 36050000424d360500000000000036040000280000000e000000100000000100}
+    RegionBmp.Data = {binary 1338 bytes 36050000424d360500000000000036040000280000000e000000100000000100}
+    Width = 14
+    Height = 16
+    Left = 344
+    Top = 200
+  end
+  object wavSlider: TDaviWave
+    Filename = 'D:\\M25\\sfx\\trin.wav'
+    Left = 88
+    Top = 16
+    WavFileData = {binary 10488 bytes f428000052494646ec28000057415645666d7420100000000100020044ac0000}
+  end
+  object btnBeadBig: TDaviGraphicDef
+    Up.Data = {binary 3482 bytes 960d0000424d960d0000000000003604000028000000500000001e0000000100}
+    Down.Data = {binary 3482 bytes 960d0000424d960d0000000000003604000028000000500000001e0000000100}
+    Focused.Data = {binary 3482 bytes 960d0000424d960d0000000000003604000028000000500000001e0000000100}
+    Hovered.Data = {binary 3482 bytes 960d0000424d960d0000000000003604000028000000500000001e0000000100}
+    Disabled.Data = {binary 3482 bytes 960d0000424d960d0000000000003604000028000000500000001e0000000100}
+    RegionBmp.Data = {binary 3482 bytes 960d0000424d960d0000000000003604000028000000500000001e0000000100}
+    Width = 80
+    Height = 30
+    OnButtonStateChange = btnDefButtonStateChange
+    Left = 216
+    Top = 200
+  end
+  object btnTab: TDaviGraphicDef
+    Up.Data = {binary 3674 bytes 560e0000424d560e000000000000360400002800000069000000180000000100}
+    Down.Data = {binary 1466 bytes b6050000424db605000000000000760000002800000069000000180000000100}
+    Focused.Data = {binary 1466 bytes b6050000424db605000000000000760000002800000069000000180000000100}
+    Hovered.Data = {binary 1466 bytes b6050000424db605000000000000760000002800000069000000180000000100}
+    Disabled.Data = {binary 1466 bytes b6050000424db605000000000000760000002800000069000000180000000100}
+    Width = 105
+    Height = 24
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 408
+    Top = 248
+  end
+  object btnScroll: TDaviGraphicDef
+    Up.Data = {binary 1306 bytes 16050000424d16050000000000003604000028000000100000000e0000000100}
+    Down.Data = {binary 1306 bytes 16050000424d16050000000000003604000028000000100000000e0000000100}
+    Focused.Data = {binary 1306 bytes 16050000424d16050000000000003604000028000000100000000e0000000100}
+    Hovered.Data = {binary 1306 bytes 16050000424d16050000000000003604000028000000100000000e0000000100}
+    Disabled.Data = {binary 1306 bytes 16050000424d16050000000000003604000028000000100000000e0000000100}
+    RegionBmp.Data = {binary 1306 bytes 16050000424d16050000000000003604000028000000100000000e0000000100}
+    Width = 16
+    Height = 14
+    Left = 408
+    Top = 296
+  end
+  object btnKeyboard: TDaviGraphicDef
+    Up.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Down.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Focused.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Hovered.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Disabled.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Width = 66
+    Height = 66
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 24
+    Top = 344
+  end
+  object btnJoystick: TDaviGraphicDef
+    Up.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Down.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Focused.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Hovered.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Disabled.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Width = 66
+    Height = 66
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 88
+    Top = 344
+  end
+  object btnGamepad: TDaviGraphicDef
+    Up.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Down.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Focused.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Hovered.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Disabled.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Width = 66
+    Height = 66
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 152
+    Top = 344
+  end
+  object btnSteer: TDaviGraphicDef
+    Up.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Down.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Focused.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Hovered.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Disabled.Data = {binary 5570 bytes be150000424dbe15000000000000360400002800000042000000420000000100}
+    Width = 66
+    Height = 66
+    OnButtonStateChange = btnRadioDefButtonStateChange
+    Left = 216
+    Top = 344
+  end
+  object wavHuUi: TDaviWave
+    Filename = 'D:\\M25\\sfx\\Buttons\\huui.wav'
+    Left = 24
+    Top = 64
+    WavFileData = {binary 5456 bytes 4c150000524946464415000057415645666d7420100000000100020044ac0000}
+  end
+  object wavReUi: TDaviWave
+    Filename = 'D:\\M25\\sfx\\Buttons\\reui.wav'
+    Left = 88
+    Top = 64
+    WavFileData = {binary 85624 bytes 744e0100524946466c4e010057415645666d7420100000000100020044ac0000}
+  end
+  object wavReYe: TDaviWave
+    Filename = 'D:\\M25\\sfx\\Buttons\\reye.wav'
+    Left = 152
+    Top = 16
+    WavFileData = {binary 4692 bytes 50120000524946464812000057415645666d7420100000000100020044ac0000}
+  end
+  object wavReNo: TDaviWave
+    Filename = 'D:\\M25\\sfx\\Buttons\\reno.wav'
+    Left = 152
+    Top = 64
+    WavFileData = {binary 2892 bytes 480b000052494646400b000057415645666d7420100000000100020044ac0000}
+  end
+  object wavBrakes: TDaviWave
+    Filename = 'D:\\M25\\sfx\\antiblok.wav'
+    Left = 24
+    Top = 112
+    WavFileData = {binary 110516 bytes b0af010052494646a8af010057415645666d7420100000000100020022560000}
+  end
+  object wavTurbo: TDaviWave
+    Filename = 'D:\\M25\\sfx\\motor.wav'
+    Left = 88
+    Top = 112
+    WavFileData = {binary 174904 bytes 34ab0200524946462cab020057415645666d7420100000000100020022560000}
+  end
+  object wavGear: TDaviWave
+    Filename = 'D:\\M25\\sfx\\versnelbak.wav'
+    Left = 152
+    Top = 112
+    WavFileData = {binary 93480 bytes 246d0100524946461c6d010057415645666d7420100000000100020022560000}
+  end
+  object wavMotor: TDaviWave
+    Filename = 'D:\\M25\\sfx\\motor.wav'
+    Left = 216
+    Top = 112
+    WavFileData = {binary 174904 bytes 34ab0200524946462cab020057415645666d7420100000000100020022560000}
+  end
+  object wavTyre: TDaviWave
+    Filename = 'D:\\M25\\sfx\\banden.wav'
+    Left = 280
+    Top = 112
+    WavFileData = {binary 154264 bytes 945a0200524946468c5a020057415645666d7420100000000100020022560000}
+  end
+  object MenuFont2: TDaviEmbeddedFont
+    FaceName = 'Square721 Ex BT'
+    TempFileName = 'MenuFont2'
+    TrueType = '..\\Output\\Fonts\\sqr721e.ttf'
+    Left = 384
+    Top = 64
+    Data = {binary 39804 bytes 789b000000010000000f0080000300704f532f3292645b9800009af00000004e}
+  end
+  object wavTUmotor: TDaviWave
+    Left = 544
+    Top = 16
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavTUTires: TDaviWave
+    Left = 544
+    Top = 64
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavTUgears: TDaviWave
+    Left = 544
+    Top = 112
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavTUbrakes: TDaviWave
+    Left = 544
+    Top = 160
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavTUturbo: TDaviWave
+    Left = 544
+    Top = 208
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object LongSample: TDaviWave
+    Left = 224
+    Top = 16
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavMotorBeforeTurbo: TDaviWave
+    Left = 544
+    Top = 272
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavWelcome1: TDaviWave
+    Left = 472
+    Top = 16
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavWelcome2: TDaviWave
+    Left = 472
+    Top = 72
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavWelcome3: TDaviWave
+    Left = 472
+    Top = 128
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavFinLeague1: TDaviWave
+    Left = 624
+    Top = 16
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavFinLeague2: TDaviWave
+    Left = 624
+    Top = 64
+    WavFileData = {binary 4 bytes 00000000}
+  end
+  object wavFinLeague3: TDaviWave
+    Left = 624
+    Top = 120
+    WavFileData = {binary 4 bytes 00000000}
+  end
+end

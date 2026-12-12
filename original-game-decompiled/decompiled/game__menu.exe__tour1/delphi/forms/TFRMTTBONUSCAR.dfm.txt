@@ -1,0 +1,43 @@
+object frmTTBonusCar: TfrmTTBonusCar
+  Left = 193
+  Top = 140
+  Caption = 'frmTTBonusCar'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Top = 76
+    Width = 411
+    Height = 441
+  end
+  object imgCar: TImage
+    Left = 190
+    Top = 20
+    Width = 411
+    Height = 441
+    AutoSize = True
+  end
+  object lblCongratulations: TLabel
+    Left = 207
+    Top = 351
+    Width = 378
+    Height = 105
+    AutoSize = False
+    Caption = 'lblCongratulations'
+    Transparent = True
+    WordWrap = True
+  end
+  object lblTitle: TLabel
+    Top = 70
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 2
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

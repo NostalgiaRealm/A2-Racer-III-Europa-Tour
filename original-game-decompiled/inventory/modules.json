@@ -1,0 +1,181 @@
+[
+ {
+  "sha256": "4754e7d6374563103ff56ead0eeb685f8e90bcd8e211c9cd30bf37f92eb00f8d",
+  "size": 659456,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 3 sections",
+  "locations": [
+   "original/disc1/Data/spel.dat"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/Data/spel.dat",
+  "id": "game__spel.dat__tour1",
+  "name": "spel.dat",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "17e8da1b6a8f69c998ad6eb239efa9465665729d837b779c8a39ffa9379e883e",
+  "size": 659456,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 3 sections",
+  "locations": [
+   "original/disc2/Data/spel.dat"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc2/Data/spel.dat",
+  "id": "game__spel.dat__tour2",
+  "name": "spel.dat",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "246d62537279091537e1492d3faea7d2cebf6f0f230f3f2c48606dc0c4cb16e1",
+  "size": 4833280,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 8 sections",
+  "locations": [
+   "original/disc1/Data/MenuData/menu.exe"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/Data/MenuData/menu.exe",
+  "id": "game__menu.exe__tour1",
+  "name": "menu.exe",
+  "is_delphi": true,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "d16538d4d274f19d4523d45ef3f57d22d4c5313a9f2d3fdbecdee5768e87b5a9",
+  "size": 4829696,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 8 sections",
+  "locations": [
+   "original/disc2/Data/MenuData/Menu.exe"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc2/Data/MenuData/Menu.exe",
+  "id": "game__menu.exe__tour2",
+  "name": "Menu.exe",
+  "is_delphi": true,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "f63c1e702ea85c111ad662faf935658cb0102c069d145004100f4e2265f04bd0",
+  "size": 81920,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 4 sections",
+  "locations": [
+   "original/disc1/Data/Instellingen.exe"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/Data/Instellingen.exe",
+  "id": "game__Instellingen.exe__tour1",
+  "name": "Instellingen.exe",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "0b7025344092a8da75fb4db7811ab8d2157e62caa6baafa7d0535f49efeaf2b0",
+  "size": 81920,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 4 sections",
+  "locations": [
+   "original/disc2/Data/Instellingen.exe"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc2/Data/Instellingen.exe",
+  "id": "game__Instellingen.exe__tour2",
+  "name": "Instellingen.exe",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "f9cdaeb8b7136807b340f3bbf589671a3a7d335ba0c9c16b7769d91c2313fdbe",
+  "size": 36864,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 4 sections",
+  "locations": [
+   "original/disc1/Data/A2 Racer III Tour 1.exe",
+   "original/disc2/Data/A2 Racer III Tour 2.exe"
+  ],
+  "group": "game",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/Data/A2 Racer III Tour 1.exe",
+  "id": "game__tour-launcher",
+  "name": "A2 Racer III Tour 1.exe",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "f70c04fd4046dfe12a2f7c7d25d1febbd6928408db8dd5a55f14dee1eccd1d4a",
+  "size": 77824,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 8 sections",
+  "locations": [
+   "original/disc1/autorun.exe",
+   "original/disc2/autorun.exe"
+  ],
+  "group": "davilex",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/autorun.exe",
+  "id": "davilex__autorun.exe",
+  "name": "autorun.exe",
+  "is_delphi": true,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "804ececd8ce2fa428a110549af01c9c1339e015674d60866f66048a5655b28aa",
+  "size": 548900,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 4 sections",
+  "locations": [
+   "original/disc1/A2 Racer III.exe",
+   "original/disc2/A2 Racer III.exe"
+  ],
+  "group": "installer",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/A2 Racer III.exe",
+  "id": "installer__root-launcher-wise",
+  "name": "A2 Racer III.exe",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "bdc35846a7f1e1e0f855b30296eac0564994a91c4d64f046c090b4689c95328a",
+  "size": 2139205,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 4 sections",
+  "locations": [
+   "original/disc1/setup.EXE"
+  ],
+  "group": "installer",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc1/setup.EXE",
+  "id": "installer__setup.EXE__disc1",
+  "name": "setup.EXE",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ },
+ {
+  "sha256": "506c6570edeed0ff0a1d7244532ebf0058347614871ec322214cdc917188149b",
+  "size": 2131131,
+  "format": "PE32",
+  "magic": "PE32 executable (GUI) Intel 80386, for MS Windows, 4 sections",
+  "locations": [
+   "original/disc2/setup.EXE"
+  ],
+  "group": "installer",
+  "analysis_scope": "decompile",
+  "primary_location": "original/disc2/setup.EXE",
+  "id": "installer__setup.EXE__disc2",
+  "name": "setup.EXE",
+  "is_delphi": false,
+  "toolchain": "ghidra"
+ }
+]

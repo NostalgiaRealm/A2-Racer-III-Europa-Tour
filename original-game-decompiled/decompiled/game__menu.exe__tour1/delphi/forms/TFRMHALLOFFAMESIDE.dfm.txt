@@ -1,0 +1,50 @@
+object frmHallOfFameSide: TfrmHallOfFameSide
+  Left = 147
+  Top = 64
+  Caption = 'frmHallOfFameSide'
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object grdLaps: TDaviGraphicGrid
+    Left = 234
+    Width = 377
+  end
+  object grdTotals: TDaviGraphicGrid
+    Left = 234
+    Width = 377
+  end
+  object lblStaticBestLaps: TLabel
+    Left = 218
+  end
+  object lblStaticBestTotals: TLabel
+    Left = 219
+  end
+  object lblTitle: TLabel
+    Top = 24
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 7
+    TabStop = False
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 510
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 270
+  end
+  object btnBack: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Back'
+    TabOrder = 0
+    OnClick = btnBackClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

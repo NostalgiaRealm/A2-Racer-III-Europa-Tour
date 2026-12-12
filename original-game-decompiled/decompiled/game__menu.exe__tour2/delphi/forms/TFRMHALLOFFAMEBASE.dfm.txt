@@ -1,0 +1,157 @@
+object frmHallOfFameBase: TfrmHallOfFameBase
+  Left = 296
+  Top = 191
+  Caption = 'frmHallOfFameBase'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 414
+    Height = 385
+    Picture.Data = {binary 161250 bytes 07544269746d6170d6750200424dd67502000000000036040000280000009e01}
+  end
+  object grdLaps: TDaviGraphicGrid
+    Left = 216
+    Top = 320
+    Width = 413
+    Height = 58
+    BorderColor = clBlack
+    ColCount = 4
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clBlack
+    MouseTracking = False
+    RowCount = 3
+    Row = 0
+    RowHeight = 18
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdLapsDrawCell
+  end
+  object grdTotals: TDaviGraphicGrid
+    Left = 216
+    Top = 400
+    Width = 413
+    Height = 58
+    BorderColor = clBlack
+    ColCount = 4
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clBlack
+    MouseTracking = False
+    RowCount = 3
+    Row = 0
+    RowHeight = 18
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdTotalsDrawCell
+  end
+  object imgCurrentTrack: TImage
+    Left = 338
+    Top = 123
+    Width = 163
+    Height = 77
+  end
+  object lblStaticBestLaps: TLabel
+    Left = 216
+    Top = 296
+    Width = 43
+    Height = 13
+    Caption = 'Best laps'
+    Transparent = True
+  end
+  object lblStaticBestTotals: TLabel
+    Left = 216
+    Top = 376
+    Width = 49
+    Height = 13
+    Caption = 'Best totals'
+    Transparent = True
+  end
+  object lblStaticHomeOfElite: TLabel
+    Left = 219
+    Top = 79
+    Width = 29
+    Height = 20
+    Caption = 'Title'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -16
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object btnLeague1: TDaviGraphicRadioButton
+    Left = 215
+    Top = 271
+    Width = 105
+    Height = 24
+    Caption = 'League 1'
+    TabOrder = 2
+    OnClick = btnLeague1Click
+    Definition = Data.btnTab
+    DisabledFontColor = clSilver
+  end
+  object btnLeague2: TDaviGraphicRadioButton
+    Left = 320
+    Top = 271
+    Width = 105
+    Height = 24
+    Caption = 'League 2'
+    TabOrder = 3
+    OnClick = btnLeague2Click
+    Definition = Data.btnTab
+    DisabledFontColor = clSilver
+  end
+  object btnLeague3: TDaviGraphicRadioButton
+    Left = 425
+    Top = 271
+    Width = 105
+    Height = 24
+    Caption = 'League 3'
+    TabOrder = 4
+    OnClick = btnLeague3Click
+    Definition = Data.btnTab
+    DisabledFontColor = clSilver
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 555
+    Top = 224
+    Width = 64
+    Height = 24
+    TabOrder = 6
+    OnClick = btnNextTrackClick
+    Definition = Data.btnScrRight
+    DisabledFontColor = clSilver
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 225
+    Top = 224
+    Width = 64
+    Height = 24
+    TabOrder = 5
+    OnClick = btnPrevTrackClick
+    Definition = Data.btnScrLeft
+    DisabledFontColor = clSilver
+  end
+end

@@ -1,0 +1,29 @@
+node_modules/
+dist/
+release/
+tools/recomp/out/
+__pycache__/
+*.pyc
+*.map
+evidence/desktop/*/profile/
+.env
+.env.*
+*.pem
+*.key
+.claude/
+
+# Over GitHub's 100 MB limit per file: large-files/ holds the pieces, tools/large-files.mjs restores these.
+public/assets/tour2/game/rcs.img
+original-game-decompiled/original/disc2/Data/rcs.img
+
+# Kept out of the published decompile, see docs/releasing.md: the two disc images, the cover scans,
+# and the third-party driver and DirectX packages on both discs (not decompiled).
+original-game-decompiled/original/disc-images/
+original-game-decompiled/original/covers/
+original-game-decompiled/original/disc1/Helpdesk/
+original-game-decompiled/original/disc2/Helpdesk/
+original-game-decompiled/original/disc1/dxsetup/
+original-game-decompiled/original/disc2/dxsetup/
+
+# Third-party repositories and community fix packs, catalogued in original-game-decompiled/docs/provenance.md.
+research/

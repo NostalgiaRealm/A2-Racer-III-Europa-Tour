@@ -1,0 +1,9 @@
+[autorun]
+open=autorun.exe
+icon=data\A2 Racer III Tour 2.exe,0 
+[Application Info]
+Appname=A2 Racer III Tour 2
+AppVersion=1
+AppLanguage=DE
+Execute=A2 Racer III.exe
+AppWindowName=A2 Racer III Europa Tour

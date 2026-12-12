@@ -1,0 +1,238 @@
+{
+ "date": "2026-12-11T21:42:23.943Z",
+ "speed": 8,
+ "cycles": 3,
+ "tours": {
+  "tour1": {
+   "steps": [
+    {
+     "step": "race menu",
+     "heap": {
+      "usedMB": 2.5,
+      "totalMB": 3.4,
+      "backingStorageMB": 1.8,
+      "embedderMB": 2
+     }
+    },
+    {
+     "step": "after race 1",
+     "heap": {
+      "usedMB": 6.2,
+      "totalMB": 6.7,
+      "backingStorageMB": 83.2,
+      "embedderMB": 2.7
+     },
+     "race": {
+      "seconds": 76,
+      "finished": true,
+      "during": {
+       "wasmMemoryBytes": 268435456,
+       "wasmPages": 4096
+      },
+      "kept": {
+       "vfsMB": 3.7,
+       "rendererArraysMB": 25.9
+      },
+      "allocator": {
+       "regionBytes": "244 MB",
+       "bumpBytes": "24.7 MB",
+       "pageBytes": "1 MB",
+       "liveBytes": "16.2 MB",
+       "peakLiveBytes": "23.9 MB",
+       "freeListBytes": "8.5 MB",
+       "allocs": 5486
+      }
+     }
+    },
+    {
+     "step": "after race 2",
+     "heap": {
+      "usedMB": 6.2,
+      "totalMB": 6.9,
+      "backingStorageMB": 84.9,
+      "embedderMB": 2.8
+     },
+     "race": {
+      "seconds": 77,
+      "finished": true,
+      "during": {
+       "wasmMemoryBytes": 268435456,
+       "wasmPages": 4096
+      },
+      "kept": {
+       "vfsMB": 3.7,
+       "rendererArraysMB": 25.9
+      },
+      "allocator": {
+       "regionBytes": "244 MB",
+       "bumpBytes": "24.8 MB",
+       "pageBytes": "1 MB",
+       "liveBytes": "16.2 MB",
+       "peakLiveBytes": "23.9 MB",
+       "freeListBytes": "8.5 MB",
+       "allocs": 5486
+      }
+     }
+    },
+    {
+     "step": "after race 3",
+     "heap": {
+      "usedMB": 6.3,
+      "totalMB": 6.7,
+      "backingStorageMB": 84.9,
+      "embedderMB": 2.6
+     },
+     "race": {
+      "seconds": 76,
+      "finished": true,
+      "during": {
+       "wasmMemoryBytes": 268435456,
+       "wasmPages": 4096
+      },
+      "kept": {
+       "vfsMB": 3.7,
+       "rendererArraysMB": 25.9
+      },
+      "allocator": {
+       "regionBytes": "244 MB",
+       "bumpBytes": "25.2 MB",
+       "pageBytes": "1 MB",
+       "liveBytes": "16.2 MB",
+       "peakLiveBytes": "24.3 MB",
+       "freeListBytes": "8.9 MB",
+       "allocs": 5486
+      }
+     }
+    }
+   ],
+   "afterReload": {
+    "usedMB": 2.7,
+    "totalMB": 3.6,
+    "backingStorageMB": 1.8,
+    "embedderMB": 2.2
+   }
+  },
+  "tour2 (switched in the same page)": {
+   "steps": [
+    {
+     "step": "race menu",
+     "heap": {
+      "usedMB": 2.8,
+      "totalMB": 3.4,
+      "backingStorageMB": 1.8,
+      "embedderMB": 2.1
+     }
+    },
+    {
+     "step": "after race 1",
+     "heap": {
+      "usedMB": 6.4,
+      "totalMB": 6.7,
+      "backingStorageMB": 83.9,
+      "embedderMB": 2.6
+     },
+     "race": {
+      "seconds": 22,
+      "finished": false,
+      "during": {
+       "wasmMemoryBytes": 268435456,
+       "wasmPages": 4096
+      },
+      "kept": {
+       "vfsMB": 1.5,
+       "rendererArraysMB": 25.9
+      },
+      "allocator": {
+       "regionBytes": "244 MB",
+       "bumpBytes": "21 MB",
+       "pageBytes": "1 MB",
+       "liveBytes": "12.5 MB",
+       "peakLiveBytes": "20.1 MB",
+       "freeListBytes": "8.4 MB",
+       "allocs": 5501
+      }
+     }
+    },
+    {
+     "step": "after race 2",
+     "heap": {
+      "usedMB": 6.5,
+      "totalMB": 7.4,
+      "backingStorageMB": 85.4,
+      "embedderMB": 2.7
+     },
+     "race": {
+      "seconds": 22,
+      "finished": false,
+      "during": {
+       "wasmMemoryBytes": 268435456,
+       "wasmPages": 4096
+      },
+      "kept": {
+       "vfsMB": 1.5,
+       "rendererArraysMB": 25.9
+      },
+      "allocator": {
+       "regionBytes": "244 MB",
+       "bumpBytes": "20.9 MB",
+       "pageBytes": "1 MB",
+       "liveBytes": "12.5 MB",
+       "peakLiveBytes": "20 MB",
+       "freeListBytes": "8.3 MB",
+       "allocs": 5501
+      }
+     }
+    },
+    {
+     "step": "after race 3",
+     "heap": {
+      "usedMB": 6.6,
+      "totalMB": 7.2,
+      "backingStorageMB": 88,
+      "embedderMB": 2.6
+     },
+     "race": {
+      "seconds": 22,
+      "finished": false,
+      "during": {
+       "wasmMemoryBytes": 268435456,
+       "wasmPages": 4096
+      },
+      "kept": {
+       "vfsMB": 1.5,
+       "rendererArraysMB": 25.9
+      },
+      "allocator": {
+       "regionBytes": "244 MB",
+       "bumpBytes": "21.9 MB",
+       "pageBytes": "1 MB",
+       "liveBytes": "12.5 MB",
+       "peakLiveBytes": "21 MB",
+       "freeListBytes": "9.3 MB",
+       "allocs": 5501
+      }
+     }
+    }
+   ]
+  }
+ },
+ "chooserAfterTour1": {
+  "usedMB": 2.2,
+  "totalMB": 2.9,
+  "backingStorageMB": 1.5,
+  "embedderMB": 1.5
+ },
+ "chooserAfterTour2": {
+  "usedMB": 5.6,
+  "totalMB": 6.4,
+  "backingStorageMB": 62,
+  "embedderMB": 2.1
+ },
+ "tour1Again": {
+  "usedMB": 6.1,
+  "totalMB": 6.9,
+  "backingStorageMB": 62.3,
+  "embedderMB": 2.6
+ },
+ "errors": []
+}

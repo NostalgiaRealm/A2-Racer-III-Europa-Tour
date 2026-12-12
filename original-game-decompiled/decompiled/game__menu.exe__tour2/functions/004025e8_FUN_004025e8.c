@@ -1,0 +1,46 @@
+
+/* ==== FUN_004025e8 @ 004025e8 ==== 
+ * signature: undefined4 __register FUN_004025e8(undefined4 * param_1, uint param_2)
+ * body: 004025e8-00402698;004026a0-004026a8
+ */
+
+undefined4 FUN_004025e8(undefined4 *param_1,uint param_2)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  uint *puVar3;
+  uint uVar4;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_20;
+  
+  if ((DAT_0047542c == '\0') && (cVar1 = FUN_00401a18(), cVar1 == '\0')) {
+    return 0;
+  }
+  uStack_20 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_20;
+  if (DAT_00475045 != '\0') {
+    EnterCriticalSection((LPCRITICAL_SECTION)&DAT_00475434);
+  }
+  uVar2 = FUN_00402418((int)param_1,param_2);
+  if ((char)uVar2 == '\0') {
+    puVar3 = FUN_004020ec(param_2);
+    uVar4 = (param_1[-1] & 0x7ffffffc) - 4;
+    if ((int)param_2 < (int)uVar4) {
+      uVar4 = param_2;
+    }
+    if (puVar3 != (uint *)0x0) {
+      FUN_00402808(param_1,puVar3,uVar4);
+      FUN_00402274((int)param_1);
+    }
+  }
+  uVar2 = 0;
+  *in_FS_OFFSET = uStack_20;
+  if (DAT_00475045 != '\0') {
+    uStack_20 = 0x402698;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_00475434);
+  }
+  return uVar2;
+}
+
+

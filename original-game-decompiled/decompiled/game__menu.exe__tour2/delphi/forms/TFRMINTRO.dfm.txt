@@ -1,0 +1,30 @@
+object frmIntro: TfrmIntro
+  Caption = 'frmIntro'
+  KeyPreview = True
+  OnKeyDown = FormKeyDown
+  OnMouseDown = FormMouseDown
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgBackGround: TImage
+    Picture.Data = {binary 1 bytes 00}
+    Visible = False
+  end
+  object lblTitle: TLabel
+    Visible = False
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Visible = False
+  end
+  object btnHelp: TDaviGraphicButton
+    Visible = False
+  end
+  object MenuIntro: TMediaPlayer
+    Left = 120
+    Top = 168
+    Width = 253
+    Height = 30
+    Visible = False
+    TabOrder = 2
+    OnNotify = MenuIntroNotify
+  end
+end

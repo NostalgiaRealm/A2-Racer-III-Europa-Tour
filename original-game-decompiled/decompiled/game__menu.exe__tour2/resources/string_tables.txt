@@ -1,0 +1,201 @@
+id	lang	text
+65328	0	Cannot open AVI
+65329	0	No MCI device open
+65330	0	Unknown error code
+65331	0	Docked control must have a name
+65332	0	Error removing control from dock tree
+65333	0	 - Dock zone not found
+65334	0	 - Dock zone has no control
+65335	0	Unknown exception
+65344	0	Up
+65345	0	Right
+65346	0	Down
+65347	0	Ins
+65348	0	Del
+65349	0	Shift+
+65350	0	Ctrl+
+65351	0	Alt+
+65352	0	Clipboard does not support Icons
+65353	0	Text exceeds memo capacity
+65354	0	Unable to write to %s
+65355	0	Bits index out of range
+65356	0	Invalid data type for '%s'
+65357	0	Failed to set data for '%s'
+65358	0	Failed to get data for '%s'
+65359	0	Menu '%s' is already being used by another form
+65360	0	&Abort
+65361	0	&Retry
+65362	0	&Ignore
+65363	0	&All
+65364	0	N&o to All
+65365	0	Yes to &All
+65366	0	BkSp
+65367	0	Tab
+65368	0	Esc
+65369	0	Enter
+65370	0	Space
+65371	0	PgUp
+65372	0	PgDn
+65373	0	End
+65374	0	Home
+65375	0	Left
+65376	0	Abort
+65377	0	&All
+65378	0	Cannot drag a form
+65379	0	Metafiles
+65380	0	Enhanced Metafiles
+65381	0	Icons
+65382	0	Bitmaps
+65383	0	Warning
+65384	0	Error
+65385	0	Information
+65386	0	Confirm
+65387	0	&Yes
+65388	0	&No
+65389	0	OK
+65390	0	Cancel
+65391	0	&Help
+65392	0	Cannot change Visible in OnShow or OnHide
+65393	0	Cannot make a visible window modal
+65394	0	Menu index out of range
+65395	0	Menu inserted twice
+65396	0	Sub-menu is not in menu
+65397	0	GroupIndex cannot be less than a previous menu item's GroupIndex
+65398	0	Cannot create form. No MDI forms are currently active
+65399	0	A control cannot have itself as its parent
+65400	0	OK
+65401	0	Cancel
+65402	0	&Yes
+65403	0	&No
+65404	0	&Help
+65405	0	&Close
+65406	0	&Ignore
+65407	0	&Retry
+65408	0	Icon image is not valid
+65409	0	Metafile is not valid
+65410	0	Cannot change the size of an icon
+65411	0	Unknown picture file extension (.%s)
+65412	0	Unsupported clipboard format
+65413	0	Out of system resources
+65414	0	Canvas does not allow drawing
+65415	0	Invalid image size
+65416	0	Invalid ImageList
+65417	0	Invalid ImageList Index
+65418	0	Failed to read ImageList data from stream
+65419	0	Error creating window device context
+65420	0	Error creating window class
+65421	0	Cannot focus a disabled or invisible window
+65422	0	Control '%s' has no parent window
+65423	0	Cannot hide an MDI Child Form
+65424	0	Resource %s not found
+65425	0	List index out of bounds (%d)
+65426	0	List capacity out of bounds (%d)
+65427	0	List count out of bounds (%d)
+65428	0	Operation not allowed on sorted string list
+65429	0	String list does not allow duplicates
+65430	0	A component named %s already exists
+65431	0	''%s'' is not a valid component name
+65432	0	A class named %s already exists
+65433	0	Invalid property value
+65434	0	Invalid property path
+65435	0	Property does not exist
+65436	0	Property is read-only
+65437	0	Error reading %s%s%s: %s
+65438	0	Ancestor for '%s' not found
+65439	0	Bitmap image is not valid
+65440	0	Sunday
+65441	0	Monday
+65442	0	Tuesday
+65443	0	Wednesday
+65444	0	Thursday
+65445	0	Friday
+65446	0	Saturday
+65447	0	Cannot assign a %s to a %s
+65448	0	Cannot create file %s
+65449	0	Cannot open file %s
+65450	0	Stream read error
+65451	0	Stream write error
+65452	0	Out of memory while expanding memory stream
+65453	0	Can't write to a read-only resource stream
+65454	0	Class %s not found
+65455	0	Invalid stream format
+65456	0	April
+65457	0	May
+65458	0	June
+65459	0	July
+65460	0	August
+65461	0	September
+65462	0	October
+65463	0	November
+65464	0	December
+65465	0	Sun
+65466	0	Mon
+65467	0	Tue
+65468	0	Wed
+65469	0	Thu
+65470	0	Fri
+65471	0	Sat
+65472	0	A Win32 API function failed
+65473	0	Jan
+65474	0	Feb
+65475	0	Mar
+65476	0	Apr
+65477	0	May
+65478	0	Jun
+65479	0	Jul
+65480	0	Aug
+65481	0	Sep
+65482	0	Oct
+65483	0	Nov
+65484	0	Dec
+65485	0	January
+65486	0	February
+65487	0	March
+65488	0	No argument for format '%s'
+65489	0	Invalid variant type conversion
+65490	0	Invalid variant operation
+65491	0	Variant method calls not supported
+65492	0	Read
+65493	0	Write
+65494	0	Error creating variant array
+65495	0	Variant is not an array
+65496	0	Variant array index out of bounds
+65497	0	External exception %x
+65498	0	Assertion failed
+65499	0	Interface not supported
+65500	0	%s (%s, line %d)
+65501	0	Abstract Error
+65502	0	Access violation at address %p in module '%s'. %s of address %p
+65503	0	Win32 Error.  Code: %d.\n%s
+65504	0	Division by zero
+65505	0	Range check error
+65506	0	Integer overflow
+65507	0	Invalid floating point operation
+65508	0	Floating point division by zero
+65509	0	Floating point overflow
+65510	0	Floating point underflow
+65511	0	Invalid pointer operation
+65512	0	Invalid class typecast
+65513	0	Access violation at address %p. %s of address %p
+65514	0	Stack overflow
+65515	0	Control-C hit
+65516	0	Privileged instruction
+65517	0	Exception %s in module %s at %p.\n%s%s
+65518	0	Application Error
+65519	0	Format '%s' invalid or incompatible with argument
+65520	0	'%s' is not a valid integer value
+65521	0	'%s' is not a valid floating point value
+65522	0	'%s' is not a valid date
+65523	0	'%s' is not a valid time
+65524	0	'%s' is not a valid date and time
+65525	0	Invalid argument to time encode
+65526	0	Invalid argument to date encode
+65527	0	Out of memory
+65528	0	I/O error %d
+65529	0	File not found
+65530	0	Invalid filename
+65531	0	Too many open files
+65532	0	File access denied
+65533	0	Read beyond end of file
+65534	0	Disk full
+65535	0	Invalid numeric input

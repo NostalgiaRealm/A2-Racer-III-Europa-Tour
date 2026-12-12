@@ -1,0 +1,163 @@
+object frmRaceMenu: TfrmRaceMenu
+  Left = 218
+  Top = 163
+  Caption = 'frmRaceMenu'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 320
+    Width = 414
+    Height = 86
+    Picture.Data = {binary 36866 bytes 07544269746d6170f68f0000424df68f00000000000036040000280000009e01}
+  end
+  object grdPlayerInfo: TDaviGraphicGrid
+    Left = 215
+    Top = 320
+    Width = 414
+    Height = 86
+    BorderColor = clSilver
+    ColCount = 4
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 2
+    Row = 0
+    RowHeight = 24
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+  end
+  object lblPlayerName: TLabel
+    Left = 235
+    Top = 380
+    Width = 152
+    Height = 21
+    AutoSize = False
+    Caption = 'lblPlayerName'
+    Transparent = True
+  end
+  object lblMoney: TLabel
+    Left = 392
+    Top = 380
+    Width = 42
+    Height = 13
+    Caption = 'lblMoney'
+    Transparent = True
+  end
+  object imgCar: TImage
+    Left = 531
+    Top = 376
+    Width = 60
+    Height = 18
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object lblStaticName: TLabel
+    Left = 235
+    Top = 355
+    Width = 28
+    Height = 13
+    Caption = 'Name'
+    Transparent = True
+  end
+  object lblStaticMoney: TLabel
+    Left = 392
+    Top = 355
+    Width = 32
+    Height = 13
+    Caption = 'Money'
+    Transparent = True
+  end
+  object lblStaticCar: TLabel
+    Left = 533
+    Top = 354
+    Width = 16
+    Height = 13
+    Caption = 'Car'
+    Transparent = True
+  end
+  object lblStaticCurrentPlayer: TLabel
+    Left = 235
+    Top = 323
+    Width = 65
+    Height = 13
+    Caption = 'Current player'
+    Transparent = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 6
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 5
+    TabStop = False
+  end
+  object btnTimeTrial: TDaviGraphicButton
+    Left = 215
+    Top = 102
+    Width = 100
+    Height = 50
+    Caption = 'Time Trial'
+    TabOrder = 0
+    OnClick = btnTimeTrialClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnTournament: TDaviGraphicButton
+    Left = 330
+    Top = 102
+    Width = 299
+    Height = 105
+    Caption = 'Tournament'
+    TabOrder = 2
+    OnClick = btnTournamentClick
+    Definition = Data.btnBig
+    DisabledFontColor = clSilver
+  end
+  object btnOptions: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Options'
+    TabOrder = 3
+    OnClick = btnOptionsClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnExit: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Exit'
+    TabOrder = 4
+    OnClick = btnExitClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnQuickRace: TDaviGraphicButton
+    Left = 215
+    Top = 158
+    Width = 100
+    Height = 50
+    Caption = 'Quick Race'
+    TabOrder = 1
+    OnClick = btnQuickRaceClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

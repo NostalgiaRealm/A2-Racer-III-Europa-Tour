@@ -1,0 +1,67 @@
+Port the complete Dutch PC release of A2 Racer III – Europa Tour to desktop and mobile browsers. Publish the finished game at https://games.nostalgiarealm.com/a2racer3. This single address must open a tour chooser where players can start Tour 1 (England) or Tour 2 (Germany) and return to choose the other tour. Fully decompile both discs first. Then translate each tour’s original x86 race code to WebAssembly during the build and run it live during races. Work through the agreed milestones without routine pauses.
+
+Project: /home/rick/Documents/Rebuilds/A2 Racer III - Europa Tour (1999, PC)/
+Media: /mnt/Storage/Cloud/YouTube/Games/A2 Racer III - Europa Tour (1999, PC)/
+Retail archive: A2 Racer III - Europa Tour (1999, PC) - 2-CD release and covers.7z
+
+1. Establish the retail baseline
+
+Preserve the supplied files and work from copies. The retail archive contains two ISO images and four cover/disc scans. Use these SHA-256 fingerprints:
+
+Tour 1, A2 Racer III Europa Tour - CD 1.iso   a21c90a286d34e47ed7592f70b6b27d2340a4d2550c73869a3b6543ffc301f68
+Tour 1, Data/spel.dat                        4754e7d6374563103ff56ead0eeb685f8e90bcd8e211c9cd30bf37f92eb00f8d
+Tour 2, A2 Racer III Europa Tour - CD 2.iso   da6ffc9e3a17cdcc29c33db258f8178d78ca6ec9b0fa0a09934ba2264d6bbab3
+Tour 2, Data/spel.dat                        17e8da1b6a8f69c998ad6eb239efa9465665729d837b779c8a39ffa9379e883e
+
+Both race files are 659,456-byte x86 Windows PE executables. Data/version.txt identifies M25 Racer v1.00 on CD 1 and Autobahn Raser II v1.00 on CD 2. Both Dutch releases set LANGUAGE=0. Preserve what each original installation displays and plays, including Dutch menus and speech. The autorun’s UK and DE labels identify the underlying tours.
+
+Trace the launch from the root “A2 Racer III.exe” through the tour launcher, settings and menu to the selected race. The two root launchers are byte-identical. The differently named “A2 Racer III Tour 1.exe” and “A2 Racer III Tour 2.exe” under Data also match each other. The menu executables under Data/MenuData and the two Data/Instellingen.exe files differ. Maintain a per-disc manifest of hashes, aliases, install destinations and file lookup order. Analyze identical content once and preserve each tour’s paths and distinct files.
+
+The other supplied archives contain separate Tour 1 and Tour 2 Windows fixes, setup notes and cheat instructions. Catalog them as supplementary material. The Tour 1 fix supplies a modified race executable. The Tour 2 fix supplies a 24,576-byte spel.dat wrapper, expects the retail binary renamed to spel.exe and uses spelfix/core.dll. Use the stock executables above as compiler inputs. A separate Wine or Windows reference install may use a documented fix if necessary for observation. Record which build produced each observation. The existing Windows 7 report documents the Tour 2 installer, intro, name entry and menu. Its Standard VGA driver failed at race start. The supplied setup notes separately record Windows 10 checks on M25 South and Dortmund.
+
+Local reference: /home/rick/Documents/Work/YouTube comments/batches/2026-11-29-original-game-audit/a2-racer-iii-tour2-win7/RESULT.md
+
+2. Decompile the whole game before porting
+
+Complete original-game-decompiled/ across both tours before implementing the browser host or producing a Wasm prototype. Cover every distinct game-native module, launcher, settings program and menu, both race executables, embedded forms/resources, and any authored or data-driven rules. Preserve the remaining game files in an indexed tree. Identify installers and third-party components and explain their roles.
+
+Retain readable pseudocode, address-labelled disassembly, imports, callbacks, code/data maps, resource IDs, and links from menu selections to race and save data. Map tracks, cars, physics, traffic, police, HUD, audio, video, progression and results to the original files that supply them. Use each disc’s Static.ini, menu IDs and actual race assets together: the copy of TrackTxt.ini on CD 2 still lists English routes, while its Static.ini contains Dortmund and Frankfurt routes. Preserve original names, indexes, palettes and path casing. Reconcile recovered modules and resources with the disc manifests, and label unresolved interpretations.
+
+Provide a README, LLM_GUIDE, manifests and coverage report in original-game-decompiled/. Another AI must be able to locate the original bytes for a race function, car, route or sound and identify which tour uses them.
+
+3. Use existing work where it matches
+
+Online research under A2 Racer III / A2 Racer 3: Europa Tour, M25 Racer / London Racer, and Autobahn Raser II found an exact-title Windows patch, a partial native decompilation and several tools. No complete browser recompilation covering both Dutch tours was identified. Use these concrete leads:
+
+- The London Racer C++ project’s comparison target has SHA-256 1cc2e2053816d234c1cb1f81d25fcb76090fa498b60c1acf271bf908c3c4f50e. This matches the spel.dat in the supplied Tour 1 compatibility archive. Compare its reconstructed startup and graphics dispatch with that build, then map matched routines to retail Tour 1 by instructions, callers and data references. Determine which findings also hold for Tour 2. The project is partial and GPL-3.0 licensed. https://github.com/Davilex-Reverse-Engineering/london-racer-decomp/tree/212758018204e486d83118cb18a7c9857abc527a
+- The companion menu project’s SaveHandler.cpp handles Current.rcr. Compare its record layout and field meanings against files written by each original Dutch menu before implementing persistence. https://github.com/Davilex-Reverse-Engineering/london-racer-menu/blob/8759a983e24d442c1cc3c36cb7dfd5aa9b3b715d/src/SaveHandler.cpp
+- Try davilex-img-extractor on working copies of RC.IND/RC.IMG and rcs.ind/rcs.img. It reads an index and payloads, including zlib-compressed members. Compare offsets, sizes and selected extracted bytes with the retail loader. Raser-Resource-Viewer provides a second reference for indexed graphics and palettes. https://github.com/Davilex-Reverse-Engineering/davilex-img-extractor/blob/9676483bf1692872f3a4cd132c3678938f71595b/extract_files.py and https://github.com/RobseK101/Raser-Resource-Viewer/tree/1e462d4fa844d018ae727d5c88f466565c68bde3
+- ARII-Toolkit includes a German launcher and an INI reader relevant to Tour 2. RunsAgain documents an exact-title Windows compatibility patch. Use these to study launch parameters and reproduce build-specific behavior. Record versions, provenance and applicable licenses for code incorporated. https://github.com/RobseK101/ARII-Toolkit/tree/accdfdc104ae0396e176539858e97fcc9859b61e and https://runsagain.org/games/a2-racer-iii-europa-tour
+
+Use the local A2 Racer 4 port as the primary engineering reference. Read docs/recompiler.md, tools/recomp/build.py, source/host/race.js, source/host/game-files.js, source/render/d3d-renderer.js and source/menu/README.md. The local Autobahn Raser III project illustrates how to adapt that infrastructure to a different race executable and frontend. It is the later game. Establish Europa Tour’s own imports, memory layout, timing, controls and archive formats from its discs.
+
+Local references: /home/rick/Documents/Rebuilds/A2 Racer 4/ and /home/rick/Documents/Rebuilds/Autobahn Raser III/
+
+4. Build and play both tours
+
+Provide a repeatable build that verifies the retail hashes and produces independently address-mapped race modules for the two tours. Share translation and host code where the interfaces match. The selected tour must load its own machine code, menu, tracks, cars, physics tables and sounds. Keep steering, braking, reverse, acceleration, collisions, traffic direction, police, AI, race timing and results under original-code control. Map required Windows graphics, audio, input, timers and file calls to browser services. Document any host replacement at its original import or routine. Preserve the tour chooser, original menus, settings, intro, Dutch feedback and progression; derive the save/profile sharing rules from the two installations.
+
+Support keyboard, gamepad and touch. Reuse the RedCat Superkarts steering wheel as adapted in A2 Racer 4: source/assets/touch/steering-wheel.svg, its ATTRIBUTION.md and source/input/touch.js. Feed steering and pedals into Europa Tour’s own input path and let each tour apply its driving behavior. Keep the HUD and controls readable on resize, portrait/landscape changes and high-DPI screens. Preserve 2D artwork and intro framing; adjust 3D projection and culling together. Provide resolution/render-scale settings and effective MSAA choices supported by the renderer. Let players skip noninteractive intros with keyboard, controller and touch and enter the same next state as normal playback.
+
+5. Focused checks
+
+Retail comparison and live Wasm. Use one representative route for the detailed comparison, such as M25 South in Tour 1. Exercise selection, acceleration, turning, braking and reverse, a traffic or police encounter when available, race feedback, audio, results and return to menu. Trace input through an original address in the selected Wasm module to its observed effect. Give Tour 2 a short independent launch check using Quick Race > Groep B > Dortmund. Confirm that its own module and German route assets load, that traffic uses the correct side for that route, and that input reaches its own recompiled code. Keep full-content inventory separate from runtime coverage. Skip exhaustive route playthroughs and a separate final critic.
+
+Mobile performance. Sustain at least 30 FPS in active racing at 800×360 CSS pixels, DPR 2, 8× CPU throttle, Auto/native resolution and 100% render scale. Confirm a 1600×720 full viewport backing buffer. Benchmark the same warmed-up section, record frame times, duration, effective MSAA and real buffer dimensions, and continue optimizing at fixed settings until the target is met. Preserve simulation speed, handling, traffic, HUD, audio timing and image quality.
+
+Heap capacity through completion. For both builds record Wasm initial/maximum memory, allocator limits and peak live allocations. Use the track and asset inventories to locate the highest-load transition, including old and new assets overlapping and progression retained across a tour. Measure peak usage and remaining headroom there, using a targeted load if needed. Explain what the evidence establishes about finishing each tour.
+
+Heap growth over time. In one continuous session, repeat menu → race → results/menu, reload and switch tours. Sample live allocations at the same idle point and at transition peaks. Track retained textures, audio buffers and workers apart from reusable Wasm capacity. Fix leaks or inadequate headroom where possible, repeat the same sequence and report before/after figures.
+
+6. Deliver and host both tours
+
+Produce a runnable local browser build with commands to regenerate assets, recompile, serve and run the focused checks. Maintain the root AGENTS.md as the implementation grows. Explain both execution paths, key files, editable and generated outputs, dependencies, evidence and known gaps.
+
+After the port meets the focused checks, deploy one site at https://games.nostalgiarealm.com/a2racer3 using the hosting procedure in /home/rick/Documents/Rebuilds/A2 Racer 4/docs/hosting.md or /home/rick/Documents/Rebuilds/Autobahn Raser III/docs/hosting.md. Keep the chooser, both race modules, their asset manifests and any service worker under /a2racer3/. Resolve asset URLs relative to that path and distinguish assets with the same filename across tours.
+
+Public launch check. Open https://games.nostalgiarealm.com/a2racer3 in a fresh browser session and reload it. Choose Tour 1 and start M25 South. Return to the chooser in the same session, choose Tour 2 and start Dortmund. Confirm each race loads its own Wasm and route assets from the deployed site, accepts input and plays its audio. Report the verified public URL alongside the two source hashes, build command, demonstrated live code paths, reuse, performance and heap results.

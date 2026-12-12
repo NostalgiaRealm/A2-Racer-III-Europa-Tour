@@ -1,0 +1,43 @@
+:Base readme.hlp
+1 Algemeen
+2 Welkom bij de leesmij=Welcome
+2 Credits Tour 1: Engeland=Credits
+2 Credits Tour 2: Duitsland=Credits_Tour_2_Duitsland
+1 Problemen en veelgestelde vragen
+2 Problemen met A2 Racer II
+3 Algemeen=Algemeen
+3 Waarom start het programma niet goed op na installatie?=Waarom_start_het_programma_niet_goed_op_na_installatie_
+3 Waarom ontmoet ik tijdens het spel zo weinig andere verkeersdeelnemers?=Waarom_ontmoet_ik_tijdens_het_spel_zo_weinig_andere_verkeersdeelnemers_
+2 Service
+3 Wat moet ik doen bij problemen met het programma?=Wat_moet_ik_doen_bij_problemen_met_het_programma_
+2 Oplossingen voor uw problemen (vooraf)
+3 Nieuwe DirectX drivers installeren=Nieuwe_DirectX_drivers_installeren
+3 Updates en extra's=Updates_en_extra_s
+3 3D Kaarten=3D_Kaarten
+3 Speciale PowerVR instellingen=Speciale_PowerVR_instellingen
+2 Bekende foutmeldingen
+3 Kan de A2 Racer II CD-Rom niet vinden=Kan_de_A2_Racer_II_CD_Rom_niet_vinden
+3 Error-…could not create surface (application out of free memory)=Error_could_not_create_surface_application_out_of_free_memory_
+3 Error - ...D3DERR_TEXTURE_BADSIZE=Error_D3DERR_TEXTURE_BADSIZE
+3 Error - ...Blt_surf_2_surf blitting error ( operation not supported)=Error_Blt_surf_2_surf_blitting_error_operation_not_supported_
+2 Beeldscherm
+3 Waarom heb ik na installatie van DirectX geen beeld meer in Windows?=Waarom_heb_ik_na_installatie_van_DirectX_geen_beeld_meer_in_Windows_
+3 Waarom heb ik schokkerig of zwart beeld tijdens het spel?=Waarom_heb_ik_schokkerig_of_zwart_beeld_tijdens_het_spel_
+3 Welke versie videokaart stuurprogramma's zijn er geïnstalleerd?=Welke_versie_videokaart_stuurprogramma_s_zijn_er_ge_nstalleerd_
+3 Ik heb problemen met de weergave en snelheid van het programma.=Ik_heb_problemen_met_de_weergave_van_het_programma_Hoe_kan_ik_deze_oplossen_
+3 Mogelijke oorzaken en problemen
+4 Beeldschermresolutie is niet correct=Beeldschermresolutie_is_niet_correct
+4 Monitor is verkeerd ingesteld=Monitor_is_verkeerd_ingesteld
+4 Schermbeveiliging staat nog aan=Schermbeveiliging_staat_nog_aan
+4 Flikkerend beeld=Flikkerend_beeld
+4 Schokkerig beeld=Schokkerig_beeld
+4 Textures zijn niet transparant=Textures_zijn_niet_transparant
+4 Videosettings staan verkeerd=Videosettings_staan_verkeerd
+2 Besturing
+3 Waarom werkt de besturing van mijn gamepad niet (goed)?=Waarom_werkt_de_besturing_van_mijn_gamepad_niet_goed_
+3 Waarom werkt de besturing van mijn stuur niet (goed)?=Waarom_werkt_de_besturing_van_mijn_stuur_niet_goed_
+2 Geluid
+3 Hoe kan ik problemen met geluid oplossen?=Hoe_kan_ik_problemen_met_geluid_oplossen_
+3 Waarom werkt het geluid onder Windows niet meer na installatie van DirectX?=Waarom_werkt_het_geluid_onder_Windows_niet_meer_na_installatie_van_DirectX_
+2 Systeemtips
+3 Systeemtips - Inleiding=Systeemtips_Inleiding

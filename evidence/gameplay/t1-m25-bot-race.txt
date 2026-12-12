@@ -1,0 +1,18 @@
+0 s st460 1 pause 0 fuel? 0.0 chunk 46 speed 0.0 angle -0.8
+30 s st460 0 pause 0 fuel? 26.4 chunk 108 speed 22.3 angle -10.4
+60 s st460 0 pause 0 fuel? 56.4 chunk 153 speed 37.3 angle -0.3
+90 s st460 0 pause 0 fuel? 86.4 chunk 234 speed 12.0 angle 0.1
+120 s st460 0 pause 0 fuel? 116.4 chunk 276 speed 4.7 angle 1.9
+150 s st460 0 pause 0 fuel? 146.4 chunk 299 speed 35.3 angle 1.4
+180 s st460 0 pause 0 fuel? 176.4 chunk 347 speed 4.3 angle 1.6
+210 s st460 0 pause 0 fuel? 206.4 chunk 370 speed 34.9 angle -2.9
+240 s st460 0 pause 0 fuel? 236.4 chunk 437 speed 0.7 angle -60.6
+270 s st460 0 pause 0 fuel? 266.4 chunk 465 speed 2.3 angle 0.9
+300 s st460 0 pause 0 fuel? 296.4 chunk 490 speed 31.8 angle -10.9
+330 s st460 0 pause 0 fuel? 326.4 chunk 546 speed 16.8 angle -1.5
+360 s st460 0 pause 0 fuel? 356.4 chunk 565 speed 24.3 angle 0.8
+390 s st460 0 pause 0 fuel? 386.4 chunk 616 speed 36.3 angle 9.6
+420 s st460 0 pause 0 fuel? 416.4 chunk 677 speed -4.5 angle 2.0
+450 s st460 0 pause 0 fuel? 446.4 chunk 741 speed 37.6 angle 10.7
+ended true exit null after 473 s game time, 11 s real
+finished=1 damage=24 money=0 radarbonus=0 checkpoint_money=0 tracktime=462866 lapcount=1 position=6 lap_1_time=462866 lap_2_time=185114

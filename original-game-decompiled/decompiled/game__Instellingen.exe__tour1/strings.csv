@@ -1,0 +1,201 @@
+address,length,type,value,referenced_from_functions
+00406192,12,unicode,null),004023d2
+004061a1,6,string,null),004023d2
+004061a8,16,string,runtime error ,
+004061bc,16,string,"TLOSS error
+",
+004061cc,16,string,"SING error
+",
+004061dc,16,string,"DOMAIN error
+",
+004061ec,40,string,"R6028
+- unable to initialize heap
+",
+00406214,56,string,"R6027
+- not enough space for lowio initialization
+",
+0040624c,56,string,"R6026
+- not enough space for stdio initialization
+",
+00406284,40,string,"R6025
+- pure virtual function call
+",
+004062ac,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+004062e4,44,string,"R6019
+- unable to open console device
+",
+00406310,36,string,"R6018
+- unexpected heap error
+",
+00406334,48,string,"R6017
+- unexpected multithread lock error
+",
+00406364,44,string,"R6016
+- not enough space for thread data
+",
+00406390,36,string,"
+abnormal program termination
+",
+004063b4,44,string,"R6009
+- not enough space for environment
+",004037ed;0040748c
+004063e0,44,string,"R6008
+- not enough space for arguments
+",
+0040640c,40,string,"R6002
+- floating point not loaded
+",
+00406434,37,string,Microsoft Visual C++ Runtime Library,004037ed
+00406460,26,string,"Runtime Error!
+
+Program: ",004037ed
+00406480,23,string,<program name unknown>,004037ed
+004064ac,19,string,GetLastActivePopup,0040510e
+004064c0,16,string,GetActiveWindow,0040510e
+004064d0,12,string,MessageBoxA,0040510e
+004064dc,11,string,user32.dll,0040510e
+0040668a,21,TerminatedCString,DirectDrawEnumerateA,
+004066a0,10,TerminatedCString,DDRAW.dll,
+004066ac,27,TerminatedCString,WritePrivateProfileStringA,
+004066ca,22,TerminatedCString,GetPrivateProfileIntA,
+004066e0,13,TerminatedCString,KERNEL32.dll,
+004066f0,13,TerminatedCString,SendMessageA,
+00406700,11,TerminatedCString,GetDlgItem,
+0040670e,17,TerminatedCString,CheckRadioButton,
+00406722,15,TerminatedCString,CheckDlgButton,
+00406734,19,TerminatedCString,IsDlgButtonChecked,
+0040674a,17,TerminatedCString,DispatchMessageA,
+0040675e,17,TerminatedCString,TranslateMessage,
+00406772,13,TerminatedCString,PeekMessageA,
+00406782,11,TerminatedCString,ShowWindow,
+00406790,19,TerminatedCString,CreateDialogParamA,
+004067a6,12,TerminatedCString,MessageBoxA,
+004067b4,17,TerminatedCString,RegisterClassExA,
+004067c8,10,TerminatedCString,LoadIconA,
+004067d4,12,TerminatedCString,LoadCursorA,
+004067e2,14,TerminatedCString,DestroyWindow,
+004067f2,13,TerminatedCString,PostMessageA,
+00406802,12,TerminatedCString,LoadStringA,
+00406810,15,TerminatedCString,DefWindowProcA,
+00406822,16,TerminatedCString,PostQuitMessage,
+00406834,14,TerminatedCString,GetWindowRect,
+00406842,11,TerminatedCString,USER32.dll,
+0040684e,13,TerminatedCString,COMCTL32.dll,
+0040685e,17,TerminatedCString,GetModuleHandleA,
+00406872,16,TerminatedCString,GetStartupInfoA,
+00406884,16,TerminatedCString,GetCommandLineA,
+00406896,11,TerminatedCString,GetVersion,
+004068a4,12,TerminatedCString,ExitProcess,
+004068b2,17,TerminatedCString,TerminateProcess,
+004068c6,18,TerminatedCString,GetCurrentProcess,
+004068da,25,TerminatedCString,UnhandledExceptionFilter,
+004068f6,19,TerminatedCString,GetModuleFileNameA,
+0040690c,24,TerminatedCString,FreeEnvironmentStringsA,
+00406926,24,TerminatedCString,FreeEnvironmentStringsW,
+00406940,20,TerminatedCString,WideCharToMultiByte,
+00406956,22,TerminatedCString,GetEnvironmentStrings,
+0040696e,23,TerminatedCString,GetEnvironmentStringsW,
+00406988,15,TerminatedCString,SetHandleCount,
+0040699a,13,TerminatedCString,GetStdHandle,
+004069aa,12,TerminatedCString,GetFileType,
+004069b8,12,TerminatedCString,HeapDestroy,
+004069c6,11,TerminatedCString,HeapCreate,
+004069d4,12,TerminatedCString,VirtualFree,
+004069e2,9,TerminatedCString,HeapFree,
+004069ee,10,TerminatedCString,RtlUnwind,
+004069fa,10,TerminatedCString,WriteFile,
+00406a06,13,TerminatedCString,GetLastError,
+00406a16,15,TerminatedCString,SetFilePointer,
+00406a28,20,TerminatedCString,MultiByteToWideChar,
+00406a3e,15,TerminatedCString,GetStringTypeA,
+00406a50,15,TerminatedCString,GetStringTypeW,
+00406a62,10,TerminatedCString,GetCPInfo,
+00406a6e,7,TerminatedCString,GetACP,
+00406a78,9,TerminatedCString,GetOEMCP,
+00406a84,10,TerminatedCString,HeapAlloc,
+00406a90,13,TerminatedCString,VirtualAlloc,
+00406aa0,12,TerminatedCString,HeapReAlloc,
+00406aae,15,TerminatedCString,GetProcAddress,
+00406ac0,13,TerminatedCString,LoadLibraryA,
+00406ad0,13,TerminatedCString,SetStdHandle,
+00406ae0,13,TerminatedCString,LCMapStringA,
+00406af0,13,TerminatedCString,LCMapStringW,
+00406b00,17,TerminatedCString,FlushFileBuffers,
+00406b14,12,TerminatedCString,CloseHandle,
+00406b22,21,TerminatedCString,GetCurrentDirectoryA,
+00406b3a,17,TerminatedCString,GetFullPathNameA,
+00406b4e,14,TerminatedCString,GetDriveTypeA,
+00407054,8,string,DIRECTX,00401220;00401330
+0040705c,6,string,index,00401220;00401330
+00407064,7,string,MOVIES,00401220;00401330
+00407074,6,string,SOUND,00401220;00401330
+00407080,8,string,PROGRAM,00401220;00401330
+00407088,6,string,focus,00401220;00401330
+00407090,10,string,raser.ini,00401220;00401330
+0040709c,15,string,alpha_blending,00401220;00401330
+004070ac,12,string,GFX OPTIONS,00401220;00401330
+004070b8,6,string,gamma,00401220;00401330
+004070c0,8,string,waitvbl,00401220;00401330
+004070cc,8,string,3dsound,00401220;00401330
+004070d4,12,string,texturecopy,00401220;00401330
+004070e0,8,string,OPTIONS,00401220;00401330
+004070e8,14,string,resizetexture,00401220;00401330
+004070f8,9,string,game.ini,00401220;00401330
+0040710c,33,string,"%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",00401330
+00407138,11,string,Help tekst,00401660
+00407144,34,string,WinMain(): RegisterClass() failed,004016c0
+00407168,17,string,Err! -7 CCWINMAP,004016c0
+0040717c,8,string,3DS2N64,004016c0
+0040718c,12,string,Automatisch,00401f20
+00424928,108,PascalUnicode,Gebruik het systeemgeheugen voor het tonen van video.,
+00424994,56,PascalUnicode,Texture animaties gebruiken,00401800
+004249cc,2,PascalUnicode,,
+004249ce,54,PascalUnicode,Texture grootte varieëren ,00401800
+00424a04,2,PascalUnicode,,
+00424a06,2,PascalUnicode,,
+00424a08,2,PascalUnicode,,
+00424a0a,2,PascalUnicode,,
+00424a0c,2,PascalUnicode,,
+00424a0e,66,PascalUnicode,Geluid met 3D-effecten gebruiken,00401800
+00424a50,42,PascalUnicode,Geen geluid afspelen,00401800
+00424a7a,64,PascalUnicode,Animaties beeldvullend afspelen,00401800
+00424aba,46,PascalUnicode,Misteffecten gebruiken,00401800
+00424ae8,114,PascalUnicode,Schermvernieuwing snelheid aan monitor aanpassen of niet,00401800
+00424b5a,38,PascalUnicode,Animaties afspelen,00401800
+00424b80,92,PascalUnicode,Kies welk stuurprogramma gebruikt moet worden,00401800
+00424be0,2,PascalUnicode,,
+00424be2,2,PascalUnicode,,
+00424be4,2,PascalUnicode,,
+00424be6,2,PascalUnicode,,
+00424be8,2,PascalUnicode,,
+00424bea,2,PascalUnicode,,
+00424bec,80,PascalUnicode,Instellingen opslaan en venster sluiten,
+00424c3c,106,PascalUnicode,Venster verlaten zonder de instellingen te wijzigen.,
+00424ca6,62,PascalUnicode,Gebruik standaard instellingen,
+00424ce4,2,PascalUnicode,,
+00424ce6,2,PascalUnicode,,
+00424ce8,2,PascalUnicode,,
+00424cea,2,PascalUnicode,,
+00424cec,2,PascalUnicode,,
+00424cee,2,PascalUnicode,,
+00424cf0,104,PascalUnicode,Gebruik het videogeheugen voor het tonen van video.,00401800
+00424d58,2,PascalUnicode,,00401800
+00424d5a,2,PascalUnicode,,
+00424d5c,2,PascalUnicode,,
+00424d5e,2,PascalUnicode,,
+00424d60,2,PascalUnicode,,
+00424d62,48,PascalUnicode,Transparantie aanzetten,00401800
+00424d92,28,PascalUnicode,Helder beeld.,00401800
+00424dae,42,PascalUnicode,Minder helder beeld.,00401800
+00424dd8,2,PascalUnicode,,
+00424dda,2,PascalUnicode,,
+00424ddc,2,PascalUnicode,,
+00424dde,2,PascalUnicode,,
+00424de0,2,PascalUnicode,,
+00424de2,2,PascalUnicode,,
+00424de4,2,PascalUnicode,,
+00424de6,2,PascalUnicode,,
+ffdff1ac,36,uchar[36],,
+ffdffc00,522,wchar16[261],,

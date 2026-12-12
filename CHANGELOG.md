@@ -1,0 +1,48 @@
+# Changelog
+
+## 1.1.0 — 2026-12-12
+
+### Added
+
+- Desktop builds for Linux (AppImage, `.tar.gz`), Windows (installer) and macOS (Apple Silicon and Intel `.dmg`): an Electron wrapper that serves the same web build from a local `a2racer3://` scheme with byte ranges. Saves stay per tour, in the app's own profile.
+- Source and decompile on GitHub and GitLab, with release archives and checksums (`docs/releasing.md`).
+- Tour 2's `rcs.img` (139.5 MB) is stored in git in pieces under `large-files/`; `npm ci` restores it.
+
+### Fixed
+
+- The site icon was the Autobahn Raser III launcher icon, copied by mistake. It is now the A2 Racer III motorway sign from the tour launcher (`A2 Racer III Tour 1.exe`/`Tour 2.exe`, GROUP_ICON 101), converted without redrawing. The desktop icons use the same image.
+
+## 1.0.1 — 2026-12-12
+
+### Fixed
+
+- HUD counters (the CHECKPOINT counter at the top, and the other overlay text) could show stale or misplaced digits: only the first of the overlay's meshes uploaded its quads, so the others kept the positions of their first frame. This was most visible when a centred counter changed width (1000 → 999) and after a tour switch.
+- HUD text no longer loses strokes on views under 480 device pixels high (linear sampling when reduced).
+- Car shadows:
+  - They are now drawn with the original's depth function: ZFUNC ALWAYS, no z write (FUN_0042afc0). Before, they were depth-tested against the road they lie on.
+  - They now stay with their car between game ticks. A shadow that was not paired with the previous tick was drawn a tick ahead of its car, up to 3 units off, which showed as stutter.
+
+## 1.0.0 — 2026-12-12
+
+First release: the browser port of A2 Racer III – Europa Tour (Davilex, 1999, Dutch two-CD release), at <https://games.nostalgiarealm.com/a2racer3/>.
+
+### Added
+
+- The disc's tour chooser, "Tour 1 Engeland" and "Tour 2 Duitsland", with the original dialogs and art.
+- Tour 1 (M25 Racer v1.00) and Tour 2 (Autobahn Raser II v1.00):
+  - each tour's retail `Data/spel.dat` is recompiled from x86 to its own WebAssembly module at build time, bound to its SHA-256, and run live in the browser;
+  - driving, AI, traffic, police, timing and results run as the original code;
+  - each tour has its own menu, tracks, cars, sounds, saves and settings.
+- menu.exe rebuilt from the original Delphi forms per tour: intro, players, Quick Race, Time Trial, League with bonus cars and tour end, garage, showroom, options, settings and controls; all in Dutch.
+- Input: keyboard; gamepads and a touch wheel through an emulated joystick.
+- Port settings for the race: resolution, render scale, MSAA, volume, full screen.
+- Full decompilation of both tours in `original-game-decompiled/`.
+- Checks for driving, browser flow, mobile performance, heap and the public launch (docs/validation.md).
+
+### Intentional differences
+
+See docs/intentional-differences.md. The main ones:
+
+- The 8-bit modes (RESOLUTION 0/1) render on the 16-bit path, on the 8-bit mode's pixel grid.
+- The adaptive 60/30 Hz game tick.
+- No install step.

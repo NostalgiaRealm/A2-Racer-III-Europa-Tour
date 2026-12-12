@@ -1,0 +1,212 @@
+{
+ "modules": [
+  {
+   "id": "game__spel.dat__tour1",
+   "locations": [
+    "original/disc1/Data/spel.dat"
+   ],
+   "sha256": "4754e7d6374563103ff56ead0eeb685f8e90bcd8e211c9cd30bf37f92eb00f8d",
+   "size": 659456,
+   "delphi": false,
+   "functions": 3589,
+   "decompiled": 3588,
+   "assembly_only": 1,
+   "instructions": 154316,
+   "per_function_files": 3589,
+   "failed": [
+    "0046bc16 Low-level Error: Cannot properly adjust input varnodes"
+   ],
+   "source_files_named": 113
+  },
+  {
+   "id": "game__spel.dat__tour2",
+   "locations": [
+    "original/disc2/Data/spel.dat"
+   ],
+   "sha256": "17e8da1b6a8f69c998ad6eb239efa9465665729d837b779c8a39ffa9379e883e",
+   "size": 659456,
+   "delphi": false,
+   "functions": 3589,
+   "decompiled": 3588,
+   "assembly_only": 1,
+   "instructions": 154319,
+   "per_function_files": 3589,
+   "failed": [
+    "0046bc16 Low-level Error: Cannot properly adjust input varnodes"
+   ],
+   "source_files_named": 113
+  },
+  {
+   "id": "game__menu.exe__tour1",
+   "locations": [
+    "original/disc1/Data/MenuData/menu.exe"
+   ],
+   "sha256": "246d62537279091537e1492d3faea7d2cebf6f0f230f3f2c48606dc0c4cb16e1",
+   "size": 4833280,
+   "delphi": true,
+   "functions": 5246,
+   "decompiled": 5246,
+   "assembly_only": 0,
+   "instructions": 119486,
+   "per_function_files": 5246,
+   "failed": [],
+   "delphi_forms": 42,
+   "resources": 110
+  },
+  {
+   "id": "game__menu.exe__tour2",
+   "locations": [
+    "original/disc2/Data/MenuData/Menu.exe"
+   ],
+   "sha256": "d16538d4d274f19d4523d45ef3f57d22d4c5313a9f2d3fdbecdee5768e87b5a9",
+   "size": 4829696,
+   "delphi": true,
+   "functions": 5222,
+   "decompiled": 5222,
+   "assembly_only": 0,
+   "instructions": 118788,
+   "per_function_files": 5222,
+   "failed": [],
+   "delphi_forms": 42,
+   "resources": 110
+  },
+  {
+   "id": "game__Instellingen.exe__tour1",
+   "locations": [
+    "original/disc1/Data/Instellingen.exe"
+   ],
+   "sha256": "f63c1e702ea85c111ad662faf935658cb0102c069d145004100f4e2265f04bd0",
+   "size": 81920,
+   "delphi": false,
+   "functions": 159,
+   "decompiled": 159,
+   "assembly_only": 0,
+   "instructions": 6600,
+   "per_function_files": 159,
+   "failed": [],
+   "resources": 7
+  },
+  {
+   "id": "game__Instellingen.exe__tour2",
+   "locations": [
+    "original/disc2/Data/Instellingen.exe"
+   ],
+   "sha256": "0b7025344092a8da75fb4db7811ab8d2157e62caa6baafa7d0535f49efeaf2b0",
+   "size": 81920,
+   "delphi": false,
+   "functions": 159,
+   "decompiled": 159,
+   "assembly_only": 0,
+   "instructions": 6600,
+   "per_function_files": 159,
+   "failed": [],
+   "resources": 7
+  },
+  {
+   "id": "game__tour-launcher",
+   "locations": [
+    "original/disc1/Data/A2 Racer III Tour 1.exe",
+    "original/disc2/Data/A2 Racer III Tour 2.exe"
+   ],
+   "sha256": "f9cdaeb8b7136807b340f3bbf589671a3a7d335ba0c9c16b7769d91c2313fdbe",
+   "size": 36864,
+   "delphi": false,
+   "functions": 149,
+   "decompiled": 149,
+   "assembly_only": 0,
+   "instructions": 6418,
+   "per_function_files": 149,
+   "failed": [],
+   "resources": 2
+  },
+  {
+   "id": "davilex__autorun.exe",
+   "locations": [
+    "original/disc1/autorun.exe",
+    "original/disc2/autorun.exe"
+   ],
+   "sha256": "f70c04fd4046dfe12a2f7c7d25d1febbd6928408db8dd5a55f14dee1eccd1d4a",
+   "size": 77824,
+   "delphi": true,
+   "functions": 899,
+   "decompiled": 899,
+   "assembly_only": 0,
+   "instructions": 17826,
+   "per_function_files": 899,
+   "failed": [],
+   "resources": 14
+  },
+  {
+   "id": "installer__root-launcher-wise",
+   "locations": [
+    "original/disc1/A2 Racer III.exe",
+    "original/disc2/A2 Racer III.exe"
+   ],
+   "sha256": "804ececd8ce2fa428a110549af01c9c1339e015674d60866f66048a5655b28aa",
+   "size": 548900,
+   "delphi": false,
+   "functions": 26,
+   "decompiled": 26,
+   "assembly_only": 0,
+   "instructions": 2437,
+   "per_function_files": 26,
+   "failed": [],
+   "resources": 2
+  },
+  {
+   "id": "installer__setup.EXE__disc1",
+   "locations": [
+    "original/disc1/setup.EXE"
+   ],
+   "sha256": "bdc35846a7f1e1e0f855b30296eac0564994a91c4d64f046c090b4689c95328a",
+   "size": 2139205,
+   "delphi": false,
+   "functions": 26,
+   "decompiled": 26,
+   "assembly_only": 0,
+   "instructions": 2437,
+   "per_function_files": 26,
+   "failed": [],
+   "resources": 2
+  },
+  {
+   "id": "installer__setup.EXE__disc2",
+   "locations": [
+    "original/disc2/setup.EXE"
+   ],
+   "sha256": "506c6570edeed0ff0a1d7244532ebf0058347614871ec322214cdc917188149b",
+   "size": 2131131,
+   "delphi": false,
+   "functions": 26,
+   "decompiled": 26,
+   "assembly_only": 0,
+   "instructions": 2437,
+   "per_function_files": 26,
+   "failed": [],
+   "resources": 2
+  }
+ ],
+ "discs": {
+  "disc1": {
+   "files": 1412,
+   "bytes": 571193396,
+   "archive_members": {
+    "rcs": 2357,
+    "rc": 186
+   }
+  },
+  "disc2": {
+   "files": 1416,
+   "bytes": 616319354,
+   "archive_members": {
+    "rcs": 2811,
+    "rc": 186
+   }
+  }
+ },
+ "isos": {
+  "A2 Racer III Europa Tour - CD 1.iso": "a21c90a286d34e47ed7592f70b6b27d2340a4d2550c73869a3b6543ffc301f68",
+  "A2 Racer III Europa Tour - CD 2.iso": "da6ffc9e3a17cdcc29c33db258f8178d78ca6ec9b0fa0a09934ba2264d6bbab3"
+ },
+ "problems": []
+}

@@ -1,0 +1,428 @@
+object frmQuickRaceMenu: TfrmQuickRaceMenu
+  Left = 244
+  Top = 195
+  Caption = 'Quick Race Menu'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 96
+    Width = 415
+    Height = 361
+    Picture.Data = {binary 151266 bytes 07544269746d6170d64e0200424dd64e02000000000036040000280000009f01}
+  end
+  object lblStaticMoney: TLabel
+    Left = 524
+    Top = 172
+    Width = 32
+    Height = 13
+    Caption = 'Money'
+    Transparent = True
+  end
+  object imgCurrentTrack: TImage
+    Left = 339
+    Top = 294
+    Width = 163
+    Height = 77
+    AutoSize = True
+  end
+  object lblNrOfLaps: TLabel
+    Left = 461
+    Top = 391
+    Width = 19
+    Height = 13
+    Caption = 'laps'
+    Transparent = True
+  end
+  object lblStaticLaps: TLabel
+    Left = 369
+    Top = 389
+    Width = 48
+    Height = 13
+    Alignment = taRightJustify
+    Caption = 'Nr of laps:'
+    Transparent = True
+  end
+  object lblMoney: TLabel
+    Left = 524
+    Top = 197
+    Width = 99
+    Height = 13
+    Alignment = taCenter
+    AutoSize = False
+    Caption = 'Money'
+    Transparent = True
+  end
+  object lblDamageOn: TLabel
+    Left = 527
+    Top = 290
+    Width = 54
+    Height = 13
+    Alignment = taRightJustify
+    Caption = 'DamageOn'
+    Transparent = True
+  end
+  object lblPoliceOn: TLabel
+    Left = 536
+    Top = 328
+    Width = 43
+    Height = 13
+    Alignment = taRightJustify
+    Caption = 'PoliceOn'
+    Transparent = True
+  end
+  object lblTraficOn: TLabel
+    Left = 536
+    Top = 368
+    Width = 44
+    Height = 13
+    Alignment = taRightJustify
+    Caption = 'TrafficOn'
+    Transparent = True
+  end
+  object lblTrackLocked: TLabel
+    Left = 344
+    Top = 324
+    Width = 153
+    Height = 13
+    Alignment = taCenter
+    AutoSize = False
+    Caption = 'Locked'
+    Transparent = True
+  end
+  object lblCarLocked: TLabel
+    Left = 340
+    Top = 116
+    Width = 150
+    Height = 86
+    AutoSize = False
+    Caption = 'Locked'
+    Transparent = True
+    WordWrap = True
+  end
+  object imgCup: TImage
+    Left = 215
+    Top = 264
+    Width = 105
+    Height = 105
+    AutoSize = True
+  end
+  object stiSpeed: TDaviStatusIndicator
+    Left = 224
+    Top = 124
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 300
+    Position = 0
+    Delta = 0
+  end
+  object stiAcceleration: TDaviStatusIndicator
+    Left = 224
+    Top = 149
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object lblStaticSpeed: TLabel
+    Left = 225
+    Top = 110
+    Width = 31
+    Height = 13
+    Caption = 'Speed'
+    Transparent = True
+  end
+  object lblStaticAccel: TLabel
+    Left = 225
+    Top = 135
+    Width = 59
+    Height = 13
+    Caption = 'Acceleration'
+    Transparent = True
+  end
+  object lblStaticHandling: TLabel
+    Left = 225
+    Top = 160
+    Width = 42
+    Height = 13
+    Caption = 'Handling'
+    Transparent = True
+  end
+  object stiHandling: TDaviStatusIndicator
+    Left = 224
+    Top = 174
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object stiBrakes: TDaviStatusIndicator
+    Left = 224
+    Top = 199
+    Width = 92
+    Height = 10
+    BackColor = clBlack
+    Color = clYellow
+    DeltaColor = clBlue
+    Min = 0
+    Max = 100
+    Position = 0
+    Delta = 0
+  end
+  object lblStaticBrakes: TLabel
+    Left = 225
+    Top = 184
+    Width = 33
+    Height = 13
+    Caption = 'Brakes'
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 22
+  end
+  object lblPound: TLabel
+    Left = 524
+    Top = 196
+    Width = 30
+    Height = 13
+    Caption = 'pound'
+    Transparent = True
+  end
+  object aviCurrentCar: TAnimate
+    Left = 328
+    Top = 112
+    Width = 184
+    Height = 97
+    Active = False
+    AutoSize = False
+    StopFrame = 40
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 2
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnOptions: TDaviGraphicButton
+    Left = 10
+    Top = 305
+    Width = 100
+    Height = 50
+    Caption = 'Options'
+    TabOrder = 1
+    OnClick = btnOptionsClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnPoliceOn: TDaviGraphicCheckBox
+    Left = 590
+    Top = 320
+    Width = 30
+    Height = 30
+    TabOrder = 4
+    TabStop = False
+    OnClick = btnPoliceOnClick
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+  end
+  object btnDamageOn: TDaviGraphicCheckBox
+    Left = 590
+    Top = 280
+    Width = 30
+    Height = 30
+    TabOrder = 5
+    TabStop = False
+    OnClick = btnDamageOnClick
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+  end
+  object btnTrackInfo: TDaviGraphicButton
+    Left = 384
+    Top = 424
+    Width = 80
+    Height = 30
+    Caption = 'Track Info'
+    TabOrder = 6
+    TabStop = False
+    OnClick = btnTrackInfoClick
+    Definition = Data.btnBeadBig
+    DisabledFontColor = clSilver
+  end
+  object btnExit: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Exit'
+    TabOrder = 3
+    OnClick = btnExitClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnPrevCar: TDaviGraphicButton
+    Left = 263
+    Top = 227
+    Width = 64
+    Height = 24
+    TabOrder = 7
+    TabStop = False
+    OnClick = btnPrevCarClick
+    Definition = Data.btnScrLeft
+    DisabledFontColor = clSilver
+  end
+  object btnNextCar: TDaviGraphicButton
+    Left = 516
+    Top = 227
+    Width = 64
+    Height = 24
+    TabOrder = 8
+    TabStop = False
+    OnClick = btnNextCarClick
+    Definition = Data.btnScrRight
+    DisabledFontColor = clSilver
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 510
+    Top = 424
+    Width = 64
+    Height = 24
+    TabOrder = 9
+    TabStop = False
+    OnClick = btnNextTrackClick
+    Definition = Data.btnScrRight
+    DisabledFontColor = clSilver
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 269
+    Top = 424
+    Width = 64
+    Height = 24
+    TabOrder = 10
+    TabStop = False
+    OnClick = btnPrevTrackClick
+    Definition = Data.btnScrLeft
+    DisabledFontColor = clSilver
+  end
+  object btnDecrLaps: TDaviGraphicButton
+    Left = 432
+    Top = 391
+    Width = 21
+    Height = 14
+    TabOrder = 12
+    TabStop = False
+    OnClick = btnDecrLapsClick
+    Definition = Data.btnValLeft
+    DisabledFontColor = clSilver
+  end
+  object btnIncLaps: TDaviGraphicButton
+    Left = 483
+    Top = 391
+    Width = 21
+    Height = 14
+    TabOrder = 11
+    TabStop = False
+    OnClick = btnIncLapsClick
+    Definition = Data.btnValRight
+    DisabledFontColor = clSilver
+  end
+  object btnLeague1: TDaviGraphicRadioButton
+    Left = 215
+    Top = 72
+    Width = 105
+    Height = 24
+    Caption = 'League 1'
+    TabOrder = 13
+    TabStop = False
+    OnClick = btnLeague1Click
+    Definition = Data.btnTab
+    DisabledFontColor = clSilver
+  end
+  object btnLeague2: TDaviGraphicRadioButton
+    Left = 320
+    Top = 72
+    Width = 105
+    Height = 24
+    Caption = 'League 2'
+    TabOrder = 14
+    TabStop = False
+    OnClick = btnLeague2Click
+    Definition = Data.btnTab
+    DisabledFontColor = clSilver
+  end
+  object btnLeague3: TDaviGraphicRadioButton
+    Left = 425
+    Top = 72
+    Width = 105
+    Height = 24
+    Caption = 'League 3'
+    TabOrder = 15
+    TabStop = False
+    OnClick = btnLeague3Click
+    Definition = Data.btnTab
+    DisabledFontColor = clSilver
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Caption = 'btnContextHelp'
+    TabOrder = 18
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    Caption = 'btnHelp'
+    TabOrder = 16
+    TabStop = False
+  end
+  object chkTraficOn: TDaviGraphicCheckBox
+    Left = 590
+    Top = 360
+    Width = 30
+    Height = 30
+    TabOrder = 19
+    TabStop = False
+    OnClick = chkTraficOnClick
+    Definition = Data.btnCheckDef
+    DisabledFontColor = clSilver
+  end
+  object btnHallOfFame: TDaviGraphicButton
+    Left = 10
+    Top = 250
+    Width = 100
+    Height = 50
+    Caption = 'Hall of Fame'
+    TabOrder = 0
+    OnClick = btnHallOfFameClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnColor: TDaviGraphicButton
+    Left = 380
+    Top = 227
+    Width = 80
+    Height = 30
+    Caption = 'Colour'
+    TabOrder = 21
+    TabStop = False
+    OnClick = btnNextColorClick
+    Definition = Data.btnBeadBig
+    DisabledFontColor = clSilver
+  end
+end

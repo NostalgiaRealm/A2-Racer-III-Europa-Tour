@@ -1,0 +1,72 @@
+object frmTryAgain: TfrmTryAgain
+  Left = 229
+  Top = 166
+  Caption = 'frmTryAgain'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgTooBad: TImage
+    Left = 190
+    Top = 20
+    Width = 411
+    Height = 441
+    AutoSize = True
+  end
+  object lblGoal: TLabel
+    Left = 207
+    Top = 403
+    Width = 378
+    Height = 41
+    AutoSize = False
+    Caption = 'Try to reach first place in the league to qualify for the next league.'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -16
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+    WordWrap = True
+  end
+  object lblTooBad: TLabel
+    Left = 216
+    Top = 120
+    Width = 353
+    Height = 41
+    AutoSize = False
+    Caption = 'Too bad you finished         in the league.'
+    Transparent = True
+    WordWrap = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 3
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 2
+  end
+  object btnExit: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Exit'
+    TabOrder = 1
+    OnClick = btnExitClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnTryAgain: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Try Again'
+    TabOrder = 0
+    OnClick = btnTryAgainClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

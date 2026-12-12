@@ -1,0 +1,74 @@
+object GameMenuScreen: TGameMenuScreen
+  Left = 215
+  Top = 204
+  BorderStyle = bsNone
+  ClientHeight = 480
+  ClientWidth = 640
+  Color = clBlack
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWhite
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgBackGround: TImage
+    Left = 0
+    Top = 0
+    Width = 640
+    Height = 480
+    Align = alClient
+  end
+  object imgOverlay: TImage
+    Left = 96
+    Top = 60
+    Width = 105
+    Height = 105
+    AutoSize = True
+  end
+  object lblTitle: TLabel
+    Left = 215
+    Top = 40
+    Width = 60
+    Height = 37
+    Caption = 'Title'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -32
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Left = 595
+    Top = 8
+    Width = 36
+    Height = 57
+    TabOrder = 1
+    OnClick = btnContextHelpClick
+    Definition = Data.btnHelpRight
+    DisabledFontColor = clSilver
+  end
+  object btnHelp: TDaviGraphicButton
+    Left = 544
+    Top = 8
+    Width = 51
+    Height = 57
+    TabOrder = 0
+    OnClick = btnHelpClick
+    Definition = Data.btnHelpLeft
+    DisabledFontColor = clSilver
+  end
+  object ContextHelp: TDaviContextHelp
+    Left = 488
+    Top = 48
+    Width = 0
+    Height = 0
+    OnGetHelp = ContextHelpGetHelp
+  end
+end

@@ -1,0 +1,42 @@
+{
+  "name": "a2racer3-europa-tour-port",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser and desktop port of A2 Racer III Europa Tour (Davilex, 1999): both tours' retail race executables recompiled to WebAssembly",
+  "main": "electron/main.mjs",
+  "desktopName": "a2racer3.desktop",
+  "author": "NostalgiaRealm",
+  "homepage": "https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "postinstall": "node tools/large-files.mjs restore",
+    "prepare:assets": "python3 tools/prepare-assets.py",
+    "recompile": "for t in 1 2; do ${A2R3_PYTHON:-python3} -I tools/recomp/build.py --tour $t --no-ret-store || exit 1; done",
+    "race-lists": "node tools/build-race-lists.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "start": "node tools/bundle.mjs && node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs --dist",
+    "test:headless": "node tools/run-headless.mjs --tour 1 --ticks 300 && node tools/run-headless.mjs --tour 2 --ticks 300",
+    "desktop": "npm run bundle && electron .",
+    "desktop:icons": "node tools/prepare-desktop-icons.mjs",
+    "desktop:prepare": "npm run desktop:icons && npm run build",
+    "desktop:linux": "npm run desktop:prepare && electron-builder --linux --x64 --publish never",
+    "desktop:win": "npm run desktop:prepare && electron-builder --win --x64 --publish never",
+    "check:desktop": "node tools/check-desktop.mjs",
+    "release:archives": "node tools/package-release.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "electron": "44.9.2",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2"
+  }
+}

@@ -1,0 +1,4 @@
+19:50:36 batch start: 2 modules, ceiling 22.0 GB, at most 2 jobs
+19:53:03 game__spel.dat__tour2                                           146s ok 3589 functions, 1 assembly-only
+19:53:03 game__spel.dat__tour1                                           147s ok 3589 functions, 1 assembly-only
+19:53:04 batch finished: 2 modules, 0 failed []

@@ -1,0 +1,41 @@
+object frmWelcomeLeague: TfrmWelcomeLeague
+  Left = 173
+  Top = 173
+  Caption = 'frmWelcomeLeague'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object lblWelcome: TLabel
+    Left = 215
+    Top = 27
+    Width = 45
+    Height = 13
+    Caption = 'Welcome'
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Left = 193
+    Top = 19
+  end
+  object lblText: TLabel
+    Left = 168
+    Top = 120
+    Width = 361
+    Height = 305
+    AutoSize = False
+    Caption = 'lblText'
+    Transparent = True
+    WordWrap = True
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Continue'
+    TabOrder = 2
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

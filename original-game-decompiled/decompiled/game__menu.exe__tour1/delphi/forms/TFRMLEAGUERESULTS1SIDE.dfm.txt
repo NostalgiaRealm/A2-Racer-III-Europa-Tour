@@ -1,0 +1,54 @@
+object frmLeagueResults1Side: TfrmLeagueResults1Side
+  Left = 225
+  Top = 176
+  Caption = 'frmLeagueResults1Side'
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object lblTitle: TLabel
+    Top = 23
+  end
+  object lblStaticLeagueStanding: TLabel
+    Left = 473
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 6
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 5
+    TabStop = False
+  end
+  object btnHallOfFame: TDaviGraphicButton
+    Top = 305
+  end
+  object btnNextTrack: TDaviGraphicButton
+    Left = 510
+  end
+  object btnPrevTrack: TDaviGraphicButton
+    Left = 270
+  end
+  object btnBack: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Back'
+    TabOrder = 0
+    OnClick = btnBackClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Continue'
+    TabOrder = 1
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

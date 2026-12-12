@@ -1,0 +1,17 @@
+
+/* ==== TActionLink.vmt_01c @ 00432370 ==== 
+ * signature: undefined __register TActionLink.vmt_01c(int param_1)
+ * body: 00432370-00432382
+ * note: Name source: Delphi VMT slot
+ */
+
+/* Name source: Delphi VMT slot */
+
+void TActionLink_vmt_01c(int param_1)
+
+{
+  FUN_00402ff8(*(int **)(param_1 + 0xc),(int)&PTR_TCustomAction_vmt_000_00431d04);
+  return;
+}
+
+

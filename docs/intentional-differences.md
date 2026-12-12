@@ -1,0 +1,40 @@
+# Intentional differences
+
+Everything the browser port does differently from the retail two-CD release on purpose, and why. The race logic itself is not on this list: driving, AI, traffic, police, timing and results run as the original machine code, translated to WebAssembly (docs/recompiler.md). Labels: **C** confirmed from code or data, **I** inferred, **U** unresolved.
+
+## Launch and installation
+
+| Original | Port | Why |
+|---|---|---|
+| Disc root `A2 Racer III.exe` (Wise script) offers Installeren and Starten per tour | The same three dialogs (source/chooser.js); Starten opens the tour in the page, Installeren is not offered | A browser game is always installed |
+| The tour launcher runs `menu.exe`, then `spel.dat`, then `menu.exe /Default` as separate processes (original-game-decompiled/docs/launch-sequence.md) | One page. Each menu "process" is a fresh `MenuRuntime`, each race a fresh Wasm instance; menu exit code 40 starts the race, any other code returns to the chooser (source/menu/tour-menu.js) | Same sequence and state hand-off (game.ini, raser.ini, menu.ini), no processes |
+| Saves, high scores and settings in the tour's install folder | IndexedDB `a2racer3-tour1` / `a2racer3-tour2`, one per tour, as the two installs are separate folders (C) | Browser storage |
+| Intro video `Data/intro.avi` | `assets/tourN/media/intro.mp4` (H.264/AAC, converted by tools/prepare-assets.py; the one lossy conversion), skippable by key, pointer, touch or pad as the original by key | Browsers do not play the original container |
+| Windows 95/98 program installed from the disc | Also a desktop app for Linux, Windows and macOS (Electron, `electron/`). It loads the same web build from a local `a2racer3://` scheme, with byte ranges for `rcs.img`; saves are in the app's profile folder, one IndexedDB per tour as in the browser | Play without a browser. Not a recompiled Windows program: the race is the same WebAssembly as on the site |
+
+## Menu
+
+| Original | Port | Why |
+|---|---|---|
+| Delphi 4 VCL forms drawn by Windows | The forms' DFM data and MenuCaps.ini drawn on a canvas (source/menu/davi.js), z-order from the DFM filer flags, VCL AutoSize rules | No VCL in a browser |
+| Corrupt save: VCL `ShowMessage` box | The menu's own `TfrmMenuDialog` with the same text | A native Windows box would look foreign in the page |
+| Player name edit: a Windows edit control | An HTML input placed over the TEdit (runtime.syncEdit) | On-screen keyboards on phones |
+| Settings sliders: whether moving them during FormShow plays the slider sound is **U** | Suppressed while the form is shown | Avoids a burst of sounds; not verified against the original |
+
+## Race
+
+| Original | Port | Why |
+|---|---|---|
+| RESOLUTION 0 (320×200×8) and 1 (640×480×8): the game's 8-bit path through the Direct3D Ramp device | The race reads RESOLUTION 3 (640×480×16) and the 3D view renders on the 8-bit mode's pixel grid (320×200 or 640×480, widened to the screen's aspect). The player's value is put back in raser.ini after the race (source/race-runner.js `lowMode`) | The port's 8-bit renderer (inherited from the A2 Racer 4 / Autobahn Raser III port) leaves out this game's HUD (the HUD is DirectDraw Blts into the back buffer) and maps untextured triangles to palette entry 255, which is magenta in this game's palette. The Ramp device's colour allocation for this game is **U**. `draw_2d_display` (FUN_00427b20) runs at every resolution unless `disable_overlay` is set (FUN_00432380), so the HUD belongs on screen (C) |
+| New players start at RESOLUTION 0 (menu.exe 0x46d0f8, C) | Kept | Faithful default; it renders as described above |
+| One frame per pass of the main loop, as fast as the PC allows | 60 fixed ticks a second with interpolated drawing; 30 a second for the rest of the session when ticks take over 40% of the frame (sticky). `?tick=60` or `?tick=30` forces a rate | The game takes its frame time from the clock and clamps it at 0.1 s (FUN_00449130), so 30 ticks a second is what a slower 1999 PC gave it |
+| 4:3 at the chosen mode | Fills any screen shape: the original vertical framing on wider screens, the horizontal one on taller screens; render resolution, render scale and MSAA are port settings (settings panel) | Phones and wide monitors |
+| Esc during the race opens the quit question | Same; plus an on-screen Stop for mouse users in full screen (Esc may leave full screen first) | Browser full screen takes Esc |
+| Losing focus: what the original does is **U** (not traced in spel.dat) | The clock and sound stop until focus returns, keys are released | A hidden tab gets no frames anyway |
+| Keyboard, joystick (DEVICE 3) | Keyboard as DEVICE 1; touch wheel and gamepads as an emulated winmm joystick 0 with DEVICE 3 (source/host/win32.js) | Touch and pads have no original device |
+| The port's settings during a race | A panel that stops the race clock while open | Not in the original |
+
+## Not part of the game
+
+- `source/dev/bot.js` (`?bot=1`) drives the player's car for checks. It reads the original's own car, chunk and waypoint data and presses the player's keys. It drives highway tracks only.
+- `?speed=N` runs N ticks per frame for flow checks. `?bench=1` fixes the seeds (time and date) so runs repeat.

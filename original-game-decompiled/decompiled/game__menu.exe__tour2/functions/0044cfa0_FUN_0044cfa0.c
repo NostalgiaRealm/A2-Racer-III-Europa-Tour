@@ -1,0 +1,44 @@
+
+/* ==== FUN_0044cfa0 @ 0044cfa0 ==== 
+ * signature: undefined __register FUN_0044cfa0(int param_1)
+ * body: 0044cfa0-0044d01b
+ */
+
+void FUN_0044cfa0(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar1 = FUN_0044814c(*(int *)(param_1 + 4));
+  if (iVar1 < 4) {
+    iVar1 = FUN_0044814c(*(int *)(param_1 + 4));
+    if (-1 < iVar1) goto LAB_0044cfd2;
+  }
+  FUN_00403a10("BestLapList.Count out of range.");
+LAB_0044cfd2:
+  iVar1 = FUN_0044814c(*(int *)(param_1 + 4));
+  if (-1 < iVar1 + -1) {
+    iVar3 = 0;
+    do {
+      iVar2 = FUN_0044d0ec(param_1,iVar3);
+      *(undefined1 *)(iVar2 + 0x2c) = 0;
+      iVar3 = iVar3 + 1;
+      iVar1 = iVar1 + -1;
+    } while (iVar1 != 0);
+  }
+  iVar1 = FUN_0044814c(*(int *)(param_1 + 8));
+  if (-1 < iVar1 + -1) {
+    iVar3 = 0;
+    do {
+      iVar2 = FUN_0044d10c(param_1,iVar3);
+      *(undefined1 *)(iVar2 + 0x2c) = 0;
+      iVar3 = iVar3 + 1;
+      iVar1 = iVar1 + -1;
+    } while (iVar1 != 0);
+  }
+  return;
+}
+
+

@@ -1,0 +1,87 @@
+object frmTimeTrialResults: TfrmTimeTrialResults
+  Left = 201
+  Top = 173
+  Caption = 'frmTimeTrialResults'
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 414
+    Height = 330
+    Picture.Data = {binary 138370 bytes 07544269746d6170761c0200424d761c02000000000036040000280000009e01}
+  end
+  object imgCurrentTrack: TImage
+    Left = 340
+    Top = 121
+    Width = 163
+    Height = 77
+  end
+  object grdLaps: TDaviGraphicGrid
+    Left = 373
+    Top = 291
+    Width = 129
+    Height = 112
+    BorderColor = clSilver
+    ColCount = 2
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 6
+    Row = 2
+    RowHeight = 20
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdLapsDrawCell
+  end
+  object lblTitle: TLabel
+    Top = 25
+  end
+  object lblStaticYourBest: TLabel
+    Left = 330
+    Top = 264
+    Width = 76
+    Height = 13
+    Caption = 'Your best 5 laps'
+    Transparent = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabStop = False
+  end
+  object btnContinue: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Continue'
+    TabOrder = 2
+    OnClick = btnContinueClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnHallOfFame: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Hall Of Fame'
+    TabOrder = 3
+    OnClick = btnHallOfFameClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+end

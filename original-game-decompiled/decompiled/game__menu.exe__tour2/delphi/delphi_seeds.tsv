@@ -1,0 +1,1769 @@
+address	name	method
+004029d4	TStrings.vmt_00c	Delphi VMT slot
+00402e04	TObject.NewInstance	Delphi VMT standard slot
+00402e18	TObject.FreeInstance	Delphi VMT standard slot
+00402e60	TObject.Destroy	Delphi VMT standard slot
+00403080	TObject.SafeCallException	Delphi VMT standard slot
+00403088	TObject.DefaultHandler	Delphi VMT standard slot
+0040308c	TObject.AfterConstruction	Delphi VMT standard slot
+00403090	TObject.BeforeDestruction	Delphi VMT standard slot
+00403094	TObject.Dispatch	Delphi VMT standard slot
+0040518c	TInterfacedObject.BeforeDestruction	Delphi VMT standard slot
+00405c0c	unit_001_finalization	Delphi unit init table
+00405c74	unit_001_initialization	Delphi unit init table
+00405ea8	unit_000_finalization	Delphi unit init table
+00405ed8	unit_000_initialization	Delphi unit init table
+00406a00	unit_002_finalization	Delphi unit init table
+00406a30	unit_002_initialization	Delphi unit init table
+00406a38	unit_004_finalization	Delphi unit init table
+00406a68	unit_004_initialization	Delphi unit init table
+00406d28	unit_007_finalization	Delphi unit init table
+00406d58	unit_007_initialization	Delphi unit init table
+0040ac5c	EHeapException.FreeInstance	Delphi VMT standard slot
+0040bda0	TMultiReadExclusiveWriteSynchronizer.Destroy	Delphi VMT standard slot
+0040c9fc	unit_008_finalization	Delphi unit init table
+0040cb48	unit_008_initialization	Delphi unit init table
+0040cbd0	unit_005_finalization	Delphi unit init table
+0040cc00	unit_005_initialization	Delphi unit init table
+0040cf88	unit_010_finalization	Delphi unit init table
+0040cfb8	unit_010_initialization	Delphi unit init table
+0040d458	unit_009_finalization	Delphi unit init table
+0040d4a8	unit_009_initialization	Delphi unit init table
+0040efd4	TList.Destroy	Delphi VMT standard slot
+0040f024	TList.dyn_ffff	Delphi dynamic method table
+0040f0c0	TList.vmt_004	Delphi VMT slot
+0040f17c	TList.vmt_000	Delphi VMT slot
+0040f4fc	TThreadList.Destroy	Delphi VMT standard slot
+0040f648	TBits.Destroy	Delphi VMT standard slot
+0040f820	TPersistent.Destroy	Delphi VMT standard slot
+0040f84c	TPersistent.vmt_008	Delphi VMT slot
+0040f950	TPersistent.vmt_000	Delphi VMT slot
+0040f958	TPersistent.vmt_004	Delphi VMT slot
+0040f95c	TPersistent.dyn_fffe	Delphi dynamic method table
+0040fa0c	TPersistent.dyn_ffff	Delphi dynamic method table
+0040fa84	TStrings.Destroy	Delphi VMT standard slot
+0040fab4	TStrings.vmt_034	Delphi VMT slot
+0040fad8	TStrings.vmt_038	Delphi VMT slot
+0040fafc	TStrings.vmt_03c	Delphi VMT slot
+0040fbb4	TStrings.vmt_008	Delphi VMT slot
+0040fc94	TStrings.vmt_004	Delphi VMT slot
+0040fdd8	TStrings.vmt_048	Delphi VMT slot
+0040fec0	TStrings.vmt_010	Delphi VMT slot
+0040fec8	TStrings.vmt_018	Delphi VMT slot
+0040fecc	TStrings.vmt_04c	Delphi VMT slot
+0040ff20	TStrings.vmt_01c	Delphi VMT slot
+00410008	TStrings.vmt_050	Delphi VMT slot
+0041017c	TStrings.vmt_058	Delphi VMT slot
+004101d0	TStrings.vmt_05c	Delphi VMT slot
+0041027c	TStrings.vmt_060	Delphi VMT slot
+0041032c	TStrings.vmt_020	Delphi VMT slot
+0041035c	TStrings.vmt_024	Delphi VMT slot
+00410410	TStrings.vmt_064	Delphi VMT slot
+00410468	TStrings.vmt_068	Delphi VMT slot
+004104c4	TStrings.vmt_028	Delphi VMT slot
+004104fc	TStrings.vmt_06c	Delphi VMT slot
+0041054c	TStrings.vmt_02c	Delphi VMT slot
+0041060c	TStrings.vmt_030	Delphi VMT slot
+00410738	TStringList.Destroy	Delphi VMT standard slot
+00410794	TStringList.vmt_034	Delphi VMT slot
+0041082c	TStringList.vmt_070	Delphi VMT slot
+00410848	TStringList.vmt_074	Delphi VMT slot
+00410864	TStringList.vmt_040	Delphi VMT slot
+0041089c	TStringList.vmt_044	Delphi VMT slot
+0041093c	TStringList.vmt_048	Delphi VMT slot
+004109fc	TStringList.vmt_078	Delphi VMT slot
+00410a64	TStringList.vmt_00c	Delphi VMT slot
+00410ad4	TStringList.vmt_010	Delphi VMT slot
+00410ad8	TStringList.vmt_014	Delphi VMT slot
+00410adc	TStringList.vmt_018	Delphi VMT slot
+00410b78	TStringList.vmt_050	Delphi VMT slot
+00410bb0	TStringList.vmt_054	Delphi VMT slot
+00410ca4	TStringList.vmt_020	Delphi VMT slot
+00410d40	TStringList.vmt_024	Delphi VMT slot
+00410e74	TStringList.vmt_028	Delphi VMT slot
+00410eac	TStringList.vmt_030	Delphi VMT slot
+00410ebc	TStringList.vmt_07c	Delphi VMT slot
+00410f38	TStream.vmt_000	Delphi VMT slot
+00411094	THandleStream.vmt_004	Delphi VMT slot
+004110a4	THandleStream.vmt_008	Delphi VMT slot
+004110b4	THandleStream.vmt_00c	Delphi VMT slot
+004110c0	THandleStream.vmt_000	Delphi VMT slot
+004111dc	TFileStream.Destroy	Delphi VMT standard slot
+0041120c	TCustomMemoryStream.vmt_004	Delphi VMT slot
+00411244	TCustomMemoryStream.vmt_00c	Delphi VMT slot
+00411268	TMemoryStream.Destroy	Delphi VMT standard slot
+004112d4	TMemoryStream.vmt_000	Delphi VMT slot
+00411300	TMemoryStream.vmt_010	Delphi VMT slot
+004113c0	TMemoryStream.vmt_008	Delphi VMT slot
+004115a8	TResourceStream.Destroy	Delphi VMT standard slot
+004115e0	TResourceStream.vmt_008	Delphi VMT slot
+00411680	TFiler.Destroy	Delphi VMT standard slot
+00411bd4	TReader.Destroy	Delphi VMT standard slot
+00411c34	TReader.vmt_000	Delphi VMT slot
+00411c68	TReader.vmt_004	Delphi VMT slot
+00411d58	TReader.vmt_00c	Delphi VMT slot
+00411d78	TReader.vmt_010	Delphi VMT slot
+00411ee0	TReader.vmt_008	Delphi VMT slot
+004128d8	TReader.vmt_020	Delphi VMT slot
+00413a9c	TReader.vmt_01c	Delphi VMT slot
+00413b5c	TReader.vmt_018	Delphi VMT slot
+00413b74	TReader.vmt_014	Delphi VMT slot
+00413d24	TComponent.vmt_02c	Delphi VMT slot
+00413d70	TComponent.Destroy	Delphi VMT standard slot
+00413fcc	TComponent.vmt_010	Delphi VMT slot
+00414038	TComponent.vmt_004	Delphi VMT slot
+004140bc	TComponent.dyn_fff2	Delphi dynamic method table
+004140c0	TComponent.dyn_fffd	Delphi dynamic method table
+004140c8	TComponent.dyn_fffc	Delphi dynamic method table
+004140cc	TComponent.dyn_fffb	Delphi dynamic method table
+004140d0	TComponent.dyn_fffe	Delphi dynamic method table
+004140e4	TComponent.dyn_ffff	Delphi dynamic method table
+004140e8	TComponent.dyn_fffa	Delphi dynamic method table
+004140ec	TComponent.dyn_fff3	Delphi dynamic method table
+004140f0	TComponent.dyn_fff9	Delphi dynamic method table
+004140f4	TComponent.dyn_fff8	Delphi dynamic method table
+00414100	TComponent.dyn_fff7	Delphi dynamic method table
+0041410c	TComponent.vmt_00c	Delphi VMT slot
+00414118	TComponent.vmt_014	Delphi VMT slot
+00414120	TComponent.vmt_024	Delphi VMT slot
+00414128	TComponent.vmt_020	Delphi VMT slot
+004141dc	TComponent.dyn_fff6	Delphi dynamic method table
+004141f0	TComponent.dyn_fff5	Delphi dynamic method table
+00414244	TComponent.vmt_018	Delphi VMT slot
+0041447c	TComponent.dyn_fff4	Delphi dynamic method table
+004144a4	TComponent.dyn_fff1	Delphi dynamic method table
+004144cc	TComponent.SafeCallException	Delphi VMT standard slot
+004144e4	TComponent.vmt_01c	Delphi VMT slot
+004144ec	TComponent.vmt_028	Delphi VMT slot
+0041452c	TBasicActionLink.vmt_014	Delphi VMT slot
+00414570	TBasicActionLink.vmt_000	Delphi VMT slot
+00414574	TBasicActionLink.Destroy	Delphi VMT standard slot
+004145a8	TBasicActionLink.vmt_004	Delphi VMT slot
+004145c0	TBasicActionLink.dyn_ffff	Delphi dynamic method table
+004145d0	TBasicActionLink.vmt_00c	Delphi VMT slot
+004145fc	TBasicActionLink.vmt_008	Delphi VMT slot
+00414600	TBasicActionLink.vmt_010	Delphi VMT slot
+00414608	TBasicActionLink.vmt_018	Delphi VMT slot
+00414614	TBasicAction.vmt_02c	Delphi VMT slot
+00414658	TBasicAction.Destroy	Delphi VMT standard slot
+004146a4	TBasicAction.vmt_038	Delphi VMT slot
+004146a8	TBasicAction.vmt_040	Delphi VMT slot
+004146ac	TBasicAction.vmt_03c	Delphi VMT slot
+004146b0	TBasicAction.dyn_fff0	Delphi dynamic method table
+004146cc	TBasicAction.vmt_044	Delphi VMT slot
+004146e8	TBasicAction.vmt_034	Delphi VMT slot
+0041473c	TBasicAction.vmt_030	Delphi VMT slot
+004147e4	TStreamAdapter.Destroy	Delphi VMT standard slot
+0041481c	TStreamAdapter.vmt_000	Delphi VMT slot
+00414884	TStreamAdapter.vmt_004	Delphi VMT slot
+004148ec	TStreamAdapter.vmt_008	Delphi VMT slot
+00414964	TStreamAdapter.vmt_00c	Delphi VMT slot
+004149c8	TStreamAdapter.vmt_010	Delphi VMT slot
+00414acc	TStreamAdapter.vmt_014	Delphi VMT slot
+00414ad8	TStreamAdapter.vmt_018	Delphi VMT slot
+00414ae4	TStreamAdapter.vmt_01c	Delphi VMT slot
+00414af0	TStreamAdapter.vmt_020	Delphi VMT slot
+00414afc	TStreamAdapter.vmt_024	Delphi VMT slot
+00414b7c	TStreamAdapter.vmt_028	Delphi VMT slot
+00414c08	unit_011_finalization	Delphi unit init table
+00414cb4	unit_011_initialization	Delphi unit init table
+00415c48	TResourceManager.Destroy	Delphi VMT standard slot
+0041639c	TGraphicsObject.dyn_fffd	Delphi dynamic method table
+004166ac	TFont.Destroy	Delphi VMT standard slot
+004166d4	TFont.dyn_fffd	Delphi dynamic method table
+004166f0	TFont.vmt_008	Delphi VMT slot
+0041682c	TFont.set_Color	Delphi RTTI property accessor
+00416a00	TFont.get_Height	Delphi RTTI property accessor
+00416a08	TFont.set_Height	Delphi RTTI property accessor
+00416a30	TFont.get_Name	Delphi RTTI property accessor
+00416a48	TFont.set_Name	Delphi RTTI property accessor
+00416aa4	TFont.get_Size	Delphi RTTI property accessor
+00416ac0	TFont.set_Size	Delphi RTTI property accessor
+00416ae0	TFont.get_Style	Delphi RTTI property accessor
+00416aec	TFont.set_Style	Delphi RTTI property accessor
+00416b18	TFont.get_Pitch	Delphi RTTI property accessor
+00416b20	TFont.set_Pitch	Delphi RTTI property accessor
+00416b48	TFont.get_Charset	Delphi RTTI property accessor
+00416b50	TFont.set_Charset	Delphi RTTI property accessor
+00416bbc	TPen.Destroy	Delphi VMT standard slot
+00416be4	TPen.vmt_008	Delphi VMT slot
+00416d04	TPen.get_Color	Delphi RTTI property accessor
+00416d0c	TPen.set_Color	Delphi RTTI property accessor
+00416dcc	TPen.set_Mode	Delphi RTTI property accessor
+00416de0	TPen.get_Style	Delphi RTTI property accessor
+00416de8	TPen.set_Style	Delphi RTTI property accessor
+00416e10	TPen.get_Width	Delphi RTTI property accessor
+00416e18	TPen.set_Width	Delphi RTTI property accessor
+00416e84	TBrush.Destroy	Delphi VMT standard slot
+00416eac	TBrush.vmt_008	Delphi VMT slot
+00416fe8	TBrush.get_Color	Delphi RTTI property accessor
+00416ff0	TBrush.set_Color	Delphi RTTI property accessor
+00417104	TBrush.get_Style	Delphi RTTI property accessor
+0041710c	TBrush.set_Style	Delphi RTTI property accessor
+00417204	TCanvas.Destroy	Delphi VMT standard slot
+00417978	TCanvas.set_Font	Delphi RTTI property accessor
+00417988	TCanvas.set_Pen	Delphi RTTI property accessor
+00417994	TCanvas.set_Brush	Delphi RTTI property accessor
+00417ad4	TCanvas.vmt_014	Delphi VMT slot
+00417bf4	TCanvas.vmt_010	Delphi VMT slot
+00417c08	TCanvas.vmt_00c	Delphi VMT slot
+00418fe8	TGraphic.vmt_00c	Delphi VMT slot
+00419020	TGraphic.vmt_010	Delphi VMT slot
+00419090	TGraphic.vmt_004	Delphi VMT slot
+004190dc	TGraphic.vmt_018	Delphi VMT slot
+00419220	TGraphic.vmt_024	Delphi VMT slot
+00419224	TGraphic.vmt_028	Delphi VMT slot
+00419228	TGraphic.vmt_048	Delphi VMT slot
+0041927c	TGraphic.dyn_fffd	Delphi dynamic method table
+004192a4	TGraphic.vmt_030	Delphi VMT slot
+004192b0	TGraphic.vmt_04c	Delphi VMT slot
+00419308	TGraphic.vmt_038	Delphi VMT slot
+0041930c	TGraphic.vmt_03c	Delphi VMT slot
+0041931c	TGraphic.vmt_044	Delphi VMT slot
+004194e4	TFileFormatsList.Destroy	Delphi VMT standard slot
+004197cc	TClipboardFormats.Destroy	Delphi VMT standard slot
+004198e0	TPicture.Destroy	Delphi VMT standard slot
+00419910	TPicture.vmt_000	Delphi VMT slot
+00419bc4	TPicture.vmt_008	Delphi VMT slot
+00419c20	TPicture.dyn_fffd	Delphi dynamic method table
+00419c44	TPicture.dyn_fffc	Delphi dynamic method table
+00419e5c	TPicture.vmt_004	Delphi VMT slot
+00419ed8	TMetafileImage.Destroy	Delphi VMT standard slot
+00419f14	TMetafileImage.vmt_000	Delphi VMT slot
+00419f18	TMetafile.vmt_00c	Delphi VMT slot
+00419f60	TMetafile.Destroy	Delphi VMT standard slot
+00419f90	TMetafile.vmt_008	Delphi VMT slot
+0041a024	TMetafile.vmt_014	Delphi VMT slot
+0041a0b8	TMetafile.vmt_01c	Delphi VMT slot
+0041a0c0	TMetafile.vmt_020	Delphi VMT slot
+0041a124	TMetafile.vmt_024	Delphi VMT slot
+0041a1b0	TMetafile.vmt_02c	Delphi VMT slot
+0041a214	TMetafile.vmt_050	Delphi VMT slot
+0041a290	TMetafile.vmt_030	Delphi VMT slot
+0041a4e4	TMetafile.vmt_04c	Delphi VMT slot
+0041a570	TMetafile.vmt_054	Delphi VMT slot
+0041a58c	TMetafile.vmt_034	Delphi VMT slot
+0041a678	TMetafile.vmt_03c	Delphi VMT slot
+0041a67c	TMetafile.vmt_040	Delphi VMT slot
+0041a7d4	TMetafile.vmt_044	Delphi VMT slot
+0041aa24	TMetafile.vmt_058	Delphi VMT slot
+0041aae4	TMetafile.vmt_05c	Delphi VMT slot
+0041ad18	TBitmapCanvas.Destroy	Delphi VMT standard slot
+0041ade4	TBitmapCanvas.vmt_014	Delphi VMT slot
+0041aef4	TBitmapImage.Destroy	Delphi VMT standard slot
+0041af48	TBitmapImage.vmt_000	Delphi VMT slot
+0041b93c	TBitmap.vmt_00c	Delphi VMT slot
+0041b9a4	TBitmap.Destroy	Delphi VMT standard slot
+0041b9e0	TBitmap.vmt_008	Delphi VMT slot
+0041bb94	TBitmap.vmt_010	Delphi VMT slot
+0041bbbc	TBitmap.vmt_014	Delphi VMT slot
+0041be5c	TBitmap.vmt_01c	Delphi VMT slot
+0041beb4	TBitmap.vmt_060	Delphi VMT slot
+0041bf04	TBitmap.vmt_020	Delphi VMT slot
+0041bf14	TBitmap.vmt_064	Delphi VMT slot
+0041bf44	TBitmap.vmt_024	Delphi VMT slot
+0041bfa0	TBitmap.vmt_02c	Delphi VMT slot
+0041c234	TBitmap.vmt_058	Delphi VMT slot
+0041c2f4	TBitmap.vmt_050	Delphi VMT slot
+0041c404	TBitmap.vmt_030	Delphi VMT slot
+0041c9a8	TBitmap.vmt_068	Delphi VMT slot
+0041cadc	TBitmap.vmt_034	Delphi VMT slot
+0041cbb0	TBitmap.vmt_038	Delphi VMT slot
+0041cd00	TBitmap.vmt_040	Delphi VMT slot
+0041cd54	TBitmap.vmt_044	Delphi VMT slot
+0041cfe4	TBitmap.vmt_054	Delphi VMT slot
+0041cfec	TBitmap.vmt_05c	Delphi VMT slot
+0041d08c	TIconImage.Destroy	Delphi VMT standard slot
+0041d0bc	TIconImage.vmt_000	Delphi VMT slot
+0041d0d4	TIcon.vmt_00c	Delphi VMT slot
+0041d128	TIcon.Destroy	Delphi VMT standard slot
+0041d158	TIcon.vmt_008	Delphi VMT slot
+0041d1b8	TIcon.vmt_014	Delphi VMT slot
+0041d1f0	TIcon.vmt_01c	Delphi VMT slot
+0041d21c	TIcon.vmt_020	Delphi VMT slot
+0041d224	TIcon.vmt_02c	Delphi VMT slot
+0041d34c	TIcon.vmt_050	Delphi VMT slot
+0041d490	TIcon.vmt_034	Delphi VMT slot
+0041d4d8	TIcon.vmt_03c	Delphi VMT slot
+0041d4dc	TIcon.vmt_040	Delphi VMT slot
+0041d524	TIcon.vmt_054	Delphi VMT slot
+0041d550	TIcon.vmt_058	Delphi VMT slot
+0041d59c	TIcon.vmt_05c	Delphi VMT slot
+0041d76c	TPatternManager.Destroy	Delphi VMT standard slot
+0041da14	unit_012_finalization	Delphi unit init table
+0041dae8	unit_012_initialization	Delphi unit init table
+0041dd3c	unit_006_finalization	Delphi unit init table
+0041dd6c	unit_006_initialization	Delphi unit init table
+0041e4b8	unit_003_finalization	Delphi unit init table
+0041e4e8	unit_003_initialization	Delphi unit init table
+0041e4f8	unit_014_finalization	Delphi unit init table
+0041e528	unit_014_initialization	Delphi unit init table
+0041e640	unit_024_finalization	Delphi unit init table
+0041e670	unit_024_initialization	Delphi unit init table
+0041e678	unit_022_finalization	Delphi unit init table
+0041e6a8	unit_022_initialization	Delphi unit init table
+0041e6b0	unit_023_finalization	Delphi unit init table
+0041e6ec	unit_023_initialization	Delphi unit init table
+0041e9d4	unit_021_finalization	Delphi unit init table
+0041ea04	unit_021_initialization	Delphi unit init table
+00420f7c	TCustomLabel.vmt_02c	Delphi VMT slot
+00420fe8	TCustomLabel.vmt_08c	Delphi VMT slot
+00420ffc	TCustomLabel.dyn_ffcd	Delphi dynamic method table
+0042116c	TCustomLabel.vmt_088	Delphi VMT slot
+00421270	TCustomLabel.vmt_00c	Delphi VMT slot
+00421288	TCustomLabel.dyn_ffce	Delphi dynamic method table
+00421358	TLabel.set_Alignment	Delphi RTTI property accessor
+0042136c	TCustomLabel.vmt_090	Delphi VMT slot
+00421388	TLabel.get_Transparent	Delphi RTTI property accessor
+00421394	TLabel.set_FocusControl	Delphi RTTI property accessor
+004213a8	TLabel.set_ShowAccelChar	Delphi RTTI property accessor
+004213bc	TLabel.set_Transparent	Delphi RTTI property accessor
+004213fc	TLabel.set_Layout	Delphi RTTI property accessor
+00421410	TLabel.set_WordWrap	Delphi RTTI property accessor
+00421438	TCustomLabel.vmt_010	Delphi VMT slot
+00421468	TCustomLabel.dyn_b012	Delphi dynamic method table
+00421480	TCustomLabel.dyn_b00e	Delphi dynamic method table
+0042149c	TCustomLabel.dyn_b006	Delphi dynamic method table
+00421530	TCustomEdit.vmt_02c	Delphi VMT slot
+004215d8	TCustomEdit.vmt_0b8	Delphi VMT slot
+004215f8	TEdit.set_AutoSize	Delphi RTTI property accessor
+0042160c	TEdit.set_BorderStyle	Delphi RTTI property accessor
+00421630	TEdit.set_CharCase	Delphi RTTI property accessor
+00421644	TEdit.set_HideSelection	Delphi RTTI property accessor
+00421658	TEdit.set_MaxLength	Delphi RTTI property accessor
+00421688	TEdit.set_OEMConvert	Delphi RTTI property accessor
+0042170c	TEdit.set_PasswordChar	Delphi RTTI property accessor
+00421794	TEdit.set_ReadOnly	Delphi RTTI property accessor
+004217d0	TCustomEdit.vmt_0c0	Delphi VMT slot
+004217f4	TCustomEdit.vmt_0cc	Delphi VMT slot
+00421814	TCustomEdit.vmt_0bc	Delphi VMT slot
+00421844	TCustomEdit.vmt_0c8	Delphi VMT slot
+004218a8	TCustomEdit.vmt_0d0	Delphi VMT slot
+004218e0	TCustomEdit.vmt_0d4	Delphi VMT slot
+0042197c	TCustomEdit.vmt_0c4	Delphi VMT slot
+00421a18	TCustomEdit.vmt_094	Delphi VMT slot
+00421ad4	TCustomEdit.vmt_098	Delphi VMT slot
+00421b44	TCustomEdit.vmt_09c	Delphi VMT slot
+00421be8	TCustomEdit.vmt_0a4	Delphi VMT slot
+00421ce8	TCustomEdit.dyn_ffb8	Delphi dynamic method table
+00421d0c	TCustomEdit.DefaultHandler	Delphi VMT standard slot
+00421d58	TCustomEdit.dyn_0030	Delphi dynamic method table
+00421d98	TCustomEdit.dyn_b010	Delphi dynamic method table
+00421dcc	TCustomEdit.dyn_b00e	Delphi dynamic method table
+00421df4	TCustomEdit.dyn_bd11	Delphi dynamic method table
+00421e14	TCustomEdit.dyn_b01a	Delphi dynamic method table
+00421e50	TCustomEdit.dyn_b012	Delphi dynamic method table
+00421e88	TMemoStrings.vmt_014	Delphi VMT slot
+00421eec	TMemoStrings.vmt_00c	Delphi VMT slot
+00421f30	TMemoStrings.vmt_020	Delphi VMT slot
+00421fa4	TMemoStrings.vmt_054	Delphi VMT slot
+004220b0	TMemoStrings.vmt_044	Delphi VMT slot
+00422140	TMemoStrings.vmt_040	Delphi VMT slot
+00422150	TMemoStrings.vmt_030	Delphi VMT slot
+004221a0	TMemoStrings.vmt_01c	Delphi VMT slot
+004221b4	TMemoStrings.vmt_02c	Delphi VMT slot
+00422288	TCustomMemo.vmt_02c	Delphi VMT slot
+0042230c	TCustomMemo.Destroy	Delphi VMT standard slot
+0042233c	TCustomMemo.vmt_094	Delphi VMT slot
+004223a0	TCustomMemo.vmt_098	Delphi VMT slot
+00422478	TCustomMemo.vmt_0d8	Delphi VMT slot
+004224d4	TCustomMemo.dyn_ffd0	Delphi dynamic method table
+004224dc	TCustomMemo.vmt_00c	Delphi VMT slot
+004224f4	TMemo.set_Alignment	Delphi RTTI property accessor
+00422508	TMemo.set_Lines	Delphi RTTI property accessor
+00422518	TMemo.set_ScrollBars	Delphi RTTI property accessor
+0042252c	TMemo.set_WordWrap	Delphi RTTI property accessor
+00422540	TCustomMemo.dyn_0087	Delphi dynamic method table
+00422574	TCustomMemo.dyn_0082	Delphi dynamic method table
+0042257c	TCustomMemo.dyn_ffbf	Delphi dynamic method table
+004225a0	TButtonActionLink.vmt_000	Delphi VMT slot
+004225c4	TButtonActionLink.vmt_020	Delphi VMT slot
+004225fc	TButtonActionLink.vmt_040	Delphi VMT slot
+00422660	TButtonControl.vmt_02c	Delphi VMT slot
+0042269c	TButtonControl.dyn_fff0	Delphi dynamic method table
+004226e4	TButtonControl.dyn_ffdf	Delphi dynamic method table
+004226ec	TButtonControl.vmt_0b8	Delphi VMT slot
+00422710	TButtonControl.vmt_0bc	Delphi VMT slot
+00422714	TButtonControl.vmt_070	Delphi VMT slot
+0042278c	TButton.vmt_02c	Delphi VMT slot
+004227f0	TButton.dyn_ffec	Delphi dynamic method table
+00422814	TButton.dyn_ffcf	Delphi dynamic method table
+00422818	TButton.vmt_0c0	Delphi VMT slot
+0042286c	TButton.set_Default	Delphi RTTI property accessor
+004228a0	TButton.vmt_094	Delphi VMT slot
+004228dc	TButton.vmt_09c	Delphi VMT slot
+004228f4	TButton.dyn_bd11	Delphi dynamic method table
+00422908	TButton.dyn_b005	Delphi dynamic method table
+00422970	TButton.dyn_b006	Delphi dynamic method table
+004229f0	TButton.dyn_b007	Delphi dynamic method table
+00422a44	TButton.dyn_0014	Delphi dynamic method table
+00422a4c	unit_018_finalization	Delphi unit init table
+00422a7c	unit_018_initialization	Delphi unit init table
+00422a84	unit_019_finalization	Delphi unit init table
+00422ac0	unit_019_initialization	Delphi unit init table
+00422c00	THintAction.vmt_02c	Delphi VMT slot
+00422c3c	unit_020_finalization	Delphi unit init table
+00422c6c	unit_020_initialization	Delphi unit init table
+00424c70	TSiteList.dyn_ffff	Delphi dynamic method table
+00424d08	TDragObject.vmt_00c	Delphi VMT slot
+00424d60	TDragObject.vmt_000	Delphi VMT slot
+00424d68	TDragObject.vmt_010	Delphi VMT slot
+00424e80	TDragObject.vmt_008	Delphi VMT slot
+00424e84	TDragObject.vmt_004	Delphi VMT slot
+00424e9c	TDragObject.vmt_014	Delphi VMT slot
+00424ea0	TDragObject.vmt_018	Delphi VMT slot
+00424ea8	TDragObject.vmt_01c	Delphi VMT slot
+00424eac	TBaseDragControlObject.vmt_024	Delphi VMT slot
+00424ed0	TBaseDragControlObject.vmt_00c	Delphi VMT slot
+00424efc	TBaseDragControlObject.vmt_020	Delphi VMT slot
+00424f20	TBaseDragControlObject.vmt_000	Delphi VMT slot
+00424f54	TDragControlObject.vmt_004	Delphi VMT slot
+00424f6c	TDragControlObject.vmt_008	Delphi VMT slot
+00424f78	TDragControlObject.vmt_014	Delphi VMT slot
+00424f98	TDragControlObject.vmt_01c	Delphi VMT slot
+00424fb8	TDragDockObject.vmt_024	Delphi VMT slot
+0042501c	TDragDockObject.Destroy	Delphi VMT standard slot
+0042504c	TDragDockObject.vmt_00c	Delphi VMT slot
+004250b0	TDragDockObject.vmt_020	Delphi VMT slot
+004250f4	TDragDockObject.vmt_028	Delphi VMT slot
+00425174	TDragDockObject.vmt_02c	Delphi VMT slot
+00425188	TDragDockObject.vmt_030	Delphi VMT slot
+0042519c	TDragDockObject.vmt_004	Delphi VMT slot
+004251a8	TDragDockObject.vmt_034	Delphi VMT slot
+0042626c	TControlCanvas.Destroy	Delphi VMT standard slot
+00426298	TControlCanvas.vmt_014	Delphi VMT slot
+004263c0	TSizeConstraints.vmt_00c	Delphi VMT slot
+004263fc	TSizeConstraints.vmt_000	Delphi VMT slot
+00426448	TSizeConstraints.set_MaxHeight	Delphi RTTI property accessor
+004264f0	TSizeConstraints.dyn_fffd	Delphi dynamic method table
+00426504	TControlActionLink.vmt_000	Delphi VMT slot
+00426520	TControlActionLink.vmt_05c	Delphi VMT slot
+00426604	TControlActionLink.vmt_01c	Delphi VMT slot
+00426678	TControlActionLink.vmt_024	Delphi VMT slot
+004266ac	TControlActionLink.vmt_02c	Delphi VMT slot
+004266e0	TControlActionLink.vmt_038	Delphi VMT slot
+00426710	TControlActionLink.vmt_008	Delphi VMT slot
+00426738	TControlActionLink.vmt_03c	Delphi VMT slot
+00426758	TControlActionLink.vmt_044	Delphi VMT slot
+00426778	TControlActionLink.vmt_04c	Delphi VMT slot
+0042679c	TControlActionLink.vmt_058	Delphi VMT slot
+004267bc	TControlActionLink.vmt_010	Delphi VMT slot
+004267e8	TControl.vmt_02c	Delphi VMT slot
+004268b8	TControl.Destroy	Delphi VMT standard slot
+00426968	TControl.vmt_04c	Delphi VMT slot
+0042696c	TControl.vmt_050	Delphi VMT slot
+00426970	TControl.dyn_ffdd	Delphi dynamic method table
+00426974	TControl.dyn_fff2	Delphi dynamic method table
+0042697c	TControl.dyn_fff3	Delphi dynamic method table
+00426980	TControl.dyn_fff9	Delphi dynamic method table
+004269a4	TControl.dyn_ffd7	Delphi dynamic method table
+00426a20	TButton.get_Action	Delphi RTTI property accessor
+00426a30	TButton.set_Action	Delphi RTTI property accessor
+00426ac4	TControl.vmt_05c	Delphi VMT slot
+00426ac8	TControl.dyn_ffd6	Delphi dynamic method table
+00426ad8	TControl.dyn_ffd5	Delphi dynamic method table
+00426af8	TControl.vmt_014	Delphi VMT slot
+00426b8c	TControl.vmt_010	Delphi VMT slot
+00426bd0	TLabel.set_Align	Delphi RTTI property accessor
+00426c64	TControl.vmt_080	Delphi VMT slot
+00426d0c	TControl.set_Left	Delphi RTTI property accessor
+00426d30	TControl.set_Top	Delphi RTTI property accessor
+00426d58	TControl.set_Width	Delphi RTTI property accessor
+00426d7c	TControl.set_Height	Delphi RTTI property accessor
+00426da0	TControl.dyn_ffd2	Delphi dynamic method table
+00426eac	TControl.dyn_ffe7	Delphi dynamic method table
+00426f48	TControl.vmt_044	Delphi VMT slot
+00426f60	TForm.get_ClientWidth	Delphi RTTI property accessor
+00426fa4	TForm.get_ClientHeight	Delphi RTTI property accessor
+00426fe4	TControl.vmt_040	Delphi VMT slot
+00427174	TControl.dyn_ffed	Delphi dynamic method table
+004272bc	TScrollBox.set_AutoSize	Delphi RTTI property accessor
+004272d4	TControl.vmt_018	Delphi VMT slot
+004273bc	TControl.vmt_064	Delphi VMT slot
+00427440	TLabel.set_Visible	Delphi RTTI property accessor
+00427484	TControl.vmt_060	Delphi VMT slot
+004274e0	TLabel.set_PopupMenu	Delphi RTTI property accessor
+00427528	TLabel.get_Caption	Delphi RTTI property accessor
+00427558	TLabel.set_Caption	Delphi RTTI property accessor
+004275bc	TControl.vmt_06c	Delphi VMT slot
+00427614	TLabel.set_Font	Delphi RTTI property accessor
+0042764c	TLabel.set_ParentFont	Delphi RTTI property accessor
+0042766c	TLabel.set_ShowHint	Delphi RTTI property accessor
+00427690	TLabel.set_ParentShowHint	Delphi RTTI property accessor
+004276b4	TLabel.set_Color	Delphi RTTI property accessor
+004276d8	TLabel.set_ParentColor	Delphi RTTI property accessor
+004276f8	TControl.vmt_068	Delphi VMT slot
+00427718	TControl.set_Cursor	Delphi RTTI property accessor
+004277fc	TControl.dyn_ffd4	Delphi dynamic method table
+00427820	TControl.vmt_048	Delphi VMT slot
+004279e0	TControl.vmt_078	Delphi VMT slot
+004279f0	TControl.vmt_084	Delphi VMT slot
+00427a0c	TControl.vmt_07c	Delphi VMT slot
+00427b04	TControl.dyn_ffd0	Delphi dynamic method table
+00427b20	TControl.dyn_ffcf	Delphi dynamic method table
+00427b54	TControl.dyn_ffee	Delphi dynamic method table
+00427c6c	TControl.dyn_ffe5	Delphi dynamic method table
+00427c7c	TControl.dyn_ffe4	Delphi dynamic method table
+00427cb8	TControl.dyn_ffd1	Delphi dynamic method table
+00427ce4	TControl.dyn_ffe2	Delphi dynamic method table
+00427d04	TControl.dyn_ffe3	Delphi dynamic method table
+00427d30	TControl.dyn_ffd8	Delphi dynamic method table
+00427e00	TControl.dyn_ffe9	Delphi dynamic method table
+00427e20	TControl.dyn_ffe8	Delphi dynamic method table
+00427e4c	TControl.dyn_ffe6	Delphi dynamic method table
+00427e6c	TControl.dyn_ffea	Delphi dynamic method table
+00427f9c	TControl.dyn_ffe1	Delphi dynamic method table
+00427fac	TControl.dyn_ffe0	Delphi dynamic method table
+00428340	TControl.vmt_038	Delphi VMT slot
+00428344	TControl.vmt_034	Delphi VMT slot
+00428410	TControl.vmt_03c	Delphi VMT slot
+004285f4	TControl.dyn_ffd3	Delphi dynamic method table
+004285f8	TControl.vmt_070	Delphi VMT slot
+00428710	TControl.DefaultHandler	Delphi VMT standard slot
+004287e8	TControl.vmt_004	Delphi VMT slot
+00428838	TControl.dyn_ffec	Delphi dynamic method table
+004288a8	TControl.dyn_ffeb	Delphi dynamic method table
+004288c8	TControl.dyn_ffdb	Delphi dynamic method table
+00428944	TControl.dyn_0201	Delphi dynamic method table
+00428990	TControl.dyn_00a1	Delphi dynamic method table
+004289ac	TControl.dyn_0203	Delphi dynamic method table
+00428a00	TControl.dyn_ffdc	Delphi dynamic method table
+00428b14	TControl.dyn_0204	Delphi dynamic method table
+00428b3c	TControl.dyn_0206	Delphi dynamic method table
+00428b64	TControl.dyn_0207	Delphi dynamic method table
+00428b8c	TControl.dyn_0209	Delphi dynamic method table
+00428bb4	TControl.dyn_ffda	Delphi dynamic method table
+00428be4	TControl.dyn_0200	Delphi dynamic method table
+00428c20	TControl.dyn_ffd9	Delphi dynamic method table
+00428c94	TControl.dyn_0202	Delphi dynamic method table
+00428d0c	TControl.dyn_0205	Delphi dynamic method table
+00428d3c	TControl.dyn_0208	Delphi dynamic method table
+00428d5c	TControl.dyn_001f	Delphi dynamic method table
+00428d9c	TControl.dyn_0047	Delphi dynamic method table
+00428e48	TControl.dyn_b00b	Delphi dynamic method table
+00428e70	TControl.dyn_b00c	Delphi dynamic method table
+00428e78	TControl.dyn_b00e	Delphi dynamic method table
+00428e80	TControl.dyn_b00d	Delphi dynamic method table
+00428e88	TControl.dyn_b009	Delphi dynamic method table
+00428eb8	TControl.dyn_b03d	Delphi dynamic method table
+00428ed8	TControl.dyn_b03c	Delphi dynamic method table
+00428ef0	TControl.dyn_b023	Delphi dynamic method table
+00428f18	TControl.dyn_b008	Delphi dynamic method table
+00428f48	TControl.dyn_b035	Delphi dynamic method table
+00428f68	TControl.dyn_b00a	Delphi dynamic method table
+00428f70	TControl.dyn_b013	Delphi dynamic method table
+00428f88	TControl.dyn_b014	Delphi dynamic method table
+00428fa0	TControl.dyn_b01c	Delphi dynamic method table
+004290bc	TControl.dyn_b03a	Delphi dynamic method table
+0042911c	TControl.dyn_fff0	Delphi dynamic method table
+00429214	TControl.dyn_ffdf	Delphi dynamic method table
+004292bc	TControl.vmt_00c	Delphi VMT slot
+004292ec	TControl.vmt_000	Delphi VMT slot
+004293d0	TControl.dyn_ffde	Delphi dynamic method table
+00429480	TControl.vmt_054	Delphi VMT slot
+004294ac	TControl.vmt_058	Delphi VMT slot
+004294b4	TControl.dyn_ffef	Delphi dynamic method table
+00429530	TControl.vmt_074	Delphi VMT slot
+00429540	TControl.dyn_b030	Delphi dynamic method table
+0042956c	TControl.vmt_030	Delphi VMT slot
+00429578	TWinControlActionLink.vmt_000	Delphi VMT slot
+0042959c	TWinControlActionLink.vmt_028	Delphi VMT slot
+004295d0	TWinControlActionLink.vmt_048	Delphi VMT slot
+004295f0	TWinControl.vmt_02c	Delphi VMT slot
+004296d4	TWinControl.Destroy	Delphi VMT standard slot
+0042987c	TWinControl.vmt_014	Delphi VMT slot
+004298f4	TWinControl.vmt_088	Delphi VMT slot
+00429d78	TWinControl.vmt_08c	Delphi VMT slot
+00429f58	TWinControl.dyn_ffc8	Delphi dynamic method table
+0042a02c	TWinControl.dyn_ffbc	Delphi dynamic method table
+0042a520	TWinControl.vmt_094	Delphi VMT slot
+0042a650	TWinControl.vmt_09c	Delphi VMT slot
+0042a7bc	TWinControl.vmt_098	Delphi VMT slot
+0042a800	TWinControl.vmt_0a4	Delphi VMT slot
+0042a858	TWinControl.vmt_0a0	Delphi VMT slot
+0042a8fc	TWinControl.vmt_090	Delphi VMT slot
+0042a9cc	TWinControl.dyn_b033	Delphi dynamic method table
+0042ad0c	TWinControl.vmt_070	Delphi VMT slot
+0042aec8	TWinControl.DefaultHandler	Delphi VMT standard slot
+0042b0f8	TWinControl.vmt_0ac	Delphi VMT slot
+0042b350	TWinControl.dyn_000f	Delphi dynamic method table
+0042b4b0	TWinControl.dyn_0111	Delphi dynamic method table
+0042b4d0	TWinControl.dyn_004e	Delphi dynamic method table
+0042b4f4	TWinControl.dyn_0015	Delphi dynamic method table
+0042b510	TWinControl.dyn_001a	Delphi dynamic method table
+0042b524	TWinControl.dyn_001d	Delphi dynamic method table
+0042b534	TWinControl.dyn_001e	Delphi dynamic method table
+0042b544	TWinControl.dyn_0114	Delphi dynamic method table
+0042b564	TWinControl.dyn_0115	Delphi dynamic method table
+0042b584	TWinControl.dyn_0039	Delphi dynamic method table
+0042b5a8	TWinControl.dyn_002d	Delphi dynamic method table
+0042b5cc	TWinControl.dyn_002b	Delphi dynamic method table
+0042b5f0	TWinControl.dyn_002c	Delphi dynamic method table
+0042b614	TWinControl.dyn_0014	Delphi dynamic method table
+0042b660	TWinControl.dyn_0047	Delphi dynamic method table
+0042b720	TWinControl.dyn_0046	Delphi dynamic method table
+0042b76c	TWinControl.dyn_0005	Delphi dynamic method table
+0042b7a0	TWinControl.dyn_0003	Delphi dynamic method table
+0042b7b4	TWinControl.dyn_0020	Delphi dynamic method table
+0042b8a0	TWinControl.dyn_0007	Delphi dynamic method table
+0042b8b4	TWinControl.dyn_0008	Delphi dynamic method table
+0042b8c8	TWinControl.dyn_010d	Delphi dynamic method table
+0042b8dc	TWinControl.dyn_010e	Delphi dynamic method table
+0042b9f4	TWinControl.dyn_ffcd	Delphi dynamic method table
+0042b9fc	TWinControl.dyn_ffc4	Delphi dynamic method table
+0042ba00	TWinControl.dyn_ffca	Delphi dynamic method table
+0042ba20	TWinControl.dyn_ffc9	Delphi dynamic method table
+0042ba40	TWinControl.dyn_ffbd	Delphi dynamic method table
+0042ba90	TWinControl.dyn_ffcb	Delphi dynamic method table
+0042bac4	TWinControl.dyn_ffcc	Delphi dynamic method table
+0042bb04	TWinControl.dyn_ffc3	Delphi dynamic method table
+0042bb5c	TWinControl.dyn_ffbe	Delphi dynamic method table
+0042bbb8	TWinControl.dyn_ffc2	Delphi dynamic method table
+0042bc14	TWinControl.dyn_ffce	Delphi dynamic method table
+0042bc80	TScrollBox.set_DockSite	Delphi RTTI property accessor
+0042bd34	TWinControl.dyn_b038	Delphi dynamic method table
+0042be24	TWinControl.dyn_b039	Delphi dynamic method table
+0042be4c	TWinControl.dyn_b03a	Delphi dynamic method table
+0042bed0	TWinControl.dyn_ffc1	Delphi dynamic method table
+0042bf60	TWinControl.dyn_0100	Delphi dynamic method table
+0042bf80	TWinControl.dyn_0104	Delphi dynamic method table
+0042bfa0	TWinControl.dyn_ffc0	Delphi dynamic method table
+0042c054	TWinControl.dyn_0101	Delphi dynamic method table
+0042c074	TWinControl.dyn_0105	Delphi dynamic method table
+0042c094	TWinControl.dyn_ffbf	Delphi dynamic method table
+0042c120	TWinControl.dyn_0102	Delphi dynamic method table
+0042c140	TWinControl.dyn_b043	Delphi dynamic method table
+0042c19c	TWinControl.dyn_020a	Delphi dynamic method table
+0042c1d0	TWinControl.dyn_ffb9	Delphi dynamic method table
+0042c214	TWinControl.dyn_ffc7	Delphi dynamic method table
+0042c2d8	TWinControl.dyn_ffc6	Delphi dynamic method table
+0042c324	TWinControl.dyn_ffc5	Delphi dynamic method table
+0042c420	TWinControl.dyn_0112	Delphi dynamic method table
+0042c4c8	TWinControl.dyn_002f	Delphi dynamic method table
+0042c4e8	TWinControl.dyn_0210	Delphi dynamic method table
+0042c51c	TWinControl.dyn_002e	Delphi dynamic method table
+0042c53c	TWinControl.dyn_0002	Delphi dynamic method table
+0042c570	TWinControl.dyn_0082	Delphi dynamic method table
+0042c58c	TWinControl.dyn_0084	Delphi dynamic method table
+0042c5b0	TWinControl.dyn_ffd7	Delphi dynamic method table
+0042c614	TWinControl.dyn_030f	Delphi dynamic method table
+0042c638	TWinControl.dyn_0311	Delphi dynamic method table
+0042c658	TWinControl.dyn_b022	Delphi dynamic method table
+0042c670	TWinControl.dyn_b03c	Delphi dynamic method table
+0042c6a8	TWinControl.dyn_b01a	Delphi dynamic method table
+0042c6b4	TWinControl.dyn_b01b	Delphi dynamic method table
+0042c6c0	TWinControl.dyn_b01c	Delphi dynamic method table
+0042c6e0	TWinControl.dyn_b037	Delphi dynamic method table
+0042c6f4	TWinControl.dyn_b02e	Delphi dynamic method table
+0042c708	TWinControl.dyn_b005	Delphi dynamic method table
+0042c710	TWinControl.dyn_b006	Delphi dynamic method table
+0042c718	TWinControl.dyn_b007	Delphi dynamic method table
+0042c720	TWinControl.dyn_b00b	Delphi dynamic method table
+0042c750	TWinControl.dyn_b019	Delphi dynamic method table
+0042c778	TWinControl.dyn_b00c	Delphi dynamic method table
+0042c7c0	TWinControl.dyn_b00d	Delphi dynamic method table
+0042c7e8	TWinControl.dyn_b00e	Delphi dynamic method table
+0042c824	TWinControl.dyn_b00f	Delphi dynamic method table
+0042c864	TWinControl.dyn_b03b	Delphi dynamic method table
+0042c894	TWinControl.dyn_b010	Delphi dynamic method table
+0042c8d4	TWinControl.dyn_b011	Delphi dynamic method table
+0042c914	TWinControl.dyn_b024	Delphi dynamic method table
+0042c91c	TWinControl.dyn_b025	Delphi dynamic method table
+0042c924	TWinControl.dyn_b026	Delphi dynamic method table
+0042c92c	TWinControl.dyn_b027	Delphi dynamic method table
+0042c934	TWinControl.dyn_b02f	Delphi dynamic method table
+0042c98c	TWinControl.dyn_b02c	Delphi dynamic method table
+0042c9a0	TWinControl.dyn_b035	Delphi dynamic method table
+0042ca50	TWinControl.dyn_bd00	Delphi dynamic method table
+0042cb28	TWinControl.dyn_bd01	Delphi dynamic method table
+0042cb7c	TWinControl.dyn_bd02	Delphi dynamic method table
+0042cbc8	TWinControl.dyn_bd04	Delphi dynamic method table
+0042cc24	TWinControl.dyn_bd06	Delphi dynamic method table
+0042cc58	TWinControl.vmt_080	Delphi VMT slot
+0042cd90	TWinControl.dyn_ffed	Delphi dynamic method table
+0042cec8	TWinControl.vmt_0b0	Delphi VMT slot
+0042cfb8	TWinControl.dyn_ffd4	Delphi dynamic method table
+0042d018	TWinControl.vmt_048	Delphi VMT slot
+0042d0b0	TWinControl.vmt_078	Delphi VMT slot
+0042d0c0	TWinControl.dyn_b034	Delphi dynamic method table
+0042d110	TWinControl.vmt_084	Delphi VMT slot
+0042d12c	TWinControl.vmt_07c	Delphi VMT slot
+0042d1bc	TWinControl.vmt_0b4	Delphi VMT slot
+0042d1f4	TWinControl.dyn_ffbb	Delphi dynamic method table
+0042d250	TWinControl.vmt_0a8	Delphi VMT slot
+0042d2e4	TWinControl.vmt_040	Delphi VMT slot
+0042d304	TWinControl.vmt_044	Delphi VMT slot
+0042d31c	TWinControl.dyn_ffef	Delphi dynamic method table
+0042d35c	TForm.set_BorderWidth	Delphi RTTI property accessor
+0042d37c	TEdit.set_Ctl3D	Delphi RTTI property accessor
+0042d3ac	TEdit.set_ParentCtl3D	Delphi RTTI property accessor
+0042d3d0	TEdit.get_TabOrder	Delphi RTTI property accessor
+0042d450	TEdit.set_TabOrder	Delphi RTTI property accessor
+0042d468	TCustomEdit.set_TabStop	Delphi RTTI property accessor
+0042d4c8	TWinControl.vmt_030	Delphi VMT slot
+0042d5f4	TForm.set_UseDockManager	Delphi RTTI property accessor
+0042d738	TWinControl.dyn_ffba	Delphi dynamic method table
+0042d8bc	TWinControl.dyn_fffd	Delphi dynamic method table
+0042d904	TWinControl.dyn_fffa	Delphi dynamic method table
+0042d944	TWinControl.vmt_034	Delphi VMT slot
+0042dd9c	TWinControl.vmt_03c	Delphi VMT slot
+0042ddd8	TWinControl.dyn_fff0	Delphi dynamic method table
+0042de18	TWinControl.dyn_ffdf	Delphi dynamic method table
+0042de40	TWinControl.vmt_000	Delphi VMT slot
+0042de70	TWinControl.vmt_038	Delphi VMT slot
+0042e03c	TWinControl.dyn_0083	Delphi dynamic method table
+0042e0cc	TWinControl.dyn_0085	Delphi dynamic method table
+0042e354	TGraphicControl.vmt_02c	Delphi VMT slot
+0042e3b0	TGraphicControl.Destroy	Delphi VMT standard slot
+0042e3f0	TGraphicControl.dyn_000f	Delphi dynamic method table
+0042e498	TGraphicControl.vmt_088	Delphi VMT slot
+0042e49c	THintWindow.vmt_02c	Delphi VMT slot
+0042e548	THintWindow.vmt_094	Delphi VMT slot
+0042e584	THintWindow.dyn_0084	Delphi dynamic method table
+0042e58c	THintWindow.dyn_0085	Delphi dynamic method table
+0042e60c	THintWindow.vmt_0b8	Delphi VMT slot
+0042e6a8	THintWindow.vmt_0c8	Delphi VMT slot
+0042e714	THintWindow.dyn_b012	Delphi dynamic method table
+0042e7a4	THintWindow.vmt_0bc	Delphi VMT slot
+0042e8c0	THintWindow.vmt_0c0	Delphi VMT slot
+0042e8ec	THintWindow.vmt_0c4	Delphi VMT slot
+0042ec58	TCustomControl.vmt_02c	Delphi VMT slot
+0042ecb4	TCustomControl.Destroy	Delphi VMT standard slot
+0042ece4	TCustomControl.dyn_000f	Delphi dynamic method table
+0042ed04	TCustomControl.vmt_0ac	Delphi VMT slot
+0042edb0	TCustomControl.vmt_0b8	Delphi VMT slot
+0042f3ec	TDockTree.Destroy	Delphi VMT standard slot
+0042f438	TDockTree.vmt_000	Delphi VMT slot
+0042f5b0	TDockTree.vmt_004	Delphi VMT slot
+0042f5c0	TDockTree.vmt_008	Delphi VMT slot
+0042fd38	TDockTree.vmt_00c	Delphi VMT slot
+00430074	TDockTree.vmt_010	Delphi VMT slot
+00430130	TDockTree.vmt_024	Delphi VMT slot
+00430288	TDockTree.vmt_014	Delphi VMT slot
+0043046c	TDockTree.vmt_018	Delphi VMT slot
+0043070c	TDockTree.vmt_020	Delphi VMT slot
+00430948	TDockTree.vmt_01c	Delphi VMT slot
+00431408	TMouse.Destroy	Delphi VMT standard slot
+00431a34	unit_016_finalization	Delphi unit init table
+00431a88	unit_016_initialization	Delphi unit init table
+00431e48	TContainedAction.Destroy	Delphi VMT standard slot
+00431e98	TContainedAction.dyn_fff3	Delphi dynamic method table
+00431ea8	TContainedAction.dyn_fff2	Delphi dynamic method table
+00431eb8	TContainedAction.vmt_014	Delphi VMT slot
+00431f34	TContainedAction.set_Category	Delphi RTTI property accessor
+00431f88	TContainedAction.dyn_fff9	Delphi dynamic method table
+00431fb4	TContainedAction.dyn_fff0	Delphi dynamic method table
+0043200c	TContainedAction.vmt_044	Delphi VMT slot
+00432064	TCustomActionList.vmt_02c	Delphi VMT slot
+004320cc	TCustomActionList.Destroy	Delphi VMT standard slot
+0043211c	TCustomActionList.dyn_fffd	Delphi dynamic method table
+00432164	TCustomActionList.dyn_fffa	Delphi dynamic method table
+004321d4	TCustomActionList.vmt_010	Delphi VMT slot
+00432258	TCustomActionList.vmt_030	Delphi VMT slot
+00432320	TCustomActionList.dyn_fff4	Delphi dynamic method table
+00432340	TCustomActionList.dyn_fff1	Delphi dynamic method table
+00432360	TActionLink.vmt_01c	Delphi VMT slot
+00432374	TActionLink.vmt_020	Delphi VMT slot
+00432388	TActionLink.vmt_024	Delphi VMT slot
+0043239c	TActionLink.vmt_028	Delphi VMT slot
+004323b0	TActionLink.vmt_02c	Delphi VMT slot
+004323c4	TActionLink.vmt_030	Delphi VMT slot
+004323d8	TActionLink.vmt_034	Delphi VMT slot
+004323ec	TActionLink.vmt_038	Delphi VMT slot
+00432400	TActionLink.vmt_03c	Delphi VMT slot
+00432404	TActionLink.vmt_040	Delphi VMT slot
+00432408	TActionLink.vmt_044	Delphi VMT slot
+0043240c	TActionLink.vmt_048	Delphi VMT slot
+00432410	TActionLink.vmt_04c	Delphi VMT slot
+00432414	TActionLink.vmt_050	Delphi VMT slot
+00432418	TActionLink.vmt_054	Delphi VMT slot
+0043241c	TActionLink.vmt_058	Delphi VMT slot
+00432420	TCustomAction.vmt_02c	Delphi VMT slot
+00432468	TCustomAction.Destroy	Delphi VMT standard slot
+004324a0	TCustomAction.vmt_000	Delphi VMT slot
+0043268c	THintAction.set_Hint	Delphi RTTI property accessor
+00432800	TCustomAction.vmt_018	Delphi VMT slot
+0043286c	TCustomAction.dyn_fff0	Delphi dynamic method table
+00432890	unit_017_finalization	Delphi unit init table
+004328c0	unit_017_initialization	Delphi unit init table
+00432a38	TCustomImageList.vmt_02c	Delphi VMT slot
+00432a84	TCustomImageList.Destroy	Delphi VMT standard slot
+00432af0	TCustomImageList.vmt_034	Delphi VMT slot
+00433080	TCustomImageList.vmt_030	Delphi VMT slot
+0043345c	TCustomImageList.vmt_008	Delphi VMT slot
+0043351c	TCustomImageList.vmt_000	Delphi VMT slot
+00433660	TCustomImageList.vmt_038	Delphi VMT slot
+00433670	TCustomImageList.dyn_fff0	Delphi dynamic method table
+004338a4	TCustomImageList.vmt_004	Delphi VMT slot
+00433f90	TChangeLink.Destroy	Delphi VMT standard slot
+00433fc4	TChangeLink.dyn_ffff	Delphi dynamic method table
+00433fdc	unit_013_finalization	Delphi unit init table
+0043400c	unit_013_initialization	Delphi unit init table
+00435084	TMenuActionLink.vmt_000	Delphi VMT slot
+004350a0	TMenuActionLink.vmt_01c	Delphi VMT slot
+004350d4	TMenuActionLink.vmt_020	Delphi VMT slot
+00435104	TMenuActionLink.vmt_024	Delphi VMT slot
+00435134	TMenuActionLink.vmt_028	Delphi VMT slot
+00435164	TMenuActionLink.vmt_02c	Delphi VMT slot
+00435198	TMenuActionLink.vmt_030	Delphi VMT slot
+004351c8	TMenuActionLink.vmt_034	Delphi VMT slot
+004351fc	TMenuActionLink.vmt_038	Delphi VMT slot
+0043522c	TMenuActionLink.vmt_008	Delphi VMT slot
+00435250	TMenuActionLink.vmt_03c	Delphi VMT slot
+00435270	TMenuActionLink.vmt_040	Delphi VMT slot
+00435290	TMenuActionLink.vmt_044	Delphi VMT slot
+004352b0	TMenuActionLink.vmt_048	Delphi VMT slot
+004352cc	TMenuActionLink.vmt_04c	Delphi VMT slot
+004352f0	TMenuActionLink.vmt_050	Delphi VMT slot
+00435310	TMenuActionLink.vmt_054	Delphi VMT slot
+00435330	TMenuActionLink.vmt_058	Delphi VMT slot
+00435350	TMenuActionLink.vmt_010	Delphi VMT slot
+00435378	TMenuItem.vmt_02c	Delphi VMT slot
+004353c8	TMenuItem.Destroy	Delphi VMT standard slot
+004357c0	TMenuItem.vmt_00c	Delphi VMT slot
+0043599c	TMenuItem.vmt_004	Delphi VMT slot
+00435bf4	TMenuItem.vmt_030	Delphi VMT slot
+004363d4	TMenuItem.dyn_fff2	Delphi dynamic method table
+004363d8	TMenuItem.set_Break	Delphi RTTI property accessor
+004363f0	TMenuItem.set_Caption	Delphi RTTI property accessor
+00436460	TMenuItem.set_Checked	Delphi RTTI property accessor
+004364b4	TMenuItem.set_Enabled	Delphi RTTI property accessor
+0043652c	TMenuItem.set_GroupIndex	Delphi RTTI property accessor
+00436570	TMenuItem.get_Action	Delphi RTTI property accessor
+00436580	TMenuItem.dyn_ffef	Delphi dynamic method table
+004365b8	TMenuItem.set_ShortCut	Delphi RTTI property accessor
+004365d0	TMenuItem.set_Visible	Delphi RTTI property accessor
+004365e8	TMenuItem.set_ImageIndex	Delphi RTTI property accessor
+00436660	TMenuItem.dyn_fffd	Delphi dynamic method table
+00436698	TMenuItem.dyn_fffa	Delphi dynamic method table
+004366b8	TMenuItem.set_Default	Delphi RTTI property accessor
+00436714	TMenuItem.vmt_038	Delphi VMT slot
+00436888	TMenuItem.vmt_03c	Delphi VMT slot
+0043698c	TMenuItem.vmt_034	Delphi VMT slot
+00436a20	TMenuItem.get_Bitmap	Delphi RTTI property accessor
+00436a48	TMenuItem.set_Action	Delphi RTTI property accessor
+00436ab8	TMenuItem.set_Bitmap	Delphi RTTI property accessor
+00436b18	TMenuItem.dyn_fff3	Delphi dynamic method table
+00436b2c	TMenuItem.dyn_fff9	Delphi dynamic method table
+00436b90	TMenuItem.set_RadioItem	Delphi RTTI property accessor
+00436bbc	TMenuItem.dyn_fff0	Delphi dynamic method table
+00436de0	TMenuItem.vmt_000	Delphi VMT slot
+00436e54	TMenuItem.vmt_010	Delphi VMT slot
+00436e88	TMenu.vmt_02c	Delphi VMT slot
+00436f14	TMenu.Destroy	Delphi VMT standard slot
+00436f4c	TMenu.dyn_fffd	Delphi dynamic method table
+00436f74	TMenu.vmt_034	Delphi VMT slot
+00436f80	TMenu.dyn_fffa	Delphi dynamic method table
+00437238	TMenu.dyn_fff0	Delphi dynamic method table
+004374dc	TMainMenu.set_OwnerDraw	Delphi RTTI property accessor
+004375a0	TMenu.vmt_030	Delphi VMT slot
+004375b8	TMenu.vmt_00c	Delphi VMT slot
+004375d0	TMenu.vmt_038	Delphi VMT slot
+00437614	TMainMenu.set_Images	Delphi RTTI property accessor
+00437650	TMenu.vmt_010	Delphi VMT slot
+004379e0	TMainMenu.set_BiDiMode	Delphi RTTI property accessor
+004379f4	TMainMenu.set_ParentBiDiMode	Delphi RTTI property accessor
+00437a58	TMainMenu.set_AutoMerge	Delphi RTTI property accessor
+00437a78	TMainMenu.vmt_038	Delphi VMT slot
+00437b18	TMainMenu.vmt_034	Delphi VMT slot
+00438238	TPopupMenu.vmt_02c	Delphi VMT slot
+004382a8	TPopupMenu.Destroy	Delphi VMT standard slot
+004382f0	TPopupMenu.get_HelpContext	Delphi RTTI property accessor
+004382f8	TPopupMenu.set_HelpContext	Delphi RTTI property accessor
+00438394	TPopupMenu.vmt_03c	Delphi VMT slot
+004384bc	unit_015_finalization	Delphi unit init table
+00438518	unit_015_initialization	Delphi unit init table
+0043b3bc	TControlScrollBar.vmt_008	Delphi VMT slot
+0043ba5c	TControlScrollBar.set_ButtonSize	Delphi RTTI property accessor
+0043ba94	TControlScrollBar.set_Color	Delphi RTTI property accessor
+0043bab0	TControlScrollBar.set_ParentColor	Delphi RTTI property accessor
+0043bac8	TControlScrollBar.set_Position	Delphi RTTI property accessor
+0043bb8c	TControlScrollBar.set_Size	Delphi RTTI property accessor
+0043bbc4	TControlScrollBar.set_Style	Delphi RTTI property accessor
+0043bbdc	TControlScrollBar.set_ThumbSize	Delphi RTTI property accessor
+0043bc0c	TControlScrollBar.set_Range	Delphi RTTI property accessor
+0043bc2c	TControlScrollBar.set_Visible	Delphi RTTI property accessor
+0043be58	TScrollingWinControl.vmt_02c	Delphi VMT slot
+0043bec0	TScrollingWinControl.Destroy	Delphi VMT standard slot
+0043befc	TScrollingWinControl.vmt_094	Delphi VMT slot
+0043bf0c	TScrollingWinControl.vmt_09c	Delphi VMT slot
+0043bf38	TScrollingWinControl.vmt_08c	Delphi VMT slot
+0043bf58	TScrollingWinControl.vmt_0b8	Delphi VMT slot
+0043bf78	TScrollingWinControl.dyn_ffc8	Delphi dynamic method table
+0043c0b4	TScrollBox.set_AutoScroll	Delphi RTTI property accessor
+0043c0f0	TScrollingWinControl.set_HorzScrollBar	Delphi RTTI property accessor
+0043c100	TScrollingWinControl.set_VertScrollBar	Delphi RTTI property accessor
+0043c418	TScrollingWinControl.dyn_ffed	Delphi dynamic method table
+0043c43c	TScrollingWinControl.dyn_0005	Delphi dynamic method table
+0043c4ac	TScrollingWinControl.dyn_0114	Delphi dynamic method table
+0043c4d0	TScrollingWinControl.dyn_0115	Delphi dynamic method table
+0043c4f4	TScrollingWinControl.vmt_088	Delphi VMT slot
+0043c568	TScrollingWinControl.dyn_b03c	Delphi dynamic method table
+0043c5f8	TScrollBox.vmt_02c	Delphi VMT slot
+0043c658	TScrollBox.vmt_094	Delphi VMT slot
+0043c6a8	TScrollBox.set_BorderStyle	Delphi RTTI property accessor
+0043c6bc	TScrollBox.dyn_0005	Delphi dynamic method table
+0043c6d0	TScrollBox.dyn_0084	Delphi dynamic method table
+0043c6d8	TScrollBox.dyn_b010	Delphi dynamic method table
+0043c704	TCustomForm.vmt_02c	Delphi VMT slot
+0043c88c	TCustomForm.AfterConstruction	Delphi VMT standard slot
+0043c89c	TCustomForm.vmt_0c0	Delphi VMT slot
+0043c9cc	TCustomForm.BeforeDestruction	Delphi VMT standard slot
+0043ca30	TCustomForm.Destroy	Delphi VMT standard slot
+0043cbf4	TCustomForm.vmt_00c	Delphi VMT slot
+0043cc2c	TCustomForm.vmt_010	Delphi VMT slot
+0043cd20	TCustomForm.vmt_014	Delphi VMT slot
+0043cf34	TCustomForm.vmt_004	Delphi VMT slot
+0043d074	TCustomForm.dyn_ffee	Delphi dynamic method table
+0043d078	TCustomForm.dyn_ffed	Delphi dynamic method table
+0043d1c0	TCustomForm.dyn_ffb5	Delphi dynamic method table
+0043d1e0	TCustomForm.dyn_ffb4	Delphi dynamic method table
+0043d200	TCustomForm.dyn_ffb3	Delphi dynamic method table
+0043d220	TCustomForm.vmt_044	Delphi VMT slot
+0043d2a8	TCustomForm.dyn_fffd	Delphi dynamic method table
+0043d314	TCustomForm.vmt_054	Delphi VMT slot
+0043d340	TCustomForm.dyn_fffa	Delphi dynamic method table
+0043d3d4	TCustomForm.vmt_068	Delphi VMT slot
+0043d3fc	TForm.set_ClientWidth	Delphi RTTI property accessor
+0043d42c	TForm.set_ClientHeight	Delphi RTTI property accessor
+0043d45c	TForm.set_Visible	Delphi RTTI property accessor
+0043d4a0	TCustomForm.dyn_ffd3	Delphi dynamic method table
+0043d504	TCustomForm.vmt_0d0	Delphi VMT slot
+0043d508	TCustomForm.vmt_064	Delphi VMT slot
+0043d540	TCustomForm.vmt_020	Delphi VMT slot
+0043d5c4	TCustomForm.vmt_070	Delphi VMT slot
+0043dc94	TCustomForm.vmt_08c	Delphi VMT slot
+0043dcd0	TCustomForm.dyn_b03c	Delphi dynamic method table
+0043dd68	TCustomForm.dyn_b03d	Delphi dynamic method table
+0043ddf0	TForm.set_BorderIcons	Delphi RTTI property accessor
+0043de1c	TForm.set_BorderStyle	Delphi RTTI property accessor
+0043de54	TCustomForm.dyn_ffd2	Delphi dynamic method table
+0043de9c	TCustomForm.dyn_ffe7	Delphi dynamic method table
+0043e028	TForm.set_Icon	Delphi RTTI property accessor
+0043e064	TForm.set_FormStyle	Delphi RTTI property accessor
+0043e160	TForm.set_ObjectMenuItem	Delphi RTTI property accessor
+0043e174	TForm.set_WindowMenu	Delphi RTTI property accessor
+0043e19c	TForm.set_Menu	Delphi RTTI property accessor
+0043e360	TForm.get_PixelsPerInch	Delphi RTTI property accessor
+0043e374	TForm.set_PixelsPerInch	Delphi RTTI property accessor
+0043e3a8	TForm.set_Position	Delphi RTTI property accessor
+0043e3c4	TForm.get_Scaled	Delphi RTTI property accessor
+0043e3d0	TForm.set_Scaled	Delphi RTTI property accessor
+0043e400	TCustomForm.dyn_b00d	Delphi dynamic method table
+0043e43c	TCustomForm.dyn_b010	Delphi dynamic method table
+0043e484	TCustomForm.dyn_b00e	Delphi dynamic method table
+0043e4a4	TCustomForm.dyn_b015	Delphi dynamic method table
+0043e4c0	TForm.set_WindowState	Delphi RTTI property accessor
+0043e7cc	TCustomForm.vmt_094	Delphi VMT slot
+0043e9cc	TCustomForm.vmt_09c	Delphi VMT slot
+0043eb0c	TCustomForm.vmt_098	Delphi VMT slot
+0043ec0c	TCustomForm.vmt_0a0	Delphi VMT slot
+0043ec50	TCustomForm.DefaultHandler	Delphi VMT standard slot
+0043ecb4	TForm.set_ActiveControl	Delphi RTTI property accessor
+0043edd0	TCustomForm.vmt_0c8	Delphi VMT slot
+0043f05c	TCustomForm.dyn_ffb7	Delphi dynamic method table
+0043f2bc	TCustomForm.dyn_ffb8	Delphi dynamic method table
+0043f2ec	TCustomForm.dyn_ffb6	Delphi dynamic method table
+0043f31c	TCustomForm.dyn_ffb2	Delphi dynamic method table
+0043f358	TCustomForm.vmt_0ac	Delphi VMT slot
+0043f410	TCustomForm.dyn_ffd7	Delphi dynamic method table
+0043f4bc	TCustomForm.dyn_000f	Delphi dynamic method table
+0043f53c	TCustomForm.dyn_0027	Delphi dynamic method table
+0043f59c	TCustomForm.dyn_0014	Delphi dynamic method table
+0043f5d4	TCustomForm.dyn_0037	Delphi dynamic method table
+0043f6e4	TCustomForm.dyn_0081	Delphi dynamic method table
+0043f718	TCustomForm.dyn_00a1	Delphi dynamic method table
+0043f79c	TCustomForm.dyn_0002	Delphi dynamic method table
+0043f7fc	TCustomForm.dyn_0111	Delphi dynamic method table
+0043f830	TCustomForm.dyn_0117	Delphi dynamic method table
+0043f848	TCustomForm.dyn_0120	Delphi dynamic method table
+0043f868	TCustomForm.dyn_011f	Delphi dynamic method table
+0043f910	TCustomForm.dyn_0006	Delphi dynamic method table
+0043f930	TCustomForm.dyn_0005	Delphi dynamic method table
+0043f998	TCustomForm.dyn_0010	Delphi dynamic method table
+0043f9a0	TCustomForm.dyn_0011	Delphi dynamic method table
+0043f9cc	TCustomForm.dyn_b017	Delphi dynamic method table
+0043fa24	TCustomForm.dyn_0112	Delphi dynamic method table
+0043faac	TCustomForm.dyn_0018	Delphi dynamic method table
+0043fb44	TCustomForm.dyn_0222	Delphi dynamic method table
+0043fb9c	TCustomForm.dyn_0028	Delphi dynamic method table
+0043fbc8	TCustomForm.dyn_0211	Delphi dynamic method table
+0043fc24	TCustomForm.dyn_0053	Delphi dynamic method table
+0043fd28	TCustomForm.dyn_0024	Delphi dynamic method table
+0043fd9c	TCustomForm.dyn_0046	Delphi dynamic method table
+0043fe30	TCustomForm.dyn_b000	Delphi dynamic method table
+0043fe44	TCustomForm.dyn_b001	Delphi dynamic method table
+0043fe58	TCustomForm.dyn_b005	Delphi dynamic method table
+0043fef4	TCustomForm.dyn_b019	Delphi dynamic method table
+00440374	TCustomForm.dyn_b01d	Delphi dynamic method table
+00440394	TCustomForm.dyn_b021	Delphi dynamic method table
+0044039c	TCustomForm.dyn_b012	Delphi dynamic method table
+004403ec	TCustomForm.dyn_b029	Delphi dynamic method table
+004403f4	TCustomForm.dyn_b008	Delphi dynamic method table
+00440504	TCustomForm.vmt_0c4	Delphi VMT slot
+00440630	TCustomForm.vmt_0b4	Delphi VMT slot
+004406c8	TCustomForm.vmt_0cc	Delphi VMT slot
+004409d8	TCustomForm.vmt_0bc	Delphi VMT slot
+00440a40	TCustomForm.dyn_ffd6	Delphi dynamic method table
+00440a5c	TCustomForm.dyn_001a	Delphi dynamic method table
+00440b2c	TCustomForm.dyn_b040	Delphi dynamic method table
+00440c2c	TCustomForm.dyn_b03f	Delphi dynamic method table
+00440cd4	TCustomForm.dyn_ffb1	Delphi dynamic method table
+00440d50	TCustomForm.vmt_028	Delphi VMT slot
+00440dc4	TCustomForm.dyn_ffb9	Delphi dynamic method table
+00440dfc	TCustomDockForm.vmt_02c	Delphi VMT slot
+00440e64	TCustomDockForm.dyn_ffcd	Delphi dynamic method table
+00440f4c	TCustomDockForm.dyn_ffc4	Delphi dynamic method table
+00440f6c	TCustomDockForm.vmt_00c	Delphi VMT slot
+00440fb8	TCustomDockForm.dyn_ffc2	Delphi dynamic method table
+00440fe4	TCustomDockForm.dyn_0084	Delphi dynamic method table
+0044100c	TCustomDockForm.dyn_00a1	Delphi dynamic method table
+00441098	TCustomDockForm.dyn_b02c	Delphi dynamic method table
+004410f0	TCustomDockForm.dyn_b042	Delphi dynamic method table
+004411d4	TCustomDockForm.dyn_b039	Delphi dynamic method table
+004411ec	TCustomDockForm.dyn_b00b	Delphi dynamic method table
+00441228	TDataModule.vmt_02c	Delphi VMT slot
+0044136c	TDataModule.AfterConstruction	Delphi VMT standard slot
+004413c0	TDataModule.BeforeDestruction	Delphi VMT standard slot
+004413f0	TDataModule.Destroy	Delphi VMT standard slot
+004415ec	TDataModule.vmt_004	Delphi VMT slot
+004416fc	TDataModule.dyn_fffd	Delphi dynamic method table
+00441768	TDataModule.vmt_014	Delphi VMT slot
+0044177c	TDataModule.vmt_01c	Delphi VMT slot
+0044196c	TScreen.vmt_02c	Delphi VMT slot
+00441b3c	TScreen.Destroy	Delphi VMT standard slot
+004428f4	TApplication.vmt_02c	Delphi VMT slot
+00442a88	TApplication.Destroy	Delphi VMT standard slot
+00444d74	unit_025_finalization	Delphi unit init table
+00444dc8	unit_025_initialization	Delphi unit init table
+00444de8	unit_026_finalization	Delphi unit init table
+00444e18	unit_026_initialization	Delphi unit init table
+004457d4	TShape.vmt_02c	Delphi VMT slot
+00445878	TShape.Destroy	Delphi VMT standard slot
+004458b4	TShape.vmt_088	Delphi VMT slot
+004459d4	TShape.StyleChanged	Delphi published method table
+004459dc	TShape.set_Brush	Delphi RTTI property accessor
+004459e8	TShape.set_Pen	Delphi RTTI property accessor
+004459f4	TShape.set_Shape	Delphi RTTI property accessor
+00445a08	TImage.vmt_02c	Delphi VMT slot
+00445a9c	TImage.Destroy	Delphi VMT standard slot
+00445acc	TImage.dyn_ffdd	Delphi dynamic method table
+00445b88	TImage.vmt_088	Delphi VMT slot
+00445ce0	TImage.dyn_ffce	Delphi dynamic method table
+00445d4c	TImage.set_Center	Delphi RTTI property accessor
+00445d64	TImage.set_Picture	Delphi RTTI property accessor
+00445d74	TImage.set_Stretch	Delphi RTTI property accessor
+00445d8c	TImage.set_Transparent	Delphi RTTI property accessor
+00445ec0	TImage.vmt_038	Delphi VMT slot
+00445f28	unit_028_finalization	Delphi unit init table
+00445f58	unit_028_initialization	Delphi unit init table
+00445f60	unit_027_finalization	Delphi unit init table
+00445f90	unit_027_initialization	Delphi unit init table
+00446a3c	unit_029_finalization	Delphi unit init table
+00446a98	unit_029_initialization	Delphi unit init table
+00446cc4	TCustomIniFile.vmt_008	Delphi VMT slot
+00446d88	TCustomIniFile.vmt_00c	Delphi VMT slot
+00446de4	TCustomIniFile.vmt_010	Delphi VMT slot
+00446e10	TCustomIniFile.vmt_018	Delphi VMT slot
+00446ec8	TCustomIniFile.vmt_01c	Delphi VMT slot
+00446f80	TCustomIniFile.vmt_020	Delphi VMT slot
+00447038	TCustomIniFile.vmt_024	Delphi VMT slot
+004470f0	TCustomIniFile.vmt_028	Delphi VMT slot
+00447150	TCustomIniFile.vmt_02c	Delphi VMT slot
+004471b0	TCustomIniFile.vmt_030	Delphi VMT slot
+00447214	TCustomIniFile.vmt_034	Delphi VMT slot
+0044728c	TCustomIniFile.vmt_014	Delphi VMT slot
+00447318	TIniFile.vmt_000	Delphi VMT slot
+00447378	TIniFile.vmt_004	Delphi VMT slot
+0044741c	TIniFile.vmt_03c	Delphi VMT slot
+0044751c	TIniFile.vmt_038	Delphi VMT slot
+00447624	TIniFile.vmt_040	Delphi VMT slot
+00447744	TIniFile.vmt_044	Delphi VMT slot
+004477d8	TIniFile.vmt_048	Delphi VMT slot
+00447808	TIniFile.vmt_04c	Delphi VMT slot
+00447824	unit_030_finalization	Delphi unit init table
+0044786c	unit_030_initialization	Delphi unit init table
+00447ad0	TDataObject.vmt_000	Delphi VMT slot
+00447bb8	TDataObject.Destroy	Delphi VMT standard slot
+00447c94	TDataObject.vmt_004	Delphi VMT slot
+00447d80	TDataList.vmt_010	Delphi VMT slot
+00447dcc	TDataList.Destroy	Delphi VMT standard slot
+00447e08	TDataList.vmt_004	Delphi VMT slot
+00447f60	TDataList.vmt_008	Delphi VMT slot
+00447fac	TDataList.vmt_00c	Delphi VMT slot
+00448358	TIntegerList.vmt_000	Delphi VMT slot
+0044839c	TIntegerList.Destroy	Delphi VMT standard slot
+004483cc	TIntegerList.vmt_004	Delphi VMT slot
+004485f4	TIntegerList.vmt_008	Delphi VMT slot
+00448648	TIntegerList.vmt_00c	Delphi VMT slot
+004486dc	TBooleanList.vmt_000	Delphi VMT slot
+00448720	TBooleanList.Destroy	Delphi VMT standard slot
+00448750	TBooleanList.vmt_004	Delphi VMT slot
+00448978	TBooleanList.vmt_008	Delphi VMT slot
+004489cc	TBooleanList.vmt_00c	Delphi VMT slot
+00448a34	unit_031_finalization	Delphi unit init table
+00448a78	unit_031_initialization	Delphi unit init table
+00448cec	TRegistry.Destroy	Delphi VMT standard slot
+00449158	unit_032_finalization	Delphi unit init table
+004491a0	unit_032_initialization	Delphi unit init table
+00449268	unit_033_finalization	Delphi unit init table
+004492d8	unit_033_initialization	Delphi unit init table
+00449308	unit_034_finalization	Delphi unit init table
+00449338	unit_034_initialization	Delphi unit init table
+00449420	TDaviWave.vmt_02c	Delphi VMT slot
+00449464	TDaviWave.Destroy	Delphi VMT standard slot
+00449490	TDaviWave.set_Filename	Delphi RTTI property accessor
+00449508	TDaviWave.vmt_004	Delphi VMT slot
+00449740	unit_035_finalization	Delphi unit init table
+00449770	unit_035_initialization	Delphi unit init table
+004497b8	unit_036_finalization	Delphi unit init table
+004497e8	unit_036_initialization	Delphi unit init table
+00449c68	unit_037_finalization	Delphi unit init table
+00449cac	unit_037_initialization	Delphi unit init table
+0044a0c4	TDaviGraphicDef.vmt_02c	Delphi VMT slot
+0044a1b8	TDaviGraphicDef.Destroy	Delphi VMT standard slot
+0044a22c	TDaviGraphicDef.set_Up	Delphi RTTI property accessor
+0044a258	TDaviGraphicDef.set_Down	Delphi RTTI property accessor
+0044a284	TDaviGraphicDef.set_Focused	Delphi RTTI property accessor
+0044a2b0	TDaviGraphicDef.set_Hovered	Delphi RTTI property accessor
+0044a2dc	TDaviGraphicDef.set_Disabled	Delphi RTTI property accessor
+0044a308	TDaviGraphicDef.set_RegionBmp	Delphi RTTI property accessor
+0044a558	unit_038_finalization	Delphi unit init table
+0044a588	unit_038_initialization	Delphi unit init table
+0044a99c	TDaviGraphicButton.vmt_02c	Delphi VMT slot
+0044aa0c	TDaviGraphicButton.Destroy	Delphi VMT standard slot
+0044aa50	TDaviGraphicButton.set_Definition	Delphi RTTI property accessor
+0044aab0	TDaviGraphicButton.dyn_bc2b	Delphi dynamic method table
+0044aac4	TDaviGraphicButton.dyn_b00c	Delphi dynamic method table
+0044aad8	TDaviGraphicButton.dyn_b00e	Delphi dynamic method table
+0044aaec	TDaviGraphicButton.dyn_bc2c	Delphi dynamic method table
+0044aafc	TDaviGraphicButton.dyn_b013	Delphi dynamic method table
+0044ab30	TDaviGraphicButton.dyn_b014	Delphi dynamic method table
+0044ab64	TDaviGraphicButton.dyn_0203	Delphi dynamic method table
+0044ab78	TDaviGraphicButton.vmt_094	Delphi VMT slot
+0044ab88	TDaviGraphicButton.vmt_09c	Delphi VMT slot
+0044abf4	TDaviGraphicButton.vmt_0c4	Delphi VMT slot
+0044adbc	TDaviGraphicButton.vmt_0c0	Delphi VMT slot
+0044adc4	TDaviGraphicButton.dyn_4400	Delphi dynamic method table
+0044adcc	TDaviGraphicButton.dyn_4401	Delphi dynamic method table
+0044ae64	TDaviGraphicButton.dyn_4403	Delphi dynamic method table
+0044ae6c	TDaviGraphicButton.dyn_4402	Delphi dynamic method table
+0044aeb8	TDaviGraphicButton.dyn_0014	Delphi dynamic method table
+0044aec0	TDaviGraphicButton.set_DisabledFontColor	Delphi RTTI property accessor
+0044aed4	unit_039_finalization	Delphi unit init table
+0044af04	unit_039_initialization	Delphi unit init table
+0044b314	TSafeIniFile.vmt_008	Delphi VMT slot
+0044b344	TSafeIniFile.vmt_000	Delphi VMT slot
+0044b63c	TMenuIni.vmt_008	Delphi VMT slot
+0044b680	TMenuIni.Destroy	Delphi VMT standard slot
+0044b6b4	TMenuIni.vmt_000	Delphi VMT slot
+0044b960	TMenuIni.vmt_004	Delphi VMT slot
+0044ba14	TGameIni.vmt_008	Delphi VMT slot
+0044ba68	TGameIni.Destroy	Delphi VMT standard slot
+0044bb00	TGameIni.vmt_000	Delphi VMT slot
+0044c020	TGameIni.vmt_004	Delphi VMT slot
+0044c024	TRaserIni.vmt_008	Delphi VMT slot
+0044c068	TRaserIni.Destroy	Delphi VMT standard slot
+0044c09c	TRaserIni.vmt_000	Delphi VMT slot
+0044c244	TRaserIni.vmt_004	Delphi VMT slot
+0044c248	TMemoIniFile.vmt_000	Delphi VMT slot
+0044c2b8	TMemoIniFile.Destroy	Delphi VMT standard slot
+0044c4fc	unit_049_finalization	Delphi unit init table
+0044c52c	unit_049_initialization	Delphi unit init table
+0044c688	TDaviEmbeddedFont.vmt_02c	Delphi VMT slot
+0044c6ec	TDaviEmbeddedFont.Destroy	Delphi VMT standard slot
+0044c730	TDaviEmbeddedFont.set_TrueType	Delphi RTTI property accessor
+0044c808	TDaviEmbeddedFont.set_FaceName	Delphi RTTI property accessor
+0044c854	TDaviEmbeddedFont.vmt_004	Delphi VMT slot
+0044cb98	unit_041_finalization	Delphi unit init table
+0044cbc8	unit_041_initialization	Delphi unit init table
+0044cd80	THighScore.vmt_004	Delphi VMT slot
+0044cdd8	THighScore.vmt_008	Delphi VMT slot
+0044ce20	THighScore.vmt_00c	Delphi VMT slot
+0044ce80	TTrackHighScore.vmt_000	Delphi VMT slot
+0044cee0	TTrackHighScore.Destroy	Delphi VMT standard slot
+0044cf18	TTrackHighScore.vmt_004	Delphi VMT slot
+0044cf60	TTrackHighScore.vmt_008	Delphi VMT slot
+0044cf80	TTrackHighScore.vmt_00c	Delphi VMT slot
+0044d12c	TLeagueHighScore.vmt_000	Delphi VMT slot
+0044d178	TLeagueHighScore.Destroy	Delphi VMT standard slot
+0044d1a8	TLeagueHighScore.vmt_004	Delphi VMT slot
+0044d1d4	TLeagueHighScore.vmt_008	Delphi VMT slot
+0044d1e0	TLeagueHighScore.vmt_00c	Delphi VMT slot
+0044d20c	THighScoreFile.vmt_000	Delphi VMT slot
+0044d29c	THighScoreFile.Destroy	Delphi VMT standard slot
+0044d2e8	THighScoreFile.vmt_00c	Delphi VMT slot
+0044d30c	THighScoreFile.vmt_008	Delphi VMT slot
+0044d458	THighScoreFile.vmt_004	Delphi VMT slot
+0044d498	unit_042_finalization	Delphi unit init table
+0044d4c8	unit_042_initialization	Delphi unit init table
+0044db60	TDaviSoundBuffer.Destroy	Delphi VMT standard slot
+0044db9c	TData.DataCreate	Delphi published method table
+0044de34	TData.DataDestroy	Delphi published method table
+0044e280	TData.btnGetCaptionRect	Delphi published method table
+0044e5d0	TData.btnDefButtonStateChange	Delphi published method table
+0044e5f8	TData.btnHelpLeftButtonStateChange	Delphi published method table
+0044e620	TData.btnValRightButtonStateChange	Delphi published method table
+0044e648	TData.btnRadioDefButtonStateChange	Delphi published method table
+0044e670	TData.btnBrakesButtonStateChange	Delphi published method table
+0044e698	TData.btnTurboButtonStateChange	Delphi published method table
+0044e6c0	TData.btnGearButtonStateChange	Delphi published method table
+0044e6e8	TData.btnMotorButtonStateChange	Delphi published method table
+0044e710	TData.btnTyreButtonStateChange	Delphi published method table
+0044ed3c	unit_043_finalization	Delphi unit init table
+0044ed6c	unit_043_initialization	Delphi unit init table
+0044f198	TfrmMenuDialog.dyn_0084	Delphi dynamic method table
+0044f1a0	unit_048_finalization	Delphi unit init table
+0044f1d0	unit_048_initialization	Delphi unit init table
+0044f270	unit_051_finalization	Delphi unit init table
+0044f2a8	unit_051_initialization	Delphi unit init table
+0044f4e4	TSingletonForm.vmt_02c	Delphi VMT slot
+0044f564	TSingletonForm.Destroy	Delphi VMT standard slot
+0044f5f0	unit_052_finalization	Delphi unit init table
+0044f620	unit_052_initialization	Delphi unit init table
+0044f80c	TDaviContextHelp.vmt_02c	Delphi VMT slot
+0044f870	TDaviContextHelp.Destroy	Delphi VMT standard slot
+0044f8a0	TDaviContextHelp.dyn_ffdb	Delphi dynamic method table
+0044f9c0	TDaviContextHelp.dyn_ffd9	Delphi dynamic method table
+0044fb20	TDaviContextHelp.dyn_b004	Delphi dynamic method table
+0044fb78	TDaviContextHelp.dyn_0008	Delphi dynamic method table
+0044fb94	unit_053_finalization	Delphi unit init table
+0044fbc4	unit_053_initialization	Delphi unit init table
+00450484	TDaviScrollbarThumb.vmt_02c	Delphi VMT slot
+00450550	TDaviScrollbarThumb.Destroy	Delphi VMT standard slot
+00450578	TDaviScrollbarThumb.dyn_ffc1	Delphi dynamic method table
+00450598	TDaviScrollbarThumb.dyn_ffdb	Delphi dynamic method table
+004505e0	TDaviScrollbarThumb.dyn_ffda	Delphi dynamic method table
+004506e8	TDaviScrollbarThumb.dyn_0087	Delphi dynamic method table
+004506f8	TDaviGraphicScrollbar.vmt_02c	Delphi VMT slot
+004507dc	TDaviGraphicScrollbar.Destroy	Delphi VMT standard slot
+0045092c	TDaviGraphicScrollbar.vmt_0bc	Delphi VMT slot
+0045094c	TDaviGraphicScrollbar.dyn_ffc1	Delphi dynamic method table
+004509f0	TDaviGraphicScrollbar.dyn_ffdb	Delphi dynamic method table
+00450a74	TDaviGraphicScrollbar.dyn_ffd9	Delphi dynamic method table
+00450ab4	TDaviGraphicScrollbar.vmt_0b8	Delphi VMT slot
+00450afc	TDaviGraphicScrollbar.set_BackImage	Delphi RTTI property accessor
+00450b14	TDaviGraphicScrollbar.set_Definition	Delphi RTTI property accessor
+00450b2c	TDaviGraphicScrollbar.set_LargeStep	Delphi RTTI property accessor
+00450b34	TDaviGraphicScrollbar.set_MarginHorz	Delphi RTTI property accessor
+00450b40	TDaviGraphicScrollbar.set_MarginVert	Delphi RTTI property accessor
+00450b4c	TDaviGraphicScrollbar.set_Max	Delphi RTTI property accessor
+00450b58	TDaviGraphicScrollbar.set_Min	Delphi RTTI property accessor
+00450b64	TDaviGraphicScrollbar.set_Position	Delphi RTTI property accessor
+00450bb0	TDaviGraphicScrollbar.dyn_0113	Delphi dynamic method table
+00450c88	TDaviGraphicScrollbar.dyn_0087	Delphi dynamic method table
+00450c98	unit_054_finalization	Delphi unit init table
+00450cc8	unit_054_initialization	Delphi unit init table
+004513f0	TDaviGraphicGrid.vmt_02c	Delphi VMT slot
+004514bc	TDaviGraphicGrid.Destroy	Delphi VMT standard slot
+004516e0	TDaviGraphicGrid.dyn_ffdb	Delphi dynamic method table
+00451728	TDaviGraphicGrid.dyn_ffda	Delphi dynamic method table
+004517a4	TDaviGraphicGrid.vmt_088	Delphi VMT slot
+004517ec	TDaviGraphicGrid.set_BorderColor	Delphi RTTI property accessor
+004517f8	TDaviGraphicGrid.set_ColCount	Delphi RTTI property accessor
+00451840	TDaviGraphicGrid.set_GridLineColor	Delphi RTTI property accessor
+0045184c	TDaviGraphicGrid.set_Row	Delphi RTTI property accessor
+00451888	TDaviGraphicGrid.set_RowCount	Delphi RTTI property accessor
+004518a8	TDaviGraphicGrid.set_RowHeight	Delphi RTTI property accessor
+004518b4	TDaviGraphicGrid.set_ShowBorder	Delphi RTTI property accessor
+004518c0	TDaviGraphicGrid.set_ShowGridLines	Delphi RTTI property accessor
+004518cc	TDaviGraphicGrid.set_TopRow	Delphi RTTI property accessor
+00451984	TDaviGraphicGrid.set_FontHeader	Delphi RTTI property accessor
+0045199c	TDaviGraphicGrid.set_FontHighlight	Delphi RTTI property accessor
+00451a64	unit_044_finalization	Delphi unit init table
+00451a94	unit_044_initialization	Delphi unit init table
+00451d54	TfrmHelp.btnExitClick	Delphi published method table
+00451d60	TfrmHelp.FormCreate	Delphi published method table
+004521d0	TfrmHelp.grdHelpTopicsClick	Delphi published method table
+004521e4	TfrmHelp.scrHelpTopicsChange	Delphi published method table
+004521e8	TfrmHelp.grdHelpTopicsDrawCell	Delphi published method table
+00452264	TfrmHelp.FormShow	Delphi published method table
+004522ac	unit_055_finalization	Delphi unit init table
+004522dc	unit_055_initialization	Delphi unit init table
+0045254c	TGameMenuScreen.FormCreate	Delphi published method table
+004525dc	TGameMenuScreen.FormDestroy	Delphi published method table
+004525e0	TGameMenuScreen.FormShow	Delphi published method table
+004525e4	TGameMenuScreen.btnHelpClick	Delphi published method table
+00452670	TGameMenuScreen.vmt_0d4	Delphi VMT slot
+004526a4	TGameMenuScreen.vmt_0d8	Delphi VMT slot
+004526c8	TGameMenuScreen.vmt_0dc	Delphi VMT slot
+004526e0	TGameMenuScreen.vmt_0e0	Delphi VMT slot
+00452718	TGameMenuScreen.btnContextHelpClick	Delphi published method table
+00452724	TGameMenuScreen.ContextHelpGetHelp	Delphi published method table
+00452798	unit_056_finalization	Delphi unit init table
+004527c8	unit_056_initialization	Delphi unit init table
+004527d0	unit_058_finalization	Delphi unit init table
+00452800	unit_058_initialization	Delphi unit init table
+00452808	unit_057_finalization	Delphi unit init table
+00452838	unit_057_initialization	Delphi unit init table
+00452840	unit_059_finalization	Delphi unit init table
+00452870	unit_059_initialization	Delphi unit init table
+00453004	TConversion.vmt_000	Delphi VMT slot
+00453018	TConversion.vmt_004	Delphi VMT slot
+00453058	TAnimate.vmt_02c	Delphi VMT slot
+004530d4	TAnimate.vmt_094	Delphi VMT slot
+004531cc	TAnimate.vmt_09c	Delphi VMT slot
+004531f0	TAnimate.vmt_0a4	Delphi VMT slot
+00453258	TAnimate.dyn_0083	Delphi dynamic method table
+00453280	TAnimate.dyn_0084	Delphi dynamic method table
+00453294	TAnimate.dyn_0085	Delphi dynamic method table
+004533a4	TAnimate.dyn_0005	Delphi dynamic method table
+004533ac	TAnimate.dyn_0047	Delphi dynamic method table
+00453460	TAnimate.dyn_b00d	Delphi dynamic method table
+0045347c	TAnimate.dyn_bd11	Delphi dynamic method table
+004534c8	TAnimate.vmt_0b8	Delphi VMT slot
+004534e8	TAnimate.vmt_0bc	Delphi VMT slot
+00453508	TAnimate.vmt_0c0	Delphi VMT slot
+00453528	TAnimate.vmt_0c4	Delphi VMT slot
+0045354c	TAnimate.vmt_00c	Delphi VMT slot
+004537c0	TAnimate.set_Active	Delphi RTTI property accessor
+00453800	TAnimate.set_Center	Delphi RTTI property accessor
+00453814	TAnimate.set_CommonAVI	Delphi RTTI property accessor
+00453888	TAnimate.set_FileName	Delphi RTTI property accessor
+004539e0	TAnimate.set_Repetitions	Delphi RTTI property accessor
+004539fc	TAnimate.set_StartFrame	Delphi RTTI property accessor
+00453a2c	TAnimate.set_StopFrame	Delphi RTTI property accessor
+00453a48	TAnimate.set_Timers	Delphi RTTI property accessor
+00453a5c	TAnimate.set_Transparent	Delphi RTTI property accessor
+00453cb8	TAnimate.vmt_038	Delphi VMT slot
+00453ce0	unit_060_finalization	Delphi unit init table
+00453d44	unit_060_initialization	Delphi unit init table
+004544b0	TMediaPlayer.vmt_02c	Delphi VMT slot
+004545a0	TMediaPlayer.Destroy	Delphi VMT standard slot
+004545f0	TMediaPlayer.vmt_00c	Delphi VMT slot
+004547bc	TMediaPlayer.set_AutoEnable	Delphi RTTI property accessor
+004547e4	TMediaPlayer.set_EnabledButtons	Delphi RTTI property accessor
+0045485c	TMediaPlayer.set_ColoredButtons	Delphi RTTI property accessor
+004548a0	TMediaPlayer.set_VisibleButtons	Delphi RTTI property accessor
+00454960	TMediaPlayer.dyn_0005	Delphi dynamic method table
+00454cec	TMediaPlayer.vmt_0b8	Delphi VMT slot
+00454d60	TMediaPlayer.dyn_ffb8	Delphi dynamic method table
+00455070	TMediaPlayer.dyn_0201	Delphi dynamic method table
+00455080	TMediaPlayer.dyn_0203	Delphi dynamic method table
+00455090	TMediaPlayer.dyn_0200	Delphi dynamic method table
+004551cc	TMediaPlayer.dyn_0202	Delphi dynamic method table
+00455250	TMediaPlayer.dyn_0007	Delphi dynamic method table
+0045525c	TMediaPlayer.dyn_0008	Delphi dynamic method table
+00455268	TMediaPlayer.dyn_0087	Delphi dynamic method table
+00455270	TMediaPlayer.dyn_ffc1	Delphi dynamic method table
+0045534c	TMediaPlayer.dyn_03b9	Delphi dynamic method table
+00455450	TMediaPlayer.dyn_ffb7	Delphi dynamic method table
+00455470	TMediaPlayer.dyn_ffb6	Delphi dynamic method table
+00455490	TMediaPlayer.dyn_ffb5	Delphi dynamic method table
+004554b0	TMediaPlayer.dyn_fff7	Delphi dynamic method table
+004562cc	TMediaPlayer.set_DeviceType	Delphi RTTI property accessor
+00456318	TMediaPlayer.set_Display	Delphi RTTI property accessor
+004563a0	TMediaPlayer.vmt_010	Delphi VMT slot
+0045686c	unit_061_finalization	Delphi unit init table
+0045689c	unit_061_initialization	Delphi unit init table
+00456a38	TDaviGraphicCheckBox.dyn_ffec	Delphi dynamic method table
+00456a50	TDaviGraphicCheckBox.vmt_0c8	Delphi VMT slot
+00456a70	TDaviGraphicCheckBox.vmt_0c4	Delphi VMT slot
+00456c2c	TDaviGraphicCheckBox.vmt_0b8	Delphi VMT slot
+00456c34	TDaviGraphicCheckBox.vmt_0bc	Delphi VMT slot
+00456c48	unit_062_finalization	Delphi unit init table
+00456c78	unit_062_initialization	Delphi unit init table
+00456df0	TDaviGraphicRadioButton.vmt_0c8	Delphi VMT slot
+00456e10	TDaviGraphicRadioButton.vmt_0c4	Delphi VMT slot
+00456fcc	TDaviGraphicRadioButton.vmt_0bc	Delphi VMT slot
+00457074	unit_063_finalization	Delphi unit init table
+004570a4	unit_063_initialization	Delphi unit init table
+00457950	TDaviSliderNeedle.vmt_02c	Delphi VMT slot
+00457a18	TDaviSliderNeedle.Destroy	Delphi VMT standard slot
+00457a40	TDaviSliderNeedle.dyn_ffc1	Delphi dynamic method table
+00457a60	TDaviSliderNeedle.dyn_ffdb	Delphi dynamic method table
+00457aa8	TDaviSliderNeedle.dyn_ffda	Delphi dynamic method table
+00457bb0	TDaviSliderNeedle.dyn_0087	Delphi dynamic method table
+00457bc0	TDaviGraphicSlider.vmt_02c	Delphi VMT slot
+00457ca4	TDaviGraphicSlider.Destroy	Delphi VMT standard slot
+00457df4	TDaviGraphicSlider.vmt_0bc	Delphi VMT slot
+00457e14	TDaviGraphicSlider.dyn_ffc1	Delphi dynamic method table
+00457eb8	TDaviGraphicSlider.dyn_ffdb	Delphi dynamic method table
+00457f3c	TDaviGraphicSlider.dyn_ffd9	Delphi dynamic method table
+00457f7c	TDaviGraphicSlider.vmt_0b8	Delphi VMT slot
+00457fc4	TDaviGraphicSlider.set_BackImage	Delphi RTTI property accessor
+00457fdc	TDaviGraphicSlider.set_Definition	Delphi RTTI property accessor
+00457ff4	TDaviGraphicSlider.set_LargeStep	Delphi RTTI property accessor
+00457ffc	TDaviGraphicSlider.set_MarginHorz	Delphi RTTI property accessor
+00458008	TDaviGraphicSlider.set_MarginVert	Delphi RTTI property accessor
+00458014	TDaviGraphicSlider.set_Max	Delphi RTTI property accessor
+00458020	TDaviGraphicSlider.set_Min	Delphi RTTI property accessor
+0045802c	TDaviGraphicSlider.set_Position	Delphi RTTI property accessor
+00458078	TDaviGraphicSlider.dyn_0113	Delphi dynamic method table
+00458150	TDaviGraphicSlider.dyn_0087	Delphi dynamic method table
+00458160	unit_064_finalization	Delphi unit init table
+00458190	unit_064_initialization	Delphi unit init table
+00458358	TfrmOptionsMenuSide.btnBackClick	Delphi published method table
+00458364	TfrmOptionsMenuSide.FormShow	Delphi published method table
+00458380	unit_073_finalization	Delphi unit init table
+004583b0	unit_073_initialization	Delphi unit init table
+00458820	TfrmControlsMenu.btnOkClick	Delphi published method table
+00458948	TfrmControlsMenu.FormShow	Delphi published method table
+00458a78	TfrmControlsMenu.btnCancelClick	Delphi published method table
+00458a84	TfrmControlsMenu.grdKeysDrawCell	Delphi published method table
+00458c4c	TfrmControlsMenu.FormCreate	Delphi published method table
+00458fa0	TfrmControlsMenu.FormKeyDown	Delphi published method table
+00459274	TfrmControlsMenu.btnConfigureClick	Delphi published method table
+00459290	TfrmControlsMenu.dyn_0087	Delphi dynamic method table
+004592b8	TfrmControlsMenu.optRadioClick	Delphi published method table
+004592d8	unit_065_finalization	Delphi unit init table
+00459320	unit_065_initialization	Delphi unit init table
+0045970c	TfrmSettingsMenu.btnOkClick	Delphi published method table
+00459864	TfrmSettingsMenu.FormShow	Delphi published method table
+00459a00	TfrmSettingsMenu.btnCancelClick	Delphi published method table
+00459a0c	TfrmSettingsMenu.trkMusicVolumeChange	Delphi published method table
+00459a44	TfrmSettingsMenu.trkSfxVolumeChange	Delphi published method table
+00459a78	TfrmSettingsMenu.trkPoliceVolumeChange	Delphi published method table
+00459aac	unit_066_finalization	Delphi unit init table
+00459adc	unit_066_initialization	Delphi unit init table
+00459e8c	TfrmStartInfo.btnOptionsClick	Delphi published method table
+00459e9c	TfrmStartInfo.btnContinueClick	Delphi published method table
+00459eac	TfrmStartInfo.btnBackClick	Delphi published method table
+00459eb8	TfrmStartInfo.chkDontShowClick	Delphi published method table
+00459ee0	TfrmStartInfo.grdKeysDrawCell	Delphi published method table
+0045a08c	TfrmStartInfo.FormShow	Delphi published method table
+0045a610	unit_067_finalization	Delphi unit init table
+0045a658	unit_067_initialization	Delphi unit init table
+0045a660	unit_068_finalization	Delphi unit init table
+0045a690	unit_068_initialization	Delphi unit init table
+0045a698	unit_069_finalization	Delphi unit init table
+0045a6c8	unit_069_initialization	Delphi unit init table
+0045a8d4	TfrmPlayerName.FormShow	Delphi published method table
+0045a96c	TfrmPlayerName.txtPlayerNameChange	Delphi published method table
+0045a9c4	TfrmPlayerName.FormClose	Delphi published method table
+0045a9ec	unit_070_finalization	Delphi unit init table
+0045aa1c	unit_070_initialization	Delphi unit init table
+0045ae34	TfrmPlayerMenu.btnNewPlayerClick	Delphi published method table
+0045af94	TfrmPlayerMenu.btnChangeNameClick	Delphi published method table
+0045b084	TfrmPlayerMenu.FormShow	Delphi published method table
+0045b140	TfrmPlayerMenu.btnDeletePlayerClick	Delphi published method table
+0045b218	TfrmPlayerMenu.grdSaveGamesDrawCell	Delphi published method table
+0045b670	TfrmPlayerMenu.FormCreate	Delphi published method table
+0045b690	TfrmPlayerMenu.FormDestroy	Delphi published method table
+0045b6b8	TfrmPlayerMenu.btnSaveClick	Delphi published method table
+0045b718	TfrmPlayerMenu.btnLoadClick	Delphi published method table
+0045b858	TfrmPlayerMenu.grdCurrentDrawCell	Delphi published method table
+0045b9bc	TfrmPlayerMenu.btnOkClick	Delphi published method table
+0045b9e0	TfrmPlayerMenu.ScrollbarChange	Delphi published method table
+0045b9f8	unit_071_finalization	Delphi unit init table
+0045ba28	unit_071_initialization	Delphi unit init table
+0045bdac	TfrmOptionsMenuBase.btnControlsClick	Delphi published method table
+0045bdbc	TfrmOptionsMenuBase.btnSettingsClick	Delphi published method table
+0045bdcc	TfrmOptionsMenuBase.btnPlayerClick	Delphi published method table
+0045bddc	TfrmOptionsMenuBase.btnHelpClick	Delphi published method table
+0045be28	TfrmOptionsMenuBase.grdKeysDrawCell	Delphi published method table
+0045bfd4	TfrmOptionsMenuBase.FormShow	Delphi published method table
+0045c52c	unit_072_finalization	Delphi unit init table
+0045c574	unit_072_initialization	Delphi unit init table
+0045c790	TDaviStatusIndicator.vmt_02c	Delphi VMT slot
+0045c828	TDaviStatusIndicator.vmt_088	Delphi VMT slot
+0045c9cc	TDaviStatusIndicator.set_BackColor	Delphi RTTI property accessor
+0045c9d8	TDaviStatusIndicator.set_Delta	Delphi RTTI property accessor
+0045c9ec	TDaviStatusIndicator.set_DeltaColor	Delphi RTTI property accessor
+0045c9f8	TDaviStatusIndicator.set_Max	Delphi RTTI property accessor
+0045ca0c	TDaviStatusIndicator.set_Min	Delphi RTTI property accessor
+0045ca20	TDaviStatusIndicator.set_Position	Delphi RTTI property accessor
+0045ca34	unit_045_finalization	Delphi unit init table
+0045ca64	unit_045_initialization	Delphi unit init table
+0045cc38	TfrmTrackInfo.btnBackClick	Delphi published method table
+0045cd80	TfrmTrackInfo.FormCreate	Delphi published method table
+0045ce08	unit_074_finalization	Delphi unit init table
+0045ce38	unit_074_initialization	Delphi unit init table
+0045cffc	TfrmHallOfFameSide.btnBackClick	Delphi published method table
+0045d008	TfrmHallOfFameSide.FormShow	Delphi published method table
+0045d024	unit_087_finalization	Delphi unit init table
+0045d054	unit_087_initialization	Delphi unit init table
+0045d614	TfrmTimeTrialMenu.btnTrackInfoClick	Delphi published method table
+0045d65c	TfrmTimeTrialMenu.btnOptionsClick	Delphi published method table
+0045d66c	TfrmTimeTrialMenu.FormShow	Delphi published method table
+0045d7f8	TfrmTimeTrialMenu.btnPrevCarClick	Delphi published method table
+0045d840	TfrmTimeTrialMenu.btnNextCarClick	Delphi published method table
+0045d888	TfrmTimeTrialMenu.btnNextColorClick	Delphi published method table
+0045d8a8	TfrmTimeTrialMenu.btnContinueClick	Delphi published method table
+0045d97c	TfrmTimeTrialMenu.btnPrevTrackClick	Delphi published method table
+0045d9b8	TfrmTimeTrialMenu.btnNextTrackClick	Delphi published method table
+0045d9f8	TfrmTimeTrialMenu.btnDamageOnClick	Delphi published method table
+0045da14	TfrmTimeTrialMenu.btnExitClick	Delphi published method table
+0045da24	TfrmTimeTrialMenu.btnLeague1Click	Delphi published method table
+0045da2c	TfrmTimeTrialMenu.btnLeague2Click	Delphi published method table
+0045da34	TfrmTimeTrialMenu.btnLeague3Click	Delphi published method table
+0045ddd4	TfrmTimeTrialMenu.btnHallOfFameClick	Delphi published method table
+0045dde4	TfrmTimeTrialMenu.imgSaluteDblClick	Delphi published method table
+0045deac	unit_075_finalization	Delphi unit init table
+0045dedc	unit_075_initialization	Delphi unit init table
+0045e164	TfrmTimeTrialResults.btnHallOfFameClick	Delphi published method table
+0045e174	TfrmTimeTrialResults.btnContinueClick	Delphi published method table
+0045e184	TfrmTimeTrialResults.FormShow	Delphi published method table
+0045e354	TfrmTimeTrialResults.grdLapsDrawCell	Delphi published method table
+0045e394	unit_076_finalization	Delphi unit init table
+0045e3c4	unit_076_initialization	Delphi unit init table
+0045e5d4	TfrmTryAgain.btnTryAgainClick	Delphi published method table
+0045e62c	TfrmTryAgain.btnExitClick	Delphi published method table
+0045e660	TfrmTryAgain.FormShow	Delphi published method table
+0045e75c	unit_077_finalization	Delphi unit init table
+0045e78c	unit_077_initialization	Delphi unit init table
+0045e988	TfrmBonusCar.btnContinueClick	Delphi published method table
+0045e9e8	TfrmBonusCar.FormShow	Delphi published method table
+0045ea7c	TfrmBonusCar.FormCreate	Delphi published method table
+0045eba8	unit_078_finalization	Delphi unit init table
+0045ebd8	unit_078_initialization	Delphi unit init table
+0045f00c	TfrmLeagueResults2Base.btnPrevTrackClick	Delphi published method table
+0045f02c	TfrmLeagueResults2Base.btnNextTrackClick	Delphi published method table
+0045f04c	TfrmLeagueResults2Base.btnBackClick	Delphi published method table
+0045f058	TfrmLeagueResults2Base.FormShow	Delphi published method table
+0045f108	TfrmLeagueResults2Base.grdPlayerTimesDrawCell	Delphi published method table
+0045f2fc	TfrmLeagueResults2Base.btnHallOfFameClick	Delphi published method table
+0045f30c	TfrmLeagueResults2Base.btnHelpClick	Delphi published method table
+0045f35c	unit_079_finalization	Delphi unit init table
+0045f38c	unit_079_initialization	Delphi unit init table
+0045f5cc	TfrmLeagueResults2Flow.btnContinueClick	Delphi published method table
+0045f6d4	TfrmLeagueResults2Flow.btnHallOfFameClick	Delphi published method table
+0045f6f0	TfrmLeagueResults2Flow.FormShow	Delphi published method table
+0045f870	TfrmLeagueResults2Flow.grdBonusDrawCell	Delphi published method table
+0045f920	unit_080_finalization	Delphi unit init table
+0045f950	unit_080_initialization	Delphi unit init table
+0045fb28	TfrmLeagueResults1Flow.btnContinueClick	Delphi published method table
+0045fb38	TfrmLeagueResults1Flow.FormShow	Delphi published method table
+0045fb54	unit_081_finalization	Delphi unit init table
+0045fb84	unit_081_initialization	Delphi unit init table
+0045fd60	TfrmHallOfFameFlow.btnContinueClick	Delphi published method table
+00460028	TfrmHallOfFameFlow.FormCreate	Delphi published method table
+00460044	TfrmHallOfFameFlow.FormShow	Delphi published method table
+00460060	unit_082_finalization	Delphi unit init table
+00460090	unit_082_initialization	Delphi unit init table
+0046027c	TfrmTTBonusCar.btnContinueClick	Delphi published method table
+004602e8	TfrmTTBonusCar.FormShow	Delphi published method table
+0046041c	unit_083_finalization	Delphi unit init table
+0046044c	unit_083_initialization	Delphi unit init table
+0046071c	TfrmQuickRaceResultsMenu.btnHallOfFameClick	Delphi published method table
+0046072c	TfrmQuickRaceResultsMenu.btnContinueClick	Delphi published method table
+004607ac	TfrmQuickRaceResultsMenu.FormShow	Delphi published method table
+00460bcc	TfrmQuickRaceResultsMenu.grdPositionsDrawCell	Delphi published method table
+00460c74	TfrmQuickRaceResultsMenu.grdPlayerTimesDrawCell	Delphi published method table
+00460ce0	unit_084_finalization	Delphi unit init table
+00460d10	unit_084_initialization	Delphi unit init table
+00461414	TfrmQuickRaceMenu.btnTrackInfoClick	Delphi published method table
+0046145c	TfrmQuickRaceMenu.btnOptionsClick	Delphi published method table
+0046146c	TfrmQuickRaceMenu.btnContinueClick	Delphi published method table
+00461540	TfrmQuickRaceMenu.btnExitClick	Delphi published method table
+00461550	TfrmQuickRaceMenu.FormShow	Delphi published method table
+00461788	TfrmQuickRaceMenu.btnPrevCarClick	Delphi published method table
+004617d0	TfrmQuickRaceMenu.btnNextCarClick	Delphi published method table
+00461814	TfrmQuickRaceMenu.btnPrevColorClick	Delphi published method table
+00461834	TfrmQuickRaceMenu.btnNextColorClick	Delphi published method table
+00461854	TfrmQuickRaceMenu.btnPrevTrackClick	Delphi published method table
+00461890	TfrmQuickRaceMenu.btnNextTrackClick	Delphi published method table
+004618d0	TfrmQuickRaceMenu.btnDamageOnClick	Delphi published method table
+004618ec	TfrmQuickRaceMenu.btnPoliceOnClick	Delphi published method table
+00461908	TfrmQuickRaceMenu.btnDecrLapsClick	Delphi published method table
+00461920	TfrmQuickRaceMenu.btnIncLapsClick	Delphi published method table
+00461938	TfrmQuickRaceMenu.btnLeague1Click	Delphi published method table
+00461940	TfrmQuickRaceMenu.btnLeague2Click	Delphi published method table
+00461948	TfrmQuickRaceMenu.btnLeague3Click	Delphi published method table
+00461d2c	TfrmQuickRaceMenu.btnHallOfFameClick	Delphi published method table
+00461d3c	TfrmQuickRaceMenu.chkTraficOnClick	Delphi published method table
+00461d58	unit_085_finalization	Delphi unit init table
+00461d88	unit_085_initialization	Delphi unit init table
+00462194	TfrmHallOfFameBase.FormShow	Delphi published method table
+004622d0	TfrmHallOfFameBase.grdLapsDrawCell	Delphi published method table
+0046245c	TfrmHallOfFameBase.btnLeague1Click	Delphi published method table
+00462464	TfrmHallOfFameBase.btnLeague2Click	Delphi published method table
+0046246c	TfrmHallOfFameBase.btnLeague3Click	Delphi published method table
+00462474	TfrmHallOfFameBase.grdTotalsDrawCell	Delphi published method table
+00462600	TfrmHallOfFameBase.btnNextTrackClick	Delphi published method table
+00462634	TfrmHallOfFameBase.btnPrevTrackClick	Delphi published method table
+00462668	TfrmHallOfFameBase.btnHelpClick	Delphi published method table
+004626b4	unit_086_finalization	Delphi unit init table
+004626e4	unit_086_initialization	Delphi unit init table
+00462c10	TfrmLeagueResults1Base.btnHallOfFameClick	Delphi published method table
+00462c20	TfrmLeagueResults1Base.btnPrevTrackClick	Delphi published method table
+00462c40	TfrmLeagueResults1Base.btnNextTrackClick	Delphi published method table
+00462c60	TfrmLeagueResults1Base.FormShow	Delphi published method table
+00462cf8	TfrmLeagueResults1Base.grdPositionsDrawCell	Delphi published method table
+00462f40	TfrmLeagueResults1Base.grdPointsDrawCell	Delphi published method table
+00463080	TfrmLeagueResults1Base.FormCreate	Delphi published method table
+004630a4	TfrmLeagueResults1Base.FormDestroy	Delphi published method table
+004630bc	TfrmLeagueResults1Base.btnHelpClick	Delphi published method table
+0046310c	unit_088_finalization	Delphi unit init table
+0046313c	unit_088_initialization	Delphi unit init table
+00463314	TfrmLeagueResults2Side.btnContinueClick	Delphi published method table
+00463324	TfrmLeagueResults2Side.FormShow	Delphi published method table
+00463340	unit_089_finalization	Delphi unit init table
+00463370	unit_089_initialization	Delphi unit init table
+00463568	TfrmLeagueResults1Side.btnBackClick	Delphi published method table
+00463574	TfrmLeagueResults1Side.btnContinueClick	Delphi published method table
+00463584	TfrmLeagueResults1Side.FormShow	Delphi published method table
+004635a0	unit_090_finalization	Delphi unit init table
+004635d0	unit_090_initialization	Delphi unit init table
+00463cb0	TfrmShowRoom.btnPrevCarClick	Delphi published method table
+00463cd0	TfrmShowRoom.btnNextCarClick	Delphi published method table
+00463cf0	TfrmShowRoom.FormShow	Delphi published method table
+00463dc4	TfrmShowRoom.btnBuyCarClick	Delphi published method table
+00463e94	TfrmShowRoom.btnCancelClick	Delphi published method table
+00463ed4	TfrmShowRoom.btnOkClick	Delphi published method table
+00463f18	TfrmShowRoom.btnNextColorClick	Delphi published method table
+00463fd4	unit_091_finalization	Delphi unit init table
+00464004	unit_091_initialization	Delphi unit init table
+00464508	TfrmGarage.FormShow	Delphi published method table
+004648c0	TfrmGarage.btnSellCarClick	Delphi published method table
+00464984	TfrmGarage.btnOkClick	Delphi published method table
+00464a88	TfrmGarage.btnPrevCarClick	Delphi published method table
+00464ac4	TfrmGarage.btnNextCarClick	Delphi published method table
+00464b04	TfrmGarage.btnBuyTuneUpClick	Delphi published method table
+00464ce8	TfrmGarage.btnCancelClick	Delphi published method table
+00464d24	TfrmGarage.btnRepairClick	Delphi published method table
+0046562c	TfrmGarage.chkMotorClick	Delphi published method table
+00465658	TfrmGarage.chkBrakesClick	Delphi published method table
+00465684	TfrmGarage.chkTiresClick	Delphi published method table
+004656b0	TfrmGarage.chkTurboClick	Delphi published method table
+004656dc	TfrmGarage.chkGearsClick	Delphi published method table
+00465708	unit_092_finalization	Delphi unit init table
+00465738	unit_092_initialization	Delphi unit init table
+00465b40	TfrmLeagueMenu.FormShow	Delphi published method table
+004660a0	TfrmLeagueMenu.btnOptionsClick	Delphi published method table
+004660b0	TfrmLeagueMenu.btnTrackInfoClick	Delphi published method table
+00466120	TfrmLeagueMenu.btnRestartClick	Delphi published method table
+004661f0	TfrmLeagueMenu.btnContinueClick	Delphi published method table
+004662b4	TfrmLeagueMenu.btnGarageClick	Delphi published method table
+004662c4	TfrmLeagueMenu.btnExitClick	Delphi published method table
+004662d4	TfrmLeagueMenu.btnResultsClick	Delphi published method table
+004662e4	TfrmLeagueMenu.btnShowRoomClick	Delphi published method table
+004662f4	TfrmLeagueMenu.grdPrizesDrawCell	Delphi published method table
+004663a4	unit_093_finalization	Delphi unit init table
+004663d4	unit_093_initialization	Delphi unit init table
+004665c0	TfrmWelcomeLeague.FormShow	Delphi published method table
+00466878	TfrmWelcomeLeague.btnContinueClick	Delphi published method table
+00466910	unit_094_finalization	Delphi unit init table
+00466940	unit_094_initialization	Delphi unit init table
+00466ba0	TfrmTournamentMenu.btnOptionsClick	Delphi published method table
+00466ce4	TfrmTournamentMenu.btnLeague1Click	Delphi published method table
+00466cec	TfrmTournamentMenu.btnLeague2Click	Delphi published method table
+00466db4	TfrmTournamentMenu.btnLeague3Click	Delphi published method table
+00466e7c	TfrmTournamentMenu.FormShow	Delphi published method table
+00466e98	TfrmTournamentMenu.btnExitClick	Delphi published method table
+00466ea8	unit_095_finalization	Delphi unit init table
+00466ed8	unit_095_initialization	Delphi unit init table
+004671dc	TfrmRaceMenu.btnExitClick	Delphi published method table
+00467224	TfrmRaceMenu.btnQuickRaceClick	Delphi published method table
+0046723c	TfrmRaceMenu.btnOptionsClick	Delphi published method table
+0046724c	TfrmRaceMenu.FormShow	Delphi published method table
+00467344	TfrmRaceMenu.btnTournamentClick	Delphi published method table
+0046735c	TfrmRaceMenu.btnTimeTrialClick	Delphi published method table
+00467374	unit_096_finalization	Delphi unit init table
+004673a4	unit_096_initialization	Delphi unit init table
+004675a8	TfrmFinishedLeague1.FormShow	Delphi published method table
+004675d0	TfrmFinishedLeague1.btnContinueClick	Delphi published method table
+00467668	TfrmFinishedLeague1.FormCreate	Delphi published method table
+00467798	unit_097_finalization	Delphi unit init table
+004677c8	unit_097_initialization	Delphi unit init table
+004679e0	TfrmFinishedTournament.btnContinueClick	Delphi published method table
+00467a70	TfrmFinishedTournament.FormShow	Delphi published method table
+00467a8c	TfrmFinishedTournament.FormCreate	Delphi published method table
+00467bc0	unit_098_finalization	Delphi unit init table
+00467bf0	unit_098_initialization	Delphi unit init table
+00467de0	TfrmIntro.FormShow	Delphi published method table
+00467eb4	TfrmIntro.FormKeyDown	Delphi published method table
+00467f1c	TfrmIntro.FormMouseDown	Delphi published method table
+00467fc8	TfrmIntro.MenuIntroNotify	Delphi published method table
+00467fe4	TfrmIntro.dyn_0400	Delphi dynamic method table
+00467fec	unit_099_finalization	Delphi unit init table
+0046801c	unit_099_initialization	Delphi unit init table
+00468224	TfrmBonus1stPlace.btnContinueClick	Delphi published method table
+0046828c	TfrmBonus1stPlace.FormShow	Delphi published method table
+004682d0	TfrmBonus1stPlace.FormCreate	Delphi published method table
+00468358	unit_100_finalization	Delphi unit init table
+00468388	unit_100_initialization	Delphi unit init table
+004685e0	TfrmMain.FormCreate	Delphi published method table
+0046865c	TfrmMain.FormActivate	Delphi published method table
+00469e78	TfrmMain.FormPaint	Delphi published method table
+00469f30	TfrmMain.CarsAvailableClick	Delphi published method table
+00469f80	TfrmMain.GetMoneyClick	Delphi published method table
+00469f94	TfrmMain.Alltracksavailable1Click	Delphi published method table
+0046a208	unit_101_finalization	Delphi unit init table
+0046a238	unit_101_initialization	Delphi unit init table
+0046a740	TGarageCar.vmt_004	Delphi VMT slot
+0046a7bc	TGarageCar.vmt_00c	Delphi VMT slot
+0046a7f0	TGarageCar.vmt_008	Delphi VMT slot
+0046a880	TGarage.vmt_004	Delphi VMT slot
+0046a8c4	TGarage.vmt_000	Delphi VMT slot
+0046a910	TGarage.Destroy	Delphi VMT standard slot
+0046a970	TGarage.vmt_00c	Delphi VMT slot
+0046a990	TGarage.vmt_008	Delphi VMT slot
+0046a9c4	TSettings.vmt_004	Delphi VMT slot
+0046aa88	TSettings.vmt_00c	Delphi VMT slot
+0046ab00	TSettings.vmt_008	Delphi VMT slot
+0046ad28	TControls.vmt_004	Delphi VMT slot
+0046adec	TControls.vmt_00c	Delphi VMT slot
+0046ae50	TControls.vmt_008	Delphi VMT slot
+0046af68	TQRTTState.vmt_004	Delphi VMT slot
+0046afcc	TQRTTState.vmt_00c	Delphi VMT slot
+0046b010	TQRTTState.vmt_008	Delphi VMT slot
+0046b0a8	TQRTTResults.vmt_004	Delphi VMT slot
+0046b110	TQRTTResults.vmt_000	Delphi VMT slot
+0046b198	TQRTTResults.Destroy	Delphi VMT standard slot
+0046b220	TQRTTResults.vmt_00c	Delphi VMT slot
+0046b26c	TQRTTResults.vmt_008	Delphi VMT slot
+0046b3c4	TRacerResults.vmt_00c	Delphi VMT slot
+0046b404	TRacerResults.vmt_008	Delphi VMT slot
+0046b4f8	TRacerResults.vmt_004	Delphi VMT slot
+0046b58c	TTrackStandings.vmt_004	Delphi VMT slot
+0046b5b8	TTrackStandings.vmt_000	Delphi VMT slot
+0046b614	TTrackStandings.Destroy	Delphi VMT standard slot
+0046b6c0	TTrackStandings.vmt_00c	Delphi VMT slot
+0046b6e0	TTrackStandings.vmt_008	Delphi VMT slot
+0046b700	TRacerLeaguePoints.vmt_004	Delphi VMT slot
+0046b754	TRacerLeaguePoints.vmt_00c	Delphi VMT slot
+0046b798	TRacerLeaguePoints.vmt_008	Delphi VMT slot
+0046b7e0	TLeagueStandings.vmt_004	Delphi VMT slot
+0046b870	TLeagueStandings.vmt_000	Delphi VMT slot
+0046b8d0	TLeagueStandings.Destroy	Delphi VMT standard slot
+0046bc4c	TLeagueStandings.vmt_00c	Delphi VMT slot
+0046bc94	TLeagueStandings.vmt_008	Delphi VMT slot
+0046bdfc	TTournamentState.vmt_004	Delphi VMT slot
+0046be6c	TTournamentState.vmt_000	Delphi VMT slot
+0046bec8	TTournamentState.Destroy	Delphi VMT standard slot
+0046bf24	TTournamentState.vmt_00c	Delphi VMT slot
+0046bf70	TTournamentState.vmt_008	Delphi VMT slot
+0046bff0	TSaveGame.vmt_004	Delphi VMT slot
+0046c0f0	TSaveGame.vmt_000	Delphi VMT slot
+0046c4e4	TSaveGame.Destroy	Delphi VMT standard slot
+0046c654	TSaveGame.vmt_00c	Delphi VMT slot
+0046c760	TSaveGame.vmt_008	Delphi VMT slot
+0046d360	unit_040_finalization	Delphi unit init table
+0046d390	unit_040_initialization	Delphi unit init table
+0046d520	TCaptionForm.vmt_02c	Delphi VMT slot
+0046d584	TCaptionForm.vmt_00c	Delphi VMT slot
+0046e4f4	unit_046_finalization	Delphi unit init table
+0046e548	unit_046_initialization	Delphi unit init table
+0046e860	unit_047_finalization	Delphi unit init table
+0046e8d0	unit_047_initialization	Delphi unit init table
+0046ed58	TTuneUp.vmt_004	Delphi VMT slot
+0046ede8	TTuneUp.vmt_008	Delphi VMT slot
+0046ee30	TTuneUp.vmt_00c	Delphi VMT slot
+0046eedc	TTrack.vmt_000	Delphi VMT slot
+0046ef30	TTrack.Destroy	Delphi VMT standard slot
+0046ef70	TTrack.vmt_004	Delphi VMT slot
+0046f004	TTrack.vmt_008	Delphi VMT slot
+0046f02c	TTrack.vmt_00c	Delphi VMT slot
+0046f2b0	TCar.vmt_000	Delphi VMT slot
+0046f330	TCar.Destroy	Delphi VMT standard slot
+0046f3a0	TCar.vmt_004	Delphi VMT slot
+0046f4c4	TCar.vmt_008	Delphi VMT slot
+0046f504	TCar.vmt_00c	Delphi VMT slot
+0046f84c	TLeague.vmt_000	Delphi VMT slot
+0046f8f4	TLeague.Destroy	Delphi VMT standard slot
+0046f980	TLeague.vmt_004	Delphi VMT slot
+0046fa7c	TLeague.vmt_008	Delphi VMT slot
+0046fad0	TLeague.vmt_00c	Delphi VMT slot
+0046fb30	TStatic.vmt_000	Delphi VMT slot
+0046fbfc	TStatic.Destroy	Delphi VMT standard slot
+0046fca0	TStatic.vmt_004	Delphi VMT slot
+00470118	TStatic.vmt_00c	Delphi VMT slot
+00470158	TStatic.vmt_008	Delphi VMT slot
+00471268	unit_050_finalization	Delphi unit init table
+004712d8	unit_050_initialization	Delphi unit init table
+004712e0	unit_102_finalization	Delphi unit init table
+00471310	unit_102_initialization	Delphi unit init table
+00471ffc	unit_103_finalization	Delphi unit init table
+0047202c	unit_103_initialization	Delphi unit init table
+00472034	unit_104_finalization	Delphi unit init table

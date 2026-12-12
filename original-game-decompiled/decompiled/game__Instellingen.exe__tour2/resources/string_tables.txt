@@ -1,0 +1,18 @@
+id	lang	text
+1014	1033	Instellingen opslaan en venster sluiten
+1015	1033	Venster verlaten zonder de instellingen te wijzigen.
+1016	1033	Gebruik standaard instellingen
+1023	1033	Gebruik het videogeheugen voor het tonen van video.
+1024	1033	Gebruik het systeemgeheugen voor het tonen van video.
+1025	1033	Texture animaties gebruiken
+1027	1033	Texture grootte varieëren 
+1033	1033	Geluid met 3D-effecten gebruiken
+1034	1033	Geen geluid afspelen
+1035	1033	Animaties beeldvullend afspelen
+1036	1033	Misteffecten gebruiken
+1037	1033	Schermvernieuwing snelheid aan monitor aanpassen of niet
+1038	1033	Animaties afspelen
+1039	1033	Kies welk stuurprogramma gebruikt moet worden
+1045	1033	Transparantie aanzetten
+1046	1033	Helder beeld.
+1047	1033	Minder helder beeld.

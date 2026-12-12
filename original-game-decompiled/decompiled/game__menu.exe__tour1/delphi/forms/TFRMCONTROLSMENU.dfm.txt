@@ -1,0 +1,213 @@
+object frmControlsMenu: TfrmControlsMenu
+  Left = 218
+  Top = 170
+  Caption = 'frmControlsMenu'
+  KeyPreview = True
+  OnKeyDown = FormKeyDown
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgOverlay: TImage
+    Left = 215
+    Top = 75
+    Width = 415
+    Height = 363
+    Picture.Data = {binary 152098 bytes 07544269746d617016520200424d165202000000000036040000280000009f01}
+  end
+  object labSteerSensitivity: TLabel
+    Left = 533
+    Top = 252
+    Width = 101
+    Height = 16
+    Alignment = taCenter
+    AutoSize = False
+    Caption = 'Steer sensitivity'
+    Transparent = True
+  end
+  object grdKeys: TDaviGraphicGrid
+    Left = 230
+    Top = 99
+    Width = 394
+    Height = 141
+    BorderColor = clSilver
+    ColCount = 4
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 7
+    Row = 0
+    RowHeight = 35
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdKeysDrawCell
+  end
+  object lblTitle: TLabel
+    Top = 24
+  end
+  object lblStaticKeyConfig: TLabel
+    Left = 219
+    Top = 77
+    Width = 29
+    Height = 20
+    Caption = 'Title'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -16
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object lblHint: TLabel
+    Left = 326
+    Top = 249
+    Width = 207
+    Height = 61
+    AutoSize = False
+    Caption = 'lblHint'
+    WordWrap = True
+  end
+  object lblPlus: TLabel
+    Left = 616
+    Top = 267
+    Width = 7
+    Height = 16
+    Caption = '+'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object lblMin: TLabel
+    Left = 550
+    Top = 267
+    Width = 4
+    Height = 16
+    Caption = '-'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    Transparent = True
+  end
+  object btnConfigure: TDaviGraphicButton
+    Left = 216
+    Top = 254
+    Width = 100
+    Height = 50
+    Caption = 'Configure'
+    TabOrder = 2
+    TabStop = False
+    OnClick = btnConfigureClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnCancel: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Caption = 'Cancel'
+    TabOrder = 1
+    OnClick = btnCancelClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnOk: TDaviGraphicButton
+    Left = 9
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'OK'
+    TabOrder = 0
+    OnClick = btnOkClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnContextHelp: TDaviGraphicButton
+    Caption = 'btnContextHelp'
+    TabOrder = 4
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    Caption = 'btnHelp'
+    TabOrder = 3
+    TabStop = False
+  end
+  object optKeyboard: TDaviGraphicRadioButton
+    Left = 227
+    Top = 322
+    Width = 66
+    Height = 66
+    TabOrder = 5
+    TabStop = False
+    OnClick = optRadioClick
+    Definition = Data.btnKeyboard
+    DisabledFontColor = clSilver
+  end
+  object optJoystick: TDaviGraphicRadioButton
+    Left = 443
+    Top = 322
+    Width = 66
+    Height = 66
+    TabOrder = 6
+    TabStop = False
+    OnClick = optRadioClick
+    Definition = Data.btnJoystick
+    DisabledFontColor = clSilver
+  end
+  object optGamepad: TDaviGraphicRadioButton
+    Left = 335
+    Top = 322
+    Width = 66
+    Height = 66
+    TabOrder = 8
+    TabStop = False
+    OnClick = optRadioClick
+    Definition = Data.btnGamepad
+    DisabledFontColor = clSilver
+  end
+  object optSteer: TDaviGraphicRadioButton
+    Left = 553
+    Top = 322
+    Width = 66
+    Height = 66
+    TabOrder = 7
+    TabStop = False
+    OnClick = optRadioClick
+    Definition = Data.btnSteer
+    DisabledFontColor = clSilver
+  end
+  object trkSteerSensitivity: TDaviGraphicSlider
+    Left = 544
+    Top = 287
+    Width = 85
+    Height = 16
+    BackImage.Data = {binary 2342 bytes b6090000424db609000000000000360400002800000055000000100000000100}
+    Definition = Data.btnSlider
+    DelayTime = 250
+    LargeStep = 5
+    MarginHorz = 0
+    MarginVert = 0
+    Min = 0
+    Max = 100
+    Position = 0
+    RepeatTime = 50
+    TabOrder = 9
+    Text = 'trkSteerSensitivity'
+  end
+end

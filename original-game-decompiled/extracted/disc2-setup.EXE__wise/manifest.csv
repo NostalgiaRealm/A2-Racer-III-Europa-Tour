@@ -1,0 +1,37 @@
+index,overlay_offset,compressed,size,crc32,script_destination,all_script_destinations,written_to,name_source
+0,0x3051,7616,35340,baaf4d3a,,,WiseScript.bin,installer script (largest early stream containing %MAINDIR%)
+1,0x4e15,80955,155136,bc59814d,,,_unnamed/stream_001_00004e15.exe,no script record: installer-internal stream
+2,0x18a54,13094,26624,0b269048,,,_unnamed/stream_002_00018a54.exe,no script record: installer-internal stream
+3,0x1bd7e,715,2560,858b906d,,,_unnamed/stream_003_0001bd7e.exe,no script record: installer-internal stream
+4,0x1c04d,13208,27136,28a66c20,,,_unnamed/stream_004_0001c04d.exe,no script record: installer-internal stream
+5,0x1f3e9,3763,5607,2d0cba84,,,_unnamed/stream_005_0001f3e9.exe,no script record: installer-internal stream
+6,0x202a0,607,2560,d5f31285,,,_unnamed/stream_006_000202a0.exe,no script record: installer-internal stream
+7,0x20503,292,491,9e73351f,,,_unnamed/stream_007_00020503.bin,no script record: installer-internal stream
+8,0x2062b,2987,6656,4e58c0a5,%TEMP%\%W32INST_PATH_%,%TEMP%\%W32INST_PATH_%,TEMP/W32INST_PATH_,WiseScript record matched by CRC-32
+9,0x211da,103486,308274,e64f8d02,,,_unnamed/stream_009_000211da.bin,no script record: installer-internal stream
+10,0x3a61c,103486,308274,e64f8d02,,,_unnamed/stream_010_0003a61c.bin,no script record: installer-internal stream
+11,0x53a5e,19563,35994,e8055671,,,_unnamed/stream_011_00053a5e.bin,no script record: installer-internal stream
+12,0x586cd,25822,35897,567812e6,,,_unnamed/stream_012_000586cd.bin,no script record: installer-internal stream
+13,0x5ebaf,19561,35994,0d96a60b,,,_unnamed/stream_013_0005ebaf.bin,no script record: installer-internal stream
+14,0x6381c,25855,35917,96208ea7,,,_unnamed/stream_014_0006381c.bin,no script record: installer-internal stream
+15,0x69d1f,28918,36622,242e6df5,,,_unnamed/stream_015_00069d1f.bin,no script record: installer-internal stream
+16,0x70e19,22180,36510,edd33930,,,_unnamed/stream_016_00070e19.bin,no script record: installer-internal stream
+17,0x764c1,20993,36903,4e5a6327,,,_unnamed/stream_017_000764c1.bin,no script record: installer-internal stream
+18,0x7b6c6,19750,36467,4a03db07,,,_unnamed/stream_018_0007b6c6.bin,no script record: installer-internal stream
+19,0x803f0,17805,58674,af3dfd79,,,_unnamed/stream_019_000803f0.bin,no script record: installer-internal stream
+20,0x84981,40514,104368,de15bae5,%TOURDIR%\UnInst32.exe,%TOURDIR%\UnInst32.exe,TOURDIR/UnInst32.exe,WiseScript record matched by CRC-32
+21,0x8e7c7,1799,5466,53eacc48,%TOURDIR%\Uninst32.ini,%TOURDIR%\Uninst32.ini,TOURDIR/Uninst32.ini,WiseScript record matched by CRC-32
+22,0x8eed2,727087,1695232,6d38ae57,%SERVICE_DIR%\SERVICE.EXE,%SERVICE_DIR%\SERVICE.EXE,SERVICE_DIR/SERVICE.EXE,WiseScript record matched by CRC-32
+23,0x140705,83156,200192,5ef8a320,%SYS32%\httpct.ocx,%SYS32%\httpct.ocx,SYS32/httpct.ocx,WiseScript record matched by CRC-32
+24,0x154bdd,16516,35328,ae5c4eb3,%SYS32%\INETWH32.DLL,%SYS32%\INETWH32.DLL,SYS32/INETWH32.DLL,WiseScript record matched by CRC-32
+25,0x158c65,56313,114960,965bcbf8,%SYS32%\OLEPRO32.dll,%SYS32%\OLEPRO32.dll,SYS32/OLEPRO32.dll,WiseScript record matched by CRC-32
+26,0x166862,98849,240640,d4e4fb0a,%SYS32%\NMOCOD.DLL,%SYS32%\NMOCOD.DLL,SYS32/NMOCOD.DLL,WiseScript record matched by CRC-32
+27,0x17ea87,17000,48128,44b9264e,%SYS32%\NMSCKN.DLL,%SYS32%\NMSCKN.DLL,SYS32/NMSCKN.DLL,WiseScript record matched by CRC-32
+28,0x182cf3,19164,66560,78ec1de5,%SYS32%\NMORENU.DLL,%SYS32%\NMORENU.DLL,SYS32/NMORENU.DLL,WiseScript record matched by CRC-32
+29,0x1877d3,48028,213558,fba76a8b,%SERVICE_DIR%\SERVICE.HLP,%SERVICE_DIR%\SERVICE.HLP,SERVICE_DIR/SERVICE.HLP,WiseScript record matched by CRC-32
+30,0x193373,1160,2882,ea45d841,%SERVICE_DIR%\SERVICE.CNT,%SERVICE_DIR%\SERVICE.CNT,SERVICE_DIR/SERVICE.CNT,WiseScript record matched by CRC-32
+31,0x1937ff,3363,23177,5fc30ee4,%SERVICE_DIR%\SERVICE.GID,%SERVICE_DIR%\SERVICE.GID,SERVICE_DIR/SERVICE.GID,WiseScript record matched by CRC-32
+32,0x194526,29876,55296,ae5dcae3,%SYS32%\SERVICE.CPL,%SYS32%\SERVICE.CPL,SYS32/SERVICE.CPL,WiseScript record matched by CRC-32
+33,0x19b9de,393474,437528,acbb210c,%COMCTRL_EXE%,%COMCTRL_EXE%,COMCTRL_EXE,WiseScript record matched by CRC-32
+34,0x1fbae4,25832,35233,bd3a4f66,,,_unnamed/stream_034_001fbae4.bin,no script record: installer-internal stream
+35,0x201fd0,25831,35257,e37c417e,,,_unnamed/stream_035_00201fd0.bin,no script record: installer-internal stream

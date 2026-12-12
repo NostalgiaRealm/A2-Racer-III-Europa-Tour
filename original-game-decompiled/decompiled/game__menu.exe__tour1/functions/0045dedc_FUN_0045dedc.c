@@ -1,0 +1,43 @@
+
+/* ==== FUN_0045dedc @ 0045dedc ==== 
+ * signature: undefined __register FUN_0045dedc(int param_1, char param_2)
+ * body: 0045dedc-0045df87
+ */
+
+void FUN_0045dedc(int param_1,char param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined4 extraout_ECX;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  code *pcStack_18;
+  code *pcStack_14;
+  undefined4 *local_c;
+  undefined4 *local_8;
+  
+  pcStack_14 = (code *)&stack0xfffffffc;
+  local_8 = (undefined4 *)0x0;
+  local_c = (undefined4 *)0x0;
+  pcStack_18 = thunk_FUN_004034e0;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  FUN_0046bd38(*(int *)(*(int *)PTR_DAT_004750ac + 0x50),param_2);
+  TLabel_set_Visible(*(int **)(param_1 + 0x300),0,extraout_ECX);
+  uVar1 = FUN_0045dd40();
+  iVar2 = FUN_00470e20(*(int *)PTR_DAT_00474fb0,uVar1);
+  uVar1 = FUN_0045dd50();
+  iVar2 = FUN_004707e4(iVar2,uVar1);
+  FUN_00403c5c((int *)&local_c,(byte *)(iVar2 + 0x4c));
+  FUN_00403d04((int *)&local_8,*(undefined4 **)(*(int *)PTR_DAT_00474d78 + 0x110),local_c);
+  TAnimate_set_FileName(*(int **)(param_1 + 0x300),local_8);
+  FUN_0045e220(param_1);
+  *in_FS_OFFSET = uStack_1c;
+  pcStack_14 = FUN_0045df8f;
+  pcStack_18 = (code *)0x45df87;
+  FUN_00403a60((int *)&local_c,2);
+  return;
+}
+
+

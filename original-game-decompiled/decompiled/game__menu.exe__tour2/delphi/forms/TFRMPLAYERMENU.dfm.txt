@@ -1,0 +1,234 @@
+object frmPlayerMenu: TfrmPlayerMenu
+  Left = 237
+  Top = 194
+  Caption = 'frmPlayerMenu'
+  ClientWidth = 641
+  PixelsPerInch = 96
+  TextHeight = 13
+  object imgBackGround: TImage
+    Width = 641
+  end
+  object imgOverlay: TImage
+    Left = 215
+    Top = 80
+    Width = 415
+    Height = 385
+    Picture.Data = {binary 161250 bytes 07544269746d6170d6750200424dd67502000000000036040000280000009f01}
+  end
+  object lblStaticPlayer1: TLabel
+    Left = 224
+    Top = 82
+    Width = 29
+    Height = 13
+    Caption = 'Player'
+    Transparent = True
+  end
+  object lblStaticCar1: TLabel
+    Left = 449
+    Top = 82
+    Width = 16
+    Height = 13
+    Caption = 'Car'
+    Transparent = True
+  end
+  object lblStaticMoney1: TLabel
+    Left = 352
+    Top = 82
+    Width = 32
+    Height = 13
+    Caption = 'Money'
+    Transparent = True
+  end
+  object grdSaveGames: TDaviGraphicGrid
+    Left = 224
+    Top = 114
+    Width = 370
+    Height = 222
+    BorderColor = clSilver
+    ColCount = 4
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clRed
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 8
+    Row = 0
+    RowHeight = 28
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdSaveGamesDrawCell
+    OnDblClick = btnLoadClick
+  end
+  object lblDate: TLabel
+    Left = 529
+    Top = 83
+    Width = 23
+    Height = 13
+    Caption = 'Date'
+    Transparent = True
+  end
+  object grdCurrent: TDaviGraphicGrid
+    Left = 226
+    Top = 422
+    Width = 401
+    Height = 35
+    BorderColor = clSilver
+    ColCount = 3
+    FontHighlight.Charset = DEFAULT_CHARSET
+    FontHighlight.Color = clWindowText
+    FontHighlight.Height = -11
+    FontHighlight.Name = 'MS Sans Serif'
+    FontHighlight.Style = []
+    FontHeader.Charset = DEFAULT_CHARSET
+    FontHeader.Color = clWindowText
+    FontHeader.Height = -11
+    FontHeader.Name = 'MS Sans Serif'
+    FontHeader.Style = []
+    GridLineColor = clSilver
+    MouseTracking = False
+    RowCount = 1
+    Row = 0
+    RowHeight = 28
+    ShowBorder = False
+    ShowGridLines = False
+    TopRow = 0
+    OnDrawCell = grdCurrentDrawCell
+  end
+  object lblStaticPlayer2: TLabel
+    Left = 224
+    Top = 398
+    Width = 29
+    Height = 13
+    Caption = 'Player'
+    Transparent = True
+  end
+  object lblStaticMoney2: TLabel
+    Left = 372
+    Top = 398
+    Width = 32
+    Height = 13
+    Caption = 'Money'
+    Transparent = True
+  end
+  object lblStaticCar2: TLabel
+    Left = 530
+    Top = 398
+    Width = 16
+    Height = 13
+    Caption = 'Car'
+    Transparent = True
+  end
+  object lblTitle: TLabel
+    Top = 27
+  end
+  object lblStaticCurrentPlayer: TLabel
+    Left = 224
+    Top = 363
+    Width = 65
+    Height = 13
+    Caption = 'Current player'
+    Transparent = True
+  end
+  object btnContextHelp: TDaviGraphicButton
+    TabOrder = 7
+    TabStop = False
+  end
+  object btnHelp: TDaviGraphicButton
+    TabOrder = 6
+    TabStop = False
+  end
+  object btnNewPlayer: TDaviGraphicButton
+    Left = 10
+    Top = 140
+    Width = 100
+    Height = 50
+    Caption = 'New player'
+    TabOrder = 0
+    OnClick = btnNewPlayerClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnSave: TDaviGraphicButton
+    Left = 10
+    Top = 195
+    Width = 100
+    Height = 50
+    Caption = 'Save'
+    TabOrder = 1
+    OnClick = btnSaveClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnChangeName: TDaviGraphicButton
+    Left = 10
+    Top = 305
+    Width = 100
+    Height = 50
+    Caption = 'Change name'
+    TabOrder = 3
+    OnClick = btnChangeNameClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnDeletePlayer: TDaviGraphicButton
+    Left = 10
+    Top = 360
+    Width = 100
+    Height = 50
+    Caption = 'Delete player'
+    TabOrder = 4
+    OnClick = btnDeletePlayerClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnLoad: TDaviGraphicButton
+    Left = 10
+    Top = 250
+    Width = 100
+    Height = 50
+    Caption = 'Load'
+    TabOrder = 2
+    OnClick = btnLoadClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object btnOk: TDaviGraphicButton
+    Left = 10
+    Top = 415
+    Width = 100
+    Height = 50
+    Cancel = True
+    Caption = 'Ok'
+    TabOrder = 5
+    OnClick = btnOkClick
+    Definition = Data.btnDef
+    DisabledFontColor = clSilver
+  end
+  object Scrollbar: TDaviGraphicScrollbar
+    Left = 605
+    Top = 110
+    Width = 16
+    Height = 223
+    BackImage.Data = {binary 3874 bytes e6120000424de612000000000000360400002800000010000000eb0000000100}
+    Definition = Data.btnScroll
+    DelayTime = 250
+    LargeStep = 5
+    MarginHorz = 0
+    MarginVert = 0
+    Min = 0
+    Max = 50
+    Position = 0
+    RepeatTime = 50
+    OnChange = ScrollbarChange
+    TabOrder = 8
+    Text = 'Scrollbar'
+  end
+end

@@ -1,0 +1,23 @@
+19:50:17 batch start: 1 modules, ceiling 8.0 GB, at most 1 jobs
+19:50:30 game__tour-launcher                                              13s ok 149 functions, 0 assembly-only
+19:50:32 batch finished: 1 modules, 0 failed []
+19:50:36 batch start: 2 modules, ceiling 22.0 GB, at most 2 jobs
+19:53:03 game__spel.dat__tour2                                           146s ok 3589 functions, 1 assembly-only
+19:53:03 game__spel.dat__tour1                                           147s ok 3589 functions, 1 assembly-only
+19:53:04 batch finished: 2 modules, 0 failed []
+19:53:04 batch start: 11 modules, ceiling 14.0 GB, at most 3 jobs
+19:53:04 game__tour-launcher                                               0s skip
+19:53:05 game__spel.dat__tour1                                             0s skip
+19:53:06 game__spel.dat__tour2                                             0s skip
+19:53:06 delphi_scan davilex__autorun.exe: autorun.exe classes 49 seeds 118 units 14 forms 0
+19:53:20 game__Instellingen.exe__tour1                                    16s ok 159 functions, 0 assembly-only
+19:53:20 game__Instellingen.exe__tour2                                    16s ok 159 functions, 0 assembly-only
+19:53:21 davilex__autorun.exe                                             14s ok 899 functions, 0 assembly-only
+19:53:22 delphi_scan game__menu.exe__tour2: Menu.exe classes 238 seeds 1768 units 105 forms 42
+19:53:54 game__menu.exe__tour2                                            32s ok 5222 functions, 0 assembly-only
+19:53:56 delphi_scan game__menu.exe__tour1: menu.exe classes 238 seeds 1768 units 105 forms 42
+19:54:28 game__menu.exe__tour1                                            32s ok 5246 functions, 0 assembly-only
+19:54:36 installer__root-launcher-wise                                     7s ok 26 functions, 0 assembly-only
+19:54:46 installer__setup.EXE__disc2                                       7s ok 26 functions, 0 assembly-only
+19:54:55 installer__setup.EXE__disc1                                       7s ok 26 functions, 0 assembly-only
+19:54:57 batch finished: 11 modules, 0 failed []

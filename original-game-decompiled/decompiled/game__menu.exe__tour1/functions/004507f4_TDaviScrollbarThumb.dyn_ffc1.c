@@ -1,0 +1,17 @@
+
+/* ==== TDaviScrollbarThumb.dyn_ffc1 @ 004507f4 ==== 
+ * signature: undefined TDaviScrollbarThumb.dyn_ffc1(void)
+ * body: 004507f4-00450811
+ * note: Name source: Delphi dynamic method table
+ */
+
+/* Name source: Delphi dynamic method table */
+
+void TDaviScrollbarThumb_dyn_ffc1(int param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  FUN_0040305c(*(int **)(param_1 + 0x224),param_2,param_3);
+  return;
+}
+
+

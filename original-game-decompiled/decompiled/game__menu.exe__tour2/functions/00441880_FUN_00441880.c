@@ -1,0 +1,18 @@
+
+/* ==== FUN_00441880 @ 00441880 ==== 
+ * signature: int __register FUN_00441880(void)
+ * body: 00441880-004418a3
+ */
+
+int FUN_00441880(void)
+
+{
+  undefined4 local_28;
+  int iStack_24;
+  
+  local_28 = 0x28;
+  (**(code **)PTR_DAT_00473df8)();
+  return iStack_24 - (int)&local_28;
+}
+
+
