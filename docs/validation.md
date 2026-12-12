@@ -360,3 +360,18 @@ The hits inside the picture are the Dortmund gap described under 1.1.1 (in the o
 **Not covered:** a real phone; the finish table in portrait (it stays with the view, not looked at); performance was not measured again (the roof adds 12 triangles a frame); Safari.
 
 **Desktop packages 1.1.2.** Package content: Linux x64 and Windows x64, 781 game files, game tree `83483d59…`, 5 wrapper files. Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`: pass, 0 errors; chooser as before; Tour 1 1805 ticks, 47 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 40 reads, 0 of Tour 1. The Windows and macOS packages were not started.
+
+## Releases 1.1.1 and 1.1.2 (hosts)
+
+Checked after publishing, without being signed in (`curl`, `git clone` with no credentials):
+
+| Check | GitHub | GitLab |
+|---|---|---|
+| v1.1.1 assets against its `SHA256SUMS.txt` | 12 of 12 match | 12 of 12 match; release on `4332b7d8…`, 13 links |
+| v1.1.2 assets against its `SHA256SUMS.txt` | 12 of 12 match; the latest release, not a draft, 13 assets | 12 of 12 match; release on `ecf733e2…`, 13 links; the same `SHA256SUMS.txt` |
+| Fresh clone of v1.1.2 | `ecf733e2…`, 27,021 files | same |
+| `large-files` restore in that clone | Tour 2 `rcs.img` `c1ed6e55…`, the disc's hash | same |
+
+Neither release contains the decompile archive: it is unchanged since v1.1.0, and the notes link there.
+
+Site after the 1.1.2 deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1: gas 100, top speed 28.93, 46 range reads of its own `rcs.img`. Tour 2: gas 100, top speed 26.17, 44 reads. Neither tour read the other's files. Portrait screenshot of the live site: `evidence/portrait/live-tour1-390x844.png`.
