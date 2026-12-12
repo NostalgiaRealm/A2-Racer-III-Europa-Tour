@@ -148,6 +148,16 @@ await page.evaluate(() => {
 await page.waitForTimeout(4000);
 await shot('06-race-start');
 say('race running');
+// The video mode the menu gave the race (a new player's default) and the 3D view's size.
+report.video = await page.evaluate(() => {
+  const a = window.__app;
+  const r = a.runner;
+  return {
+    resolution: Number(a.vfs.parsedIni('raser.ini').get('PROGRAM', 'RESOLUTION')), lowMode: r.lowMode || null,
+    renderSize: r.effectiveSize, css: [innerWidth, innerHeight], dpr: devicePixelRatio, setting: a.settings.get('resolution'),
+  };
+});
+say(`video: ${JSON.stringify(report.video)}`);
 const t0 = Date.now();
 let shots = 0;
 let last = 0;

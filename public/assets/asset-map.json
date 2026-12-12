@@ -35,8 +35,428 @@
 "output": "tour1/media/intro.mp4"
 },
 {
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TCAPTIONFORM_0.dfm.bin",
+"sha256": "22cde50ef95c0dc6821172c78477fdfc8f1ef17f6c810ad5d7fe3197ddb55d69",
+"output": "tour1/menu/forms.json#TCAPTIONFORM"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TDATA_0.dfm.bin",
+"sha256": "e56593199d16716f42628dd3e72a6bf69fc07fa7b56637d70d8e9eacb08a860b",
+"output": "tour1/menu/forms.json#TDATA"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMBONUS1STPLACE_0.dfm.bin",
+"sha256": "bd14f338b09534432d67bf3d3b8b552c7b0af6071aa1226c0f25e266ef3cebbc",
+"output": "tour1/menu/forms.json#TFRMBONUS1STPLACE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMBONUSCAR_0.dfm.bin",
+"sha256": "0728a774a7a1e6ed3e759ad44ce79c26f2eb32b856644ea3fdda05a6f5aa1968",
+"output": "tour1/menu/forms.json#TFRMBONUSCAR"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMCONTROLSMENU_0.dfm.bin",
+"sha256": "f72cab709d376b1c9d7ba1850aa5ac67472d3d22d74db249ac3ee99141c4001c",
+"output": "tour1/menu/forms.json#TFRMCONTROLSMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMFINISHEDLEAGUE1_0.dfm.bin",
+"sha256": "c6f4eeb0a46f69373eee63a4d7fa4a9ef428cb0f23cdc3b38175af62ba937c50",
+"output": "tour1/menu/forms.json#TFRMFINISHEDLEAGUE1"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMFINISHEDTOURNAMENT_0.dfm.bin",
+"sha256": "fee9586a3594a0676fdd8850848adf1f13819b8d5df77629b7e55a7c0375a084",
+"output": "tour1/menu/forms.json#TFRMFINISHEDTOURNAMENT"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMGARAGE_0.dfm.bin",
+"sha256": "ffef9c94100e9e4a43c96c5cec5599733876b8592bd62c465496bdd79f8df886",
+"output": "tour1/menu/forms.json#TFRMGARAGE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMHALLOFFAMEBASE_0.dfm.bin",
+"sha256": "b0863e748c9d5b1194d75c01d1031b2a3f5c91c09a99ffb9eab2a73f7c8b10e4",
+"output": "tour1/menu/forms.json#TFRMHALLOFFAMEBASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMHALLOFFAMEFLOW_0.dfm.bin",
+"sha256": "16e014339debd98b7008d9cc2f725344c8f0ef8711b67ba1d8e3098974bd0cdb",
+"output": "tour1/menu/forms.json#TFRMHALLOFFAMEFLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMHALLOFFAMESIDE_0.dfm.bin",
+"sha256": "e0c56e0ce25f88f5589fd516d93234b9cfa64eaff235cd15391a507c7493cd4e",
+"output": "tour1/menu/forms.json#TFRMHALLOFFAMESIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMHELP_0.dfm.bin",
+"sha256": "869d252555b63d77f3cc7c074bcccfd889287e8a2723a981c9d5be04b99c2603",
+"output": "tour1/menu/forms.json#TFRMHELP"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMINTRO_0.dfm.bin",
+"sha256": "f13fff9eeee7f393bcd66cbee21fee8c31b87184f3581c9b9f3756cfcdd25785",
+"output": "tour1/menu/forms.json#TFRMINTRO"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUEMENU_0.dfm.bin",
+"sha256": "fc6929fb5e6c073aa6d6c50a6456aacaaf98ebbe7d03f4a5482da357491ae387",
+"output": "tour1/menu/forms.json#TFRMLEAGUEMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS1BASE_0.dfm.bin",
+"sha256": "d97b05f3fa376db998af56ffcd1d7c840f3fa242634635457cd1d94e7fa02472",
+"output": "tour1/menu/forms.json#TFRMLEAGUERESULTS1BASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS1FLOW_0.dfm.bin",
+"sha256": "1cf513fdee963424489722cb637e81c880aa75792976be83899f54719f244e5d",
+"output": "tour1/menu/forms.json#TFRMLEAGUERESULTS1FLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS1SIDE_0.dfm.bin",
+"sha256": "b3d2c124aaa7bb5ea9e31f51f3498a426df1e2fb9fcdd19a1590b43dc431af55",
+"output": "tour1/menu/forms.json#TFRMLEAGUERESULTS1SIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS2BASE_0.dfm.bin",
+"sha256": "0fd44b79d5d1702306b9cbe628de9991aa5bc6f66d58f01ba061a49a316bfcf2",
+"output": "tour1/menu/forms.json#TFRMLEAGUERESULTS2BASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS2FLOW_0.dfm.bin",
+"sha256": "d8eaa5ed29b5d4f72cde86864dc2b84dbb0b63ffeee0e2309bc61ad47e315929",
+"output": "tour1/menu/forms.json#TFRMLEAGUERESULTS2FLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS2SIDE_0.dfm.bin",
+"sha256": "ce9638963da4ac1931edbcf32c8d3a121e4c33fe1485d9917dc5858a9e07a91e",
+"output": "tour1/menu/forms.json#TFRMLEAGUERESULTS2SIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMMAIN_0.dfm.bin",
+"sha256": "f7af56c44644a06074528454ba39ac6d015feed7d2e37b7ab323dde8fc4776f4",
+"output": "tour1/menu/forms.json#TFRMMAIN"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMMENUDIALOG_0.dfm.bin",
+"sha256": "20db9b8d9612b51ccff69777744e762867befffd1a9ae585ae645d3391e867a5",
+"output": "tour1/menu/forms.json#TFRMMENUDIALOG"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMOPTIONSMENUBASE_0.dfm.bin",
+"sha256": "04603af526d7b5e1bc5e3d7eb939efc83fe720efe114b39c30043a2193f7758f",
+"output": "tour1/menu/forms.json#TFRMOPTIONSMENUBASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMOPTIONSMENUFLOW_0.dfm.bin",
+"sha256": "f5d93513c0e875ceb1dfb62e12166ef0e9747a43af26327df93a7090b4f435c4",
+"output": "tour1/menu/forms.json#TFRMOPTIONSMENUFLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMOPTIONSMENUSIDE_0.dfm.bin",
+"sha256": "1e0a193e46ee43167b771750e41e50e0a6528825f262ed5c3f95a1b606400c5a",
+"output": "tour1/menu/forms.json#TFRMOPTIONSMENUSIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMPLAYERMENU_0.dfm.bin",
+"sha256": "a42be7fb543ccf91fccebc241815eb0bb51dfae70baee8670600e16a47e5a060",
+"output": "tour1/menu/forms.json#TFRMPLAYERMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMPLAYERNAME_0.dfm.bin",
+"sha256": "325007caf59412c10439e1300911d55d6030f779be92d9765b089af2936d6579",
+"output": "tour1/menu/forms.json#TFRMPLAYERNAME"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMQUICKRACEMENU_0.dfm.bin",
+"sha256": "cc55ca15d00795e3bfd67e45c26888e3a2047130be2583f0b9a5640665335238",
+"output": "tour1/menu/forms.json#TFRMQUICKRACEMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMQUICKRACERESULTSMENU_0.dfm.bin",
+"sha256": "238cfda77f3d367bf86ce3df459addf78e455213821d2361b7d5a9c5190ef394",
+"output": "tour1/menu/forms.json#TFRMQUICKRACERESULTSMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMRACEMENU_0.dfm.bin",
+"sha256": "ee7db946346dd441df7933a3c68a10569069da72d7dfdae00b6d26e8ab7f56de",
+"output": "tour1/menu/forms.json#TFRMRACEMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMSETTINGSMENU_0.dfm.bin",
+"sha256": "41937af176db01a93e4b9ca0568d83c633c751a02b43baaa5eb3cae93e82ae27",
+"output": "tour1/menu/forms.json#TFRMSETTINGSMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMSHOWROOM_0.dfm.bin",
+"sha256": "c5ffc5fbb6266c9c1553fe578510ba96f3acdda1f2e2176789bce147ebfc39e2",
+"output": "tour1/menu/forms.json#TFRMSHOWROOM"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMSTARTINFO_0.dfm.bin",
+"sha256": "1cb5d153b28a65707905eeb30643158689ebed063f7ce63bbf95543c0a94e3aa",
+"output": "tour1/menu/forms.json#TFRMSTARTINFO"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMTIMETRIALMENU_0.dfm.bin",
+"sha256": "55d5e9d7719ae614b2640fef97ad24cc871e1c25d8ef88032e3d5205adc8011a",
+"output": "tour1/menu/forms.json#TFRMTIMETRIALMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMTIMETRIALRESULTS_0.dfm.bin",
+"sha256": "3bd714358c04913668976923bcbbbbacffa94e3ed8624a9ed9258efdbb7f709f",
+"output": "tour1/menu/forms.json#TFRMTIMETRIALRESULTS"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMTOURNAMENTMENU_0.dfm.bin",
+"sha256": "df494a9617fc08550e9220196c794178cb64976122a1c3b98c19f7640dcfbe2f",
+"output": "tour1/menu/forms.json#TFRMTOURNAMENTMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMTRACKINFO_0.dfm.bin",
+"sha256": "ec87d701bc87c7adfa4b5d178ddf2e722e1cae7ee8e4f71233bd38ee7b4bbca2",
+"output": "tour1/menu/forms.json#TFRMTRACKINFO"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMTRYAGAIN_0.dfm.bin",
+"sha256": "2d7791d8fcda3c5e24a08193fbfff56ff3852c74bc384ab0f902284976708b59",
+"output": "tour1/menu/forms.json#TFRMTRYAGAIN"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMTTBONUSCAR_0.dfm.bin",
+"sha256": "bd4708bf500caceb885bf4b7298cad8b12541ca47518ba2f5127f568f08fcbcf",
+"output": "tour1/menu/forms.json#TFRMTTBONUSCAR"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TFRMWELCOMELEAGUE_0.dfm.bin",
+"sha256": "4224e1587e274cd04aae65b1b243cd1fee8cd12fac69a4e339554e5904119bcd",
+"output": "tour1/menu/forms.json#TFRMWELCOMELEAGUE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TGAMEMENUSCREEN_0.dfm.bin",
+"sha256": "bc8dbd7580a6a8899318f6e7727e4f321ac6f4724f4b022fdde7072a922595ce",
+"output": "tour1/menu/forms.json#TGAMEMENUSCREEN"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour1/resources/RCDATA/RCDATA_TSINGLETONFORM_0.dfm.bin",
+"sha256": "b1fb5231def66391330a4748787552fb0bdbd1882ca422e2d19ad264b27baf1d",
+"output": "tour1/menu/forms.json#TSINGLETONFORM"
+},
+{
 "source": "original-game-decompiled/original/disc2/Data/intro.avi",
 "sha256": "7e1221bcf002370ab0cd7e0838dcdf1add53b7f8c06793c40295c390a0a7e3b9",
 "output": "tour2/media/intro.mp4"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TCAPTIONFORM_0.dfm.bin",
+"sha256": "22cde50ef95c0dc6821172c78477fdfc8f1ef17f6c810ad5d7fe3197ddb55d69",
+"output": "tour2/menu/forms.json#TCAPTIONFORM"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TDATA_0.dfm.bin",
+"sha256": "e56593199d16716f42628dd3e72a6bf69fc07fa7b56637d70d8e9eacb08a860b",
+"output": "tour2/menu/forms.json#TDATA"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMBONUS1STPLACE_0.dfm.bin",
+"sha256": "bd14f338b09534432d67bf3d3b8b552c7b0af6071aa1226c0f25e266ef3cebbc",
+"output": "tour2/menu/forms.json#TFRMBONUS1STPLACE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMBONUSCAR_0.dfm.bin",
+"sha256": "0728a774a7a1e6ed3e759ad44ce79c26f2eb32b856644ea3fdda05a6f5aa1968",
+"output": "tour2/menu/forms.json#TFRMBONUSCAR"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMCONTROLSMENU_0.dfm.bin",
+"sha256": "f72cab709d376b1c9d7ba1850aa5ac67472d3d22d74db249ac3ee99141c4001c",
+"output": "tour2/menu/forms.json#TFRMCONTROLSMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMFINISHEDLEAGUE1_0.dfm.bin",
+"sha256": "c6f4eeb0a46f69373eee63a4d7fa4a9ef428cb0f23cdc3b38175af62ba937c50",
+"output": "tour2/menu/forms.json#TFRMFINISHEDLEAGUE1"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMFINISHEDTOURNAMENT_0.dfm.bin",
+"sha256": "fee9586a3594a0676fdd8850848adf1f13819b8d5df77629b7e55a7c0375a084",
+"output": "tour2/menu/forms.json#TFRMFINISHEDTOURNAMENT"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMGARAGE_0.dfm.bin",
+"sha256": "d4ddd318516c70744af7afae588ed52dd9beca1faecb5113a08235a21b104e49",
+"output": "tour2/menu/forms.json#TFRMGARAGE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMHALLOFFAMEBASE_0.dfm.bin",
+"sha256": "b0863e748c9d5b1194d75c01d1031b2a3f5c91c09a99ffb9eab2a73f7c8b10e4",
+"output": "tour2/menu/forms.json#TFRMHALLOFFAMEBASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMHALLOFFAMEFLOW_0.dfm.bin",
+"sha256": "16e014339debd98b7008d9cc2f725344c8f0ef8711b67ba1d8e3098974bd0cdb",
+"output": "tour2/menu/forms.json#TFRMHALLOFFAMEFLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMHALLOFFAMESIDE_0.dfm.bin",
+"sha256": "e0c56e0ce25f88f5589fd516d93234b9cfa64eaff235cd15391a507c7493cd4e",
+"output": "tour2/menu/forms.json#TFRMHALLOFFAMESIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMHELP_0.dfm.bin",
+"sha256": "869d252555b63d77f3cc7c074bcccfd889287e8a2723a981c9d5be04b99c2603",
+"output": "tour2/menu/forms.json#TFRMHELP"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMINTRO_0.dfm.bin",
+"sha256": "f13fff9eeee7f393bcd66cbee21fee8c31b87184f3581c9b9f3756cfcdd25785",
+"output": "tour2/menu/forms.json#TFRMINTRO"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUEMENU_0.dfm.bin",
+"sha256": "fc6929fb5e6c073aa6d6c50a6456aacaaf98ebbe7d03f4a5482da357491ae387",
+"output": "tour2/menu/forms.json#TFRMLEAGUEMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS1BASE_0.dfm.bin",
+"sha256": "d97b05f3fa376db998af56ffcd1d7c840f3fa242634635457cd1d94e7fa02472",
+"output": "tour2/menu/forms.json#TFRMLEAGUERESULTS1BASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS1FLOW_0.dfm.bin",
+"sha256": "1cf513fdee963424489722cb637e81c880aa75792976be83899f54719f244e5d",
+"output": "tour2/menu/forms.json#TFRMLEAGUERESULTS1FLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS1SIDE_0.dfm.bin",
+"sha256": "b3d2c124aaa7bb5ea9e31f51f3498a426df1e2fb9fcdd19a1590b43dc431af55",
+"output": "tour2/menu/forms.json#TFRMLEAGUERESULTS1SIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS2BASE_0.dfm.bin",
+"sha256": "0fd44b79d5d1702306b9cbe628de9991aa5bc6f66d58f01ba061a49a316bfcf2",
+"output": "tour2/menu/forms.json#TFRMLEAGUERESULTS2BASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS2FLOW_0.dfm.bin",
+"sha256": "d8eaa5ed29b5d4f72cde86864dc2b84dbb0b63ffeee0e2309bc61ad47e315929",
+"output": "tour2/menu/forms.json#TFRMLEAGUERESULTS2FLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMLEAGUERESULTS2SIDE_0.dfm.bin",
+"sha256": "ce9638963da4ac1931edbcf32c8d3a121e4c33fe1485d9917dc5858a9e07a91e",
+"output": "tour2/menu/forms.json#TFRMLEAGUERESULTS2SIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMMAIN_0.dfm.bin",
+"sha256": "f7af56c44644a06074528454ba39ac6d015feed7d2e37b7ab323dde8fc4776f4",
+"output": "tour2/menu/forms.json#TFRMMAIN"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMMENUDIALOG_0.dfm.bin",
+"sha256": "20db9b8d9612b51ccff69777744e762867befffd1a9ae585ae645d3391e867a5",
+"output": "tour2/menu/forms.json#TFRMMENUDIALOG"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMOPTIONSMENUBASE_0.dfm.bin",
+"sha256": "04603af526d7b5e1bc5e3d7eb939efc83fe720efe114b39c30043a2193f7758f",
+"output": "tour2/menu/forms.json#TFRMOPTIONSMENUBASE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMOPTIONSMENUFLOW_0.dfm.bin",
+"sha256": "f5d93513c0e875ceb1dfb62e12166ef0e9747a43af26327df93a7090b4f435c4",
+"output": "tour2/menu/forms.json#TFRMOPTIONSMENUFLOW"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMOPTIONSMENUSIDE_0.dfm.bin",
+"sha256": "1e0a193e46ee43167b771750e41e50e0a6528825f262ed5c3f95a1b606400c5a",
+"output": "tour2/menu/forms.json#TFRMOPTIONSMENUSIDE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMPLAYERMENU_0.dfm.bin",
+"sha256": "a42be7fb543ccf91fccebc241815eb0bb51dfae70baee8670600e16a47e5a060",
+"output": "tour2/menu/forms.json#TFRMPLAYERMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMPLAYERNAME_0.dfm.bin",
+"sha256": "325007caf59412c10439e1300911d55d6030f779be92d9765b089af2936d6579",
+"output": "tour2/menu/forms.json#TFRMPLAYERNAME"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMQUICKRACEMENU_0.dfm.bin",
+"sha256": "cc55ca15d00795e3bfd67e45c26888e3a2047130be2583f0b9a5640665335238",
+"output": "tour2/menu/forms.json#TFRMQUICKRACEMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMQUICKRACERESULTSMENU_0.dfm.bin",
+"sha256": "238cfda77f3d367bf86ce3df459addf78e455213821d2361b7d5a9c5190ef394",
+"output": "tour2/menu/forms.json#TFRMQUICKRACERESULTSMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMRACEMENU_0.dfm.bin",
+"sha256": "ee7db946346dd441df7933a3c68a10569069da72d7dfdae00b6d26e8ab7f56de",
+"output": "tour2/menu/forms.json#TFRMRACEMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMSETTINGSMENU_0.dfm.bin",
+"sha256": "41937af176db01a93e4b9ca0568d83c633c751a02b43baaa5eb3cae93e82ae27",
+"output": "tour2/menu/forms.json#TFRMSETTINGSMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMSHOWROOM_0.dfm.bin",
+"sha256": "c5ffc5fbb6266c9c1553fe578510ba96f3acdda1f2e2176789bce147ebfc39e2",
+"output": "tour2/menu/forms.json#TFRMSHOWROOM"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMSTARTINFO_0.dfm.bin",
+"sha256": "1cb5d153b28a65707905eeb30643158689ebed063f7ce63bbf95543c0a94e3aa",
+"output": "tour2/menu/forms.json#TFRMSTARTINFO"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMTIMETRIALMENU_0.dfm.bin",
+"sha256": "55d5e9d7719ae614b2640fef97ad24cc871e1c25d8ef88032e3d5205adc8011a",
+"output": "tour2/menu/forms.json#TFRMTIMETRIALMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMTIMETRIALRESULTS_0.dfm.bin",
+"sha256": "3bd714358c04913668976923bcbbbbacffa94e3ed8624a9ed9258efdbb7f709f",
+"output": "tour2/menu/forms.json#TFRMTIMETRIALRESULTS"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMTOURNAMENTMENU_0.dfm.bin",
+"sha256": "df494a9617fc08550e9220196c794178cb64976122a1c3b98c19f7640dcfbe2f",
+"output": "tour2/menu/forms.json#TFRMTOURNAMENTMENU"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMTRACKINFO_0.dfm.bin",
+"sha256": "ec87d701bc87c7adfa4b5d178ddf2e722e1cae7ee8e4f71233bd38ee7b4bbca2",
+"output": "tour2/menu/forms.json#TFRMTRACKINFO"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMTRYAGAIN_0.dfm.bin",
+"sha256": "2d7791d8fcda3c5e24a08193fbfff56ff3852c74bc384ab0f902284976708b59",
+"output": "tour2/menu/forms.json#TFRMTRYAGAIN"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMTTBONUSCAR_0.dfm.bin",
+"sha256": "bd4708bf500caceb885bf4b7298cad8b12541ca47518ba2f5127f568f08fcbcf",
+"output": "tour2/menu/forms.json#TFRMTTBONUSCAR"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TFRMWELCOMELEAGUE_0.dfm.bin",
+"sha256": "4224e1587e274cd04aae65b1b243cd1fee8cd12fac69a4e339554e5904119bcd",
+"output": "tour2/menu/forms.json#TFRMWELCOMELEAGUE"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TGAMEMENUSCREEN_0.dfm.bin",
+"sha256": "bc8dbd7580a6a8899318f6e7727e4f321ac6f4724f4b022fdde7072a922595ce",
+"output": "tour2/menu/forms.json#TGAMEMENUSCREEN"
+},
+{
+"source": "original-game-decompiled/decompiled/game__menu.exe__tour2/resources/RCDATA/RCDATA_TSINGLETONFORM_0.dfm.bin",
+"sha256": "b1fb5231def66391330a4748787552fb0bdbd1882ca422e2d19ad264b27baf1d",
+"output": "tour2/menu/forms.json#TSINGLETONFORM"
 }
 ]

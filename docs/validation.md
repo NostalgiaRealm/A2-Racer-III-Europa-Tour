@@ -398,3 +398,16 @@ The buffer is 39.66 s and loops. Pass, no console errors. Not checked: listening
 Checked after publishing, without being signed in. GitHub: 12 of 12 assets match `SHA256SUMS.txt`; latest release, not a draft, 13 assets (DMGs from macOS run 49027388837). GitLab: 12 of 12 match, the same `SHA256SUMS.txt`; release on `b9594872…`, 13 links. Fresh clone of v1.1.3 from each: `b9594872…`, 27,027 files, `public/assets/chooser/installer.wav` `46642c99…` (the disc's file).
 
 Site after the deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1: gas 100, top speed 28.89, 44 range reads of its own `rcs.img`. Tour 2: gas 100, top speed 26.11, 45 reads. Neither tour read the other's files. `node tools/check-chooser-music.mjs --url https://games.nostalgiarealm.com/a2racer3/`: pass (`evidence/chooser/live/`).
+
+## 3D default and menu bitmaps (1.1.4)
+
+- **New player's video mode.** `node tools/check-menu.mjs` with a new player in each tour: Spelinstellingen shows 3D selected (`optVideoMode3`). `node tools/check-flow.mjs --tour 1 --quit-after 15` and `--tour 2 --league 1 --quit-after 15` now record the race's video mode. Both: `raser.ini` RESOLUTION 3, no 8-bit fallback, render size 1280×720 on a 1280×720 window at DPR 1 (setting "auto"), 0 errors.
+- **Mobile.** Code check: `Settings.renderSize` for "auto" is CSS size × device pixel ratio, capped only by the GPU's texture limit; nothing in the port lowers it for touch or mobile. The phone benchmark (Mobile performance above) ran at that size, 1600×720, at 60 FPS. Not measured: a DPR 3 phone in portrait (about 1170×2532).
+- **Menu bitmaps.** `tools/prepare-assets.py` scanned every embedded bitmap of both menus. 14 per tour have a `bfOffBits` past the end of the data, while header + palette (`biClrUsed`) + rows is exactly the data's length; 11 distinct images per tour changed. Screenshots of Spelinstellingen, Besturing, Spelers and Garage in both tours (`evidence/menu/1.1.4/`): ticks, crosses and slider tracks whole, 0 page errors.
+
+**Desktop packages 1.1.4.** Package content: Linux x64 and Windows x64, 782 game files, game tree `94c731b9…`. Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`, three runs:
+
+- First run failed: Tour 2's bot was reversing at the sample (speed −6.0 at chunk 6, after a collision near the start). The check requires a positive speed. Ticks (1806), range reads (39) and console (0 errors) were fine.
+- Two reruns passed, 0 errors. Tour 1: 1805 ticks, 45–46 reads, speeds 40.5 and 18.9. Tour 2: 1805 ticks, 39 reads, speeds 7.9 and 37.2. Neither tour read the other's `rcs.img`.
+
+The change in 1.1.4 does not touch the bot race path (`?race=` sets RESOLUTION 3 itself), so the first run counts as bot variance, not a regression. The Windows and macOS packages were not started.

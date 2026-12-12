@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.4 — 2026-12-12
+
+### Changed
+
+- New players start in 3D mode ("3D kaart") instead of the original's default "320 x 200 (geen 3D kaart)", which looked very coarse. The race then renders at the screen's own resolution (port setting "Automatisch (scherm)"), on phones too. The port lowers nothing for mobile. A player's own choice in Spelinstellingen and the port's 3D-resolutie setting still apply. Players made before 1.1.4 keep their saved mode; switch to 3D in Opties → Instellingen.
+
+### Fixed
+
+- Ticks and crosses in the menu: checked check boxes (Spelinstellingen: Muziek, Effecten, Politie, start-infoscherm) and the selected video mode showed only a strip at the bottom edge. Their bitmaps have a short palette, but a header that puts the pixels after a 256-colour one, past the end of the data. Fourteen bitmaps per tour have this. The others are the volume and steering-sensitivity slider tracks, the garage upgrade buttons' disabled look, a scrollbar, a dialog picture and a button's click area. They are now read as the menu reads them.
+
 ## 1.1.3 — 2026-12-12
 
 ### Added

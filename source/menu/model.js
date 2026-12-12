@@ -249,7 +249,10 @@ export class SaveGame {
     s.b31 = 0;
     s.date = 0;
     s.garage = { selected: 0, cars: [{ damage: 0, tuneUps: [0, 0, 0, 0, 0], league: 0, car: 0 }] };
-    s.settings = { resolution: 0, sfxVolume: 100, musicVolume: 60, policeVolume: 100, sfxOn: true, musicOn: true, police: true, traffic: true, startInfo: true, damage: true, policeSound: true };
+    // The original starts new players at resolution 0, 320x200 "geen 3D kaart" (0x46d0f8). The port
+    // starts them at 3, "3D kaart", which renders at the screen's resolution (port setting
+    // 'Automatisch'); Opties still offers the other two. docs/intentional-differences.md.
+    s.settings = { resolution: 3, sfxVolume: 100, musicVolume: 60, policeVolume: 100, sfxOn: true, musicOn: true, police: true, traffic: true, startInfo: true, damage: true, policeSound: true };
     s.controls = { up: 38, down: 40, left: 37, right: 39, extra1: 17, extra2: 18, extra3: 32, device: 1, sensitivity: 50 };
     s.tournament = {
       current: 0, open: [true, false, false], checkpointMoney: 0, radarBonus: 0,

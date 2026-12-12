@@ -49,6 +49,8 @@ strips the directory before lookup (C: the base-name match is the only way the s
 | `*.wav` | menu sounds | C |
 | `Current.rcr`, `Save%.4d.rcr`, `Scores.dat` | career save, numbered saves, high scores; written by TSaveGame `FUN_0046d5f0` | C (writer), I (layout, see below) |
 
+Embedded bitmaps in menu.exe's forms (`*.Data` properties: TBitmap streams, a 4-byte length plus a BMP): 14 per tour have a `bfOffBits` and `bfSize` written for a 256-colour palette (1078, or 118 for one 1-bit mask) while the palette is shorter (`biClrUsed`, e.g. 46). The rows then follow the palette directly: header + palette + rows equals the stream's length exactly, and `bfOffBits` points past the end. Among them: `btnCheckDef.Down` (the tick), `btnRadioDef.Down` (the cross), the slider `BackImage`s, the garage upgrade buttons' `Disabled`, `btnBig.RegionBmp`. The menu draws them whole, so Delphi's bitmap reader takes the rows after the palette (I: from the exact lengths, not from tracing `TBitmap.ReadDIB`). `tools/prepare-assets.py` (`dib_offset_fixed`) reads them the same way.
+
 The London Racer menu reconstruction (`research/external/london-racer-menu/src/SaveHandler.cpp`,
 GPL-3.0) parses a later Davilex `.rcr` (signature, name, money, timestamp, selected car, owned cars,
 settings, league flags, per-track unlocks/best positions). It is a layout hint only; the Europa Tour

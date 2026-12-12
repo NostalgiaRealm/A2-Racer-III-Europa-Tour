@@ -65,7 +65,28 @@ def copy(src, dst, amap):
     amap.append({'source': os.path.relpath(src, ROOT), 'sha256': sha256(src), 'output': os.path.relpath(dst, OUT)})
 
 
+def dib_offset_fixed(data):
+    """Some of menu.exe's embedded bitmaps (14 per tour: the checked check box and radio button, the
+    slider backgrounds, the garage buttons' Disabled state, ...) carry a short palette (biClrUsed 46,
+    say) but a bfOffBits written for 256 colours (1078), which points past the end of the data. Their
+    pixels follow the palette directly: header + palette + rows is exactly the data's length. Read
+    that way, as the menu does (it draws them correctly), and not at bfOffBits as PIL would."""
+    if data[:2] != b'BM' or len(data) < 54:
+        return data
+    off = struct.unpack_from('<I', data, 10)[0]
+    hs, w, h, _, bpp, comp, _, _, _, clr = struct.unpack_from('<IiiHHIIiiI', data, 14)
+    if hs < 40:
+        return data
+    seq = 14 + hs + ((clr or (1 << bpp)) if bpp <= 8 else 0) * 4 + (12 if comp == 3 and hs == 40 else 0)
+    pixels = ((w * bpp + 31) // 32) * 4 * abs(h)
+    if comp in (0, 3) and off != seq and off + pixels > len(data) and seq + pixels <= len(data):
+        return data[:10] + struct.pack('<I', seq) + data[14:]
+    return data
+
+
 def bmp_to_png(data_or_path, dst):
+    if isinstance(data_or_path, bytes):
+        data_or_path = dib_offset_fixed(data_or_path)
     im = Image.open(io.BytesIO(data_or_path) if isinstance(data_or_path, bytes) else data_or_path)
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA') else 'RGB')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
