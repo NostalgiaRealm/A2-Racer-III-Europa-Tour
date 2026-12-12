@@ -292,3 +292,18 @@ The check:
 **Known limit (test path only).** When Tour 2 is started directly with `?race=` (league 0 or 1), the bot turns and drives Dortmund the wrong way (a U-turn sign; the track chunk counts down from 7 and wraps to about 480). RACE TIJD then stays at 00:00:0. The browser does the same with the same URL, so this is not the desktop wrapper. Through the menu (check-flow, the live check), the clock runs from the start. Why the clock stays at 0 is **U**: probably the start line is never crossed forwards, but this was not traced in the code.
 
 **Not checked:** the Windows package was not started, on Windows or under Wine. The macOS packages were not started. A race was not played through on any package.
+
+## Release 1.1.0 (hosts)
+
+Checked after publishing, without being signed in (`curl`, `git clone` with no credentials):
+
+| Check | GitHub | GitLab |
+|---|---|---|
+| Release | published, not a draft, 16 assets | tag `v1.1.0` on `922b7f89…`, 16 links |
+| Every asset downloaded against `SHA256SUMS.txt` | 15 of 15 match | 15 of 15 match; the same `SHA256SUMS.txt` |
+| Fresh clone of the tag | `922b7f89…`, 26,989 files | same |
+| `large-files` restore in that clone | Tour 2 `rcs.img` `c1ed6e55…` at both paths, the disc's hash | same |
+
+Source archive, unpacked alone: `npm ci`, `npm run build` gave `dist/` byte-identical to the release (781 files, tree `9d879c86…`, the tree in `BUILD-INFO-1.1.0.json` and in all four `integrity-*.json`).
+
+Site after the 1.1.0 deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1 M25 South: gas 100, top speed 28.87, 45 range reads of its own `rcs.img`. Tour 2 Dortmund: gas 100, top speed 26.18, 45 range reads. Neither tour read the other's files.

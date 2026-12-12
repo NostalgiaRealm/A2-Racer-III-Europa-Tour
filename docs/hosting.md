@@ -92,7 +92,10 @@ It writes `evidence/live/live-check.json` plus screenshots. For each tour it rec
 
 `--tours 2` (or `--tours 2,1`) runs a subset or another order; use it for diagnosis only.
 
+**Expected warning.** `tools/deploy-website.sh` reports that the live `index.html` differs from the upload. The server adds social-media tags (`description`, `og:*`, `twitter:*`, with an image on www.nostalgiarealm.com) before `</head>` as it serves the page. The file on disk is the uploaded one: rsync finds it unchanged. The other checked files must match.
+
 ## Deployment record
 
 - **2026-12-12:** first setup run (Nginx backup `games.nostalgiarealm.com.bak-2026-12-12-105753-a2racer3`). The overlay fix was redeployed with `tools/deploy-website.sh`, and the public launch check passed (docs/validation.md, "Public launch").
 - **2026-12-12, 1.0.1:** HUD counter and car shadow fixes deployed with `tools/deploy-website.sh` (only `src/main.js` changed); the public launch check passed.
+- **2026-12-12, 1.1.0:** the A2 Racer III icon replaces the Autobahn Raser III favicon (only `favicon.ico` changed). Desktop builds and the repositories are new in this version and do not affect the site.
