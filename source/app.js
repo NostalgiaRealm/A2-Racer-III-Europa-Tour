@@ -55,7 +55,8 @@ export class App {
   async start() {
     this.settings = new Settings();
     this.runner = new RaceRunner(this);
-    this.chooser = new Chooser(document.getElementById('chooser'), (tour) => this.openTour(tour));
+    this.chooser = new Chooser(document.getElementById('chooser'), (tour) => this.openTour(tour),
+      { context: this.getAudioContext, output: this.getMasterOutput });
     window.addEventListener('resize', () => this.layout());
     window.addEventListener('orientationchange', () => {
       this.layout();

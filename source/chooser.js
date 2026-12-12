@@ -5,6 +5,13 @@
 // "Einde" (262). Tour pages: "Starten" (186), "Terug" (262). Starten runs the installed tour's
 // launcher; here it starts the tour on this page. Installeren does not apply: the browser port is
 // always installed (docs/intentional-differences.md).
+//
+// Music: before its first dialog the script plays the disc root's installer.wav, looped (Wise action
+// 0x17 with flag 1; WISE0132.dll calls sndPlaySoundA(file, SND_ASYNC | SND_NODEFAULT | SND_LOOP)),
+// if a sound card is present (f12, waveOutGetNumDevs). It plays through all three dialogs and stops
+// when the script ends: Einde, or Starten (the tour's launcher runs, then action 0x18 exits; WiseMain
+// calls sndPlaySoundA(NULL, 0)). launch-sequence.md section 1.
+const MUSIC = 'assets/chooser/installer.wav';
 const UNIT_X = 590 / 337.5;
 const UNIT_Y = 351 / 216;
 const PAGES = {
@@ -15,10 +22,12 @@ const PAGES = {
 export const APP_TITLE = 'A2 Racer III Europa Tour';
 
 export class Chooser {
-  /** onStart(tour) is called with 1 or 2. */
-  constructor(root, onStart) {
+  /** onStart(tour) is called with 1 or 2. audio: { context(), output() } for the launcher's music. */
+  constructor(root, onStart, audio = null) {
     this.root = root;
     this.onStart = onStart;
+    this.audio = audio;
+    this.music = null;
     root.innerHTML = `
       <div class="w98-window" role="dialog" aria-labelledby="chooser-title">
         <div class="w98-title"><span id="chooser-title">${APP_TITLE}</span></div>
@@ -43,12 +52,14 @@ export class Chooser {
     this.root.hidden = false;
     this.page = page;
     if (page === 'quit') {
+      this.stopMusic();
       this.window.hidden = true;
       this.closed.hidden = false;
       return;
     }
     this.window.hidden = false;
     this.closed.hidden = true;
+    this.playMusic();
     const p = PAGES[page];
     this.art.src = p.art;
     this.buttons.textContent = '';
@@ -76,7 +87,43 @@ export class Chooser {
   }
 
   hide() {
+    this.stopMusic();
     this.root.hidden = true;
+  }
+
+  /** Starts the loop unless it already plays. A suspended context starts it at the first click or key. */
+  async playMusic() {
+    if (this.music || !this.audio) return;
+    const ctx = this.audio.context();
+    const out = this.audio.output();
+    if (!ctx || !out) return;
+    const music = { source: null };
+    this.music = music;
+    try {
+      if (!this.musicBuffer) {
+        const bytes = await (await fetch(MUSIC)).arrayBuffer();
+        this.musicBuffer = await ctx.decodeAudioData(bytes);
+      }
+    } catch (e) {
+      console.warn('chooser music:', e);
+      if (this.music === music) this.music = null;
+      return;
+    }
+    if (this.music !== music) return;
+    music.source = ctx.createBufferSource();
+    music.source.buffer = this.musicBuffer;
+    music.source.loop = true;
+    music.source.connect(out);
+    music.source.start();
+  }
+
+  stopMusic() {
+    const music = this.music;
+    this.music = null;
+    if (music && music.source) {
+      music.source.stop();
+      music.source.disconnect();
+    }
   }
 
   act(action) {

@@ -12,17 +12,17 @@
     "race1": {
       "tour": 1,
       "stats": {
-        "verts": 5109,
-        "indices": 24180,
+        "verts": 4771,
+        "indices": 24000,
         "batches": 13,
-        "matrices": 372,
+        "matrices": 305,
         "ticksCaptured": 1805,
         "calls": 85
       },
       "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "bot": {
-        "chunk": 110,
-        "speed": 38.37018585205078
+        "chunk": 108,
+        "speed": 23.66196632385254
       },
       "rcsRangeReads": 47,
       "otherTour": 0
@@ -30,24 +30,24 @@
     "race2": {
       "tour": 2,
       "stats": {
-        "verts": 3664,
-        "indices": 15684,
-        "batches": 10,
-        "matrices": 165,
+        "verts": 5095,
+        "indices": 18993,
+        "batches": 11,
+        "matrices": 183,
         "ticksCaptured": 1805,
         "calls": 105
       },
       "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "bot": {
-        "chunk": 475,
-        "speed": 36.63881301879883
+        "chunk": 6,
+        "speed": 3.9433751106262207
       },
       "rcsRangeReads": 40,
       "otherTour": 0
     }
   },
   "packaged": true,
-  "version": "1.1.2",
+  "version": "1.1.3",
   "name": "A2 Racer III Europa Tour",
   "electron": "44.9.2",
   "chrome": "152.0.7977.167",

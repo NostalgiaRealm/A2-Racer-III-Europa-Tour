@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3 — 2026-12-12
+
+### Added
+
+- The disc launcher's music. Like the original's `A2 Racer III.exe`, the chooser plays the disc's `installer.wav` (the original file, unconverted) on a loop through its three dialogs. It stops on Einde or Starten, and starts again with "Opnieuw openen" or when a tour's Einde brings the chooser back. Browsers allow sound only after the player clicks, taps or presses a key, so the music starts then.
+- `tools/check-chooser-music.mjs`: checks when the chooser's music starts and stops.
+
 ## 1.1.2 — 2026-12-12
 
 ### Changed

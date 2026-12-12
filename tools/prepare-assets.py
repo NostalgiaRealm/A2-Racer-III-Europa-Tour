@@ -13,7 +13,7 @@ Output (every tour in its own tree: 315 same-named archive members differ betwee
                                  (PNG, every frame exact) + avi.json; forms.json and form/ with what
                                  menu.exe's forms embed (bitmaps as PNG, waves, the two TrueType fonts)
   public/assets/tour<N>/media/   intro.avi as H.264/AAC MP4 (the one lossy conversion)
-  public/assets/chooser/         the root launcher's dialog bitmaps as PNG
+  public/assets/chooser/         the root launcher's dialog bitmaps as PNG, and its installer.wav
 public/assets/asset-map.json records source path, sha256 and output for every file.
 """
 import argparse
@@ -236,7 +236,10 @@ def prepare_chooser(amap):
             bmp_to_png(p, dst)
             amap.append({'source': os.path.relpath(p, ROOT), 'sha256': sha256(p), 'output': os.path.relpath(dst, OUT)})
             n += 1
-    print('chooser: %d bitmaps' % n)
+    # The launcher's music: the script sets INSTALL_WAV=installer.wav and plays %INST%\%INSTALL_WAV%
+    # looped (Wise action 0x17, flag 1 = SND_LOOP) before its first dialog. Same bytes on both discs.
+    copy(os.path.join(DEC, 'original', 'disc1', 'installer.wav'), os.path.join(out, 'installer.wav'), amap)
+    print('chooser: %d bitmaps, installer.wav' % n)
 
 
 def main():

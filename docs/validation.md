@@ -375,3 +375,20 @@ Checked after publishing, without being signed in (`curl`, `git clone` with no c
 Neither release contains the decompile archive: it is unchanged since v1.1.0, and the notes link there.
 
 Site after the 1.1.2 deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1: gas 100, top speed 28.93, 46 range reads of its own `rcs.img`. Tour 2: gas 100, top speed 26.17, 44 reads. Neither tour read the other's files. Portrait screenshot of the live site: `evidence/portrait/live-tour1-390x844.png`.
+
+## Launcher music (1.1.3)
+
+`node tools/check-chooser-music.mjs` (Chromium, 1280×720). Headless Chromium never blocks autoplay, so the check suspends the page's AudioContext when it is created, as a browser that waits for a gesture does. The level is measured with an AnalyserNode on the port's master gain. Results in `evidence/chooser/chooser-music.json`:
+
+| Step | AudioContext | Music sources started / stopped | Level (RMS) |
+|---|---|---|---|
+| Page loaded, no gesture | suspended | 1 / 0 | 0 |
+| First click on the page | running | 1 / 0 | 0.18 |
+| Tour 1, Terug, Tour 2, Terug | running | 1 / 0 (no restart) | 0.13–0.15 |
+| Einde | running | 1 / 1 | 0 |
+| Opnieuw openen | running | 2 / 1 | 0.18 |
+| Tour 1, Starten | running | 2 / 2 | 0 |
+
+The buffer is 39.66 s and loops. Pass, no console errors. Not checked: listening by ear, Safari and iOS, a real autoplay block in a desktop browser.
+
+**Desktop packages 1.1.3.** Package content: Linux x64 and Windows x64, 782 game files (`installer.wav` added), game tree `2e8ed126…`. Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`: pass, 0 errors; chooser as before; Tour 1 1805 ticks, 47 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 40 reads, 0 of Tour 1. The Windows and macOS packages were not started.

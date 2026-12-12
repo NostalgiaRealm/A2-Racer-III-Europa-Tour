@@ -14,6 +14,13 @@ A Wise Installation System script player (Wise engine DLL in `extracted/root-lau
 | `Engeland CD-Rom niet gevonden` (010) | disc-missing picture | `&Terug` | shown when `%INST%\DATA\A2 Racer III Tour 1.exe` is absent |
 | `Duitsland CD-Rom niet gevonden` (011) | idem for disc 2 | `&Terug` | |
 
+Music (confirmed in the script and in `WiseScript.bin`, WISE0132.dll):
+
+- Before the first dialog the script sets `INSTALL_WAV=installer.wav`. Then two nested conditions follow: `f12` with argument `188` (one of its branches tests for a sound card with `waveOutGetNumDevs`/`midiOutGetNumDevs`; which test 188 selects is inferred), and `f19` ("file exists") on `%INST%\%INSTALL_WAV%`.
+- Inside them is action `0x17` (Play Multimedia File) with flag byte `01` and the file `%INST%\%INSTALL_WAV%` (script offset 3003). Its handler (case 23 of `fcn.10003a59`, around `0x10003e00`) calls `sndPlaySoundA(file, SND_ASYNC | SND_NODEFAULT | (flag & 1) << 3)`. Flag 1 is `SND_LOOP`, so the file loops. Flag bit 2 would play a video with `MCIWnd` instead.
+- This is the script's only `0x17` action, so nothing stops the sound while the dialogs run. "Starten" runs the tour launcher without waiting (`0x07`, flags 0), and both Starten and "Installeren" then reach action `0x18`, which ends the script. On exit `WiseMain` calls `sndPlaySoundA(NULL, 0)` at `0x10001eba` if a sound was started (`0x10023f1c`). The music therefore stops when the launcher closes, whether by Einde, Starten or Installeren.
+- `installer.wav` is the same on both discs: SHA-256 `46642c99…d241`, PCM 16-bit stereo 11025 Hz, 39.66 s.
+
 Installed state is read from `HKLM\Software\Davilex\A2 Racer III Tour 1\<ver>\UK` (`ProgramFile`, `SetupPath`, `MainDir`) and `…\A2 Racer III Tour 2\<ver>\DE`. "Installeren" runs `%INST%\SETUP.EXE`; "Starten" runs `%MAINDIR%\A2 Racer III Tour N.exe`. The `UK`/`DE` language keys are the autorun labels the specification mentions; both Dutch discs still set `LANGUAGE=0` in `Data/language.ini`.
 
 ## 2. `setup.EXE` (Wise, different per disc)

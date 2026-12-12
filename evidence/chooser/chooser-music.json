@@ -1,0 +1,80 @@
+{
+  "url": "http://127.0.0.1:4180/",
+  "autoplay": "simulated: AudioContext suspended at creation",
+  "buffer": {
+    "ev": "start",
+    "id": 0,
+    "duration": 39.65977083333333,
+    "rate": 48000,
+    "loop": true,
+    "state": "suspended"
+  },
+  "steps": [
+    {
+      "step": "loaded, no gesture yet",
+      "context": "suspended",
+      "rms": 0,
+      "starts": 1,
+      "stops": 0,
+      "playing": 1
+    },
+    {
+      "step": "first click on the page",
+      "context": "running",
+      "rms": 0.1806,
+      "starts": 1,
+      "stops": 0,
+      "playing": 1
+    },
+    {
+      "step": "Tour 1 page",
+      "context": "running",
+      "rms": 0.1476,
+      "starts": 1,
+      "stops": 0,
+      "playing": 1
+    },
+    {
+      "step": "Tour 2 page",
+      "context": "running",
+      "rms": 0.1281,
+      "starts": 1,
+      "stops": 0,
+      "playing": 1
+    },
+    {
+      "step": "back on Welcome",
+      "context": "running",
+      "rms": 0.1351,
+      "starts": 1,
+      "stops": 0,
+      "playing": 1
+    },
+    {
+      "step": "Einde",
+      "context": "running",
+      "rms": 0,
+      "starts": 1,
+      "stops": 1,
+      "playing": 0
+    },
+    {
+      "step": "Opnieuw openen",
+      "context": "running",
+      "rms": 0.1778,
+      "starts": 2,
+      "stops": 1,
+      "playing": 1
+    },
+    {
+      "step": "Starten (tour 1 opens)",
+      "context": "running",
+      "rms": 0,
+      "starts": 2,
+      "stops": 2,
+      "playing": 0
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

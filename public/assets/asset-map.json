@@ -1,5 +1,10 @@
 [
 {
+"source": "original-game-decompiled/original/disc1/installer.wav",
+"sha256": "46642c99f244772f59bac74b6a1d58c235ce49ffb478a243240d53b01d2ed241",
+"output": "chooser/installer.wav"
+},
+{
 "source": "original-game-decompiled/extracted/root-launcher__wise/dialog-bitmaps/stream_007_0001edc3.bmp",
 "sha256": "48da1e2d0665ada4ebfac8058ccf1a3e1699db6b069347d89b333b1622cf0d95",
 "output": "chooser/stream_007.png"
