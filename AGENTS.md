@@ -59,7 +59,7 @@ Each check is separate; don't present one as proof of another. Results are in do
 | `node tools/benchmark.mjs --tour N --gpu --out evidence/performance/run.json` (`--bot`) | Mobile performance: 800×360 CSS px, DPR 2, 8× CPU throttle, Auto, 100% |
 | `node tools/profile-race.mjs` | CPU profile of a race |
 | `node tools/check-heap.mjs --cycles 3 --speed 8` | Wasm memory and allocator numbers, plus JS heap across races, reload and tour switches |
-| `node tools/check-portrait.mjs --tour 1` (`--league 1` for Tour 2's Dortmund) | Portrait phone 390×844: frames with nothing drawn below the original picture, per camera view |
+| `node tools/check-portrait.mjs --tour 1` (`--league 1` for Tour 2's Dortmund) | Portrait phone 390×844, clear colour painted magenta: frames with nothing drawn above or below the original picture, per camera view |
 | `node tools/check-live.mjs` | Public launch check on the deployed site (docs/hosting.md) |
 | `node tools/check-desktop.mjs --exe …` | Desktop package launch: chooser, then a bot race in each tour (Linux only) |
 

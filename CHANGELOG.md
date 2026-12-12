@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.2 — 2026-12-12
+
+### Changed
+
+- Portrait (and any view taller than 4:3) now looks like the other ports: the full width of the original view with the car a little below the middle, sky above. 1.1.1 kept the original picture at the top of the screen and showed a long stretch of road between the car and the controls. Of the extra height, 60 percent now goes to the sky and 40 percent to the road.
+- The HUD's top group (CHECKPOINT, race time, record, position, lap info) stands at the top of the screen and its bottom group (damage, turbo, speed, map) just above the wheel and the action buttons. Game text, signs, the quit question and the finish table stay with the view.
+- Camera, Achterom, Pauze and the gear stand in a row under the top group, over the sky.
+
+### Fixed
+
+- The sky box is open at the top, and a tall view looked past it (black, or the box's edge). The port now closes it with a roof textured with the box's own top band, mirrored.
+
 ## 1.1.1 — 2026-12-12
 
 ### Fixed

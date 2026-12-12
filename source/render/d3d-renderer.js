@@ -11,7 +11,7 @@
 // not need its own draw call: only blend and depth state changes do.
 import * as THREE from 'three';
 import { modeGrid } from '../settings.js';
-import { Overlay2D } from './overlay2d.js';
+import { Overlay2D, hudGroup } from './overlay2d.js';
 
 const DYNAMIC_VERTS = 120000;
 const STATIC_VERTS = 240000;
@@ -40,6 +40,9 @@ const BWLK_VERTS = [0, 0];
 const FLAG_VERTS = [0, 0];
 const FLAG_REACH_X = 1;
 const FLAG_REACH_Y = 1;
+// On a view taller than 4:3, the share of the extra height that goes above the original picture
+// (sky); the rest goes below it (road). docs/intentional-differences.md, "Taller views".
+const SKY_SHARE = 0.6;
 
 const RS = {
   ZENABLE: 7, ZWRITEENABLE: 14, SRCBLEND: 19, DESTBLEND: 20, TEXTUREMAPBLEND: 21,
@@ -365,7 +368,8 @@ export class D3DRenderer {
     this.xr = 1;
     this.yr = 0.75;
     this.centreY = 0;
-    this.viewTop = 0;
+    this.hudShift = { top: 0, bottom: 0 };   // mode pixels, for the HUD groups (setHudAnchors)
+    this.skyRoofs = new Map();
     this.effective = { width: 640, height: 480 };
     this.renderTarget = null;
     this.setupGeometry();
@@ -406,6 +410,7 @@ export class D3DRenderer {
 
   /** A new race process: nothing carries over except GPU objects that get reused. */
   resetForRace() {
+    this.skyRoofs.clear();
     this.frameA.reset();
     this.frameB.reset();
     this.capturing.reset();
@@ -808,6 +813,7 @@ export class D3DRenderer {
     const texture = this.host.renderState.texture;
     const base = this.copyVerts(vtype, verts, count, world, texture);
     if (base < 0) return;
+    if (vtype === 3) this.shiftScreenVerts(base, count);
     const out = this.indexArray;
     const b = this.batch(texture);
     let n = f.indexCount;
@@ -867,6 +873,7 @@ export class D3DRenderer {
     if (this.useStatic && vtype === 2 && nverts >= STATIC_MIN && !this.hud) base = this.staticVerts(verts, nverts, texture, world);
     if (base < 0) base = this.copyVerts(vtype, verts, nverts, world, texture);
     if (base < 0) return;
+    if (vtype === 3) this.shiftScreenVerts(base, nverts);
     const b = this.batch(texture);
     const out = this.indexArray;
     const src = this.u16;
@@ -876,6 +883,121 @@ export class D3DRenderer {
     for (let k = 0; k < nindices; k++) out[n++] = base + src[p + k];
     b.count += nindices;
     f.indexCount = n;
+    if (vtype === 2 && this.isSkyBox()) this.drawSkyRoof(verts, nverts, indices, nindices, world, texture, b);
+  }
+
+  /**
+   * The sky box: FUN_00425f80 (both tours, display modes with a 3D card) puts the sky object on the
+   * camera each frame with the scale 10, 4, 10 (0x4A80A8..B0, set by FUN_00425c80) and no rotation.
+   */
+  isSkyBox() {
+    const m = this.f32;
+    const p = this.worldPtr >> 2;
+    return m[p] === 10 && m[p + 5] === 4 && m[p + 10] === 10
+      && m[p + 1] === 0 && m[p + 2] === 0 && m[p + 4] === 0 && m[p + 6] === 0 && m[p + 8] === 0 && m[p + 9] === 0;
+  }
+
+  /**
+   * The box is open at the top (skyboxNN.d3d: three rings, the top one about 33 degrees up), and a
+   * view taller than 4:3 looks past it. Port addition: a roof from each top edge to a point
+   * overhead, textured with the box's own top band mirrored, as the panorama is mirrored upward on
+   * the 8-bit path. Both windings, in the sky's batch, right after it.
+   */
+  drawSkyRoof(verts, nverts, indices, nindices, world, texture, batch) {
+    const key = verts * 65536 + nverts;
+    let roof = this.skyRoofs.get(key);
+    if (roof === undefined) {
+      roof = this.makeSkyRoof(verts, nverts, indices, nindices);
+      this.skyRoofs.set(key, roof);
+    }
+    if (!roof) return;
+    const f = this.capturing;
+    const count = roof.length / 8;
+    const base = f.vertCount;
+    if (base + count > DYNAMIC_VERTS || f.indexCount + count * 2 >= MAX_INDICES) return;
+    this.vertArray.set(roof, base * 8);
+    this.infoArray.fill((this.texInfo(texture) << 16) | world, base, base + count);
+    f.vertCount = base + count;
+    const out = this.indexArray;
+    let n = f.indexCount;
+    for (let k = 0; k < count; k += 3) {
+      out[n++] = base + k; out[n++] = base + k + 1; out[n++] = base + k + 2;
+      out[n++] = base + k; out[n++] = base + k + 2; out[n++] = base + k + 1;
+    }
+    batch.count += n - f.indexCount;
+    f.indexCount = n;
+  }
+
+  /** The roof's vertices (D3DLVERTEX, 8 words each), or null for a mesh without a top edge. */
+  makeSkyRoof(verts, nverts, indices, nindices) {
+    const fl = this.f32;
+    const u32 = this.u32;
+    const ix = this.u16;
+    const v0 = verts >> 2;
+    const i0 = indices >> 1;
+    const at = (k, j) => fl[v0 + k * 8 + j];
+    let top = -Infinity;
+    let bottom = Infinity;
+    for (let k = 0; k < nverts; k++) {
+      top = Math.max(top, at(k, 1));
+      bottom = Math.min(bottom, at(k, 1));
+    }
+    const onTop = (k) => Math.abs(at(k, 1) - top) < 0.01;
+    const ring = new Set();
+    const tris = [];
+    for (let t = 0; t + 2 < nindices; t += 3) {
+      const tri = [ix[i0 + t], ix[i0 + t + 1], ix[i0 + t + 2]];
+      const up = tri.filter(onTop);
+      if (up.length !== 2) continue;
+      tris.push([up[0], up[1], tri.find((k) => !onTop(k))]);
+      for (const k of up) ring.add(k);
+    }
+    if (!tris.length) return null;
+    let cx = 0;
+    let cz = 0;
+    for (const k of ring) {
+      cx += at(k, 0) / ring.size;
+      cz += at(k, 2) / ring.size;
+    }
+    // Overhead and nearer than the walls, so inside the far plane that holds them.
+    const apexY = top + (top - bottom) * 0.6;
+    const out = new Uint32Array(tris.length * 3 * 8);
+    const outF = new Float32Array(out.buffer);
+    let o = 0;
+    for (const [a, b, below] of tris) {
+      for (const k of [a, b, below]) {
+        out.set(u32.subarray(v0 + k * 8, v0 + k * 8 + 8), o);
+        o += 8;
+      }
+      // The third corner becomes the apex, keeping its row of the texture (the band's lower
+      // edge), so the band from the edge up to the apex is the top band mirrored.
+      outF[o - 8] = cx;
+      outF[o - 7] = apexY;
+      outF[o - 6] = cz;
+      outF[o - 2] = (at(a, 6) + at(b, 6)) / 2;
+    }
+    return out;
+  }
+
+  /** Screen-space parts of the HUD groups (the map is TLVERTEX quads) move with them. */
+  shiftScreenVerts(base, count) {
+    const { top, bottom } = this.hudShift;
+    if (!top && !bottom) return;
+    const fl = this.vertFloats;
+    let l = Infinity;
+    let t = Infinity;
+    let r = -Infinity;
+    let b = -Infinity;
+    for (let k = 0, d = base * 8; k < count; k++, d += 8) {
+      l = Math.min(l, fl[d]);
+      r = Math.max(r, fl[d]);
+      t = Math.min(t, fl[d + 1]);
+      b = Math.max(b, fl[d + 1]);
+    }
+    const g = hudGroup(l, t, r, b);
+    const dy = g < 0 ? top : g > 0 ? bottom : 0;
+    if (!dy) return;
+    for (let k = 0, d = base * 8 + 1; k < count; k++, d += 8) fl[d] += dy;
   }
 
   /** A place in the never-rewritten part of the vertex buffer, or -1 if this draw needs copying. */
@@ -1076,9 +1198,9 @@ export class D3DRenderer {
    * keeps the original's vertical framing on wider screens and horizontal framing on taller
    * ones: docs/intentional-differences.md. Row vectors in memory, so GLSL sees them transposed.
    * 320x200 fills a 4:3 screen as on a monitor of the period, so its y is stretched.
-   * A taller view keeps the original's top edge, just below viewTop (device pixels, the safe
-   * area), and shows the extra height below it: above that edge the tracks' sky boxes end. The HUD
-   * goes with it, so the top of the screen is the original picture.
+   * A taller view gives SKY_SHARE of its extra height to the sky above the original picture and
+   * the rest to the road below it, so the car stands a little below the middle (drawSkyRoof covers
+   * the sky above the box). setHudAnchors then moves the HUD's top and bottom groups to the edges.
    */
   updateClipMap() {
     const aspect = this.area.w / this.area.h;
@@ -1097,12 +1219,11 @@ export class D3DRenderer {
     const grid = this.indexed ? this.modeGrid() : null;
     const shiftX = grid ? 1 / grid.width : 0;
     const shiftY = grid ? -1 / grid.height : 0;
-    // Clip y at the middle of the view. On the mode's grid the inset is whole pixels of the mode.
+    // Clip y at the middle of the view; on the mode's grid in whole pixels of the mode.
     let cy = 0;
     if (aspect < 4 / 3) {
-      const rows = grid ? grid.height : this.area.h;
-      const above = Math.round((Math.max(0, this.viewTop) / this.area.h) * rows) * ((2 * yr) / rows);
-      cy = clipY + above - yr;
+      cy = (SKY_SHARE - 0.5) * (2 * yr - 2 * clipY);
+      if (grid) cy = Math.round((cy / (2 * yr)) * grid.height) * ((2 * yr) / grid.height);
     }
     this.centreY = cy;
     const fit = (m, screen) => {
@@ -1122,6 +1243,27 @@ export class D3DRenderer {
     };
     fit(this.clipMap, this.screenMap);
     fit(this.hudClipMap, this.hudScreenMap);
+  }
+
+  /**
+   * On a view taller than 4:3, moves the HUD's top group to `top` and its bottom group to end at
+   * `bottom` (CSS pixels from the top of a view `cssH` high), as the other ports do with their
+   * HUDs; hudGroup says which parts. Returns where the 640x480 picture and the top group end lie.
+   */
+  setHudAnchors(cssH, top, bottom) {
+    const tall = this.area.w / this.area.h < 4 / 3;
+    // CSS pixels per mode pixel, and where mode row 0 lands.
+    const s = (this.clipY * cssH) / (this.modeH * this.yr);
+    const y0 = ((1 - (this.clipY - this.centreY) / this.yr) / 2) * cssH;
+    if (!tall) {
+      this.hudShift = { top: 0, bottom: 0 };
+      return { pictureTop: y0, topGroupEnd: y0 + 240 * s };
+    }
+    const up = (top - y0) / s;
+    // Never onto the top group: the bottom group starts at row 320, the top group ends by row 240.
+    const down = Math.max((bottom - y0) / s - this.modeH, up - 72);
+    this.hudShift = { top: up, bottom: down };
+    return { pictureTop: y0, topGroupEnd: top + 240 * s };
   }
 
   /**
@@ -1848,7 +1990,7 @@ export class D3DRenderer {
     three.setViewport(area.x, this.viewH - area.y - area.h, area.w, area.h);
     three.clearDepth();
     three.render(this.sceneHud, this.camera);
-    this.overlay.draw(three, f.blits, this.m.u16, this.hudScreenMap);
+    this.overlay.draw(three, f.blits, this.m.u16, this.hudScreenMap, this.hudShift);
     if (this.screenFill) this.drawScreenFill();
     this.stats.verts = f.vertCount;
     this.stats.indices = f.indexCount;

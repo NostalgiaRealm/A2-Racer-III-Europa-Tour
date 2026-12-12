@@ -2,153 +2,179 @@
   "tour": 2,
   "league": 0,
   "size": "390x844",
-  "pictureBottom": 292.5,
+  "pictureTop": 330.9,
+  "pictureBottom": 623.4,
   "frames": [
     {
       "frame": 0,
       "camera": 0,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 1,
       "camera": 0,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 2,
       "camera": 0,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 3,
       "camera": 0,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 4,
       "camera": 0,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 5,
       "camera": 0,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 6,
       "camera": 1,
-      "inside": 94,
+      "above": 0,
+      "inside": 0,
       "below": 0
     },
     {
       "frame": 7,
       "camera": 1,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 8,
       "camera": 1,
-      "inside": 21,
+      "above": 0,
+      "inside": 0,
       "below": 0
     },
     {
       "frame": 9,
       "camera": 1,
-      "inside": 58,
+      "above": 0,
+      "inside": 90,
       "below": 0
     },
     {
       "frame": 10,
       "camera": 1,
-      "inside": 14,
+      "above": 0,
+      "inside": 0,
       "below": 0
     },
     {
       "frame": 11,
       "camera": 1,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 12,
       "camera": 2,
+      "above": 0,
       "inside": 0,
       "below": 0
     },
     {
       "frame": 13,
       "camera": 2,
-      "inside": 2,
+      "above": 0,
+      "inside": 0,
       "below": 0
     },
     {
       "frame": 14,
       "camera": 2,
-      "inside": 2312,
+      "above": 0,
+      "inside": 4713,
       "below": 0
     },
     {
       "frame": 15,
       "camera": 2,
-      "inside": 0,
+      "above": 0,
+      "inside": 293,
       "below": 0
     },
     {
       "frame": 16,
       "camera": 2,
-      "inside": 0,
+      "above": 0,
+      "inside": 285,
       "below": 0
     },
     {
       "frame": 17,
       "camera": 2,
-      "inside": 0,
+      "above": 0,
+      "inside": 285,
       "below": 0
     },
     {
       "frame": 18,
       "camera": 3,
-      "inside": 42,
+      "above": 0,
+      "inside": 133,
       "below": 0
     },
     {
       "frame": 19,
       "camera": 3,
-      "inside": 159,
+      "above": 0,
+      "inside": 136,
       "below": 0
     },
     {
       "frame": 20,
       "camera": 3,
-      "inside": 0,
+      "above": 0,
+      "inside": 134,
       "below": 0
     },
     {
       "frame": 21,
       "camera": 3,
-      "inside": 0,
+      "above": 0,
+      "inside": 127,
       "below": 0
     },
     {
       "frame": 22,
       "camera": 3,
-      "inside": 0,
+      "above": 0,
+      "inside": 131,
       "below": 0
     },
     {
       "frame": 23,
       "camera": 3,
-      "inside": 0,
+      "above": 0,
+      "inside": 131,
       "below": 0
     }
   ],
+  "framesWithHoleAbove": 0,
   "framesWithHoleBelow": 0,
   "errors": []
 }

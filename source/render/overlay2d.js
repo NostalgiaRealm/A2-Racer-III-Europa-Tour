@@ -8,6 +8,19 @@ import * as THREE from 'three';
 
 const MAX_QUADS = 1024;
 
+/**
+ * The HUD group of a part of the 640x480 overlay, from where the game draws it (both tours, probed
+ * on M25 South and Dortmund): -1 for the top group (the statistics at the top right, the CHECKPOINT
+ * counter at the top), 1 for the bottom group (the Speedometer group, the map at the bottom left),
+ * 0 for the rest, which stays with the 3D view (game text, signs, the requestor, the start lights,
+ * the finish table).
+ */
+export function hudGroup(l, t, r, b) {
+  if (b <= 240 && (t < 60 || l >= 440)) return -1;
+  if (t >= 320 && (l >= 440 || r <= 200)) return 1;
+  return 0;
+}
+
 export class Overlay2D {
   constructor() {
     this.scene = new THREE.Scene();
@@ -96,7 +109,7 @@ export class Overlay2D {
    * blits: [{ src, dr, sr, keyed }] in call order. Runs of one source share a draw; order is
    * kept, so a later blit covers an earlier one as it did in the back buffer.
    */
-  draw(three, blits, u16, screenMap) {
+  draw(three, blits, u16, screenMap, shift = { top: 0, bottom: 0 }) {
     if (!blits || !blits.length) return;
     this.screenMap.copy(screenMap);
     let used = 0;
@@ -138,8 +151,13 @@ export class Overlay2D {
       const p = this.positions;
       const u = this.uvs;
       const o = q * 8;
-      p[o] = dr.l; p[o + 1] = dr.t; p[o + 2] = dr.r; p[o + 3] = dr.t;
-      p[o + 4] = dr.r; p[o + 5] = dr.b; p[o + 6] = dr.l; p[o + 7] = dr.b;
+      // Taller views: the top and bottom groups stand at the screen's edges (D3DRenderer.setHudAnchors).
+      const g = shift.top || shift.bottom ? hudGroup(dr.l, dr.t, dr.r, dr.b) : 0;
+      const dy = g < 0 ? shift.top : g > 0 ? shift.bottom : 0;
+      const t = dr.t + dy;
+      const bt = dr.b + dy;
+      p[o] = dr.l; p[o + 1] = t; p[o + 2] = dr.r; p[o + 3] = t;
+      p[o + 4] = dr.r; p[o + 5] = bt; p[o + 6] = dr.l; p[o + 7] = bt;
       const w = src.width;
       const h = src.height;
       u[o] = sr.l / w; u[o + 1] = sr.t / h; u[o + 2] = sr.r / w; u[o + 3] = sr.t / h;

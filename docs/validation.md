@@ -333,3 +333,30 @@ The hits inside the picture are in the original's own framing: a gap at the far 
 **Not covered:** a real phone (notch, browser bars, full screen), Safari.
 
 **Desktop packages 1.1.1.** Package content: Linux x64 and Windows x64, 781 game files, game tree `cbd2bfc6…53ba`, 5 wrapper files (`integrity-*.json`). Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`: pass, 0 errors; chooser "Tour 1 Engeland", "Tour 2 Duitsland", "Einde"; Tour 1 1805 ticks, 46 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 39 reads, 0 of Tour 1 (`evidence/desktop/linux/`). The Windows and macOS packages were not started.
+
+## Portrait framing, sky roof and HUD groups (1.1.2)
+
+Reported on 1.1.1: too much road between the car and the controls in portrait; asked to look like RedCat SuperKarts and the other ports. Those keep the horizontal field of view with the car low in the middle and sky above (SuperKarts `adaptVerticalFov`; Autobahn Raser III's portrait row in its intentional differences). This game's sky box ends at about 33 degrees, so that framing needs sky above the box.
+
+**Evidence for the sky box (C).** `FUN_00425f80` (called from `FUN_00432ad0`, only when `0x4DA490` is set, both tours) copies a matrix into the sky object, scales it by `0x4A80A8..B0` = 10, 4, 10 (set by `FUN_00425c80`) and puts it at the camera. At runtime, the only draw each frame with that world matrix is `skyboxNN.d3d`: 18 vertices on three rings (y −300, 600, 1105 or 1210), the top ring narrower, no lid (dumped on M25 South and Dortmund).
+
+**Change.** `SKY_SHARE` 0.6 of a tall view's extra height goes above the original picture. `drawSkyRoof` adds, after the sky box draw, one triangle per top edge to a point overhead, with the box's texture rows from the top edge to the middle ring, so the top band continues mirrored. `hudGroup` sorts overlay blits and screen-space quads by where the game draws them (probed per source surface in both tours: the top right statistics and CHECKPOINT at the top; Schade, Turbo, Snelheid at x ≥ 440 from y 320; the map's quads at 30–110 × 370–450). `setHudAnchors` moves the top group under the safe area and the bottom group above the wheel and action buttons.
+
+**Undrawn areas.** `node tools/check-portrait.mjs` (now also counts above the picture):
+
+| Run | Above the picture | Below the picture | Inside the picture |
+|---|---|---|---|
+| Tour 1, M25 South | 0 of 24 frames | 0 of 24 | 0 |
+| Tour 2, Dortmund, league 0 | 0 of 24 | 0 of 24 | 11 |
+| Tour 2, Dortmund, league 1 | 0 of 24 | 0 of 24 | 1 |
+| Control: Tour 1 with the roof switched off | 6 of 6 | 0 of 6 | 0 |
+
+The hits inside the picture are the Dortmund gap described under 1.1.1 (in the original's own framing). Frames from each camera view: `evidence/portrait/tour*-league*-*.png`.
+
+**Layouts looked at** (`evidence/portrait/after-*.png`): 390×844 both tours, 360×640, 768×1024, the quit question in portrait (Ja/Nee under the requestor), simulated insets of 44 px top and 30 px bottom (top group and buttons move down), 800×360 landscape (unchanged), 900×800 without touch (top group at the top, bottom group at the bottom).
+
+**Flow:** `node tools/check-flow.mjs --tour 1` (whole race) and `--tour 2 --league 1 --quit-after 20`: pass, 0 errors.
+
+**Not covered:** a real phone; the finish table in portrait (it stays with the view, not looked at); performance was not measured again (the roof adds 12 triangles a frame); Safari.
+
+**Desktop packages 1.1.2.** Package content: Linux x64 and Windows x64, 781 game files, game tree `83483d59…`, 5 wrapper files. Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`: pass, 0 errors; chooser as before; Tour 1 1805 ticks, 47 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 40 reads, 0 of Tour 1. The Windows and macOS packages were not started.

@@ -24,16 +24,17 @@ const RELEASE_WAIT_MS = 5000;
 // A failure's message stays this long on the menu that comes back.
 const NOTE_MS = 10000;
 
-/** env(safe-area-inset-top) in CSS pixels: a notch or camera cut-out in full screen. */
-function safeAreaTop() {
+/** The top and bottom safe-area insets in CSS pixels: a notch, a camera cut-out, a home bar. */
+function safeArea() {
   let probe = document.getElementById('safe-area-probe');
   if (!probe) {
     probe = document.createElement('div');
     probe.id = 'safe-area-probe';
-    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
     document.body.appendChild(probe);
   }
-  return probe.getBoundingClientRect().height;
+  const cs = getComputedStyle(probe);
+  return { top: parseFloat(cs.paddingTop) || 0, bottom: parseFloat(cs.paddingBottom) || 0 };
 }
 
 export class RaceRunner {
@@ -96,18 +97,24 @@ export class RaceRunner {
     const area = { x: 0, y: 0, w: cw, h: ch };
     const cssW = area.w / dpr;
     const cssH = area.h / dpr;
-    // A view taller than 4:3 keeps the original's top edge below the safe area and adds its extra
-    // height underneath (D3DRenderer.updateClipMap). --hud-y0 is the top of the 640x480 picture.
     const grid = this.renderer.indexed ? this.renderer.modeGrid(area) : this.lowMode ? modeGrid(this.lowMode.width, this.lowMode.height, cssW / cssH) : null;
-    const tall = cssW / cssH < 4 / 3;
-    // In whole rows of the 8-bit modes' grid, so their pixels stay one for one.
-    const rows = grid ? grid.height : ch;
-    const safeTop = tall ? (Math.round((safeAreaTop() / cssH) * rows) * cssH) / rows : 0;
-    this.renderer.viewTop = safeTop * dpr;
-    page.style.setProperty('--hud-y0', `${safeTop}px`);
     const size = app.settings.renderSize(cssW, cssH, dpr, this.renderer.maxTextureSize, grid);
     this.renderer.setMsaa(app.settings.get('msaa'));
     this.renderer.setRenderSize(cw, ch, area, size);
+    // A view taller than 4:3 (D3DRenderer.updateClipMap): the HUD's top group under the safe area,
+    // its bottom group just above the wheel and the action buttons, or the safe area at the bottom.
+    // --hud-y0 is the top of the 640x480 picture, --hud-top-end the end of the top group.
+    const insets = safeArea();
+    let bottom = cssH - insets.bottom - 4;
+    if (this.touch && this.useTouch) {
+      for (const el of [document.getElementById('touch-wheel'), document.querySelector('.touch-actions')]) {
+        const r = el && el.getBoundingClientRect();
+        if (r && r.height > 0) bottom = Math.min(bottom, r.top - 8);
+      }
+    }
+    const hud = this.renderer.setHudAnchors(cssH, insets.top + 4, bottom);
+    page.style.setProperty('--hud-y0', `${hud.pictureTop}px`);
+    page.style.setProperty('--hud-top-end', `${hud.topGroupEnd}px`);
     size.samples = this.renderer.renderTarget ? this.renderer.renderTarget.samples : 0;
     this.effectiveSize = size;
     if (this.panel && this.panel.isOpen) this.panel.refresh(size);
