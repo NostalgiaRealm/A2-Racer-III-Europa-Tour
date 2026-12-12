@@ -392,3 +392,9 @@ Site after the 1.1.2 deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 
 The buffer is 39.66 s and loops. Pass, no console errors. Not checked: listening by ear, Safari and iOS, a real autoplay block in a desktop browser.
 
 **Desktop packages 1.1.3.** Package content: Linux x64 and Windows x64, 782 game files (`installer.wav` added), game tree `2e8ed126…`. Launch, `release/linux-unpacked`, `node tools/check-desktop.mjs --headless`: pass, 0 errors; chooser as before; Tour 1 1805 ticks, 47 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 40 reads, 0 of Tour 1. The Windows and macOS packages were not started.
+
+## Release 1.1.3 (hosts and site)
+
+Checked after publishing, without being signed in. GitHub: 12 of 12 assets match `SHA256SUMS.txt`; latest release, not a draft, 13 assets (DMGs from macOS run 49027388837). GitLab: 12 of 12 match, the same `SHA256SUMS.txt`; release on `b9594872…`, 13 links. Fresh clone of v1.1.3 from each: `b9594872…`, 27,027 files, `public/assets/chooser/installer.wav` `46642c99…` (the disc's file).
+
+Site after the deploy: `node tools/check-live.mjs` passed, 0 errors. Tour 1: gas 100, top speed 28.89, 44 range reads of its own `rcs.img`. Tour 2: gas 100, top speed 26.11, 45 reads. Neither tour read the other's files. `node tools/check-chooser-music.mjs --url https://games.nostalgiarealm.com/a2racer3/`: pass (`evidence/chooser/live/`).
