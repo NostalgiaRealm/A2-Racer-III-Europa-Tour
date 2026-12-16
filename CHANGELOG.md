@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself.
+
 ## 1.1.6 — 2026-12-16
 
 The game loads on web hosts with a request limit, and a race no longer freezes for a moment on some sounds. [Release notes](docs/releases/1.1.6.md).

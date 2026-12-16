@@ -1,0 +1,21 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "A2 Racer III – Europa Tour",
+  "wikidata": "Q2733039",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": {
+    "region": "Netherlands",
+    "revision": "1.00",
+    "sha1": "de3cdc702810a672ab8efd6418cd009f842fc40b",
+    "files": [{ "name": "CD 2: Data/spel.dat", "sha1": "2df63405a104be9f0059c9ed737773ce9dcc1254" }]
+  },
+  "project": "A2 Racer III – Europa Tour in the browser",
+  "status": "released",
+  "targets": ["Browser", "Windows", "Linux", "macOS"],
+  "approach": "Each tour's spel.dat statically recompiled from x86 to WebAssembly at build time; menu.exe rebuilt by hand from its Delphi forms; Direct3D drawn with Three.js; Electron for the desktop builds",
+  "started": "2026-12-12",
+  "maintainers": [{ "name": "NostalgiaRealm", "link": "https://github.com/NostalgiaRealm" }],
+  "mirrors": ["https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour"],
+  "notes": "The Dutch two-CD release, version 1.00: Tour 1 Engeland (CD 1) and Tour 2 Duitsland (CD 2), each with its own spel.dat. sha1 is that of CD 1's Data/spel.dat, files names CD 2's; the recompiler is bound to both. Both tours play: the disc launcher, menu, races, saves. The repository also holds a decompilation of the original modules (Ghidra output, not rebuildable source)."
+}
