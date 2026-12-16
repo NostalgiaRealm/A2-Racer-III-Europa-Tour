@@ -427,3 +427,15 @@ The change in 1.1.4 does not touch the bot race path (`?race=` sets RESOLUTION 3
 **Desktop packages 1.1.5.** Linux x64 and Windows x64, 782 game files, game tree `4b71227d…`. Launch, `release/linux-unpacked`, headless: pass on the first run, 0 errors. Tour 1: 1805 ticks, 46 reads. Tour 2: 1805 ticks, 39 reads. 0 reads of the other tour. `check-flow --tour 2 --league 1 --quit-after 15`: RESOLUTION 3, render size 1280×720, 0 errors.
 
 **Release 1.1.5 (hosts and site).** Without signing in: GitHub 12 of 12 assets match `SHA256SUMS.txt`, latest release, 13 assets. GitLab 12 of 12, the same `SHA256SUMS.txt`, release on `00a6ef9a…`, 13 links. Fresh clones from both: `00a6ef9a…`, 27,052 files, and `tools/check-players-3d.mjs` passes in each. Site after the deploy: `check-live` pass, 0 errors. Tour 1: gas 100, top speed 28.84, 45 reads. Tour 2: gas 100, top speed 26.11, 44 reads. Neither tour read the other's files. The live `main.js` contains the switch.
+
+**Host with a request limit (after 1.1.5, 2026-12-16).** `node tools/check-rate-limit.mjs --tour N` starts a race through a local server that answers 429 past 60 requests in 10 s. It is a stand-in, not a real limited host. `evidence/rate-limit/`.
+
+| Case | Result |
+|---|---|
+| 1.1.5 bundle, Tour 1, limit 60 | Does not start: "assets/tour1/game/rcs.img: HTTP 429" |
+| Tour 1, M25 South, limit 60 | 6 of 6; 20 requests refused, started after 16.0 s, 23 archive parts equal to the files |
+| Tour 2, Dortmund, limit 60 | 6 of 6; 27 refused, started after 17.1 s, 32 archive parts equal |
+| No limit, 60 s of driving, both tours | 0 synchronous reads (1.1.5: 2 in the first 10 s in both); 81 and 95 requests |
+| Menu, answer 503 past the limit | Tour 1 at 20 in 10 s: up after 155.6 s. Tour 2 at 60: after 58.5 s. No errors |
+
+`tools/build-race-lists.mjs` now drives 7200 ticks per race instead of 600. The lists of what a race reads before it starts are identical to 1.1.5; only `late` grew, from 0.13 to 0.67 MB in Tour 1 and from 0.09 to 1.03 MB in Tour 2. After the change `test:headless`, `check-chooser-music` and `check-flow` in both tours pass with 0 errors.

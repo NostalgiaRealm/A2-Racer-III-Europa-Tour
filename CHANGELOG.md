@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.6 — 2026-12-16
+
+The game loads on web hosts with a request limit, and a race no longer freezes for a moment on some sounds. [Release notes](docs/releases/1.1.6.md).
+
+### Fixed
+
+- On a web host with a request limit the game did not load, or a race fell back to the menu with "HTTP 429": a download took the host's error page for game data. Every download now checks the answer. On HTTP 429 or 503 all of them wait, as long as `Retry-After` asks up to 30 s a time, then go on three at a time, with "De server heeft het druk. Het laden gaat zo verder." on the status line. The same fault was fixed in A2 Racer 4 1.2.3.
+- The page froze for a moment when some sounds first played in a race (`loop12.wav` and `loop8.wav` in Tour 1, `hoog4.wav` in both): they were fetched at that moment. The race lists now come from two minutes of driving instead of ten seconds, and those sounds, at most about 1 MB, load before the race.
+
+### Changed
+
+- A race start on a fresh page makes 81 requests in Tour 1 (was 105) and 95 in Tour 2 (was 104): parts of `rcs.img` that lie close together come in one request. The loading bar follows bytes instead of files.
+
+### Added
+
+- `tools/check-rate-limit.mjs`: a race start on a server that refuses requests past a limit.
+- `tools/publish-release.sh` waits for a copy of the GitHub release on GitLab, as the owner's mirror makes for A2 Racer 4, and uploads there itself only if none appears. Either way it compares every file on GitLab with `SHA256SUMS.txt`.
+
 ## 1.1.5 — 2026-12-12
 
 ### Changed

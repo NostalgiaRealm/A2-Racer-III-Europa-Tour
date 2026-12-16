@@ -12,6 +12,7 @@ import { GameFiles } from './host/game-files.js';
 import { pinRace, TRACKS } from './host/race-setup.js';
 import { Settings, fullscreenElement } from './settings.js';
 import { Chooser } from './chooser.js';
+import { onServerBusy } from './fetch-retry.js';
 
 const LOCKED_KEYS = ['Escape'];
 
@@ -54,6 +55,7 @@ export class App {
 
   async start() {
     this.settings = new Settings();
+    onServerBusy((ms) => this.say('De server heeft het druk. Het laden gaat zo verder.', ms + 2000));
     this.runner = new RaceRunner(this);
     this.chooser = new Chooser(document.getElementById('chooser'), (tour) => this.openTour(tour),
       { context: this.getAudioContext, output: this.getMasterOutput });

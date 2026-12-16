@@ -7,6 +7,8 @@
 // A form is a class extending DaviForm named after its Delphi class (TfrmQuickRaceMenu); handlers
 // the DFM names (OnClick = btnContinueClick) are its methods of the same name.
 
+import { fetchOk, loadImage } from '../fetch-retry.js';
+
 export const W = 640;
 export const H = 480;
 
@@ -98,7 +100,7 @@ export class MenuAssets {
 
   async load() {
     const [forms, files, avi] = await Promise.all(['forms.json', 'files.json', 'avi.json']
-      .map((f) => fetch(this.base + f).then((r) => r.json())));
+      .map((f) => fetchOk(this.base + f).then((r) => r.json())));
     this.forms = forms;
     this.avi = avi;
     for (const f of files) {
@@ -109,8 +111,9 @@ export class MenuAssets {
     const fonts = [];
     for (const c of this.forms.TDATA.children) {
       if (c.class !== 'TDaviEmbeddedFont' || !c.props.Data) continue;
-      const face = new FontFace(c.props.FaceName, `url(${this.base}form/${c.props.Data.file})`);
-      fonts.push(face.load().then((f) => document.fonts.add(f)).catch(() => {}));
+      fonts.push(fetchOk(`${this.base}form/${c.props.Data.file}`).then((r) => r.arrayBuffer())
+        .then((b) => new FontFace(c.props.FaceName, b).load())
+        .then((f) => document.fonts.add(f)).catch(() => {}));
     }
     await Promise.all(fonts);
   }
@@ -123,8 +126,11 @@ export class MenuAssets {
   }
 
   async bytes(name) {
-    const r = await fetch(this.path(name));
-    return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
+    try {
+      return new Uint8Array(await (await fetchOk(this.path(name))).arrayBuffer());
+    } catch {
+      return null;
+    }
   }
 
   /** A MenuData bitmap by name (bkgr.bmp), or a DFM-embedded one ({file} or a file name in form/). */
@@ -138,8 +144,7 @@ export class MenuAssets {
       p = new Promise((resolve) => {
         const img = new Image();
         img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = url;
+        loadImage(img, url, () => resolve(null));
       });
       this.images.set(url, p);
     }
@@ -156,8 +161,8 @@ export class MenuAssets {
     const url = this.soundUrl(ref);
     let p = this.sounds.get(url);
     if (!p) {
-      p = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null))
-        .then((b) => (b ? ctx.decodeAudioData(b) : null)).catch(() => null);
+      p = fetchOk(url).then((r) => r.arrayBuffer())
+        .then((b) => ctx.decodeAudioData(b)).catch(() => null);
       this.sounds.set(url, p);
     }
     return p;

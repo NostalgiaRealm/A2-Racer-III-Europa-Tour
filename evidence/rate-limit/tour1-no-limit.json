@@ -1,0 +1,48 @@
+{
+ "limit": 0,
+ "windowMs": 10000,
+ "retryAfter": 0,
+ "tour": 1,
+ "track": "m25-south",
+ "car": 0,
+ "startS": 1.6,
+ "atStart": {
+  "requests": 81,
+  "refused": 0,
+  "archive": 21,
+  "peak": 81
+ },
+ "atEnd": {
+  "requests": 81,
+  "refused": 0,
+  "archive": 21,
+  "peak": 81
+ },
+ "checks": [
+  {
+   "name": "the race starts",
+   "ok": true,
+   "detail": "after 1.6 s"
+  },
+  {
+   "name": "the race still runs",
+   "ok": true,
+   "detail": "60 s later"
+  },
+  {
+   "name": "archive parts match the files",
+   "ok": true,
+   "detail": "23 parts, 0 wrong"
+  },
+  {
+   "name": "no synchronous reads",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "no errors on the page",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

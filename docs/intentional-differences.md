@@ -36,6 +36,7 @@ Everything the browser port does differently from the retail two-CD release on p
 | Esc during the race opens the quit question | Same; plus an on-screen Stop for mouse users in full screen (Esc may leave full screen first) | Browser full screen takes Esc |
 | Losing focus: what the original does is **U** (not traced in spel.dat) | The clock and sound stop until focus returns, keys are released | A hidden tab gets no frames anyway |
 | Keyboard, joystick (DEVICE 3) | Keyboard as DEVICE 1; touch wheel and gamepads as an emulated winmm joystick 0 with DEVICE 3 (source/host/win32.js) | Touch and pads have no original device |
+| The game reads its files from disk | A race downloads what `race-files.json` names before it starts. A part the lists miss costs one synchronous request, which freezes the page until it arrives. On HTTP 429 or 503 from the host the downloads wait and go on, with a note on the status line (`source/fetch-retry.js`); the intro film does not try again | No disk in a browser. Loading takes longer on a host with a request limit; no gameplay effect. Reproduced on the 1.1.5 bundle, fixed and retested: docs/validation.md, "Host with a request limit" |
 | The port's settings during a race | A panel that stops the race clock while open | Not in the original |
 
 ## Not part of the game

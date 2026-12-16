@@ -17,6 +17,8 @@ What the game needs from the server:
 - no gzip on the archives
 - HTTPS
 
+Some hosts limit how many requests one visitor may make and answer HTTP 429 past that. A race start on a fresh page makes 81 requests in Tour 1 and 95 in Tour 2; the menu of a tour makes about 190. The game waits and goes on when it is refused, so a low limit makes loading slow. If it is too slow, or loading still ends in "HTTP 429", ask the host to raise the limit for the game's folder.
+
 All URLs in the page are relative, so the same build also runs at `/` locally.
 
 Kept local, not uploaded: the ISOs, `original-game-decompiled/`, `work/`, `evidence/`, `tools/`. The upload is `dist/` only:

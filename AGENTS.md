@@ -85,6 +85,7 @@ Each check is separate; don't present one as proof of another. Results are in do
 | `node tools/benchmark.mjs --tour N --gpu --out evidence/performance/run.json` (`--bot`) | Mobile performance: 800×360 CSS px, DPR 2, 8× CPU throttle, Auto, 100% |
 | `node tools/profile-race.mjs` | CPU profile of a race |
 | `node tools/check-heap.mjs --cycles 3 --speed 8` | Wasm memory and allocator numbers, plus JS heap across races, reload and tour switches |
+| `node tools/check-rate-limit.mjs --tour 1` / `--tour 2` | Race start on a host that answers 429 past 60 requests in 10 s; `--limit 0` counts requests. Starts its own server |
 | `node tools/check-portrait.mjs --tour 1` (`--league 1` for Tour 2's Dortmund) | Portrait phone 390×844, clear colour painted magenta: frames with nothing drawn above or below the original picture, per camera view |
 | `node tools/check-chooser-music.mjs` | The disc launcher's music: loops from the first click, stops on Einde and Starten, restarts when the chooser reopens |
 | `node tools/check-players-3d.mjs` | The one-time switch of saved players to 3D (Node, no browser) |

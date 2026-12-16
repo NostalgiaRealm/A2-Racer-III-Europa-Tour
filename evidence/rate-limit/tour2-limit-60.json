@@ -1,0 +1,53 @@
+{
+ "limit": 60,
+ "windowMs": 10000,
+ "retryAfter": 0,
+ "tour": 2,
+ "track": "dortmund",
+ "car": 0,
+ "startS": 17.1,
+ "atStart": {
+  "requests": 122,
+  "refused": 27,
+  "archive": 43,
+  "peak": 60
+ },
+ "atEnd": {
+  "requests": 122,
+  "refused": 27,
+  "archive": 43,
+  "peak": 60
+ },
+ "checks": [
+  {
+   "name": "the race starts",
+   "ok": true,
+   "detail": "after 17.1 s"
+  },
+  {
+   "name": "the limit was reached",
+   "ok": true,
+   "detail": "27 of 122 requests refused"
+  },
+  {
+   "name": "the race still runs",
+   "ok": true,
+   "detail": "10 s later"
+  },
+  {
+   "name": "archive parts match the files",
+   "ok": true,
+   "detail": "32 parts, 0 wrong"
+  },
+  {
+   "name": "no synchronous reads",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "no errors on the page",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

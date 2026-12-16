@@ -11,6 +11,8 @@
 // if a sound card is present (f12, waveOutGetNumDevs). It plays through all three dialogs and stops
 // when the script ends: Einde, or Starten (the tour's launcher runs, then action 0x18 exits; WiseMain
 // calls sndPlaySoundA(NULL, 0)). launch-sequence.md section 1.
+import { fetchOk, loadImage } from './fetch-retry.js';
+
 const MUSIC = 'assets/chooser/installer.wav';
 const UNIT_X = 590 / 337.5;
 const UNIT_Y = 351 / 216;
@@ -44,7 +46,15 @@ export class Chooser {
     client.style.width = '590px';
     client.style.height = '351px';
     root.querySelector('.w98-etched').style.top = `${Math.round(183 * UNIT_Y)}px`;
-    for (const p of Object.values(PAGES)) new Image().src = p.art;
+    this.pictures = {};
+    for (const [name, p] of Object.entries(PAGES)) {
+      const img = new Image();
+      img.onload = () => {
+        if (this.page === name) this.art.src = img.src;
+      };
+      loadImage(img, p.art);
+      this.pictures[name] = img;
+    }
     window.addEventListener('resize', () => this.fit());
   }
 
@@ -61,7 +71,9 @@ export class Chooser {
     this.closed.hidden = true;
     this.playMusic();
     const p = PAGES[page];
-    this.art.src = p.art;
+    const picture = this.pictures[page];
+    if (picture.naturalWidth) this.art.src = picture.src;
+    else this.art.removeAttribute('src'); // Its onload shows it.
     this.buttons.textContent = '';
     for (const [label, x, action] of p.buttons) {
       const b = document.createElement('button');
@@ -101,7 +113,7 @@ export class Chooser {
     this.music = music;
     try {
       if (!this.musicBuffer) {
-        const bytes = await (await fetch(MUSIC)).arrayBuffer();
+        const bytes = await (await fetchOk(MUSIC, undefined, { quiet: true })).arrayBuffer();
         this.musicBuffer = await ctx.decodeAudioData(bytes);
       }
     } catch (e) {

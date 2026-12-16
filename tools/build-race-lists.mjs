@@ -3,7 +3,7 @@
 // recompiled race headless and recording every read. The browser then fetches only those members
 // before a race (source/host/game-files.js prepareRace); anything missed falls back to one
 // synchronous request.
-//   node tools/build-race-lists.mjs [--tour 1|2] [--ticks 600]
+//   node tools/build-race-lists.mjs [--tour 1|2] [--ticks 7200]
 // Output: public/assets/tour<N>/game/race-files.json
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -17,7 +17,7 @@ const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const TICKS = Number(opt('ticks', 600));
+const TICKS = Number(opt('ticks', 7200));
 const ARCHIVES = ['rcs.img', 'rc.img'];
 
 function starts(name, ind) {
