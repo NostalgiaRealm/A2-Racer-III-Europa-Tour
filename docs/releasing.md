@@ -32,7 +32,7 @@ No `.zip` copies: the Windows installer, the `.dmg` and the AppImage are the des
 | `-original-game-decompiled.tar.gz` with `.manifest.json` and `.sha256` | `npm run release:archives -- --decompile`, only in a release where `original-game-decompiled/` changed. Other releases link to the last release that has it |
 | `SHA256SUMS.txt`, and publishing on both hosts | `tools/publish-release.sh <version>`, last: it fetches the `.dmg` files from the draft, writes the sums, uploads to both hosts and publishes with the release notes |
 
-GitHub takes them as release assets. For GitLab the script first waits 8 minutes for a copy made by the owner's mirror, which does this for A2 Racer 4. Without one it puts them into the generic package registry, `packages/generic/a2-racer-iii-europa-tour/<tag>/<file>`, and the release links them with `direct_asset_path` `/-/releases/<tag>/downloads/<file>`.
+GitHub takes them as release assets. For GitLab the script does not wait for the owner's mirror: right after GitHub it puts them into the generic package registry, `packages/generic/a2-racer-iii-europa-tour/<tag>/<file>`, and the release links them with `direct_asset_path` `/-/releases/<tag>/downloads/<file>`.
 
 ## Steps
 

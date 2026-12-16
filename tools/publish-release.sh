@@ -2,18 +2,24 @@
 # Publish release/<version>/ to GitHub and GitLab: docs/releasing.md.
 #
 #   tools/publish-release.sh VERSION [--not-latest]
+#   tools/publish-release.sh VERSION --gitlab   only the GitLab part, after GitHub is published
 #
 # Needs the tag pushed to both hosts, a draft GitHub release for it, and the macOS workflow
 # finished (its .dmg files are fetched from that draft). Writes SHA256SUMS.txt, uploads every
 # file to the GitHub release and publishes it with docs/releases/VERSION.md as notes, links made
-# absolute. Then GitLab: the owner's mirror may copy the release there by itself; if it does not
-# within 8 minutes, the files go to GitLab's generic package registry and a release links them.
-# Either way every file on GitLab is downloaded without signing in and compared with SHA256SUMS.txt.
+# absolute. Then GitLab straight away: the files go to GitLab's generic package registry and a
+# release links them (if a GitLab release for the tag already exists, it is kept). Then every file on GitLab is downloaded without signing in and compared with SHA256SUMS.txt.
 set -euo pipefail
 
 version="${1:?version, e.g. 1.1.4}"
 latest=true
-[ "${2:-}" = --not-latest ] && latest=false
+gitlab_only=
+case "${2:-}" in
+  "") ;;
+  --not-latest) latest=false ;;
+  --gitlab) gitlab_only=1 ;;
+  *) echo "Usage: $0 VERSION [--not-latest | --gitlab]" >&2; exit 2 ;;
+esac
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dir="$root/release/$version"
 notes="$root/docs/releases/$version.md"
@@ -25,9 +31,11 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 cd "$dir"
+if [ -z "$gitlab_only" ]; then
 gh release download "v$version" --repo "$repo" --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
 ls -1 | grep -v -e '^SHA256SUMS.txt$' -e '\.blockmap$' -e '\.yml$' -e '\.zip$' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
 echo "$version: $(wc -l < SHA256SUMS.txt) files, $(grep -h Tree integrity-*.json | sort -u | wc -l) distinct game tree hash"
+fi
 
 python3 -I - "$notes" "$work" "$version" <<'PY'
 import json, re, sys
@@ -48,12 +56,13 @@ for host, (base, swap) in hosts.items():
     open('%s/notes-%s.md' % (work, host), 'w').write(t)
 PY
 
+if [ -z "$gitlab_only" ]; then
 gh release upload "v$version" ./* --repo "$repo" --clobber
 gh release edit "v$version" --repo "$repo" --draft=false --latest="$latest" \
   --title "A2 Racer III Europa Tour v$version" --notes-file "$work/notes-gh.md" >/dev/null
+fi
 
-# Something under the owner's account may copy a published GitHub release to GitLab by itself
-# (it does for A2 Racer 4). Give it 8 minutes; if no GitLab release shows up, make one here.
+# GitLab: no waiting for the owner's mirror (Rick, 2026-12-16). An existing release is kept.
 gl_release="$api/releases/v$version"
 upload_gitlab() {
   token=$(glab config get token --host gitlab.com 2>/dev/null || "$HOME/.local/bin/glab" config get token --host gitlab.com)
@@ -72,14 +81,9 @@ PY
   curl -sS -H "PRIVATE-TOKEN: $token" -H 'Content-Type: application/json' -X POST --data @"$work/release.json" "$api/releases" \
     | python3 -I -c "import json,sys; d=json.load(sys.stdin); print('GitLab', d.get('message') or (d['tag_name'], d['commit']['id'][:12], len(d['assets']['links'])))"
 }
-mirrored=
-for _ in $(seq 24); do
-  if curl -sSf "$gl_release" >/dev/null 2>&1; then mirrored=1; break; fi
-  sleep 20
-done
-if [ -n "$mirrored" ]; then echo "GitLab: the mirror made the release"; else echo "GitLab: no mirror, uploading"; upload_gitlab; fi
+if curl -sSf "$gl_release" >/dev/null 2>&1; then echo "GitLab: release exists, checking it"; else echo "GitLab: uploading"; upload_gitlab; fi
 
-# Either way, every file listed there has to match SHA256SUMS.txt, downloaded without signing in.
+# Every file listed there has to match SHA256SUMS.txt, downloaded without signing in.
 want=$(($(wc -l < SHA256SUMS.txt) + 1))
 for _ in $(seq 60); do
   curl -sS "$gl_release" | python3 -I -c "
