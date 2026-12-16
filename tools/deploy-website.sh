@@ -48,7 +48,11 @@ rsync -az --checksum --no-owner --no-group --delete-delay --delay-updates --chmo
 if [ -n "$dry" ] || [ -z "$url" ]; then exit 0; fi
 echo "== Checking $url"
 failed=
-for file in index.html src/main.js game/tour1/spel.wasm game/tour2/spel.wasm; do
+# Nginx adds the link preview tags to index.html as it serves it, so that one is read from disk.
+want=$(sha256sum < dist/index.html | cut -d' ' -f1)
+if [ "$(ssh "$host" "sha256sum < '$dest/index.html'" | cut -d' ' -f1)" = "$want" ]; then echo "   index.html: the file on the server matches"
+else echo "   Warning: index.html on the server differs from the upload" >&2; failed=1; fi
+for file in src/main.js game/tour1/spel.wasm game/tour2/spel.wasm; do
   want=$(sha256sum < "dist/$file" | cut -d' ' -f1)
   live=$(curl -fsSL --max-time 120 -H 'Cache-Control: no-cache' "${url%/}/$file" | sha256sum | cut -d' ' -f1) || live=unreachable
   if [ "$live" = "$want" ]; then echo "   $file: live copy matches"

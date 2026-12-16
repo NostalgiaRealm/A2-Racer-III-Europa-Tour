@@ -45,7 +45,8 @@ if (process.argv.includes('--sums')) {
   process.exit(0);
 }
 
-const commit = sh('git', ['rev-parse', ref]).trim();
+// An annotated tag is an object of its own: name the commit it points at.
+const commit = sh('git', ['rev-parse', `${ref}^{commit}`]).trim();
 const stamp = sh('git', ['log', '-1', '--format=%cI', ref]).trim();
 if (sh('git', ['status', '--porcelain']).trim() && ref === 'HEAD') throw new Error('Commit the release first: the working tree is not clean');
 
