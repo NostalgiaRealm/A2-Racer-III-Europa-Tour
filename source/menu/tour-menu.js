@@ -4,6 +4,7 @@
 // Behaviour: docs/menu/flow.md sections 1, 5 and 6; quickrace-timetrial.md 1; tournament.md 6.
 import { MenuAssets, DaviForm } from './davi.js';
 import { MenuRuntime } from './runtime.js';
+import { GamepadInput } from '../input/gamepad.js';
 import { MenuData, HighScores, MENU_DIR, delphiSort, pointsUpTo } from './model.js';
 import * as base from './forms/base.js';
 import * as race from './forms/race.js';
@@ -24,6 +25,10 @@ export class TourMenu {
     this.tour = tour;
     // The launcher passes /FirstTime on its first loop only (flow.md 1.1).
     this.firstTime = true;
+    // The menu had no controller support (menu.exe reads keyboard and mouse only). The port lets a
+    // standard pad drive it with the keys it already takes: D-pad or stick = arrows, A = Enter,
+    // B = Esc, RB = Tab, Square / Xbox X = E, which like any key also skips the intro film.
+    this.pad = new GamepadInput(() => app.settings.get('deadzone'));
   }
 
   async load() {
@@ -239,10 +244,19 @@ export class TourMenu {
     this.rt = null;
     if (d.exitCode === 40) {
       await this.app.startRace();
+      this.padResync = true;
       await this.startProcess(true);
     } else {
       this.app.backToChooser();
     }
+  }
+
+  /** A pad button as the key event the runtime reads (vkOf uses key and code). */
+  padKey(code, pressed) {
+    const key = code === 'KeyE' ? 'e' : code;
+    const e = { key, code, keyCode: 0, shiftKey: false, altKey: false, ctrlKey: false, repeat: false, target: null, preventDefault() {}, stopPropagation() {} };
+    if (pressed) this.rt.keyDown(e);
+    else this.rt.keyUp(e);
   }
 
   close() {
@@ -263,7 +277,14 @@ export class TourMenu {
   }
 
   frame() {
-    if (this.rt) this.rt.frame();
+    if (this.rt) {
+      if (this.padResync) {
+        this.pad.resync();
+        this.padResync = false;
+      }
+      this.pad.pollMenu((code, pressed) => this.padKey(code, pressed));
+      this.rt.frame();
+    }
   }
 
   visibility() {}

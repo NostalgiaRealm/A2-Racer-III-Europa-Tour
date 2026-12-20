@@ -103,7 +103,29 @@ export class RaceRunner {
     const grid = this.renderer.indexed ? this.renderer.modeGrid(area) : this.lowMode ? modeGrid(this.lowMode.width, this.lowMode.height, cssW / cssH) : null;
     const size = app.settings.renderSize(cssW, cssH, dpr, this.renderer.maxTextureSize, grid);
     this.renderer.setMsaa(app.settings.get('msaa'));
-    this.renderer.setRenderSize(cw, ch, area, size);
+    const pick = () => ({ resolution: app.settings.get('resolution'), renderScale: app.settings.get('renderScale'), msaa: app.settings.get('msaa') });
+    if (this.renderer.setRenderSize(cw, ch, area, size) === false) {
+      // Out of GPU memory or refused: back to the last setting that worked (or the defaults), and say so.
+      const bad = pick();
+      const same = (a, b) => a && a.resolution === b.resolution && a.renderScale === b.renderScale && a.msaa === b.msaa;
+      const defaults = { resolution: 'auto', renderScale: 100, msaa: 0 };
+      const good = this.lastGood && !same(this.lastGood, bad) ? this.lastGood : !same(defaults, bad) ? defaults : null;
+      this.fallbackNote = `${size.width} × ${size.height}${bad.msaa ? ` met ${bad.msaa}× MSAA` : ''} lukte niet (te weinig GPU-geheugen); de vorige instelling is terug.`;
+      if (good) {
+        this.restoring = true;
+        for (const [k, v] of Object.entries(good)) app.settings.set(k, v);
+        this.restoring = false;
+        return this.layout();
+      }
+      // Even the defaults: draw straight to the screen, without a target.
+      this.renderer.setMsaa(0);
+      this.renderer.setRenderSize(cw, ch, area, null);
+      Object.assign(size, { width: cw, height: ch, scale: 1 });
+    } else {
+      this.lastGood = pick();
+    }
+    size.msaaList = this.renderer.msaaSupported();
+    size.fallback = this.fallbackNote || '';
     // A view taller than 4:3 (D3DRenderer.updateClipMap): the HUD's top group under the safe area,
     // its bottom group just above the wheel and the action buttons, or the safe area at the bottom.
     // --hud-y0 is the top of the 640x480 picture, --hud-top-end the end of the top group.
@@ -225,7 +247,7 @@ export class RaceRunner {
     this.input.onClear = () => this.touch.releaseAll();
     this.gamepad.resync();
     this.chooseDevice();
-    document.getElementById('race-settings').hidden = false;
+    this.showGear();
     document.getElementById('fps').hidden = !app.settings.get('showFps');
     this.updateStop();
     app.canvasRace.classList.add('no-pointer');
@@ -266,7 +288,9 @@ export class RaceRunner {
         else if (this.touch) this.touch.releaseAll();
         if (open) {
           if (this.audio) this.audio.suspend();
+          if (this.gamepad) this.panel.padResync(this.gamepad.pad());
         } else {
+          if (this.gamepad) this.gamepad.resync();
           if (this.input && closedBy) this.input.ignoreCode = closedBy;
           this.lastFrame = performance.now();
           this.acc = 0;
@@ -285,16 +309,35 @@ export class RaceRunner {
       else this.panel.open(this.effectiveSize);
     };
     onRelease(document.getElementById('race-settings'), togglePanel);
+    // F9 hides or shows the cogwheel, once per press. The key is the port's: it never reaches the
+    // game (spel.dat binds no F9; consumed anyway, before bindKeyboard sees it).
+    for (const type of ['keydown', 'keyup']) {
+      window.addEventListener(type, (e) => {
+        if (!this.race || e.code !== 'F9') return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (type === 'keydown' && !e.repeat) this.toggleGear();
+      }, true);
+    }
     window.addEventListener('keydown', (e) => {
       if (!this.race) return;
-      if (e.code === 'F9') {
-        e.preventDefault();
-        if (!e.repeat) togglePanel();
-      } else if (e.code === 'Escape' && this.panelOpen) {
+      if (e.code === 'Escape' && this.panelOpen) {
         e.preventDefault();
         if (!e.repeat) this.panel.close(e.code);
       }
     });
+    // Without a keyboard: three fingers at once away from the touch controls bring the cogwheel
+    // back and open the settings; on a pad, Y during the game's pause (Start) does the same.
+    window.addEventListener('touchstart', (e) => {
+      if (!this.race || this.panelOpen) return;
+      const free = [...e.touches].filter((t) => !(t.target && t.target.closest && t.target.closest('#touch-controls, #dialog-keys, #race-stop, #settings-panel')));
+      if (free.length >= 3) {
+        e.preventDefault();
+        this.restoreGear();
+      }
+    }, { capture: true, passive: false });
+    this.gamepad.onSettings = () => this.restoreGear();
+    this.panel.onGearKey = () => this.toggleGear();
     for (const b of document.querySelectorAll('#dialog-keys button, #race-stop')) {
       this.touch.bindKey(b, Number(b.dataset.vk), Number(b.dataset.dik) || 0);
     }
@@ -393,6 +436,9 @@ export class RaceRunner {
     this.lastFrame = now;
     this.countFps(now);
     this.updateResults();
+    if (this.panelOpen && this.gamepad) {
+      this.panel.pollPad(this.gamepad.pad());
+    }
     if (!this.suspended && !this.panelOpen) {
       this.acc += elapsed;
       // Falling behind: the original slows game time at a dt of 0.1 s, and so does this.
@@ -508,9 +554,28 @@ export class RaceRunner {
     this.pointerTimer = setTimeout(() => canvas.classList.add('no-pointer'), POINTER_SHOWN_MS);
   }
 
+  /** The cogwheel: shown during a race unless F9 hid it. Hidden, it takes no input. */
+  showGear() {
+    const gear = document.getElementById('race-settings');
+    gear.hidden = !this.race || !this.app.settings.get('gear');
+  }
+
+  toggleGear() {
+    this.app.settings.set('gear', !this.app.settings.get('gear'));
+    this.app.say(this.app.settings.get('gear') ? 'Tandwiel zichtbaar (F9 verbergt het)' : 'Tandwiel verborgen (F9, drie vingers of Y in de pauze brengt het terug)', 2500);
+  }
+
+  restoreGear() {
+    if (!this.app.settings.get('gear')) this.app.settings.set('gear', true);
+    if (!this.panelOpen) this.panel.open(this.effectiveSize);
+  }
+
   settingChanged(key) {
+    if (key === 'gear') this.showGear();
     if (!this.race) return;
     if (key === 'resolution' || key === 'renderScale' || key === 'msaa') {
+      if (this.restoring) return;
+      this.fallbackNote = '';
       this.layout();
     } else if (key === 'touch') {
       this.touchSettingChanged();

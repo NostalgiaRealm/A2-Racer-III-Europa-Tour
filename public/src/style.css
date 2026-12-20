@@ -3,7 +3,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 #overlay{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #overlay>*{pointer-events:auto}
 .menu-edit{position:fixed;border:0;padding:0 4px;margin:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-weight:bold;outline:none}
-.menu-video{position:fixed;object-fit:fill;background:#000;z-index:5}
+.menu-video{position:fixed;object-fit:fill;background:#000;z-index:5;pointer-events:none}
 #status{position:fixed;left:8px;bottom:8px;font-size:14px;white-space:pre-wrap;pointer-events:none;z-index:50}
 
 :root{--hud-unit:.75px;--hud-y0:0px;--hud-top-end:0px;--wheel-size:clamp(148px,44vmin,224px);--wheel-left:max(20px,env(safe-area-inset-left));--wheel-bottom:max(16px,env(safe-area-inset-bottom));--action-size:clamp(54px,15vmin,84px);--pill-height:clamp(30px,5vh,38px);--hud-right:env(safe-area-inset-right,0px);--hud-top:env(safe-area-inset-top,0px);--hud-bottom:env(safe-area-inset-bottom,0px)}
@@ -69,9 +69,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 #settings-panel .check{justify-content:flex-start}
 #set-race{display:flex;gap:8px}
 #settings-panel button{margin-top:8px;width:100%;min-height:40px;font:inherit;background:#6fcf3f;color:#10220c;border:0;border-radius:6px}
-#set-effective{margin:4px 0;font-weight:normal}
+#set-effective{margin:4px 0;font-weight:normal;white-space:pre-line}
+#set-gear-hint{margin:6px 0;font-weight:normal;font-size:12px;opacity:.85}
 @media (max-height:420px){#settings-panel{padding:8px 18px}#settings-panel h2{margin:0 0 4px;font-size:15px}#settings-panel label{margin:5px 0}#settings-panel button{margin-top:4px;min-height:32px}#set-effective{margin:2px 0}}
-@media (max-height:420px) and (min-width:560px){#settings-panel:not([hidden]){width:min(92vw,680px);display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}#settings-panel h2,#set-race,#set-close{grid-column:1/-1}#settings-panel input[type=range]{min-width:60px}#settings-panel select{min-width:90px}#settings-panel label{flex-wrap:nowrap;white-space:nowrap}}
+@media (max-height:420px) and (min-width:560px){#settings-panel:not([hidden]){width:min(92vw,680px);display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}#settings-panel h2,#set-race,#set-close,#set-gear-hint,#set-effective{grid-column:1/-1}#settings-panel input[type=range]{min-width:60px}#settings-panel select{min-width:90px}#settings-panel label{flex-wrap:nowrap;white-space:nowrap}}
 #fps{position:fixed;left:8px;top:50%;font:12px monospace;color:#fff;background:#0008;padding:2px 5px;z-index:12;pointer-events:none}
 #fps[hidden]{display:none}
 

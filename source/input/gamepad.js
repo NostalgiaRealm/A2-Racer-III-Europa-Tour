@@ -2,7 +2,7 @@
 // Back8 Start9 L3 10 R3 11 D-pad 12..15. Mapping to the game's buttons: docs/platform-notes.md H4.
 import { axisDeadzone } from './touch.js';
 
-const EDGE_BUTTONS = { a: 0, b: 1, lb: 4, back: 8, start: 9, reset: 10, taunt: 12 };
+const EDGE_BUTTONS = { a: 0, b: 1, y: 3, lb: 4, back: 8, start: 9, reset: 10, taunt: 12 };
 
 export class GamepadInput {
   /** deadzone: returns the current value, because the player can change it during a race. */
@@ -44,7 +44,7 @@ export class GamepadInput {
     const horiz = axisDeadzone(p.axes[0] || 0, deadzone);
     return {
       ArrowUp: b(12) || vert < -0.5, ArrowDown: b(13) || vert > 0.5, ArrowLeft: b(14) || horiz < -0.5, ArrowRight: b(15) || horiz > 0.5,
-      Enter: b(0), Escape: b(1), Tab: b(5),
+      Enter: b(0), Escape: b(1), Tab: b(5), KeyE: b(2),
     };
   }
 
@@ -138,6 +138,11 @@ export class GamepadInput {
       else input.releaseHost(0x33, 0x04);
     }
     if (paused) {
+      // The port's settings: Y while the game is paused (Start) opens them and shows the cogwheel.
+      if (standard && press.y && this.onSettings) {
+        this.onSettings();
+        return;
+      }
       // Dialogs wait on keys: A confirms or resumes, B declines.
       if (press.a) input.pulseVk(paused === 2 ? 0x4A : 0x01);
       if (press.b) input.pulseVk(paused === 2 ? 0x4E : 0x01);

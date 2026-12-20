@@ -508,9 +508,11 @@ export class D3DRenderer {
     return g;
   }
 
-  /** Largest texture and render target this GPU takes. */
+  /** Largest side of a render target this GPU takes: texture, renderbuffer and viewport limits. */
   get maxTextureSize() {
-    return this.three.capabilities.maxTextureSize;
+    const gl = this.three.getContext();
+    const dims = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [Infinity, Infinity];
+    return Math.min(this.three.capabilities.maxTextureSize, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || Infinity, dims[0], dims[1]);
   }
 
   // --- textures -----------------------------------------------------------------------
@@ -1291,13 +1293,50 @@ export class D3DRenderer {
     } else if (!this.renderTarget || this.renderTarget.width !== this.effective.width || this.renderTarget.height !== this.effective.height || this.renderTarget.samples !== samples) {
       if (this.renderTarget) this.renderTarget.dispose();
       // MSAA: a multisampled target three.js resolves before the blit (WebGL 2 renderbuffers).
-      this.renderTarget = new THREE.WebGLRenderTarget(this.effective.width, this.effective.height, {
+      const target = new THREE.WebGLRenderTarget(this.effective.width, this.effective.height, {
         minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, stencilBuffer: false,
         colorSpace: THREE.LinearSRGBColorSpace, samples,
       });
+      if (!this.allocated(target)) {
+        // Out of GPU memory or refused: no target; the caller goes back to the last working setting.
+        target.dispose();
+        this.renderTarget = null;
+        this.updateClipMap();
+        return false;
+      }
+      this.renderTarget = target;
       this.blitQuad.material.uniforms.map.value = this.renderTarget.texture;
     }
+    // Above the screen's size the blit averages taps x taps texels per screen pixel (box filter),
+    // so 2x to 5x come out as supersampling and not as a sharper but aliased bilinear pick.
+    if (this.renderTarget) {
+      const u = this.blitQuad.material.uniforms;
+      u.uTexel.value.set(1 / this.area.w, 1 / this.area.h);
+      u.uTaps.value.set(Math.min(6, Math.max(1, Math.ceil(this.effective.width / this.area.w - 0.01))), Math.min(6, Math.max(1, Math.ceil(this.effective.height / this.area.h - 0.01))));
+    }
     this.updateClipMap();
+    return true;
+  }
+
+  /** Builds the target's buffers now and checks them: GL errors and the framebuffer status. */
+  allocated(target) {
+    // Check hook: ?rtfail=N refuses targets above N pixels (times samples), as a GPU out of memory would.
+    const limit = Number(new URLSearchParams(location.search).get('rtfail')) || 0;
+    if (limit && target.width * target.height * Math.max(1, target.samples) > limit) return false;
+    const gl = this.three.getContext();
+    while (gl.getError() !== gl.NO_ERROR) { /* drain */ }
+    try {
+      this.three.initRenderTarget(target);
+      this.three.setRenderTarget(target);
+      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+      this.three.setRenderTarget(null);
+      const err = gl.getError();
+      return status === gl.FRAMEBUFFER_COMPLETE && err === gl.NO_ERROR;
+    } catch (e) {
+      console.warn('render target:', e);
+      this.three.setRenderTarget(null);
+      return false;
+    }
   }
 
   /** The port's MSAA choice (0, 2, 4, 8), limited to what the GPU allows; none in the 8-bit modes. */
@@ -1307,9 +1346,22 @@ export class D3DRenderer {
 
   msaaSamples() {
     if (!this.msaaWanted || this.indexed) return 0;
+    const ok = this.msaaSupported();
+    return ok.filter((n) => n <= this.msaaWanted).pop() || 0;
+  }
+
+  /** Sample counts the GPU offers for both the colour (RGBA8) and the depth (DEPTH24) buffer. */
+  msaaSupported() {
+    if (this.msaaList) return this.msaaList;
     const gl = this.three.getContext();
-    const max = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext ? gl.getParameter(gl.MAX_SAMPLES) : 0;
-    return Math.min(this.msaaWanted, max);
+    let list = [];
+    if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
+      const counts = (fmt) => Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, fmt, gl.SAMPLES) || []);
+      const depth = new Set(counts(gl.DEPTH_COMPONENT24));
+      list = counts(gl.RGBA8).filter((n) => depth.has(n) && [2, 4, 8].includes(n)).sort((a, b) => a - b);
+    }
+    this.msaaList = list;
+    return list;
   }
 
   blitSetup() {
@@ -1317,9 +1369,21 @@ export class D3DRenderer {
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
     const mat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3,
-      uniforms: { map: { value: null } },
+      uniforms: { map: { value: null }, uTexel: { value: new THREE.Vector2(1, 1) }, uTaps: { value: new THREE.Vector2(1, 1) } },
       vertexShader: 'in vec3 position; out vec2 vUV; void main() { vUV = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'precision highp float; uniform sampler2D map; in vec2 vUV; out vec4 c; void main() { c = texture(map, vUV); }',
+      fragmentShader: `precision highp float; uniform sampler2D map; uniform vec2 uTexel; uniform vec2 uTaps; in vec2 vUV; out vec4 c;
+        void main() {
+          if (uTaps.x < 1.5 && uTaps.y < 1.5) { c = texture(map, vUV); return; }
+          vec4 s = vec4(0.0);
+          for (int j = 0; j < 6; j++) {
+            if (float(j) >= uTaps.y) break;
+            for (int i = 0; i < 6; i++) {
+              if (float(i) >= uTaps.x) break;
+              s += texture(map, vUV + ((vec2(float(i), float(j)) + 0.5) / uTaps - 0.5) * uTexel);
+            }
+          }
+          c = s / (uTaps.x * uTaps.y);
+        }`,
       depthTest: false,
       depthWrite: false,
     });

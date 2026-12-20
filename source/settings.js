@@ -2,7 +2,22 @@
 // controls. Original settings live in the player's save, as they did. See
 // docs/intentional-differences.md.
 const KEY = 'a2racer3.settings';
-const DEFAULTS = { resolution: 'auto', renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: 'auto', deadzone: 0.18 };
+const DEFAULTS = { resolution: 'auto', renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: 'auto', deadzone: 0.18, gear: true };
+
+/** Render scale in percent: 20 stops, 0.25x to 5x in steps of 0.25x (25 to 500). */
+export const SCALE_STOPS = Array.from({ length: 20 }, (_, k) => (k + 1) * 25);
+
+/** A stored scale from before 1.1.7 (25 to 200 in steps of 5) to the nearest stop. */
+export function scaleStop(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 100;
+  return Math.min(500, Math.max(25, Math.round(n / 25) * 25));
+}
+
+/** 1.25x, 2x, 0.75x. */
+export function scaleLabel(pct) {
+  return `${(pct / 100).toLocaleString('nl-NL', { maximumFractionDigits: 2 })}×`;
+}
 
 /** Whether on-screen controls apply: the player's choice, or by default a touch screen as main pointer. */
 export function useTouch(settings) {
@@ -40,6 +55,7 @@ export class Settings {
     } catch {
       // Blocked storage: defaults for this session.
     }
+    this.values.renderScale = scaleStop(this.values.renderScale);
     this.listeners = new Set();
   }
 
@@ -78,6 +94,10 @@ export class Settings {
     }
     const wanted = this.values.renderScale / 100;
     const s = Math.min(wanted, maxSize / w, maxSize / h);
-    return { width: Math.max(16, Math.round(w * s)), height: Math.max(16, Math.round(h * s)), limited: s < wanted };
+    // limited: the GPU's largest side (maxSize) is below the asked size; the panel says so.
+    return {
+      width: Math.max(16, Math.round(w * s)), height: Math.max(16, Math.round(h * s)), limited: s < wanted,
+      scale: s, wantedWidth: Math.round(w * wanted), wantedHeight: Math.round(h * wanted), maxSize,
+    };
   }
 }
