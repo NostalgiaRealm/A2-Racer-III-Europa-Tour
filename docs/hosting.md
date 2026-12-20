@@ -38,7 +38,68 @@ tools/deploy-website.sh --dry-run
 tools/deploy-website.sh
 ```
 
-The script builds `dist/` (`npm run build`), sends what changed with rsync over SSH as `rick`, and compares the live `index.html`, `src/main.js` and both `spel.wasm` with the build.
+The script builds `dist/` (`npm run build`) and uploads it with rsync over SSH as `rick`:
+
+1. It refuses the upload if any file the server already has would get other bytes (`index.html` excepted).
+2. It sends the new files (the release's `v/<hash>/` folders) and leaves every existing file as it is, times included.
+3. It sends `index.html` last. That is the switch: a page loaded before it keeps the old release whole, and a page loaded after it gets the new one whole.
+4. It compares the live `index.html`, the code, the style sheet and both `spel.wasm` with the build.
+
+Nothing is deleted. Old releases' `v/` folders stay for tabs that are still open; see "Versioned files" for pruning.
+
+## Versioned files
+
+Since 1.1.7. Each file in the 1.1.6 site keeps its path and its bytes for good: `tools/web-baseline.json` lists them with their SHA-256, read on the server on 2026-12-20. `tools/build.mjs` puts every file that differs from that list, or is new, at `v/<first 16 hex of its SHA-256>/<path>`. It writes the map of those paths into `index.html`; `source/files.js` resolves every request through it, including images and the intro film. `dist/v/releases/<version>.json` lists the release's map.
+
+The effects:
+
+- **One release per page.** An open tab only asks for its own release's bytes, also after a newer release goes live. A file changed in a later release has a new path, so the old tab can never mix code or media from two releases.
+- **Unchanged files keep their URL.** `rcs.img`, the menus and everything else unchanged stay at the same address with the same validators, so the browser's cache stays valid across releases. The server never rewrites them, and the deploy does not touch their times (see the 1.1.6 finding in `docs/functional-parity.md`).
+- **The switch is `index.html`.** It is the only file that changes in place and is uploaded last.
+
+**Pruning.** A release's `v/` folders are needed for as long as a tab of that release may still be open. Keep at least the previous release. To remove older ones, delete the `v/<hash>` folders that no kept `v/releases/<version>.json` lists. Never delete the 1.1.6 paths: older tabs and caches use them.
+
+**Validators.** Nginx's ETag is the file's time and size; `Last-Modified` is the time. Both stay the same for files that are not uploaded again. All game files are sent with `Cache-Control: no-cache`, so the browser asks with `If-None-Match` and gets `304` for unchanged files. Range reads of `rcs.img` are not cached as whole files.
+
+## Your own copy
+
+The browser build runs from any static HTTPS host, at the root of a domain or in a subdirectory. It needs no server code, no account and no service of the owner's site: saves stay in each player's browser under your origin.
+
+1. Build it (see `docs/building.md`), or take `dist/` from your own checkout: `npm ci && npm run build`.
+2. Upload the whole `dist/` folder, including `v/`, as it is. Any folder works, for example `https://example.org/` or `https://example.org/games/a2racer3/`. All addresses in the page are relative. Open the folder's address with its trailing slash (`…/a2racer3/`); without it the browser resolves the files one folder too high, so redirect the bare name to the slash.
+3. Make sure the server does the following:
+
+| Need | Why |
+|---|---|
+| HTTPS (or `http://localhost`) | Gamepads only work in a secure context, and browsers restrict more on plain HTTP |
+| `application/wasm` for `.wasm` | `WebAssembly.compileStreaming` refuses other types; the page then compiles from a second download, which is slower |
+| `video/mp4` for `.mp4`, `audio/wav` for `.wav`, `application/json` for `.json` | The intro film, the chooser music and the data |
+| Byte ranges (`Accept-Ranges: bytes`, `206`) on `assets/tourN/game/rcs.img` | A race reads parts of its 97 and 140 MB archive. Without ranges it still works, but each read downloads the whole file |
+| No compression of `rcs.img` and `.mp4` | Compressed responses lose byte ranges on many servers. Compressing `.js`, `.json`, `.css`, `.svg` and `.wasm` is fine |
+| Stable validators | Do not rewrite unchanged files on update, or the players' caches start again (see "Versioned files"). Upload new releases with a tool that skips identical files and keeps their times |
+| A request limit of 200 or more per visitor per 10 s | A race start makes 81 (Tour 1) or 95 (Tour 2) requests; a tour's menu about 190. Below that the game waits and goes on; loading gets slow |
+
+No cross-origin isolation headers are needed (no threads or `SharedArrayBuffer`). No service worker.
+
+Nginx, at a subdirectory:
+
+```nginx
+location = /a2racer3 { return 301 /a2racer3/$is_args$args; }
+location /a2racer3/ {
+    root /var/www/example.org;          # the folder that holds a2racer3/
+    index index.html;
+    try_files $uri $uri/ =404;
+    gzip on;
+    gzip_types application/json application/javascript text/javascript text/css image/svg+xml application/wasm;
+    add_header Cache-Control "no-cache";
+}
+```
+
+Nginx's `mime.types` already has `application/wasm`, `video/mp4` and `audio/wav`. Apache: add `AddType application/wasm .wasm` if your version lacks it; ranges work by default. A local test server: `node tools/serve.mjs --dist`, or any static server with ranges.
+
+**Updating your copy.** Upload the new `dist/` over the old one without deleting anything, and `index.html` last; `tools/deploy-website.sh` with `A2R3_DEPLOY_HOST`, `A2R3_DEPLOY_PATH` (must end in `/a2racer3`) and `A2R3_DEPLOY_URL` does that over SSH.
+
+Tested: docs/validation.md, "Own copy on another origin".
 
 Saves live in the player's browser under the origin `games.nostalgiarealm.com`:
 

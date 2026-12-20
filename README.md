@@ -26,7 +26,9 @@ The page loads only the selected tour's module, menu and files; the two are kept
 | [`docs/menu/`](docs/menu/) | The menu reconstruction |
 | [`docs/intentional-differences.md`](docs/intentional-differences.md) | What differs from the original on purpose |
 | [`docs/validation.md`](docs/validation.md) | Checks, results, limits |
-| [`docs/hosting.md`](docs/hosting.md) | The live site and how it is updated |
+| [`docs/functional-parity.md`](docs/functional-parity.md) | Every difference and bug found, with fixes and the upgrade checks |
+| [`docs/building.md`](docs/building.md) | Build the web version and the desktop apps yourself from a clone |
+| [`docs/hosting.md`](docs/hosting.md) | The live site, how it is updated, and how to host your own copy |
 | [`docs/releasing.md`](docs/releasing.md), [`CHANGELOG.md`](CHANGELOG.md), [`docs/releases/`](docs/releases/) | Releases |
 | [`original-game-decompiled/README.md`](original-game-decompiled/README.md) | The full decompilation of both discs, with its own `LLM_GUIDE.md` and `COVERAGE_REPORT.md` |
 
@@ -84,7 +86,7 @@ Checks: [`AGENTS.md`](AGENTS.md) and [`docs/validation.md`](docs/validation.md).
 
 ## Controls
 
-Keyboard as in the original (arrows, Ctrl and Alt by default, set in the menu), gamepads, and a touch wheel on phones and tablets. Full screen from the port settings, or F11.
+Keyboard as in the original (arrows, Ctrl and Alt by default, set in the menu), gamepads (also in the menus), and a touch wheel on phones and tablets. The cogwheel opens the port's settings (resolution, render scale, MSAA, volume); F9 hides or shows it, and three fingers on the screen or Y on a pad during the pause bring it back. Full screen from the port settings, or F11.
 
 ## Rights
 

@@ -1,5 +1,6 @@
 // The menu's general screens: dialogs, intro, race menu, start info, help, player and options.
 // Behaviour: docs/menu/flow.md (sections 7-13) and docs/menu/options-components.md (2-6).
+import { fileUrl } from '../../files.js';
 import { DaviForm, Ini, decodeText, drawText } from '../davi.js';
 import { MENU_DIR, SaveGame } from '../model.js';
 
@@ -139,7 +140,7 @@ export class TfrmIntro extends TGameMenuScreen {
     const rt = this.rt;
     const video = document.createElement('video');
     video.className = 'menu-video';
-    video.src = `assets/tour${rt.data.tour}/media/intro.mp4`;
+    video.src = fileUrl(`assets/tour${rt.data.tour}/media/intro.mp4`);
     video.playsInline = true;
     video.preload = 'auto';
     const vol = rt.app.settings.get('volume');

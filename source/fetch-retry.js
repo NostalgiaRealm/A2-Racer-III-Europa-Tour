@@ -2,6 +2,8 @@
 // while; every download then waits together and tries again, instead of taking the error page
 // for game data. From the first refusal on only a few run at a time: a host may count refused
 // requests too, and a hundred waiting downloads would all be refused again at once.
+import { fileUrl } from './files.js';
+
 const BUSY = new Set([429, 503]);
 const ROUNDS = 7;            // refusals in a row, with no good answer in between: waits of 1, 2, 4, 8, 16 and 30 s
 const TRIES = 40;            // for one file, however well the others do
@@ -46,7 +48,8 @@ async function send(url, options) {
 }
 
 /** fetch, but only a good answer comes back. Throws on an HTTP error. quiet: no notice. */
-export async function fetchOk(url, options, { quiet = false } = {}) {
+export async function fetchOk(path, options, { quiet = false } = {}) {
+  const url = fileUrl(path);
   for (let tries = 1; ; tries++) {
     const { at, r } = await send(url, options);
     if (r.ok) {
@@ -66,7 +69,8 @@ export async function fetchOk(url, options, { quiet = false } = {}) {
 }
 
 /** A synchronous GET. prepare sets headers on the request. Blocks the page while it waits. */
-export function syncGet(url, prepare) {
+export function syncGet(path, prepare) {
+  const url = fileUrl(path);
   for (let attempt = 0; ; attempt++) {
     const x = new XMLHttpRequest();
     x.open('GET', url, false);
@@ -99,5 +103,5 @@ export function loadImage(img, src, failed = () => {}) {
     return;
   }
   img.onerror = waitForIt;
-  img.src = src;
+  img.src = fileUrl(src);
 }

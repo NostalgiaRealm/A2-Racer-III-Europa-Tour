@@ -82,8 +82,11 @@ export async function assertGameRuntime({root}){
   const missing=[];
   const tours=[1,2].flatMap(t=>[`game/tour${t}/spel.wasm`,`game/tour${t}/spel.meta.json`,
     `assets/tour${t}/game/rcs.img`,`assets/tour${t}/menu/forms.json`]);
+  // A built dist/ serves changed files from v/<hash>/ (tools/build.mjs); index.html holds the map.
+  let map={};
+  try{const m=(await readFile(path.join(root,'index.html'),'utf8')).match(/<script type="application\/json" id="file-map">([\s\S]*?)<\/script>/);if(m)map=JSON.parse(m[1]);}catch{}
   for(const name of ['index.html','src/main.js','src/style.css','assets/asset-map.json',...tours]){
-    const file=path.join(root,name);
+    const file=path.join(root,map[name]?`v/${map[name]}/${name}`:name);
     try{if(!(await stat(file)).isFile())missing.push(file);}catch{missing.push(file);}
   }
   if(missing.length)throw Error('Required game files are missing:\n'+missing.join('\n')+

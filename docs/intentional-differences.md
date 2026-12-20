@@ -10,7 +10,7 @@ Everything the browser port does differently from the retail two-CD release on p
 | The disc launcher loops `installer.wav` with `sndPlaySound` from its start, if a sound card is present, until it closes (launch-sequence.md section 1, C) | The chooser loops the same file, unconverted, through Web Audio at the port's master volume. It stops on Einde and Starten, and starts again when the chooser is reopened or a tour's Einde brings it back | Browsers keep sound off until the first click, tap or key press, so the music starts then. The sound-card test does not apply |
 | The tour launcher runs `menu.exe`, then `spel.dat`, then `menu.exe /Default` as separate processes (original-game-decompiled/docs/launch-sequence.md) | One page. Each menu "process" is a fresh `MenuRuntime`, each race a fresh Wasm instance; menu exit code 40 starts the race, any other code returns to the chooser (source/menu/tour-menu.js) | Same sequence and state hand-off (game.ini, raser.ini, menu.ini), no processes |
 | Saves, high scores and settings in the tour's install folder | IndexedDB `a2racer3-tour1` / `a2racer3-tour2`, one per tour, as the two installs are separate folders (C) | Browser storage |
-| Intro video `Data/intro.avi` | `assets/tourN/media/intro.mp4` (H.264/AAC, converted by tools/prepare-assets.py; the one lossy conversion), skippable by key, pointer, touch or pad as the original by key | Browsers do not play the original container |
+| Intro video `Data/intro.avi` | `assets/tourN/media/intro.mp4` (H.264/AAC, converted by tools/prepare-assets.py; the one lossy conversion), skippable by any key (E included), a click or tap on the picture, or a pad's Square/X, as the original by key or click (flow.md 13). Until 1.1.6 the film took clicks and taps on the picture: docs/functional-parity.md, P-10 | Browsers do not play the original container |
 | Windows 95/98 program installed from the disc | Also a desktop app for Linux, Windows and macOS (Electron, `electron/`). It loads the same web build from a local `a2racer3://` scheme, with byte ranges for `rcs.img`; saves are in the app's profile folder, one IndexedDB per tour as in the browser | Play without a browser. Not a recompiled Windows program: the race is the same WebAssembly as on the site |
 
 ## Menu
@@ -20,6 +20,7 @@ Everything the browser port does differently from the retail two-CD release on p
 | Delphi 4 VCL forms drawn by Windows | The forms' DFM data and MenuCaps.ini drawn on a canvas (source/menu/davi.js), z-order from the DFM filer flags, VCL AutoSize rules | No VCL in a browser |
 | Corrupt save: VCL `ShowMessage` box | The menu's own `TfrmMenuDialog` with the same text | A native Windows box would look foreign in the page |
 | Player name edit: a Windows edit control | An HTML input placed over the TEdit (runtime.syncEdit) | On-screen keyboards on phones |
+| Keyboard and mouse only (menu.exe has no joystick input in its forms) | Also a standard gamepad (since 1.1.7): D-pad or stick = arrows, A = Enter, B = Esc, RB = Tab, Square/X = E (`TourMenu.padKey`) | Play from the sofa without a keyboard |
 | Settings sliders: whether moving them during FormShow plays the slider sound is **U** | Suppressed while the form is shown | Avoids a burst of sounds; not verified against the original |
 
 ## Race
@@ -37,7 +38,7 @@ Everything the browser port does differently from the retail two-CD release on p
 | Losing focus: what the original does is **U** (not traced in spel.dat) | The clock and sound stop until focus returns, keys are released | A hidden tab gets no frames anyway |
 | Keyboard, joystick (DEVICE 3) | Keyboard as DEVICE 1; touch wheel and gamepads as an emulated winmm joystick 0 with DEVICE 3 (source/host/win32.js) | Touch and pads have no original device |
 | The game reads its files from disk | A race downloads what `race-files.json` names before it starts. A part the lists miss costs one synchronous request, which freezes the page until it arrives. On HTTP 429 or 503 from the host the downloads wait and go on, with a note on the status line (`source/fetch-retry.js`); the intro film does not try again | No disk in a browser. Loading takes longer on a host with a request limit; no gameplay effect. Reproduced on the 1.1.5 bundle, fixed and retested: docs/validation.md, "Host with a request limit" |
-| The port's settings during a race | A panel that stops the race clock while open | Not in the original |
+| The port's settings during a race | A panel behind a cogwheel that stops the race clock while open: 3D resolution, render scale 0.25× to 5× in 20 stops (above 1× box-filtered down), MSAA off/2×/4×/8× as far as the GPU offers, volume, touch, deadzone, FPS, full screen. It shows the effective size, scale and samples, explains what the GPU lacks, and returns to the last working setting when the GPU refuses a size. F9 hides or shows the cogwheel; three fingers or pad Y in the pause bring it back. Since 1.1.7; before, F9 opened the panel and the scale went from 25 to 200 % | Not in the original. AGENTS.md, "In-game settings for 3D play" |
 
 ## Not part of the game
 

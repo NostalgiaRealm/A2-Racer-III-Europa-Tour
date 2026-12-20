@@ -1,5 +1,8 @@
 // Page entry point.
+import { loadFileMap } from './files.js';
 import { App } from './app.js';
+
+loadFileMap();
 
 const app = new App();
 window.__app = app;
