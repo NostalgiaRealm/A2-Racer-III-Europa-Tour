@@ -51,6 +51,10 @@ In staging, change validators on byte-identical media. Record `Range`, `If-Range
 
 Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve validators only for verified byte-identical media on independent staging copies when needed. Never reuse validators for changed bytes. Record reproducible per-version evidence, gaps, fixes and retests in `docs/functional-parity.md`. Distinguish staged results from live verification.
 
+## Reusable tools archive
+
+Game-specific scripts (asset preparation, DFM reader, menu-data decoder, content map) are archived in `/mnt/Storage/Cloud/YouTube/Games/A2 Racer III - Europa Tour (1999, PC)/Tools/` with a README and `manifest.json` (the shared assembly helper's format). When one of these scripts changes, refresh its copy and digest there. Rule: docs/request.txt, "Archive reusable game tools".
+
 ## Layout
 
 | Path | What | Edit? |
