@@ -13,15 +13,27 @@ Fix every bug you find in the port, including defects inherited from the origina
 
 Record every difference you find between the original and the port in the parity report, even outside planned tests. Describe both behaviors, the affected edition and platform, the player impact and the reason if known. Include intentional changes, additions, omissions, fixes to original bugs and unresolved discrepancies. Link existing evidence, flag uncertain comparisons and update the status after fixes and retests. For each bug, include reproduction steps, the intended outcome and the verified fix. Add a regression check and replay the failing path through the next milestone, including save and reload where applicable. Verify that play can continue. Keep unresolved defects open even when the original has the same problem.
 
+### Testing scope
+
+[The shared testing rule](/home/rick/Documents/Work/Ports/preferences/functional-parity.md) (Rick, 2026-12-20) decides how much testing this port needs and overrides older requests for full functional parity, including those in docs/request.txt. A change or release is done when no known crash, hang, softlock or progression blocker is open and these pass:
+
+- **Shared layers:** the focused checks below for loading, rendering, audio, input, saves and settings, for each tour a change touches.
+- **Representative route:** Tour 1, M25 South, from a fresh profile with real inputs. Finish a race, lose one and retry, then check results and the saved player after exit and relaunch.
+- **Smoke test:** Tour 2 Quick Race > Groep B > Dortmund (own module, assets, traffic side, input), and briefly the other routes of both tours where cheap.
+- **Configurations:** Playwright Chromium, Firefox and WebKit; Android Chrome (touch, both orientations, resize during play); each desktop package to the chooser, Windows in a fresh Wine prefix; fullscreen and resize; the cogwheel at representative scale stops and each MSAA level.
+- **Website releases:** the upgrade below and `check-rate-limit.mjs` for both tours. **Memory and speed:** `check-heap.mjs` and `benchmark.mjs` on M25 South.
+
+Not required: every route, league or championship played through, a case per route, long campaign jobs. Deeper testing only when Rick asks. README and release notes state plainly what was tested; never claim full parity.
+
 ### In-game settings for 3D play
 
 - Put all applicable gameplay and graphics settings added by the port in one in-game cogwheel menu. Press **F9** to hide or show the cogwheel once per press. Ignore key repeat and consume the key so gameplay gets no stray action. A hidden cogwheel must stop intercepting input. Let players open settings and restore the cogwheel with touch or a controller without a keyboard.
 - Offer Auto/native and preset rendering resolutions, a **0.25× to 5× render-scale slider in 0.25× steps** (20 stops including 0.75×), and independent **MSAA Off, 2×, 4× and 8×**. At the default 1×, use the viewport size times device pixel ratio for Auto, or the selected preset at the current aspect ratio. Scale both internal 3D dimensions. Render above native and downsample to the viewport while keeping the HUD, text and input coordinates aligned.
-- Apply and remember choices without losing progress. Show the effective resolution, scale and sample count. Explain unsupported combinations and keep a working configuration if allocation fails. Test every stop, MSAA support, F9 visibility, touch and controller access, live resize, rotation, fullscreen and relaunch.
+- Apply and remember choices without losing progress. Show the effective resolution, scale and sample count. Explain unsupported combinations and keep a working configuration if allocation fails. Test a representative set of stops, each MSAA level, F9 visibility, touch and controller access, live resize, rotation, fullscreen and relaunch.
 
 ### Website upgrades for returning players and open tabs
 
-Before publication, rehearse upgrades from every supported previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
+Before publication, rehearse the upgrade from the previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
 
 1. Launch the new build in a clean profile as a control.
 2. Play the old build, create a guest where supported, change settings, earn progress and save. Partially cache media through gameplay. Close the browser before the switch and reopen the same profile and URL afterwards.

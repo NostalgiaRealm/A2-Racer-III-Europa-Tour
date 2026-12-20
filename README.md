@@ -1,6 +1,6 @@
 # A2 Racer III – Europa Tour in the browser
 
-**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. This applies to both tours. See [what was checked](docs/validation.md).
+Tested: Tour 1 M25 South in detail and a Quick Race in Tour 2 (Dortmund), each through a bot race to the results, in headless Chromium; Firefox only for HUD frame grids; the Linux desktop package launched. Not tested: WebKit, a real phone, the Windows and macOS packages started. Not every route was played through. See [what was checked](docs/validation.md).
 
 A port of the Dutch two-CD racing game by Davilex (1999) to desktop and mobile browsers, and to Linux, Windows and macOS as a desktop app. The game has two tours: **Tour 1 Engeland** (CD 1, built on M25 Racer) and **Tour 2 Duitsland** (CD 2, built on Autobahn Raser II). They have different race programs. Each tour's retail `Data/spel.dat` is recompiled from x86 to its own WebAssembly module at build time, and the browser runs that translated code live while you drive. Handling, AI, traffic, police, timing, results and HUD are the original's. The menus are rebuilt from the original Delphi forms of each tour's `menu.exe`. All artwork, music, speech and text are the Dutch originals.
 
