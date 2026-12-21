@@ -558,3 +558,7 @@ Tick times are higher than on 2026-12-11 (5.3–5.9 ms) with the VM running; the
 | Verify | Tour 1 opens on the race menu with player "Wine" |
 
 Not covered: native Windows; the macOS packages (built by the release workflow, not started here).
+
+### Request limits on the release build (1.1.7)
+
+`node tools/check-rate-limit.mjs --tour N --dist` (new `--dist` option: the proxy serves `dist/`, with its versioned files and gzip copies; `evidence/rate-limit/tourN-1.1.7-dist.json`). Tour 1: race after 16.6 s, 22 of 103 requests refused, 23 archive parts all correct, no synchronous reads, no page errors. Tour 2: race after 16.6 s, 27 of 122 refused, 32 parts all correct, none synchronous, no errors.

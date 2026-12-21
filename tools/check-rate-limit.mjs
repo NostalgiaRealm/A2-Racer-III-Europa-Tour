@@ -48,7 +48,7 @@ const proxy = createServer((req, res) => {
   }).on('error', () => res.destroy()));
 });
 
-const server = spawn(process.execPath, [join(ROOT, 'tools/serve.mjs')], { env: { ...process.env, PORT: String(INNER) }, stdio: 'ignore' });
+const server = spawn(process.execPath, [join(ROOT, 'tools/serve.mjs'), ...(process.argv.includes('--dist') ? ['--dist'] : [])], { env: { ...process.env, PORT: String(INNER) }, stdio: 'ignore' });
 await new Promise((resolve) => { proxy.listen(PORT, '127.0.0.1', resolve); });
 await new Promise((resolve) => { setTimeout(resolve, 1000); });
 const browser = await chromium.launch({

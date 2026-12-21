@@ -13,6 +13,8 @@ Faster returning starts, a cogwheel that follows the shared 3D settings rule, an
 - On a phone held sideways with the browser bar showing, the Pauze button lay over Turbo. Camera, Achterom and Pauze now sit in a row at the top left there (P-11).
 - A click or tap on the intro film did not skip it; only a key did (P-10).
 - The cogwheel settings could not be reached with a controller, and the menus did not take a controller (P-7).
+- Windows installer under Wine: it installed nothing, because Wine's PowerShell stub made it believe the game was running. Under Wine it now looks for the game itself (P-14).
+- Windows app under Wine: where Electron's GPU process fails, WebGL was turned off and no race could start. Under Wine the app now restarts once with `disable-gpu`; native Windows is unchanged (P-15).
 
 ### Changed
 
