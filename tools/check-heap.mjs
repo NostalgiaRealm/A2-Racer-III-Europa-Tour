@@ -43,12 +43,22 @@ const heap = async () => {
   const u = await cdp.send('Runtime.getHeapUsage');
   return { usedMB: MB(u.usedSize), totalMB: MB(u.totalSize), backingStorageMB: u.backingStorageSize !== undefined ? MB(u.backingStorageSize) : null, embedderMB: u.embedderHeapUsedSize !== undefined ? MB(u.embedderHeapUsedSize) : null };
 };
-const form = () => page.evaluate(() => {
-  const a = window.__app;
-  if (a.mode !== 'menu') return a.mode;
-  const rt = a.menu && a.menu.rt;
-  return rt && rt.top ? rt.top.className : 'none';
-});
+// The forms seen and the inputs sent, for the error message when a step ends somewhere unexpected.
+const trail = [];
+const t00 = Date.now();
+const note = (t) => { trail.push(`${((Date.now() - t00) / 1000).toFixed(1)}s ${t}`); if (trail.length > 40) trail.shift(); };
+let lastForm = null;
+const form = async () => {
+  const f = await page.evaluate(() => {
+    const a = window.__app;
+    if (a.mode !== 'menu') return a.mode;
+    const rt = a.menu && a.menu.rt;
+    return rt && rt.top ? rt.top.className : 'none';
+  });
+  if (f !== lastForm) { note(`form ${f}`); lastForm = f; }
+  return f;
+};
+const press = async (k) => { note(`key ${k} on ${lastForm}`); await page.keyboard.press(k); };
 const waitForm = async (names, ms = 60000) => {
   const want = [].concat(names);
   const t0 = Date.now();
@@ -57,7 +67,7 @@ const waitForm = async (names, ms = 60000) => {
     if (want.includes(f)) return f;
     await page.waitForTimeout(100);
   }
-  throw new Error(`waited for ${want.join('/')}, on ${await form()}`);
+  throw new Error(`waited for ${want.join('/')}, on ${await form()}\n  ${trail.join('\n  ')}`);
 };
 const click = async (name) => {
   const p = await page.evaluate((n) => {
@@ -74,7 +84,8 @@ const click = async (name) => {
     }
     return { blocked: n };
   }, name);
-  if (p.missing || p.blocked) throw new Error('click ' + JSON.stringify(p));
+  if (p.missing || p.blocked) throw new Error(`click ${JSON.stringify(p)} on ${lastForm}\n  ${trail.join('\n  ')}`);
+  note(`click ${name} on ${lastForm}`);
   await page.mouse.click(p.x, p.y);
   await page.waitForTimeout(400);
 };
@@ -84,12 +95,12 @@ const toRaceMenu = async () => {
   await waitForm(['TfrmIntro', 'TfrmPlayerName', 'TfrmRaceMenu'], 90000);
   if ((await form()) === 'TfrmIntro') {
     await page.waitForTimeout(1500);
-    await page.keyboard.press('Escape');
+    await press('Escape');
   }
   const f = await waitForm(['TfrmPlayerName', 'TfrmRaceMenu']);
   if (f === 'TfrmPlayerName') {
     await page.waitForTimeout(400);
-    await page.keyboard.press('Enter');
+    await press('Enter');
   }
   await waitForm('TfrmRaceMenu');
   await page.waitForTimeout(500);
@@ -121,9 +132,9 @@ const race = async (tour) => {
     if (!quitSent && Date.now() - t0 > (tour === 2 ? quit : 300) * 1000) {
       quitSent = true;
       await page.evaluate(() => { if (window.__bot) window.__bot.tick = () => {}; });
-      await page.keyboard.press('Escape');
+      await press('Escape');
       await page.waitForTimeout(1200);
-      await page.keyboard.press('KeyJ');
+      await press('KeyJ');
     }
     if (Date.now() - t0 > 900000) throw new Error('race did not end');
     await page.waitForTimeout(250);
@@ -143,7 +154,7 @@ const race = async (tour) => {
     const f = await waitForm(['TfrmQuickRaceResultsMenu', 'TfrmBonus1stPlace', 'TfrmHallOfFameFlow', 'TfrmMenuDialog', 'TfrmPlayerName', 'TfrmQuickRaceMenu'], 30000);
     if (f === 'TfrmQuickRaceMenu') break;
     await page.waitForTimeout(500);
-    if (f === 'TfrmMenuDialog' || f === 'TfrmPlayerName') { await page.keyboard.press('Enter'); await page.waitForTimeout(400); continue; }
+    if (f === 'TfrmMenuDialog' || f === 'TfrmPlayerName') { await press('Enter'); await page.waitForTimeout(400); continue; }
     await click(await page.evaluate(() => { const t = window.__app.menu.rt.top; return t.btnContinue ? 'btnContinue' : 'btnOk'; }));
   }
   await page.waitForTimeout(800);

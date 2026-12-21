@@ -1,0 +1,32 @@
+intro plays
+new player, race menu
+quick race: league 0 track 0 laps 1
+start info
+menu hand-off game.ini {"etappe":"1","league":"0","car":"0","laps":"1","traffic":"1","police":"1","opponents":"1"}
+race running
+video: {"resolution":3,"lowMode":null,"renderSize":{"width":1366,"height":768,"limited":false,"scale":1,"wantedWidth":1366,"wantedHeight":768,"maxSize":16384,"msaaList":[2,4,8],"fallback":"","samples":0},"css":[1366,768],"dpr":1,"setting":"auto"}
+  1 s {"state":0,"chunk":79,"speed":38,"sounds":14,"loops":20,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  11 s {"state":0,"chunk":115,"speed":1,"sounds":37,"loops":51,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  21 s {"state":0,"chunk":133,"speed":4,"sounds":46,"loops":73,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  31 s {"state":0,"chunk":163,"speed":0,"sounds":64,"loops":106,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  42 s {"state":0,"chunk":191,"speed":1,"sounds":79,"loops":141,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  52 s {"state":0,"chunk":215,"speed":38,"sounds":86,"loops":164,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  62 s {"state":0,"chunk":238,"speed":32,"sounds":106,"loops":191,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  72 s {"state":0,"chunk":250,"speed":2,"sounds":119,"loops":222,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  82 s {"state":0,"chunk":282,"speed":27,"sounds":125,"loops":244,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  93 s {"state":0,"chunk":302,"speed":23,"sounds":134,"loops":283,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  103 s {"state":0,"chunk":322,"speed":27,"sounds":144,"loops":314,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  113 s {"state":0,"chunk":399,"speed":12,"sounds":162,"loops":355,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  123 s {"state":0,"chunk":446,"speed":23,"sounds":175,"loops":392,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  133 s {"state":0,"chunk":474,"speed":19,"sounds":193,"loops":430,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  143 s {"state":0,"chunk":539,"speed":24,"sounds":213,"loops":498,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  153 s {"state":0,"chunk":566,"speed":2,"sounds":224,"loops":521,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  164 s {"state":0,"chunk":572,"speed":0,"sounds":224,"loops":536,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  174 s {"state":0,"chunk":656,"speed":42,"sounds":231,"loops":568,"ctx":"running","tick":0.03333333333333333,"fps":""}
+  184 s {"state":0,"chunk":724,"speed":37,"sounds":245,"loops":647,"ctx":"running","tick":0.03333333333333333,"fps":""}
+race ended after 193 s real time; 251 sounds and 744 loops started; audio running
+race wrote game.ini [PLAYER] finished=1 damage=47 money=0 radarbonus=1 checkpoint_money=0 tracktime=531601 lapcount=1 position=6
+after the race: TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu
+money 0
+requests by origin {"http://127.0.0.1:4181":242}; 24 range answers (206), 46090075 bytes
+errors: 0

@@ -37,19 +37,20 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 |---|---|---|
 | Losing focus | What the original does when its window loses focus (**U**, not traced in spel.dat). The port stops the clock and sound and releases keys | None known |
 | Menu slider sounds during FormShow | Whether the original plays the slider sound while a form opens (**U**). The port does not | A burst of sounds avoided |
+| Heap check stopped at the chooser (2026-12-21) | Twice, on a machine at load 25 to 50, `check-heap` (dev bot at 8× speed, forms read at fixed delays) found the chooser where a Quick Race menu should follow, once in each tour; the 1.1.7 build failed the same check at the same time on another step. Not reproduced in three further runs of 1.1.8 with a form-and-input trail (**U**: check timing or a port path, not established). No player report, and no other check or the route reached the chooser unasked | None known; watched by the trail in `check-heap` |
 | Ramp device colours | How the 8-bit Ramp device allocated this game's colours (**U**). The port renders the 8-bit modes through its 3D path | Colours in 320×200 and 640×480 may differ slightly from a 1999 PC |
 
 ### Fixed
 
-#### P-16 A name typed straight after the intro was lost (found 2026-12-21, fixed after 1.1.7)
+#### P-16 A name typed straight after the intro was lost (found 2026-12-21, fixed in 1.1.8)
 
 - **Affected:** both tours, all browsers, the web and desktop builds up to 1.1.7. Port bug; the original is not affected (Windows queues the keys and hands them to the focused edit box once the form is shown).
 - **Reproduction:** fresh profile, Tour 1, skip the intro, type a name at once and press Enter. The box keeps "Speler" and the player is called "Speler": the box gets the browser's focus in a `setTimeout` after the form is shown (later still when the fullscreen change runs at that moment; 53 ms on live), and the letters typed before go nowhere, while Enter does reach the form. Seen in the live upgrade rehearsal and the first Wine run.
 - **Intended:** every key typed after the form appears reaches the box.
 - **Fix:** `source/menu/runtime.js`: a typing key (a character, Backspace, Delete) that arrives while the form's focus is the edit box but the browser's is not moves the focus to the box first, selecting its text as the form does; the browser then delivers the character there. The deferred focus is skipped once that has happened, so it cannot select what was just typed.
-- **Regression check:** `node tools/check-name-typeahead.mjs` (new): a name typed as soon as the form is on top, and a name typed after the box lost the browser's focus. Before the fix both cases gave "Speler"; after it "Snel" and "Laat", in Tour 1 and Tour 2 in Chromium, and Tour 1 in Firefox and WebKit. Released in the next version; 1.1.7 still has the bug.
+- **Regression check:** `node tools/check-name-typeahead.mjs` (new): a name typed as soon as the form is on top, and a name typed after the box lost the browser's focus. Before the fix both cases gave "Speler"; after it "Snel" and "Laat", in Tour 1 and Tour 2 in Chromium, and Tour 1 in Firefox and WebKit. Released in 1.1.8.
 
-#### P-17 The macOS packages' gzip copies differ from the web build by one header byte (1.1.7)
+#### P-17 The macOS packages' gzip copies differ from the web build by one header byte (1.1.7, fixed in 1.1.8)
 
 - **Affected:** the 1.1.7 macOS disk images. No player impact: the desktop app reads its own files, and the copies unpack to the same bytes.
 - **Cause:** Node's zlib writes the build machine's OS into the gzip header (byte 9: 3 on Linux, 19 on macOS). The 110 `.gz` copies therefore differ on macOS, and with them their versioned paths and the file map in `index.html`; the packages' game-tree hashes differ (`ecb804de…` against `474865da…`). All other game files are identical, and all 110 copies unpack to the same bytes (compared after extracting the arm64 image).
@@ -165,6 +166,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 |---|---|---|---|---|---|---|
 | 1.1.6 → 1.1.7 | Staging (same HTTPS URL, local server) | Pass | Pass | Pass | Pass after P-13's fix | Pass |
 | 1.1.6 → 1.1.7 | Live switch (games.nostalgiarealm.com, 2026-12-21 03:39 CET) | Pass | Pass (player name: see below) | Pass | Pass from the client side; server log not read | Pass |
+| 1.1.7 → 1.1.8 | Staging (same HTTPS URL, the live 1.1.7 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 
@@ -185,9 +187,15 @@ Server log across all three: every `If-Range` matched the current `ETag`; `206` 
 - **Clean control:** 1.1.7 in a new profile, M25 South and Dortmund start, drive, with sound. 0 page errors.
 - **Validators:** `rcs.img` of Tour 1 kept its `ETag` (`"6b22d320-5c98178"`) and `Last-Modified` across the deploy; no `200` to a range request in any step; the `.gz` copies are served as plain `application/octet-stream` without `Content-Encoding`. The live server's log was not read (staging covers that).
 
+**Staging, 1.1.7 → 1.1.8 (2026-12-21).** Only `src/main.js` changed address; the steps, results and server log are in [validation.md](validation.md#website-update-117--118-staging). The old step saved "Speler" for the typed "Upgrade" (P-16 is still in 1.1.7), and the returning profile found that player unchanged after the switch.
+
 ## Request limits
 
 | Release | Tour | Requests for a race start | Result | Evidence |
 |---|---|---|---|---|
 | 1.1.6 | 1 | 81 | Starts on a host refusing past 60 in 10 s | [validation.md](validation.md), "Host with a request limit" |
 | 1.1.6 | 2 | 95 | Same | Same |
+| 1.1.7 | 1 | 103 (release build) | Starts after 16.6 s, 22 refused | [validation.md](validation.md), "Request limits on the release build (1.1.7)" |
+| 1.1.7 | 2 | 122 (release build) | Starts after 16.6 s, 27 refused | Same |
+| 1.1.8 | 1 | 103 (release build) | Starts after 17.4 s, 22 refused | [validation.md](validation.md), "Release 1.1.8" |
+| 1.1.8 | 2 | 122 (release build) | Starts after 17.3 s, 27 refused | Same |

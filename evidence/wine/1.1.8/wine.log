@@ -1,0 +1,12 @@
+wine: wine-11.23 (Staging)  date: 2026-12-21T14:14:15+01:00  display: Xvfb 1280x900x24
+setup: af66c76a92dcdd757fe6dcc54236a1d40e5e8f5fdde5a0117a9c359bbc4ed47c  /home/rick/Documents/Rebuilds/A2 Racer III - Europa Tour (1999, PC)/release/A2-Racer-III-Europa-Tour-1.1.8-win-x64.exe
+installer (/S, per user) finished in 24 s
+installed: /home/rick/Documents/Rebuilds/A2 Racer III - Europa Tour (1999, PC)/evidence/wine/1.1.8/prefix-setup/drive_c/users/rick/AppData/Local/Programs/a2racer3/a2racer3.exe
+installed exe: b6c043d9992ae410c2ecb132cc1ffa8831acf7bc78ddce13d4b3abe0fb747432
+== cold: /home/rick/Documents/Rebuilds/A2 Racer III - Europa Tour (1999, PC)/evidence/wine/1.1.8/prefix-setup/drive_c/users/rick/AppData/Local/Programs/a2racer3/a2racer3.exe
+== play (play, --remote-debugging-port)
+wine-play play: {"mode":"play","chooserMusic":true,"player":{"name":"Wine"},"topSpeed":23.264305114746094,"audio":{"ctx":"running","time":23},"gl":"ANGLE (AMD, Vulkan 1.4.363 (AMD Radeon RX 6700 XT (0x000073DF)), radv)","pass":true}
+== restart: /home/rick/Documents/Rebuilds/A2 Racer III - Europa Tour (1999, PC)/evidence/wine/1.1.8/prefix-setup/drive_c/users/rick/AppData/Local/Programs/a2racer3/a2racer3.exe
+== verify (verify, --remote-debugging-port)
+wine-play verify: {"mode":"verify","chooserMusic":true,"form":"TfrmRaceMenu","player":{"name":"Wine"},"pass":true}
+done: screenshots in /home/rick/Documents/Rebuilds/A2 Racer III - Europa Tour (1999, PC)/evidence/wine/1.1.8

@@ -1,0 +1,2 @@
+ok   webkit immediate {"box":"Snel","saved":"Snel","form":"TfrmRaceMenu","errors":[]}
+ok   webkit blurred {"box":"Laat","saved":"Laat","form":"TfrmRaceMenu","errors":[]}

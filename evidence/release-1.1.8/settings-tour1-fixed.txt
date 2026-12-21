@@ -1,0 +1,32 @@
+ok   cogwheel shown at race start
+ok   F9 hides the cogwheel {"f9ReachedGame":0}
+ok   F9 held: one toggle, repeats ignored {"f9ReachedGame":0}
+ok   hidden cogwheel takes no click
+ok   shown cogwheel opens the settings on a click
+ok   render scale 0.25x {"effective":{"width":240,"height":135,"samples":0,"scale":0.25},"target":{"width":240,"height":135,"samples":0},"taps":[1,1],"text":"3D-beeld: 240 × 135 pixels · schaal 0,25× · MSAA uit"}
+ok   render scale 0.75x {"effective":{"width":720,"height":405,"samples":0,"scale":0.75},"target":{"width":720,"height":405,"samples":0},"taps":[1,1],"text":"3D-beeld: 720 × 405 pixels · schaal 0,75× · MSAA uit"}
+ok   render scale 1x {"effective":{"width":960,"height":540,"samples":0,"scale":1},"target":null,"taps":[1,1],"text":"3D-beeld: 960 × 540 pixels · schaal 1× · MSAA uit"}
+ok   render scale 2x {"effective":{"width":1920,"height":1080,"samples":0,"scale":2},"target":{"width":1920,"height":1080,"samples":0},"taps":[2,2],"text":"3D-beeld: 1920 × 1080 pixels · schaal 2× · MSAA uit"}
+ok   render scale 3x {"effective":{"width":2880,"height":1620,"samples":0,"scale":3},"target":{"width":2880,"height":1620,"samples":0},"taps":[3,3],"text":"3D-beeld: 2880 × 1620 pixels · schaal 3× · MSAA uit"}
+ok   render scale 5x {"effective":{"width":4800,"height":2700,"samples":0,"scale":5},"target":{"width":4800,"height":2700,"samples":0},"taps":[5,5],"text":"3D-beeld: 4800 × 2700 pixels · schaal 5× · MSAA uit"}
+ok   slider has 20 stops, 0.25x to 5x {"min":"25","max":"500","step":"25","count":20}
+ok   MSAA off {"granted":0,"gpuOffers":[4],"text":"3D-beeld: 960 × 540 pixels · schaal 1× · MSAA uit"}
+ok   MSAA 2 {"granted":0,"gpuOffers":[4],"text":"3D-beeld: 960 × 540 pixels · schaal 1× · MSAA uit\n2× MSAA is er niet op deze GPU (wel 4×)."}
+ok   MSAA 4 {"granted":4,"gpuOffers":[4],"text":"3D-beeld: 960 × 540 pixels · schaal 1× · MSAA 4×"}
+ok   MSAA 8 {"granted":4,"gpuOffers":[4],"text":"3D-beeld: 960 × 540 pixels · schaal 1× · MSAA 4×\n8× MSAA is er niet op deze GPU (wel 4×)."}
+ok   pad B closes the settings
+ok   pad Start pauses the race
+ok   pad Y in the pause opens the settings and shows the cogwheel
+ok   pad D-pad changes the render scale {"before":100,"after":125}
+ok   pad B closes again, race still paused
+ok   pad A resumes the race
+ok   relaunch keeps the scale and the hidden cogwheel {"renderScale":200,"gear":false,"target":{"width":1920,"height":1080,"samples":0}}
+ok   refused 3x falls back to the last working 1.25x {"renderScale":125,"target":{"width":1200,"height":675,"samples":0},"text":"3D-beeld: 1200 × 675 pixels · schaal 1,25× · MSAA uit\n2880 × 1620 lukte niet (te weinig GPU-geheugen); de vorige instelling is terug."}
+ok   race keeps running after the fallback
+ok   touch: cogwheel hidden
+ok   touch: three fingers show the cogwheel and open the settings
+ok   touch: closing the settings
+ok   intro skipped by key E, once {"form":"TfrmPlayerName","nameField":"Speler"}
+ok   intro skipped by pad Square/X, once {"form":"TfrmPlayerName","nameField":"Speler"}
+ok   intro skipped by tap, once {"form":"TfrmPlayerName","nameField":"Speler"}
+all passed 

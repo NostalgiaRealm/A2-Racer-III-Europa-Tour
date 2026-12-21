@@ -15,6 +15,10 @@
 //                    then a reload, which must bring the new build
 //   --step clean     a clean profile on the new build: Tour 1 race start, Tour 2 race start
 //   node tools/check-upgrade.mjs --step S --profile DIR --out DIR [--map 127.0.0.1:8444 --spki B64] [--wait-file F]
+//                    [--old-main S --new-main S]
+// Which build a page runs: by default old = no file map (1.1.6), new = a file map (1.1.7). From
+// 1.1.7 on both have a map; --old-main and --new-main then name a part of each build's main.js
+// address (its v/<hash>). An open tab's v/ requests must all be in the old page's own file map.
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync, existsSync, rmSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,6 +33,11 @@ const out = opt('out', 'evidence/upgrade');
 const map = opt('map');
 const spki = opt('spki');
 const waitFile = opt('wait-file');
+const oldMain = opt('old-main');
+const newMain = opt('new-main');
+const isOld = (b) => (oldMain ? b.main.includes(oldMain) : !b.fileMap);
+const isNew = (b) => (newMain ? b.main.includes(newMain) : b.fileMap);
+let ownV = new Set();
 const base = 'https://games.nostalgiarealm.com/a2racer3/';
 mkdirSync(out, { recursive: true });
 const report = { step, profile, map: map || 'live', started: new Date().toISOString(), checks: [], notes: [] };
@@ -89,10 +98,16 @@ const click = async (name) => {
   await page.mouse.click(p.x, p.y);
   await sleep(600);
 };
-const build = () => page.evaluate(() => ({
-  fileMap: !!document.getElementById('file-map'),
-  main: [...document.scripts].map((s) => s.getAttribute('src')).filter(Boolean).join(' '),
-}));
+const build = () => page.evaluate(() => {
+  const el = document.getElementById('file-map');
+  let own = [];
+  try { own = Object.values(JSON.parse(el.textContent).files || JSON.parse(el.textContent)); } catch {}
+  return {
+    fileMap: !!el,
+    main: [...document.scripts].map((s) => s.getAttribute('src')).filter(Boolean).join(' '),
+    own,
+  };
+});
 const shot = (name) => page.screenshot({ path: join(out, `${step}-${name}.png`) }).catch(() => {});
 const openTour = async (n) => {
   if ((await page.evaluate(() => window.__app && window.__app.mode)) !== 'chooser') {
@@ -161,6 +176,7 @@ const race = async (label, changeSetting = false) => {
     bytes: got.reduce((s, r) => s + (r.bytes || 0), 0),
     statuses: got.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {}),
     versioned: got.filter((r) => r.url.startsWith('v/')).length,
+    foreign: got.filter((r) => r.url.startsWith('v/') && !ownV.has(r.url.split('/')[1])).length,
   };
 };
 const setting = () => page.evaluate(() => JSON.parse(localStorage.getItem('a2racer3.settings') || 'null'));
@@ -180,8 +196,10 @@ try {
   await page.goto(base);
   await page.waitForFunction(() => window.__app && window.__app.mode === 'chooser', null, { timeout: 180000 });
   report.build = await build();
+  ownV = new Set(report.build.own);
+  const brief = (b) => ({ fileMap: b.fileMap, main: b.main, mapped: b.own.length });
   if (step === 'old' || step === 'tab') {
-    check('runs the old build (no file map)', !report.build.fileMap, report.build);
+    check(`runs the old build (${oldMain || 'no file map'})`, isOld(report.build), brief(report.build));
     const f = await openTour(1);
     if (f === 'TfrmPlayerName') { await page.keyboard.type(step === 'old' ? 'Upgrade' : 'Tab'); await page.keyboard.press('Enter'); }
     await waitForm('TfrmRaceMenu');
@@ -205,7 +223,7 @@ try {
       await sleep(3000);
       // Without a reload: an unvisited race, then the other tour.
       report.buildAfterSwitch = await build();
-      check('open tab still runs the old build after the switch', !report.buildAfterSwitch.fileMap, report.buildAfterSwitch);
+      check('open tab still runs the old build after the switch', isOld(report.buildAfterSwitch), brief(report.buildAfterSwitch));
       if ((await form()) !== 'TfrmQuickRaceMenu') { await click('btnQuickRace'); await waitForm('TfrmQuickRaceMenu'); }
       for (let k = 0; k < 12; k++) {
         const name = await page.evaluate(() => { const d = window.__app.menu.rt.data; const t = d.stat.tracks[d.save.qr.track]; return t && t.name; });
@@ -214,7 +232,7 @@ try {
       }
       const r2 = await race('london-city-old-tab');
       report.races.push(r2);
-      check('open tab: unvisited race after the switch, old files only', r2.speed > 3 && r2.audio === 'running' && r2.versioned === 0 && !r2.statuses['404'], r2);
+      check('open tab: unvisited race after the switch, old files only', r2.speed > 3 && r2.audio === 'running' && r2.foreign === 0 && !r2.statuses['404'], r2);
       await backToChooser();
       const f2 = await openTour(2);
       if (f2 === 'TfrmPlayerName') { await page.keyboard.type('Tab'); await page.keyboard.press('Enter'); }
@@ -223,14 +241,14 @@ try {
       await click('btnLeague1'); await sleep(500);
       const r3 = await race('dortmund-old-tab');
       report.races.push(r3);
-      check('open tab: change to Tour 2 after the switch, its own module', r3.speed > 3 && r3.wasm.every((u) => /tour2/.test(u)) && r3.versioned === 0 && !r3.statuses['404'], r3);
+      check('open tab: change to Tour 2 after the switch, its own module', r3.speed > 3 && r3.wasm.every((u) => /tour2/.test(u)) && r3.foreign === 0 && !r3.statuses['404'], r3);
       await page.reload();
       await page.waitForFunction(() => window.__app && window.__app.mode === 'chooser', null, { timeout: 180000 });
       report.buildAfterReload = await build();
-      check('reload brings the new build', report.buildAfterReload.fileMap, report.buildAfterReload);
+      check('reload brings the new build', isNew(report.buildAfterReload), brief(report.buildAfterReload));
     }
   } else if (step === 'return' || step === 'clean') {
-    check('runs the new build (file map)', report.build.fileMap, report.build);
+    check(`runs the new build (${newMain || 'file map'})`, isNew(report.build), brief(report.build));
     const f = await openTour(1);
     if (step === 'return') check('returning: player kept, no new-player form', f === 'TfrmRaceMenu', { form: f });
     if (f === 'TfrmPlayerName') { await page.keyboard.type('Clean'); await page.keyboard.press('Enter'); }

@@ -1,0 +1,11 @@
+tour 1 race menu: used 2.6 MB, backing stores 1.1 MB
+tour 1 after race 1: used 6.4 MB, backing stores 83.3 MB, race 38 s finished false, wasm 256 MB, peak live 23.9 MB, kept vfs 3.7 MB + renderer 25.9 MB
+tour 1 after race 2: used 6.5 MB, backing stores 84.8 MB, race 59 s finished true, wasm 256 MB, peak live 23.9 MB, kept vfs 3.7 MB + renderer 25.9 MB
+tour 1 after race 3: used 6.6 MB, backing stores 84.8 MB, race 59 s finished true, wasm 256 MB, peak live 24.3 MB, kept vfs 3.7 MB + renderer 25.9 MB
+tour 1 after reload: used 2.9 MB, backing stores 1.1 MB
+tour 2 race menu: used 2.9 MB, backing stores 1.1 MB
+tour 2 after race 1: used 6.6 MB, backing stores 83.9 MB, race 22 s finished false, wasm 256 MB, peak live 20.1 MB, kept vfs 1.5 MB + renderer 25.9 MB
+tour 2 after race 2: used 6.7 MB, backing stores 85.5 MB, race 22 s finished false, wasm 256 MB, peak live 20 MB, kept vfs 1.5 MB + renderer 25.9 MB
+tour 2 after race 3: used 6.7 MB, backing stores 88 MB, race 22 s finished false, wasm 256 MB, peak live 21 MB, kept vfs 1.5 MB + renderer 25.9 MB
+chooser after tour 1: 2.4 MB; after tour 2: 5.7 MB; tour 1 again: 6.2 MB
+errors: 0

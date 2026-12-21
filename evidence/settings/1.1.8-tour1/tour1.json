@@ -1,0 +1,271 @@
+{
+ "tour": 1,
+ "checks": [
+  {
+   "name": "cogwheel shown at race start",
+   "ok": true
+  },
+  {
+   "name": "F9 hides the cogwheel",
+   "ok": true,
+   "f9ReachedGame": 0
+  },
+  {
+   "name": "F9 held: one toggle, repeats ignored",
+   "ok": true,
+   "f9ReachedGame": 0
+  },
+  {
+   "name": "hidden cogwheel takes no click",
+   "ok": true
+  },
+  {
+   "name": "shown cogwheel opens the settings on a click",
+   "ok": true
+  },
+  {
+   "name": "render scale 0.25x",
+   "ok": true,
+   "effective": {
+    "width": 240,
+    "height": 135,
+    "samples": 0,
+    "scale": 0.25
+   },
+   "target": {
+    "width": 240,
+    "height": 135,
+    "samples": 0
+   },
+   "taps": [
+    1,
+    1
+   ],
+   "text": "3D-beeld: 240 × 135 pixels · schaal 0,25× · MSAA uit"
+  },
+  {
+   "name": "render scale 0.75x",
+   "ok": true,
+   "effective": {
+    "width": 720,
+    "height": 405,
+    "samples": 0,
+    "scale": 0.75
+   },
+   "target": {
+    "width": 720,
+    "height": 405,
+    "samples": 0
+   },
+   "taps": [
+    1,
+    1
+   ],
+   "text": "3D-beeld: 720 × 405 pixels · schaal 0,75× · MSAA uit"
+  },
+  {
+   "name": "render scale 1x",
+   "ok": true,
+   "effective": {
+    "width": 960,
+    "height": 540,
+    "samples": 0,
+    "scale": 1
+   },
+   "target": null,
+   "taps": [
+    1,
+    1
+   ],
+   "text": "3D-beeld: 960 × 540 pixels · schaal 1× · MSAA uit"
+  },
+  {
+   "name": "render scale 2x",
+   "ok": true,
+   "effective": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 0,
+    "scale": 2
+   },
+   "target": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 0
+   },
+   "taps": [
+    2,
+    2
+   ],
+   "text": "3D-beeld: 1920 × 1080 pixels · schaal 2× · MSAA uit"
+  },
+  {
+   "name": "render scale 3x",
+   "ok": true,
+   "effective": {
+    "width": 2880,
+    "height": 1620,
+    "samples": 0,
+    "scale": 3
+   },
+   "target": {
+    "width": 2880,
+    "height": 1620,
+    "samples": 0
+   },
+   "taps": [
+    3,
+    3
+   ],
+   "text": "3D-beeld: 2880 × 1620 pixels · schaal 3× · MSAA uit"
+  },
+  {
+   "name": "render scale 5x",
+   "ok": true,
+   "effective": {
+    "width": 4800,
+    "height": 2700,
+    "samples": 0,
+    "scale": 5
+   },
+   "target": {
+    "width": 4800,
+    "height": 2700,
+    "samples": 0
+   },
+   "taps": [
+    5,
+    5
+   ],
+   "text": "3D-beeld: 4800 × 2700 pixels · schaal 5× · MSAA uit"
+  },
+  {
+   "name": "slider has 20 stops, 0.25x to 5x",
+   "ok": true,
+   "min": "25",
+   "max": "500",
+   "step": "25",
+   "count": 20
+  },
+  {
+   "name": "MSAA off",
+   "ok": true,
+   "granted": 0,
+   "gpuOffers": [
+    4
+   ],
+   "text": "3D-beeld: 960 × 540 pixels · schaal 1× · MSAA uit"
+  },
+  {
+   "name": "MSAA 2",
+   "ok": true,
+   "granted": 0,
+   "gpuOffers": [
+    4
+   ],
+   "text": "3D-beeld: 960 × 540 pixels · schaal 1× · MSAA uit\n2× MSAA is er niet op deze GPU (wel 4×)."
+  },
+  {
+   "name": "MSAA 4",
+   "ok": true,
+   "granted": 4,
+   "gpuOffers": [
+    4
+   ],
+   "text": "3D-beeld: 960 × 540 pixels · schaal 1× · MSAA 4×"
+  },
+  {
+   "name": "MSAA 8",
+   "ok": true,
+   "granted": 4,
+   "gpuOffers": [
+    4
+   ],
+   "text": "3D-beeld: 960 × 540 pixels · schaal 1× · MSAA 4×\n8× MSAA is er niet op deze GPU (wel 4×)."
+  },
+  {
+   "name": "pad B closes the settings",
+   "ok": true
+  },
+  {
+   "name": "pad Start pauses the race",
+   "ok": true
+  },
+  {
+   "name": "pad Y in the pause opens the settings and shows the cogwheel",
+   "ok": true
+  },
+  {
+   "name": "pad D-pad changes the render scale",
+   "ok": true,
+   "before": 100,
+   "after": 125
+  },
+  {
+   "name": "pad B closes again, race still paused",
+   "ok": true
+  },
+  {
+   "name": "pad A resumes the race",
+   "ok": false
+  },
+  {
+   "name": "relaunch keeps the scale and the hidden cogwheel",
+   "ok": true,
+   "renderScale": 200,
+   "gear": false,
+   "target": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 0
+   }
+  },
+  {
+   "name": "refused 3x falls back to the last working 1.25x",
+   "ok": true,
+   "renderScale": 125,
+   "target": {
+    "width": 1200,
+    "height": 675,
+    "samples": 0
+   },
+   "text": "3D-beeld: 1200 × 675 pixels · schaal 1,25× · MSAA uit\n2880 × 1620 lukte niet (te weinig GPU-geheugen); de vorige instelling is terug."
+  },
+  {
+   "name": "race keeps running after the fallback",
+   "ok": true
+  },
+  {
+   "name": "touch: cogwheel hidden",
+   "ok": true
+  },
+  {
+   "name": "touch: three fingers show the cogwheel and open the settings",
+   "ok": true
+  },
+  {
+   "name": "touch: closing the settings",
+   "ok": true
+  },
+  {
+   "name": "intro skipped by key E, once",
+   "ok": true,
+   "form": "TfrmPlayerName",
+   "nameField": "Speler"
+  },
+  {
+   "name": "intro skipped by pad Square/X, once",
+   "ok": true,
+   "form": "TfrmPlayerName",
+   "nameField": "Speler"
+  },
+  {
+   "name": "intro skipped by tap, once",
+   "ok": true,
+   "form": "TfrmPlayerName",
+   "nameField": "Speler"
+  }
+ ],
+ "errors": [],
+ "failed": 1
+}

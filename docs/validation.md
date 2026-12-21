@@ -588,3 +588,43 @@ Without signing in. GitHub: latest release `v1.1.7`, not a draft, 13 assets; 12 
 macOS disk images: game tree `ecb804de…` against `474865da…` on Linux and Windows. The arm64 image extracted and compared with `dist/`: all files identical except the 110 gzip copies (one header byte, the OS code; unpacked identical), the file map in `index.html` that names them and the build record `v/releases/1.1.7.json` (P-17). The macOS app was not started.
 
 Site after the deploy (03:39 CET): `tools/deploy-website.sh` uploaded new files only, `index.html` last; its own check found `index.html`, `main.js`, `style.css` and both `spel.wasm` equal to the build. `node tools/check-live.mjs`: pass, 0 errors. Tour 1 M25 South: gas 100, top speed 28.89, 28 sounds, audio running. Tour 2 Dortmund: gas 100, top speed 26.17, 26 sounds. Both back at the chooser. The `.gz` copies arrive without `Content-Encoding` (checked with curl: `application/octet-stream`, the gzip magic bytes, the build's length). Upgrade across the live switch: docs/functional-parity.md.
+
+## Release 1.1.8 (2026-12-21)
+
+Scope per the testing rule (AGENTS.md, "Testing scope"), for a release whose only code change is the menu's keyboard handling (P-16) and one byte in the build's gzip copies (P-17). All runs on the release build (`dist/`, `node tools/serve.mjs --dist`), Chromium 145 unless named. Another session's browsers kept the machine at a load average of 20 to 50 during these runs. Not every route was played through; full functional parity is not claimed. `evidence/release-1.1.8/`.
+
+The build differs from live 1.1.7 in one served file: `src/main.js` (new `v/0761651793dfac4f/`); all 110 gzip copies and every other file have the same bytes and addresses as 1.1.7 (`v/releases/1.1.8.json` against the live `1.1.7.json`).
+
+| Check | Result |
+|---|---|
+| `check-name-typeahead` (P-16), Tour 1 and 2 Chromium, Tour 1 Firefox 146 and WebKit 26 | Pass in all four: "Snel" typed as soon as the box shows, "Laat" typed after the box lost focus, both saved (`evidence/typeahead/*-1.1.8.txt`). The 1.1.7 build saved "Speler" in the same steps (also seen in the upgrade's old step below) |
+| `check-route --tour 1` (real keys, fresh profile) | Pass. New player "Route"; race 1 left after 27 s (finished=0), back to Quick Race; race 2 driven to the finish in 669 s, position 5, 2206 key events, top speed 36, 1608 sounds; results; exit, browser relaunched, the same player and choices (`evidence/route/tour1-1.1.8/`) |
+| `check-flow --tour 2 --league 1 --quit-after 20` (Dortmund) | Race runs, audio running, 90 sounds, 251 requests all to the test origin, 0 errors |
+| `check-flow --browser firefox` / `webkit --tour 1` | Both to the results with sound: Firefox position 6, 251 sounds; WebKit position 5, 375 sounds; 0 page errors |
+| `check-settings --tour 1` / `--tour 2` | Tour 2 31/31. Tour 1 30/31 at first: "pad A resumes the race" read the pause 800 ms after the press, and the game leaves its pause on a tick, later on the loaded machine; two reruns passed 31/31. The check now waits up to 4 s for the pause to end; with that, 31/31 |
+| `check-rate-limit --tour N --dist` | Tour 1: race after 17.4 s, 22 of 103 refused, 23 parts correct; Tour 2: 17.3 s, 27 of 122 refused, 32 parts correct; no synchronous reads, 0 page errors |
+| `check-heap --cycles 3 --speed 8` | Pass, the same numbers as 1.1.7 to 0.3 MB: Tour 1 after races 1/2/3 6.4/6.5/6.6 MB, backing stores 83.3/84.8/84.8 MB; Tour 2 6.6/6.7/6.7 MB and 83.9/85.5/88.0 MB; after a reload 2.9 MB; 0 errors (`evidence/heap/report-1.1.8.json`). See "Heap check under load" below |
+| Android Chrome, `benchmark.mjs` | Not run again. Android: no change to touch, layout or drawing since 1.1.7; the emulator's Chrome also stood on its first-run screen (terms and a preset account), which was left alone. Speed: the race code is the same as 1.1.7's |
+
+### Website update 1.1.7 → 1.1.8 (staging)
+
+The live 1.1.7 folder copied with its file times (`rsync -t` from the server; `rcs.img`'s `ETag` and `Last-Modified` equal to live), served by the nginx stand-in at the real address with the browser-only host mapping, persistent disposable Chromium profiles, real clicks and keys. `node tools/check-upgrade.mjs` with the new `--old-main 045f4401be5a0066 --new-main 0761651793dfac4f` (from 1.1.7 on both builds have a file map, so the build is told by its `main.js` address; an open tab's `v/` requests must all be in its own page's map). The switch used the deploy's rsync options: no existing file with other bytes; new files `v/0761651793dfac4f/src/main.js` and `v/releases/1.1.8.json`, then `index.html` (`evidence/upgrade/staging-1.1.8/`).
+
+| Path | Before the switch | After |
+|---|---|---|
+| Returning player | 1.1.7: new player typed "Upgrade", saved "Speler" (P-16, still in 1.1.7), MSAA 4× and FPS set in the cogwheel, M25 South raced (34 requests, 23 `206`), browser closed | 1.1.8; the player "Speler", MSAA 4× and FPS kept, no new-player form; London City (unvisited) starts, drives, with sound (25 requests, 14 `206`); exit, relaunch, player kept; Tour 2 Dortmund with its own module and player store. 0 page errors |
+| Open tab | 1.1.7: a race on M25 South, left open through the switch | Without a reload still 1.1.7; London City from the old page's files only (16 requests, 9 `206`, 0 outside its map); Tour 2 Dortmund with Tour 2's module (43 requests, 32 `206`, 0 outside its map); a reload brought 1.1.8. 0 page errors |
+| Clean control | — | 1.1.8 in a new profile: M25 South and Dortmund start, drive, with sound. 0 page errors |
+
+Server log (1,888 requests): 196 Range requests, 194 answered with an exact `206`, 2 revalidated with `304`; no `200` to a Range request, no `If-Range` (range reads bypass the HTTP cache since P-13), no `404`.
+
+### Desktop packages (1.1.8)
+
+Both built from the release tree; `integrity-*.json` pass, game tree `00b2a3d6…` (893 files) in the Linux and the Windows package.
+
+- Linux x64 (`release/linux-unpacked`), `node tools/check-desktop.mjs --headless`: pass, 0 errors. Electron 44.9.2, Chrome 152. Tour 1 21 range reads of its own `rcs.img`, Tour 2 30, none of the other tour.
+- Windows x64 installer under Wine 11.23 (Staging), `tools/check-wine.sh release evidence/wine/1.1.8 1.1.8`, fresh prefix, Xvfb 1280×900, AMD RX 6700 XT through winevulkan/radv. Installer SHA-256 `af66c76a…c4ed47c`, installed `a2racer3.exe` `b6c043d9…747432`. Silent install 24 s; cold start without input: black at 3 and 6 s, the full chooser at 10 s (the GPU process failed and the app restarted once with `disable-gpu`, P-15, `gpu-software.txt`); play over CDP: chooser music, Tour 1, new player "Wine", M25 South with the real Up arrow to 23.3, audio running, WebGL on ANGLE/Vulkan on the GPU; restart: the chooser's frame at 6 s, full at 10 s; verify: Tour 1 opens on the race menu with player "Wine". Native Windows not tested.
+
+### Heap check under load
+
+The first two runs of `check-heap` on 1.1.8 stopped with the page at the chooser where a Quick Race menu was expected (in Tour 2 after its race menu, and in Tour 1 after race 3); the same check against the 1.1.7 build at the same time stopped too, on a button that was not there yet (`click {"missing":"btnContinue"}`). The check drives the dev bot at 8× speed and reads forms at fixed delays; the machine stood at a load average of 25 to 50. It now records the forms it saw and the keys and clicks it sent, and prints them when a step ends somewhere unexpected. The next three runs passed with the same numbers (above; `heap-4.txt`, `heap-5.txt`), so the trail has not caught a case yet. Cause not established (**U**), listed in [functional-parity.md](functional-parity.md) under unresolved items.

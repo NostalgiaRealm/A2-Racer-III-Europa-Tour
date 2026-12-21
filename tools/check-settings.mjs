@@ -184,8 +184,12 @@ const gearBox = (page) => page.evaluate(() => {
   s = await state(page);
   check('pad B closes again, race still paused', !s.panel && s.paused);
   await pad(page, 0);
-  await page.waitForTimeout(800);
-  s = await state(page);
+  // The game leaves its pause on a tick; on a loaded machine that can take more than 800 ms.
+  for (let k = 0; k < 10; k++) {
+    await page.waitForTimeout(400);
+    s = await state(page);
+    if (!s.paused) break;
+  }
   check('pad A resumes the race', !s.paused);
   await page.evaluate(() => { window.__padOn = false; });
 

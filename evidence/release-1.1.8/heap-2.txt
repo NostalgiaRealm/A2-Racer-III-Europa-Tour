@@ -1,0 +1,14 @@
+tour 1 race menu: used 2.6 MB, backing stores 1.1 MB
+tour 1 after race 1: used 6.2 MB, backing stores 83.1 MB, race 56 s finished false, wasm 256 MB, peak live 23.9 MB, kept vfs 3.7 MB + renderer 25.9 MB
+tour 1 after race 2: used 6.4 MB, backing stores 84.7 MB, race 83 s finished true, wasm 256 MB, peak live 23.9 MB, kept vfs 3.7 MB + renderer 25.9 MB
+file:///home/rick/Documents/Rebuilds/A2%20Racer%20III%20-%20Europa%20Tour%20(1999,%20PC)/tools/check-heap.mjs:60
+  throw new Error(`waited for ${want.join('/')}, on ${await form()}`);
+        ^
+
+Error: waited for TfrmQuickRaceResultsMenu/TfrmBonus1stPlace/TfrmHallOfFameFlow/TfrmMenuDialog/TfrmPlayerName/TfrmQuickRaceMenu, on chooser
+    at waitForm (file:///home/rick/Documents/Rebuilds/A2%20Racer%20III%20-%20Europa%20Tour%20(1999,%20PC)/tools/check-heap.mjs:60:9)
+    at async race (file:///home/rick/Documents/Rebuilds/A2%20Racer%20III%20-%20Europa%20Tour%20(1999,%20PC)/tools/check-heap.mjs:143:15)
+    at async runTour (file:///home/rick/Documents/Rebuilds/A2%20Racer%20III%20-%20Europa%20Tour%20(1999,%20PC)/tools/check-heap.mjs:166:43)
+    at async file:///home/rick/Documents/Rebuilds/A2%20Racer%20III%20-%20Europa%20Tour%20(1999,%20PC)/tools/check-heap.mjs:181:1
+
+Node.js v24.13.1

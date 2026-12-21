@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.8 — 2026-12-21
+
+A name typed straight after the intro is kept, and every platform's package has the same game files. [Release notes](docs/releases/1.1.8.md).
 
 ### Fixed
 
@@ -10,6 +12,7 @@
 ### Added
 
 - `tools/check-name-typeahead.mjs`.
+- `check-upgrade --old-main/--new-main`, for updates between two releases that both have a file map. `check-heap` prints the forms and inputs leading to an unexpected screen; `check-settings` waits for the pause to end instead of a fixed 800 ms.
 
 ## 1.1.7 — 2026-12-21
 
