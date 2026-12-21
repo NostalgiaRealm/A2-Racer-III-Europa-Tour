@@ -16,7 +16,7 @@
 //   --step clean     a clean profile on the new build: Tour 1 race start, Tour 2 race start
 //   node tools/check-upgrade.mjs --step S --profile DIR --out DIR [--map 127.0.0.1:8444 --spki B64] [--wait-file F]
 import { chromium } from 'playwright';
-import { mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, rmSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const opt = (name, def) => {
@@ -186,6 +186,9 @@ try {
     if (f === 'TfrmPlayerName') { await page.keyboard.type(step === 'old' ? 'Upgrade' : 'Tab'); await page.keyboard.press('Enter'); }
     await waitForm('TfrmRaceMenu');
     report.player = await player();
+    // Up to 1.1.7 the first keys could miss the name box (P-16); the name actually saved is the
+    // one the return step must find, so it is recorded here.
+    if (step === 'old') check(`old build: player made (typed "Upgrade", saved "${report.player.name}")`, !!report.player.name, report.player);
     await toTrack('M25 South');
     const r1 = await race('m25-south', step === 'old');
     report.races = [r1];
@@ -233,8 +236,10 @@ try {
     if (f === 'TfrmPlayerName') { await page.keyboard.type('Clean'); await page.keyboard.press('Enter'); }
     await waitForm('TfrmRaceMenu');
     report.player = await player();
+    let saved = 'Upgrade';
+    try { saved = JSON.parse(readFileSync(join(out, 'old.json'), 'utf8')).player.name || saved; } catch {}
     if (step === 'return') {
-      check('returning: player "Upgrade"', report.player.name === 'Upgrade', report.player);
+      check(`returning: player "${saved}" (as the old build saved it)`, report.player.name === saved, report.player);
       report.settings = await setting();
       check('returning: cogwheel settings kept (MSAA 4, FPS shown)', report.settings && report.settings.msaa === 4 && report.settings.showFps === true, report.settings);
     }
@@ -252,7 +257,7 @@ try {
       const f2 = await openTour(1);
       await waitForm('TfrmRaceMenu');
       const p2 = await player();
-      check('relaunch: player still "Upgrade"', f2 === 'TfrmRaceMenu' && p2.name === 'Upgrade', p2);
+      check(`relaunch: player still "${saved}"`, f2 === 'TfrmRaceMenu' && p2.name === saved, p2);
       await backToChooser();
     } else {
       await backToChooser();

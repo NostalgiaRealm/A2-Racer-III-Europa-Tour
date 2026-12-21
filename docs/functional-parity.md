@@ -41,6 +41,20 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 
 ### Fixed
 
+#### P-16 A name typed straight after the intro was lost (found 2026-12-21, fixed after 1.1.7)
+
+- **Affected:** both tours, all browsers, the web and desktop builds up to 1.1.7. Port bug; the original is not affected (Windows queues the keys and hands them to the focused edit box once the form is shown).
+- **Reproduction:** fresh profile, Tour 1, skip the intro, type a name at once and press Enter. The box keeps "Speler" and the player is called "Speler": the box gets the browser's focus in a `setTimeout` after the form is shown (later still when the fullscreen change runs at that moment; 53 ms on live), and the letters typed before go nowhere, while Enter does reach the form. Seen in the live upgrade rehearsal and the first Wine run.
+- **Intended:** every key typed after the form appears reaches the box.
+- **Fix:** `source/menu/runtime.js`: a typing key (a character, Backspace, Delete) that arrives while the form's focus is the edit box but the browser's is not moves the focus to the box first, selecting its text as the form does; the browser then delivers the character there. The deferred focus is skipped once that has happened, so it cannot select what was just typed.
+- **Regression check:** `node tools/check-name-typeahead.mjs` (new): a name typed as soon as the form is on top, and a name typed after the box lost the browser's focus. Before the fix both cases gave "Speler"; after it "Snel" and "Laat", in Tour 1 and Tour 2 in Chromium, and Tour 1 in Firefox and WebKit. Released in the next version; 1.1.7 still has the bug.
+
+#### P-17 The macOS packages' gzip copies differ from the web build by one header byte (1.1.7)
+
+- **Affected:** the 1.1.7 macOS disk images. No player impact: the desktop app reads its own files, and the copies unpack to the same bytes.
+- **Cause:** Node's zlib writes the build machine's OS into the gzip header (byte 9: 3 on Linux, 19 on macOS). The 110 `.gz` copies therefore differ on macOS, and with them their versioned paths and the file map in `index.html`; the packages' game-tree hashes differ (`ecb804de…` against `474865da…`). All other game files are identical, and all 110 copies unpack to the same bytes (compared after extracting the arm64 image).
+- **Fix:** `tools/build.mjs` sets byte 9 to 3 on every platform. Linux builds are unchanged (they already wrote 3). From the next release on, all four packages should have the same game tree.
+
 #### P-15 No race could start in the Windows app under Wine (1.1.7)
 
 - **Affected:** the Windows app under Wine 11.23 on an Xvfb display (host GPU AMD RX 6700 XT, Mesa radv), 1.1.7 before the fix; earlier releases never ran under Wine. Native Windows not tested.
@@ -150,7 +164,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 | Release pair | Environment | Clean control | Returning player | Open tab | Validators and ranges | Status |
 |---|---|---|---|---|---|---|
 | 1.1.6 → 1.1.7 | Staging (same HTTPS URL, local server) | Pass | Pass | Pass | Pass after P-13's fix | Pass |
-| 1.1.6 → 1.1.7 | Live switch | pending | pending | pending | pending | pending |
+| 1.1.6 → 1.1.7 | Live switch (games.nostalgiarealm.com, 2026-12-21 03:39 CET) | Pass | Pass (player name: see below) | Pass | Pass from the client side; server log not read | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 
@@ -163,6 +177,13 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 Server log across all three: every `If-Range` matched the current `ETag`; `206` answers matched the requested range (the only differences were open-ended `bytes=0-` requests of the intro film); range revalidations answered `304`; no `200` to a Range request.
 
 **Validators changed on byte-identical media (staging).** `rcs.img` and `intro.mp4` of Tour 1 touched (same bytes, new `ETag`), then the returning profile again. Before the fix: the radio-song read went out with `If-Range` and the old `ETag` and got `200` with all 97 MB (P-13). After the fix: the cached race (London City) made 0 archive requests and 11 revalidations (2.9 KB); Tour 2's uncached read was an exact `206` (1.56 MB) without `If-Range`; 608 of 614 requests answered `304`; no `200` to a Range request; no mixed releases (the page asked only for its own release's files). The intro film was fetched again as far as it played before the skip (about 9.5 MB per opening, aborted by the skip): legitimate, since the browser cannot know the bytes are the same.
+
+**Live switch, 1.1.6 → 1.1.7 (2026-12-21).** The same steps on the live site, without a host mapping (`evidence/upgrade/live/`). Before the deploy, on live 1.1.6: the returning profile made a player, set MSAA 4× and the FPS counter, and raced on M25 South (34 requests: 11 `200`, 23 `206`, 0 `v/`), then closed; the open-tab profile raced on M25 South and stayed open. `tools/deploy-website.sh --dry-run` listed only new files and `index.html`; the deploy then uploaded them, `index.html` last, and found the live copies equal to the build. After the switch:
+
+- **Open tab:** still 1.1.6 without a reload; London City from the old files only (16 requests, 9 `206`, 0 `v/`); the change to Tour 2 started Dortmund with Tour 2's module (43 requests, 32 `206`); a reload brought 1.1.7. 0 page errors.
+- **Returning player:** 1.1.7 (file map), no new-player form, MSAA 4× and FPS kept; London City (39 requests, 28 `206`, 6 `v/`) and Tour 2 Dortmund with its own module and player store; exit and relaunch kept the player. 0 page errors. Two checks failed on the player's name only. The old build had saved "Speler", not the typed "Upgrade", because the keys arrived before the name box had the browser's focus (`old.json`: player "Speler"; P-16). The returning profile found exactly that saved player before and after the relaunch, so the save came through the upgrade unchanged; the check now compares with the name the old step saved.
+- **Clean control:** 1.1.7 in a new profile, M25 South and Dortmund start, drive, with sound. 0 page errors.
+- **Validators:** `rcs.img` of Tour 1 kept its `ETag` (`"6b22d320-5c98178"`) and `Last-Modified` across the deploy; no `200` to a range request in any step; the `.gz` copies are served as plain `application/octet-stream` without `Content-Encoding`. The live server's log was not read (staging covers that).
 
 ## Request limits
 

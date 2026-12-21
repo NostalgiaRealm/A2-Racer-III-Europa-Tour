@@ -562,3 +562,29 @@ Not covered: native Windows; the macOS packages (built by the release workflow, 
 ### Request limits on the release build (1.1.7)
 
 `node tools/check-rate-limit.mjs --tour N --dist` (new `--dist` option: the proxy serves `dist/`, with its versioned files and gzip copies; `evidence/rate-limit/tourN-1.1.7-dist.json`). Tour 1: race after 16.6 s, 22 of 103 requests refused, 23 archive parts all correct, no synchronous reads, no page errors. Tour 2: race after 16.6 s, 27 of 122 refused, 32 parts all correct, none synchronous, no errors.
+
+### Fresh clone build (1.1.7)
+
+Anonymous clones of tag `v1.1.7` (no credentials, `GIT_TERMINAL_PROMPT=0`) from GitHub and from GitLab: both at `de431073…`, 27,205 files, identical index. In each, steps from `docs/building.md`, Node 24 on Fedora 45 x86-64:
+
+| Step | GitHub clone | GitLab clone |
+|---|---|---|
+| `npm ci` (with `tools/large-files.mjs restore`, Tour 2 `rcs.img` checked by hash) | pass | pass |
+| `npm run build` | pass; `dist/` tree `bb64eff2…`, the same as the maintainer's build (all files except the build-time `v/releases/1.1.7.json`) | pass; the same `bb64eff2…` |
+| `npm run desktop:linux` | pass; AppImage and tar.gz, game tree `474865da…` (893 files), the same as the maintainer's packages | not run (same tree) |
+| `npm run desktop:win` (Wine 11.23 on the path) | pass; NSIS installer, game tree `474865da…` | not run |
+| `node tools/check-desktop.mjs --headless` on the clone's `linux-unpacked` | pass, 0 errors; Tour 1 21 range reads, Tour 2 30, none of the other tour | — |
+
+The package files themselves are not byte-identical to the official ones (archive and installer timestamps); the game files inside are. Not built from a clone: the macOS disk images (the release workflow builds them on GitHub's runners).
+
+### Own copy on another origin (1.1.7)
+
+The GitHub clone's own `dist/` behind a separate HTTPS server (`https://127.0.0.1:8445/a2racer3/`, a self-signed certificate, nginx-like validators and ranges), in a clean Chromium 145 profile: `node tools/check-flow.mjs --tour 1 --url https://127.0.0.1:8445/a2racer3/ --reopen` (`evidence/selfhost/tour1/`). Intro, new player, Quick Race M25 South, the race to the finish with sound (267 sounds, audio running), results, menu; after a reload the player is still there. All 243 requests went to that origin (none to games.nostalgiarealm.com or elsewhere), 25 range answers (206, 46.1 MB), 10 gzip track copies used. 0 page errors. No CD and no maintainer server involved.
+
+### Hosts and site (1.1.7)
+
+Without signing in. GitHub: latest release `v1.1.7`, not a draft, 13 assets; 12 of 12 match `SHA256SUMS.txt` (macOS run 50715482195). GitLab: release on `de431073…`, 13 links; 12 of 12 match (the Linux tar.gz on the second download, the first broke off in transit), the same `SHA256SUMS.txt`. Fresh clones of the tag from both: see "Fresh clone build (1.1.7)".
+
+macOS disk images: game tree `ecb804de…` against `474865da…` on Linux and Windows. The arm64 image extracted and compared with `dist/`: all files identical except the 110 gzip copies (one header byte, the OS code; unpacked identical), the file map in `index.html` that names them and the build record `v/releases/1.1.7.json` (P-17). The macOS app was not started.
+
+Site after the deploy (03:39 CET): `tools/deploy-website.sh` uploaded new files only, `index.html` last; its own check found `index.html`, `main.js`, `style.css` and both `spel.wasm` equal to the build. `node tools/check-live.mjs`: pass, 0 errors. Tour 1 M25 South: gas 100, top speed 28.89, 28 sounds, audio running. Tour 2 Dortmund: gas 100, top speed 26.17, 26 sounds. Both back at the chooser. The `.gz` copies arrive without `Content-Encoding` (checked with curl: `application/octet-stream`, the gzip magic bytes, the build's length). Upgrade across the live switch: docs/functional-parity.md.

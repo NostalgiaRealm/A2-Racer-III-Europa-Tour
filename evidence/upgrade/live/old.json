@@ -1,0 +1,95 @@
+{
+ "step": "old",
+ "profile": "/home/rick/.cache/claude-tmp/claude-1000/s/853569895383/scratchpad/live/profile-return",
+ "map": "live",
+ "started": "2026-12-21T02:37:08.224Z",
+ "checks": [
+  {
+   "name": "runs the old build (no file map)",
+   "ok": true,
+   "info": {
+    "fileMap": false,
+    "main": "src/main.js"
+   }
+  },
+  {
+   "name": "old build: race on M25 South starts, drives, sound",
+   "ok": true,
+   "info": {
+    "label": "m25-south",
+    "ms": 2210,
+    "speed": 10,
+    "audio": "running",
+    "wasm": [
+     "game/tour1/spel.wasm"
+    ],
+    "requests": 34,
+    "bytes": 23255583,
+    "statuses": {
+     "200": 11,
+     "206": 23
+    },
+    "versioned": 0
+   }
+  },
+  {
+   "name": "old build: settings changed in the cogwheel (MSAA 4, FPS shown)",
+   "ok": true,
+   "info": {
+    "resolution": "auto",
+    "renderScale": 100,
+    "msaa": 4,
+    "volume": 100,
+    "showFps": true,
+    "fullscreen": true,
+    "touch": "auto",
+    "deadzone": 0.18
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.1"
+ ],
+ "build": {
+  "fileMap": false,
+  "main": "src/main.js"
+ },
+ "player": {
+  "name": "Speler",
+  "tour": 1
+ },
+ "races": [
+  {
+   "label": "m25-south",
+   "ms": 2210,
+   "speed": 10,
+   "audio": "running",
+   "wasm": [
+    "game/tour1/spel.wasm"
+   ],
+   "requests": 34,
+   "bytes": 23255583,
+   "statuses": {
+    "200": 11,
+    "206": 23
+   },
+   "versioned": 0
+  }
+ ],
+ "settings": {
+  "resolution": "auto",
+  "renderScale": 100,
+  "msaa": 4,
+  "volume": 100,
+  "showFps": true,
+  "fullscreen": true,
+  "touch": "auto",
+  "deadzone": 0.18
+ },
+ "ended": "2026-12-21T02:37:25.652Z"
+}

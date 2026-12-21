@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A name typed straight after the intro was lost, and the player was called "Speler": the box took the keyboard a moment after it appeared. Keys typed before now go into the box (P-16).
+- The macOS build wrote a different header byte into the gzip copies of the game files, so its game tree differed from the other packages. Every platform now writes the same bytes (P-17).
+
+### Added
+
+- `tools/check-name-typeahead.mjs`.
+
 ## 1.1.7 — 2026-12-21
 
 Faster returning starts, a cogwheel that follows the shared 3D settings rule, and website updates that leave open tabs and players' caches alone. [Release notes](docs/releases/1.1.7.md).

@@ -474,7 +474,17 @@ export class MenuRuntime {
       this.hint = null;
       this.dirty = true;
     }
-    const inEdit = e.target && e.target.tagName === 'INPUT';
+    let inEdit = e.target && e.target.tagName === 'INPUT';
+    // Windows queues keys typed while a form opens and hands them to its focused edit box, so a name
+    // typed straight after the intro arrives whole. Here the box takes the browser's focus a moment
+    // later (and a fullscreen change can delay it): a typing key that comes first moves the focus
+    // now, and the browser then delivers the character to the box (docs/functional-parity.md, P-16).
+    if (!inEdit && this.edit && f.focus === this.edit.comp && !e.ctrlKey && !e.metaKey && !e.altKey
+      && (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')) {
+      this.edit.pending = true;
+      this.focusEdit(this.edit.el);
+      inEdit = true;
+    }
     if (f.keyPreview && f.FormKeyDown && f.FormKeyDown(vk, e) === true) {
       e.preventDefault();
       return;
@@ -573,12 +583,17 @@ export class MenuRuntime {
       width: `${edit.w * this.scale}px`, height: `${edit.h * this.scale}px`, fontSize: `${Math.max(12, edit.font.px * this.scale)}px`,
     });
     if (refocus) {
-      setTimeout(() => {
-        if (!this.edit || this.edit.el !== el) return;
-        el.focus({ preventScroll: true });
-        if (edit.selectAll) el.select();
-      }, 0);
+      this.edit.pending = true;
+      setTimeout(() => this.focusEdit(el), 0);
     }
+  }
+
+  /** Gives the edit box the browser's focus (selecting its text where the control does), once per show. */
+  focusEdit(el) {
+    if (!this.edit || this.edit.el !== el || !this.edit.pending) return;
+    this.edit.pending = false;
+    el.focus({ preventScroll: true });
+    if (this.edit.comp.selectAll) el.select();
   }
 
   // --- sound (flow.md 4) ------------------------------------------------------------------------

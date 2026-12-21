@@ -1,6 +1,6 @@
 {
  "url": "https://games.nostalgiarealm.com/a2racer3",
- "date": "2026-12-12T22:43:34.989Z",
+ "date": "2026-12-21T02:53:19.605Z",
  "firstLoad": {
   "status": 200,
   "finalUrl": "https://games.nostalgiarealm.com/a2racer3/",
@@ -18,7 +18,7 @@
    "laps": 1
   },
   "drive": {
-   "sounds": 25,
+   "sounds": 28,
    "audio": "running",
    "tour": 1,
    "gas": 100,
@@ -26,15 +26,15 @@
     2.6,
     9.32,
     15.22,
-    19.36,
-    22.6,
-    25.85,
-    28.84,
-    24.74,
-    27.1,
-    28.75
+    19.42,
+    22.66,
+    25.9,
+    28.89,
+    23.84,
+    26.71,
+    -1.35
    ],
-   "maxForward": 28.84
+   "maxForward": 28.89
   },
   "backAtChooser": true,
   "requests": {
@@ -47,12 +47,12 @@
    ],
    "routeArchive": {
     "path": "/a2racer3/assets/tour1/game/rcs.img",
-    "reads": 45,
+    "reads": 21,
     "statuses": [
      206
     ]
    },
-   "tourAssets": 252,
+   "tourAssets": 227,
    "otherTourAssets": 0,
    "aborted": [
     "/a2racer3/assets/tour1/media/intro.mp4"
@@ -68,23 +68,23 @@
    "laps": 3
   },
   "drive": {
-   "sounds": 27,
+   "sounds": 26,
    "audio": "running",
    "tour": 2,
    "gas": 100,
    "forwardPerSecond": [
-    2.52,
-    10.17,
-    17.54,
-    22.98,
-    26.11,
-    0.73,
+    2.58,
+    10.29,
+    17.64,
+    23.05,
+    26.17,
+    0.83,
     0.04,
     0.02,
     0.02,
     0.02
    ],
-   "maxForward": 26.11
+   "maxForward": 26.17
   },
   "backAtChooser": true,
   "requests": {
@@ -97,12 +97,12 @@
    ],
    "routeArchive": {
     "path": "/a2racer3/assets/tour2/game/rcs.img",
-    "reads": 44,
+    "reads": 30,
     "statuses": [
      206
     ]
    },
-   "tourAssets": 257,
+   "tourAssets": 242,
    "otherTourAssets": 0,
    "aborted": [
     "/a2racer3/assets/tour2/media/intro.mp4"

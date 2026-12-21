@@ -38,6 +38,9 @@ for (const file of walk(dist).filter((f) => /[\\/]assets[\\/]tour\d[\\/]game[\\/
   const raw = readFileSync(file);
   if (raw.length < 8192) continue;
   const gz = gzipSync(raw, { level: 9 });
+  // zlib writes the build machine's OS into the header (3 on Linux, 19 on macOS); fix it to 3 (Unix)
+  // so every platform builds the same bytes and the same versioned paths.
+  gz[9] = 3;
   if (gz.length > raw.length * 0.75) continue;
   writeFileSync(file + '.gz', gz);
   packed += gz.length;

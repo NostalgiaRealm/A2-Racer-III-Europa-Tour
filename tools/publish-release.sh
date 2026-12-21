@@ -48,7 +48,7 @@ hosts = {
 }
 for host, (base, swap) in hosts.items():
     t = s.replace('](../../CHANGELOG.md)', '](%sCHANGELOG.md)' % base)
-    t = re.sub(r'\]\(\.\./([a-z-]+\.md)\)', lambda m: '](%sdocs/%s)' % (base, m.group(1)), t)
+    t = re.sub(r'\]\(\.\./([a-z-]+\.md(?:#[a-z0-9-]+)?)\)', lambda m: '](%sdocs/%s)' % (base, m.group(1)), t)
     t = re.sub(r'\]\(([0-9.]+\.md)\)', lambda m: '](%sdocs/releases/%s)' % (base, m.group(1)), t)
     if swap:
         t = t.replace(*swap)
