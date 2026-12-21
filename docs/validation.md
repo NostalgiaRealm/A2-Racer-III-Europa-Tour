@@ -628,3 +628,16 @@ Both built from the release tree; `integrity-*.json` pass, game tree `00b2a3d6�
 ### Heap check under load
 
 The first two runs of `check-heap` on 1.1.8 stopped with the page at the chooser where a Quick Race menu was expected (in Tour 2 after its race menu, and in Tour 1 after race 3); the same check against the 1.1.7 build at the same time stopped too, on a button that was not there yet (`click {"missing":"btnContinue"}`). The check drives the dev bot at 8× speed and reads forms at fixed delays; the machine stood at a load average of 25 to 50. It now records the forms it saw and the keys and clicks it sent, and prints them when a step ends somewhere unexpected. The next three runs passed with the same numbers (above; `heap-4.txt`, `heap-5.txt`), so the trail has not caught a case yet. Cause not established (**U**), listed in [functional-parity.md](functional-parity.md) under unresolved items.
+
+### Fresh clone build (1.1.8)
+
+Anonymous clones of tag `v1.1.8` (`GIT_TERMINAL_PROMPT=0`) from GitHub and from GitLab: both at `167c8804…`, 27,352 files, identical index. `npm ci` (with the Tour 2 `rcs.img` restore and hash check) and `npm run build` pass in both; both `dist/` trees equal the maintainer's (all files except the build-time `v/releases/1.1.8.json`). In the GitHub clone `npm run desktop:linux` and `npm run desktop:win` pass with game tree `00b2a3d6…`, the same as the official packages, and `node tools/check-desktop.mjs --headless` on its `linux-unpacked` passes (Tour 1 21 range reads, Tour 2 30, none of the other tour, 0 errors).
+
+### Site (1.1.8)
+
+Deploy at 15:04 CET with the 1.1.7 → 1.1.8 live upgrade run around it ([functional-parity.md](functional-parity.md#website-upgrade-scenarios)): new files only, `index.html` last; the script's own check found `index.html`, `main.js`, `style.css` and both `spel.wasm` equal to the build. `node tools/check-live.mjs`: pass, 0 errors (`evidence/release-1.1.8/check-live.txt`). Tour 1 M25 South: gas 100, top speed 28.88, 27 sounds, 21 range reads (`206`) of its own `rcs.img`. Tour 2 Dortmund: gas 100, top speed 26.11 (then a collision), 25 sounds, 30 range reads. No assets of the other tour; both back at the chooser.
+
+### Hosts (1.1.8)
+
+Without signing in. GitHub: latest release `v1.1.8`, not a draft, 13 assets; 12 of 12 match `SHA256SUMS.txt`. macOS workflow run 50814853343: x64 at once; arm64 got no runner and was cancelled after 15 minutes in the queue, a rerun of that job passed. GitLab: release on `167c8804…`, 13 links, all 13 files downloaded and matching (`tools/publish-release.sh`). All four packages (Linux, Windows, macOS arm64 and x64) have game tree `00b2a3d6…` (893 files). The macOS app was not started. Fresh clones of the tag: see "Fresh clone build (1.1.8)".
+

@@ -54,7 +54,7 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 
 - **Affected:** the 1.1.7 macOS disk images. No player impact: the desktop app reads its own files, and the copies unpack to the same bytes.
 - **Cause:** Node's zlib writes the build machine's OS into the gzip header (byte 9: 3 on Linux, 19 on macOS). The 110 `.gz` copies therefore differ on macOS, and with them their versioned paths and the file map in `index.html`; the packages' game-tree hashes differ (`ecb804de…` against `474865da…`). All other game files are identical, and all 110 copies unpack to the same bytes (compared after extracting the arm64 image).
-- **Fix:** `tools/build.mjs` sets byte 9 to 3 on every platform. Linux builds are unchanged (they already wrote 3). From the next release on, all four packages should have the same game tree.
+- **Fix:** `tools/build.mjs` sets byte 9 to 3 on every platform. Linux builds are unchanged (they already wrote 3). Retest in 1.1.8: the Linux, Windows, macOS arm64 and macOS x64 packages all have game tree `00b2a3d6…` (893 files; `integrity-*.json`).
 
 #### P-15 No race could start in the Windows app under Wine (1.1.7)
 
@@ -167,6 +167,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 | 1.1.6 → 1.1.7 | Staging (same HTTPS URL, local server) | Pass | Pass | Pass | Pass after P-13's fix | Pass |
 | 1.1.6 → 1.1.7 | Live switch (games.nostalgiarealm.com, 2026-12-21 03:39 CET) | Pass | Pass (player name: see below) | Pass | Pass from the client side; server log not read | Pass |
 | 1.1.7 → 1.1.8 | Staging (same HTTPS URL, the live 1.1.7 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
+| 1.1.7 → 1.1.8 | Live switch (games.nostalgiarealm.com, 2026-12-21 15:04 CET) | Pass | Pass | Pass | Pass from the client side; server log not read | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 
@@ -188,6 +189,8 @@ Server log across all three: every `If-Range` matched the current `ETag`; `206` 
 - **Validators:** `rcs.img` of Tour 1 kept its `ETag` (`"6b22d320-5c98178"`) and `Last-Modified` across the deploy; no `200` to a range request in any step; the `.gz` copies are served as plain `application/octet-stream` without `Content-Encoding`. The live server's log was not read (staging covers that).
 
 **Staging, 1.1.7 → 1.1.8 (2026-12-21).** Only `src/main.js` changed address; the steps, results and server log are in [validation.md](validation.md#website-update-117--118-staging). The old step saved "Speler" for the typed "Upgrade" (P-16 is still in 1.1.7), and the returning profile found that player unchanged after the switch.
+
+**Live switch, 1.1.7 → 1.1.8 (2026-12-21 15:04 CET).** The same steps on the live site without a host mapping (`evidence/upgrade/live-1.1.8/`). Before the deploy on live 1.1.7: the returning profile made a player (saved "Speler" for the typed "Upgrade", P-16), set MSAA 4× and the FPS counter and raced on M25 South (34 requests, 23 `206`), then closed; the open-tab profile raced on M25 South and stayed open. `tools/deploy-website.sh --dry-run` listed `v/0761651793dfac4f/src/main.js`, `v/releases/1.1.8.json` and `index.html` only; the deploy uploaded them, `index.html` last, and found the live copies equal to the build. After the switch: the open tab stayed on 1.1.7, London City and Tour 2 Dortmund loaded only files of its own page's map, a reload brought 1.1.8; the returning profile ran 1.1.8 with its player "Speler", MSAA 4× and FPS kept, London City and Dortmund raced, the player kept across a relaunch; the clean profile raced M25 South and Dortmund. 0 page errors in every step. `rcs.img` of Tour 1 kept its `ETag` `"6b22d320-5c98178"` and `Last-Modified` across the deploy.
 
 ## Request limits
 

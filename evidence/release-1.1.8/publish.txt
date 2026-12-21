@@ -1,0 +1,17 @@
+1.1.8: 12 files, 1 distinct game tree hash
+GitLab: uploading
+GitLab ('v1.1.8', '167c88046047', 13)
+   A2-Racer-III-Europa-Tour-1.1.8-linux-x64.tar.gz: matches
+   A2-Racer-III-Europa-Tour-1.1.8-linux-x86_64.AppImage: matches
+   A2-Racer-III-Europa-Tour-1.1.8-mac-arm64.dmg: matches
+   A2-Racer-III-Europa-Tour-1.1.8-mac-x64.dmg: matches
+   A2-Racer-III-Europa-Tour-1.1.8-source.tar.gz: matches
+   A2-Racer-III-Europa-Tour-1.1.8-win-x64.exe: matches
+   BUILD-INFO-1.1.8.json: matches
+   CHANGELOG-1.1.8.md: matches
+   integrity-darwin-arm64.json: matches
+   integrity-darwin-x64.json: matches
+   integrity-linux-x64.json: matches
+   integrity-win32-x64.json: matches
+   SHA256SUMS.txt: matches
+GitLab: all 13 files match.
