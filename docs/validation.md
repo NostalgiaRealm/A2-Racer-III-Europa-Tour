@@ -543,3 +543,18 @@ In the agreed quiet window (02:00–02:30); load average 3.9 at the start. Anoth
 Tick times are higher than on 2026-12-11 (5.3–5.9 ms) with the VM running; the frame rate is not affected. Not separated from background load.
 
 `node tools/check-heap.mjs --cycles 3 --speed 8` on the dist build (`evidence/heap/report.json`): the same numbers as before to 0.1 MB. Tour 1 after races 1/2/3: JS heap 6.2/6.3/6.3 MB, backing stores 83.1/84.8/84.8 MB, every race finished; Tour 2: 6.5/6.6/6.6 MB and 83.9/85.5/88.0 MB; after a reload 2.8 MB and 1.1 MB; chooser after both tours 5.6 MB, Tour 1 again 6.1 MB. 0 errors. Wasm memory 256 MB fixed.
+
+### Desktop packages (1.1.7)
+
+- Linux x64 (`release/linux-unpacked`), `node tools/check-desktop.mjs --headless`: pass, 0 errors. Electron 44.9.2, Chrome 152. Chooser "Tour 1 Engeland", "Tour 2 Duitsland", "Einde"; Tour 1 1805 ticks, 21 range reads of its own `rcs.img`, 0 of Tour 2; Tour 2 1805 ticks, 0 of Tour 1.
+- Windows x64 installer under Wine 11.23 (Staging), `tools/check-wine.sh release OUT 1.1.7`, fresh prefix, Xvfb 1280×900, host GPU AMD RX 6700 XT through winevulkan/radv. Installer SHA-256 `06552d81…38da7`, installed `a2racer3.exe` `306d4023…af14` (`evidence/wine/1.1.7/`):
+
+| Step | Result |
+|---|---|
+| Silent per-user install (`/S`) | 18 s, `AppData/Local/Programs/a2racer3/a2racer3.exe` (failed before P-14's fix: nothing installed) |
+| Cold start, no input, screenshots at 3/6/10/15/25/40 s | 3 s black; 6 s the chooser's frame; 10 s the full chooser. The GPU process failed three times and the app restarted once with `disable-gpu` (P-15) |
+| Play over CDP after the screenshots | Tour 1, intro skipped with E, new player "Wine", Quick Race M25 South: race started, real Up arrow to 22.7, audio running; WebGL on ANGLE/Vulkan on the GPU. Esc, J, window closed |
+| Restart, no input | 3 s the chooser's frame, 6 s the full chooser |
+| Verify | Tour 1 opens on the race menu with player "Wine" |
+
+Not covered: native Windows; the macOS packages (built by the release workflow, not started here).

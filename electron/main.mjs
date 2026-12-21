@@ -17,8 +17,10 @@ try{
 // Under Wine (docs/functional-parity.md, P-15): on a display without a usable GPU, Electron's GPU
 // process exits at start-up (0xC0000094), Chromium turns WebGL off and no race can start. Then,
 // and only under Wine (which sets WINELOADER and WINECONFIGDIR), the game notes it in its profile
-// and restarts once with software rendering (SwiftShader WebGL). A working GPU keeps acceleration;
-// native Windows keeps its defaults. Delete "gpu-software" in the profile to try the GPU again.
+// and restarts once with disable-gpu, which avoids the failing D3D11 path. In the Wine test WebGL
+// then ran through ANGLE's Vulkan backend on the real GPU; where there is none, SwiftShader is
+// allowed. A GPU process that works is left alone; native Windows keeps its defaults. Delete
+// "gpu-software" in the profile to try the default path again.
 const wine=process.platform==='win32'&&!!process.env.WINELOADER&&!!process.env.WINECONFIGDIR;
 const softwareFlag=join(app.getPath('userData'),'gpu-software');
 if(wine&&existsSync(softwareFlag)){

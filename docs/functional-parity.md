@@ -41,6 +41,15 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 
 ### Fixed
 
+#### P-15 No race could start in the Windows app under Wine (1.1.7)
+
+- **Affected:** the Windows app under Wine 11.23 on an Xvfb display (host GPU AMD RX 6700 XT, Mesa radv), 1.1.7 before the fix; earlier releases never ran under Wine. Native Windows not tested.
+- **Reproduction:** install, start, Tour 1, Quick Race, Start. The menus draw, but Electron's GPU process exits at start-up again and again (`0xC0000094`, integer divide by zero, in the D3D11/DXGI path through DXVK), Chromium turns WebGL off ("GL_VENDOR = Disabled"), and the game says "De race kon niet starten: … Error creating WebGL context" and returns to the Quick Race menu. No softlock, but no race.
+- **Tried and dropped:** `disable-direct-composition` (A2 Racer 4's switch): the GPU process still crashed. `enable-unsafe-swiftshader` alone: the same, the crash comes before a renderer is chosen.
+- **Fix:** `electron/main.mjs`: only under Wine (`WINELOADER` and `WINECONFIGDIR` set), after three GPU process failures the app writes `gpu-software` in its profile and restarts once with `disable-gpu` (SwiftShader allowed). In the test WebGL then ran through ANGLE's Vulkan backend on the real GPU ("ANGLE (AMD, Vulkan 1.4.363 (AMD Radeon RX 6700 XT), radv)"). A GPU process that works is left alone; native Windows keeps its defaults.
+- **Regression check:** `tools/check-wine.sh release OUT 1.1.7` on the shipped installer: first screen visible by 10 s on the first start (including the one restart) and by 6 s afterwards; Tour 1 race started with real Up arrow (top speed 22.7), sound running; the player kept after exit and relaunch (`evidence/wine/1.1.7/`).
+- **Left:** the first start under such a Wine setup restarts once, a few seconds after the window appears.
+
 #### P-14 The Windows installer installed nothing under Wine (1.1.7)
 
 - **Affected:** the Windows installer under Wine, all releases up to 1.1.6 (never started under Wine before). Port (packaging) bug. Native Windows not affected.
