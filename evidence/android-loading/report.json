@@ -1,0 +1,76 @@
+{
+ "android": "16",
+ "throttle": {
+  "cpu": 4,
+  "network": {
+   "offline": false,
+   "latency": 60,
+   "downloadThroughput": 1125000,
+   "uploadThroughput": 375000
+  }
+ },
+ "runs": [
+  {
+   "kind": "cold",
+   "phases": {
+    "chooser": {
+     "ms": 1916,
+     "requests": 10,
+     "bytes": 1479939
+    },
+    "tourToIntro": {
+     "ms": 3861,
+     "requests": 184,
+     "bytes": 2953978
+    },
+    "skipIntro": {
+     "ms": 61,
+     "form": "TfrmPlayerName",
+     "requests": 2,
+     "bytes": 0
+    },
+    "raceStart": {
+     "ms": 26988,
+     "requests": 34,
+     "bytes": 27972585
+    }
+   },
+   "fpsNote": 0.03333333333333333
+  },
+  {
+   "kind": "cached",
+   "phases": {
+    "chooser": {
+     "ms": 443,
+     "requests": 9,
+     "bytes": 5005
+    },
+    "tourToIntro": {
+     "ms": 2766,
+     "requests": 182,
+     "bytes": 46552
+    },
+    "skipIntro": {
+     "ms": 213,
+     "form": "TfrmRaceMenu",
+     "requests": 3,
+     "bytes": 507
+    },
+    "raceStart": {
+     "ms": 5797,
+     "requests": 12,
+     "bytes": 1747920
+    },
+    "levelChange": {
+     "ms": 9358,
+     "track": "London City",
+     "requests": 15,
+     "bytes": 6403282
+    }
+   },
+   "nextTrack": "London City",
+   "fpsNote": 0.03333333333333333
+  }
+ ],
+ "chrome": "158.0.8127.125"
+}

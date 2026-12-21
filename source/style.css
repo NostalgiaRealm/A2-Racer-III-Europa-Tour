@@ -99,3 +99,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 /* The race's own 2D overlay keeps the 640x480 layout in the middle 4:3 of the view (render/overlay2d.js).
    The port's buttons sit in the margin beside it, or below its right-hand group where there is none. */
 @media (max-aspect-ratio: 3/2) and (orientation: landscape){#race-settings{top:44%}#race-stop{top:calc(44% + 42px)}.touch-top{top:auto;bottom:calc(var(--hud-bottom) + 34%)}}
+/* Short landscape (a phone with its browser bar): the right column of Camera, Achterom and Pauze
+   met Turbo and Handrem below 360 px. They go in a row at the top left, clear of the HUD. */
+@media (orientation: landscape) and (max-height: 400px){.touch-top{top:calc(var(--hud-top) + 8px);right:auto;left:max(8px,env(safe-area-inset-left,0px));flex-direction:row}}

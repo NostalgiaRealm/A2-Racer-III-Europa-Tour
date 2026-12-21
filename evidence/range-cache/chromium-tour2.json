@@ -1,0 +1,133 @@
+{
+ "base": "http://127.0.0.1:4181/",
+ "tour": 2,
+ "browser": "chromium 145.0.7632.6",
+ "checks": [
+  {
+   "name": "first start downloads the race ranges and keeps them",
+   "ok": true,
+   "info": {
+    "first": {
+     "ms": 2341,
+     "planned": {
+      "requests": 31,
+      "bytes": 20651052
+     },
+     "misses": {
+      "requests": 0,
+      "bytes": 0
+     },
+     "list": [
+      "fetch assets/tour2/game/rcs.img bytes=0-176202",
+      "fetch assets/tour2/game/rcs.img bytes=268827-729956",
+      "fetch assets/tour2/game/rcs.img bytes=980861-1334022",
+      "fetch assets/tour2/game/rcs.img bytes=15945467-17788754",
+      "fetch assets/tour2/game/rcs.img bytes=25089373-25876397",
+      "fetch assets/tour2/game/rcs.img bytes=29221853-29811730",
+      "fetch assets/tour2/game/rcs.img bytes=40627645-41807478",
+      "fetch assets/tour2/game/rcs.img bytes=42004131-45052589",
+      "fetch assets/tour2/game/rcs.img bytes=56884226-57435828",
+      "fetch assets/tour2/game/rcs.img bytes=57731368-57830254",
+      "fetch assets/tour2/game/rcs.img bytes=59155082-59249131",
+      "fetch assets/tour2/game/rcs.img bytes=59683393-59872560",
+      "fetch assets/tour2/game/rcs.img bytes=60020758-60109960",
+      "fetch assets/tour2/game/rcs.img bytes=60185434-60190697",
+      "fetch assets/tour2/game/rcs.img bytes=60258639-60301284",
+      "fetch assets/tour2/game/rcs.img bytes=64166757-64168916",
+      "fetch assets/tour2/game/rcs.img bytes=61759853-62217510",
+      "fetch assets/tour2/game/rcs.img bytes=106928312-107160479",
+      "fetch assets/tour2/game/rcs.img bytes=73010250-76398673",
+      "fetch assets/tour2/game/rcs.img bytes=102697966-104071614",
+      "fetch assets/tour2/game/rcs.img bytes=104184081-106653757",
+      "fetch assets/tour2/game/rcs.img bytes=64240928-66034569",
+      "fetch assets/tour2/game/rcs.img bytes=107274576-107655819",
+      "fetch assets/tour2/game/rcs.img bytes=109167116-109493495",
+      "fetch assets/tour2/game/rcs.img bytes=124825972-124975835",
+      "fetch assets/tour2/game/rcs.img bytes=128588964-128778635",
+      "fetch assets/tour2/game/rcs.img bytes=129028444-129297683",
+      "fetch assets/tour2/game/rcs.img bytes=136762266-136791713",
+      "fetch assets/tour2/game/rcs.img bytes=138584054-138660457",
+      "fetch assets/tour2/game/rcs.img bytes=139536557-139537367",
+      "fetch assets/tour2/game/rcs.img bytes=139536557-139537367"
+     ],
+     "gz": [
+      "Raser.ini.gz",
+      "game.ini.gz",
+      "etappe3.cmp.gz",
+      "etappe3.dmp.gz",
+      "etappe3.ini.gz",
+      "etappe3.omp.gz",
+      "etappe3.pmp.gz",
+      "etappe3.rmp.gz"
+     ]
+    },
+    "keys": 32
+   }
+  },
+  {
+   "name": "track files come as gzip copies (dist build)",
+   "ok": true,
+   "info": {
+    "gz": 8,
+    "track": "etappe3.rmp.gz"
+   }
+  },
+  {
+   "name": "a cached range equals the server bytes",
+   "ok": true,
+   "info": {
+    "length": 811
+   }
+  },
+  {
+   "name": "second start downloads none of the planned ranges again",
+   "ok": true,
+   "info": {
+    "ms": 4131,
+    "planned": {
+     "requests": 0,
+     "bytes": 0
+    },
+    "misses": {
+     "requests": 1,
+     "bytes": 1622388
+    },
+    "list": [
+     "xhr assets/tour2/game/rcs.img bytes=67582590-69204977"
+    ],
+    "gz": [
+     "Raser.ini.gz",
+     "game.ini.gz",
+     "etappe3.cmp.gz",
+     "etappe3.dmp.gz",
+     "etappe3.ini.gz",
+     "etappe3.omp.gz",
+     "etappe3.pmp.gz",
+     "etappe3.rmp.gz"
+    ]
+   }
+  },
+  {
+   "name": "synchronous misses stay at most the one radio song (3 MB)",
+   "ok": true,
+   "info": {
+    "requests": 1,
+    "bytes": 1622388
+   }
+  },
+  {
+   "name": "a key of another release is dropped at start",
+   "ok": true,
+   "info": {
+    "stale": "http://127.0.0.1:4181/v/0123456789abcdef/assets/tour2/game/RC.IMG?bytes=0-153805"
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": {
+    "errors": []
+   }
+  }
+ ]
+}

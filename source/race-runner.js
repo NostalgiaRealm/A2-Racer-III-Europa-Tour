@@ -170,7 +170,13 @@ export class RaceRunner {
     }
     this.bot = null;
     if (app.params.has('bot')) {
-      this.bot = new Bot(race, this.input);
+      // ?bot=keys: the bot only decides; its keys go to window.__botWant, and a check presses
+      // them as real key events (tools/check-route.mjs). Otherwise it presses them itself.
+      const advise = app.params.get('bot') === 'keys';
+      const want = { vk: new Uint8Array(256), keys: this.input.keys, pulses: [] };
+      want.pulseVk = (k) => want.pulses.push(k);
+      this.bot = new Bot(race, advise ? want : this.input);
+      if (advise) window.__botWant = want;
       window.__bot = this.bot;
     }
     this.speed = Number(app.params.get('speed')) || 1;

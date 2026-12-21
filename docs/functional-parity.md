@@ -18,7 +18,7 @@ The full list, with evidence and reasons: [intentional-differences.md](intention
 | Screen shape | 4:3 | Any shape; taller views add sky and road, HUD groups at the edges | Both |
 | Port settings | None | Cogwheel panel: resolution, scale 0.25×–5×, MSAA, volume, touch, deadzone, FPS, full screen; F9 hides the cogwheel | Both |
 | Input | Keyboard, joystick | Also touch wheel and gamepads (as joystick 0) | Both |
-| Files | Read from disk | Downloaded per race; waits out a host's request limit | Both |
+| Files | Read from disk | Downloaded per race; waits out a host's request limit; archive parts kept in Cache Storage and track files sent as gzip copies (1.1.7) | Both |
 | Intro film | AVI, any key skips | MP4; any key, a click, a tap or a pad's Square/X skips | Both |
 
 ## Bugs
@@ -40,6 +40,41 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 | Ramp device colours | How the 8-bit Ramp device allocated this game's colours (**U**). The port renders the 8-bit modes through its 3D path | Colours in 320×200 and 640×480 may differ slightly from a 1999 PC |
 
 ### Fixed
+
+#### P-14 The Windows installer installed nothing under Wine (1.1.7)
+
+- **Affected:** the Windows installer under Wine, all releases up to 1.1.6 (never started under Wine before). Port (packaging) bug. Native Windows not affected.
+- **Reproduction:** fresh Wine 11.23 prefix, `A2-Racer-III-Europa-Tour-1.1.6-win-x64.exe /S` (or 1.1.7 before the fix): finishes in 13 s, no `a2racer3.exe` anywhere. Wine's log shows electron-builder's check running `powershell.exe -C "Get-CimInstance … Stop-Process"` and `… exit 1`; Wine's PowerShell is a stub that returns success, so the installer believes the game is running and quits (silent install) or keeps asking to close it (normal install).
+- **Intended:** the installer installs when the game is not running.
+- **Fix:** `desktop/installer.nsh` (`customCheckAppRunning`), the same as A2 Racer 4's: on Windows electron-builder's own check; under Wine (ntdll exports `wine_get_version`) nsProcess looks for `a2racer3.exe` itself.
+- **Regression check:** `tools/check-wine.sh release OUT 1.1.7`: the silent install puts `a2racer3.exe` in `AppData/Local/Programs/a2racer3` (18 s). Native Windows not tested.
+
+#### P-13 After a validator change, one range read could download a whole archive (1.1.7)
+
+- **Affected:** both tours, web, Chromium-based browsers, all releases up to 1.1.7 before the fix. Port bug; it needs a server whose validators change while the bytes stay the same (as every deploy up to 1.1.6 did, P-9; still possible after a server move or a restore from backup).
+- **Reproduction (staging, 2026-12-21):** play a race, so the browser's HTTP cache holds parts of `rcs.img`. Touch `rcs.img` on the server (same bytes, new `ETag`). Start a race: the radio-song read (1.7 MB) went out with `If-Range` and the old `ETag`; the server correctly answered `200` with the whole 97 MB file.
+- **Intended:** a range read costs its own bytes; the archive is never downloaded whole.
+- **Fix:** every range read bypasses the browser's HTTP cache (`cache: 'no-store'` on `fetch`, `Cache-Control: no-cache` on the synchronous read), so no `If-Range` is sent. The port's own range cache (P-12) keeps the bytes instead, keyed by release URL.
+- **Regression check:** the staging validator-change case below: after touching `rcs.img` and `intro.mp4`, 0 answers of `200` to a Range request, 0 archive requests for the cached race, the uncached read an exact `206`. `check-range-cache` passes in both tours.
+- **Left:** 1.1.6 pages still open in a tab have the old code; they meet this only if validators change, which the add-only deploy (P-9) no longer does.
+
+#### P-12 Every race start downloaded its archive parts again (1.1.7)
+
+- **Affected:** both tours, web, every browser, since 1.0.0. Port bug. Not the desktop app (reads from disk).
+- **Reproduction:** start a race, reload, start the same race. The second start downloads the same 18.7 MB (Tour 1, M25 South) or 20.7 MB (Tour 2, Dortmund) of `rcs.img`/`RC.IMG` ranges again. On the slow Android profile the cached restart's race start took 23.0 s and 20.9 MB.
+- **Intended:** a returning player reuses what the browser already has, as for every other file (`304`).
+- **Cause:** the port reads the archives with explicit `Range` requests. Browsers do not reuse such answers from their HTTP cache (C, measured in Chrome 158 on Android and Chromium; also with `ETag` and `Last-Modified`).
+- **Fix:** `source/host/game-files.js` keeps each fetched range in Cache Storage (`a2racer3-ranges`), keyed by the file's served URL and the byte span. A file whose bytes change gets a new `v/<hash>/` URL (P-8), so a key never mixes releases; keys of URLs the page no longer serves are dropped at start. Web (http/https) only.
+- **Regression check:** `node tools/check-range-cache.mjs --tour N`: second start downloads none of the planned ranges, a cached range equals the server's bytes, a key of another release is dropped. Passes in both tours. Slow Android: cached race start 23.0 s → 6.0 s, 20.9 MB → 1.7 MB ([validation.md](validation.md), "Loading on a slow Android phone").
+- **Left:** the radio song the race picks (1.5–2.8 MB) is not in the per-race lists and is still read with one synchronous request at each start.
+
+#### P-11 Short landscape: Pauze lay over Turbo (1.1.7)
+
+- **Affected:** both tours, phones in landscape with the browser bar showing (Android Chrome, 914×331 CSS px), since 1.1.1. Port bug.
+- **Reproduction:** start a race on a phone held sideways with the address bar visible. Camera, Achterom and Pauze sit in a column at the right edge; Pauze covers the top of Turbo, and a tap there can hit either.
+- **Intended:** no active touch controls overlap (mobile rule, "Touch mode in Android Chrome").
+- **Fix:** `source/style.css`: in landscape below 400 px height the three buttons go in a row at the top left, clear of the HUD and the wheel.
+- **Regression check:** `node tools/check-android.mjs --tour N` measures every touch control pairwise for overlap in portrait, after rotating to landscape during play and back. Both tours: no overlap; before the fix the landscape step showed Pauze/Turbo.
 
 #### P-10 Intro film swallowed clicks and taps (1.1.7)
 
@@ -105,8 +140,20 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 
 | Release pair | Environment | Clean control | Returning player | Open tab | Validators and ranges | Status |
 |---|---|---|---|---|---|---|
-| 1.1.6 → 1.1.7 | Staging (same HTTPS URL, local server) | pending | pending | pending | pending | pending |
+| 1.1.6 → 1.1.7 | Staging (same HTTPS URL, local server) | Pass | Pass | Pass | Pass after P-13's fix | Pass |
 | 1.1.6 → 1.1.7 | Live switch | pending | pending | pending | pending | pending |
+
+**Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
+
+| Path | Before the switch | After |
+|---|---|---|
+| Returning player | 1.1.6: new player "Upgrade", MSAA 4× and the FPS counter set in the cogwheel, a race on M25 South (34 requests, 23 ranges `206`), browser closed | Same profile reopened: 1.1.7 (file map, `v/…/src/main.js`), player and both settings kept, no new-player form; an unvisited race (London City) starts, drives, with sound; exit, relaunch, player still there; Tour 2 Dortmund with its own module and its own player store. 0 page errors |
+| Open tab | 1.1.6: player "Tab", a race on M25 South, then left open through the switch | Without a reload: still 1.1.6; an unvisited race (London City) starts from the 1.1.6 files only (0 `v/` requests, 0 `404`); Tours changed to Tour 2, Dortmund starts with Tour 2's module; a reload then brings 1.1.7. 0 page errors |
+| Clean control | — | 1.1.7 in a new profile: M25 South and Dortmund start, drive, with sound. 0 page errors |
+
+Server log across all three: every `If-Range` matched the current `ETag`; `206` answers matched the requested range (the only differences were open-ended `bytes=0-` requests of the intro film); range revalidations answered `304`; no `200` to a Range request.
+
+**Validators changed on byte-identical media (staging).** `rcs.img` and `intro.mp4` of Tour 1 touched (same bytes, new `ETag`), then the returning profile again. Before the fix: the radio-song read went out with `If-Range` and the old `ETag` and got `200` with all 97 MB (P-13). After the fix: the cached race (London City) made 0 archive requests and 11 revalidations (2.9 KB); Tour 2's uncached read was an exact `206` (1.56 MB) without `If-Range`; 608 of 614 requests answered `304`; no `200` to a Range request; no mixed releases (the page asked only for its own release's files). The intro film was fetched again as far as it played before the skip (about 9.5 MB per opening, aborted by the skip): legitimate, since the browser cannot know the bytes are the same.
 
 ## Request limits
 

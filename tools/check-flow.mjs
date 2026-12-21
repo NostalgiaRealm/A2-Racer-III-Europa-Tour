@@ -6,9 +6,11 @@
 // messages, the files the race wrote back, and screenshots.
 //   node tools/check-flow.mjs --tour 1 [--track "M25 South"] [--league 0] [--speed 4] [--out evidence/flow] [--timeout 900]
 //   --quit-after s: leave the race with Esc + J after s seconds of race instead (city tracks: the bot drives highways only)
+//   --reopen: after the race, reload the page and check the player is still there (save/reopen)
+//   --browser chromium|firefox|webkit (default chromium; the others write to evidence/flow/<browser>/tourN)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
@@ -17,29 +19,43 @@ const opt = (name, def) => {
 const tour = Number(opt('tour', 1));
 const track = opt('track', tour === 1 ? 'M25 South' : 'Dortmund');
 const league = Number(opt('league', tour === 1 ? 0 : 1));
-const out = opt('out', `evidence/flow/tour${tour}`);
+const engine = opt('browser', 'chromium');
+const out = opt('out', engine === 'chromium' ? `evidence/flow/tour${tour}` : `evidence/flow/${engine}/tour${tour}`);
 const speed = Number(opt('speed', 4));
 const timeout = Number(opt('timeout', 900)) * 1000;
 const quitAfter = Number(opt('quit-after', 0));
 const base = opt('url', 'http://127.0.0.1:4180/');
+const reopen = process.argv.includes('--reopen');
 mkdirSync(out, { recursive: true });
 
-const browser = await chromium.launch({
-  headless: true,
-  args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=vulkan', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--ignore-gpu-blocklist'],
-});
-const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+const browser = engine === 'firefox'
+  ? await firefox.launch({ headless: true, firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'webgl.force-enabled': true } })
+  : engine === 'webkit'
+    ? await webkit.launch({ headless: true })
+    : await chromium.launch({
+      headless: true,
+      args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=vulkan', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--ignore-gpu-blocklist'],
+    });
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, ignoreHTTPSErrors: true })).newPage();
 const errors = [];
 page.on('console', (m) => {
   if (m.type() === 'error') { errors.push(m.text()); console.log('  [console]', m.text().slice(0, 300)); }
 });
 page.on('pageerror', (e) => { errors.push(e.message); console.log('  [pageerror]', e.message); });
 page.on('response', (r) => { if (r.status() >= 400) { errors.push(`${r.status()} ${r.url()}`); console.log('  [http]', r.status(), r.url()); } });
+// Where the files came from: every request should go to the page's own origin.
+const traffic = { origins: {}, ranges206: 0, rangeBytes: 0 };
+page.on('response', (r) => {
+  const u = new URL(r.url());
+  if (!/^https?:$/.test(u.protocol)) return;
+  traffic.origins[u.origin] = (traffic.origins[u.origin] || 0) + 1;
+  if (r.status() === 206) { traffic.ranges206++; traffic.rangeBytes += Number(r.headers()['content-length'] || 0); }
+});
 // Count the race's sounds and the messages the page shows.
 await page.addInitScript(() => {
   window.__flow = { sounds: 0, loops: 0, says: [] };
 });
-const report = { tour, track, league, steps: [], errors };
+const report = { tour, track, league, browser: `${engine} ${browser.version()}`, steps: [], errors };
 const say = (t) => { console.log(t); report.steps.push(t); };
 const shot = (name) => page.screenshot({ path: join(out, name + '.png') });
 const form = () => page.evaluate(() => {
@@ -217,6 +233,20 @@ for (let k = 0; k < 12; k++) {
 say('after the race: ' + seen.join(' > '));
 const after = await menuState();
 say('money ' + after.money);
+report.traffic = traffic;
+say('requests by origin ' + JSON.stringify(traffic.origins) + `; ${traffic.ranges206} range answers (206), ${traffic.rangeBytes} bytes`);
+if (reopen) {
+  const name = await page.evaluate(() => window.__app.menu.rt.data.save.name);
+  await page.reload();
+  await waitForm('TfrmIntro', 60000);
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Escape');
+  const f = await waitForm(['TfrmRaceMenu', 'TfrmPlayerName', 'TfrmMain'], 30000);
+  const again = await page.evaluate(() => window.__app.menu.rt.data.save.name);
+  report.reopen = { form: f, player: again, same: again === name };
+  say(`reopened: ${f}, player ${again} (${again === name ? 'kept' : 'LOST'})`);
+  if (again !== name) errors.push('player lost on reopen');
+}
 report.ok = errors.length === 0 && seen.length > 0;
 writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 1));
 console.log('errors:', errors.length);

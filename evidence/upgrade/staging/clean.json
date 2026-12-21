@@ -1,0 +1,112 @@
+{
+ "step": "clean",
+ "profile": "/home/rick/.cache/claude-tmp/claude-1000/s/853569895383/scratchpad/staging/profile-clean",
+ "map": "127.0.0.1:8444",
+ "started": "2026-12-21T00:30:13.663Z",
+ "checks": [
+  {
+   "name": "runs the new build (file map)",
+   "ok": true,
+   "info": {
+    "fileMap": true,
+    "main": "v/b9b1026538d21d83/src/main.js"
+   }
+  },
+  {
+   "name": "new build: m25-south starts, drives, sound, new files under v/ only where changed",
+   "ok": true,
+   "info": {
+    "label": "m25-south",
+    "ms": 2408,
+    "speed": 10,
+    "audio": "running",
+    "wasm": [
+     "game/tour1/spel.wasm"
+    ],
+    "requests": 34,
+    "bytes": 22501294,
+    "statuses": {
+     "200": 11,
+     "206": 23
+    },
+    "versioned": 6
+   }
+  },
+  {
+   "name": "Tour 2: own module and player store, race runs",
+   "ok": true,
+   "info": {
+    "player": {
+     "name": "Speler",
+     "tour": 2
+    },
+    "label": "dortmund",
+    "ms": 2414,
+    "speed": 7,
+    "audio": "running",
+    "wasm": [
+     "game/tour2/spel.wasm"
+    ],
+    "requests": 43,
+    "bytes": 24071733,
+    "statuses": {
+     "200": 11,
+     "206": 32
+    },
+    "versioned": 6
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.0",
+  "tour 2: intro film playing: assets/tour2/media/intro.mp4 t=0.0"
+ ],
+ "build": {
+  "fileMap": true,
+  "main": "v/b9b1026538d21d83/src/main.js"
+ },
+ "player": {
+  "name": "n",
+  "tour": 1
+ },
+ "races": [
+  {
+   "label": "m25-south",
+   "ms": 2408,
+   "speed": 10,
+   "audio": "running",
+   "wasm": [
+    "game/tour1/spel.wasm"
+   ],
+   "requests": 34,
+   "bytes": 22501294,
+   "statuses": {
+    "200": 11,
+    "206": 23
+   },
+   "versioned": 6
+  },
+  {
+   "label": "dortmund",
+   "ms": 2414,
+   "speed": 7,
+   "audio": "running",
+   "wasm": [
+    "game/tour2/spel.wasm"
+   ],
+   "requests": 43,
+   "bytes": 24071733,
+   "statuses": {
+    "200": 11,
+    "206": 32
+   },
+   "versioned": 6
+  }
+ ],
+ "ended": "2026-12-21T00:30:52.690Z"
+}

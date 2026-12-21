@@ -23,6 +23,8 @@ export class Bot {
     this.reversing = 0;
     this.finished = 0;
     this.state = null;
+    this.bestChunk = -1;
+    this.sinceProgress = 0;
   }
 
   vec(a) {
@@ -122,6 +124,19 @@ export class Bot {
       return;
     }
     vk[keys.up] = 0; vk[keys.down] = 0; vk[keys.left] = 0; vk[keys.right] = 0;
+    // No new chunk of road for 8 s (wedged against a slope with the wheels turning, say): Enter,
+    // the game's own "back on the road" key, as a player would press it.
+    // A new lap starts again at a low chunk.
+    if (s.chunk > this.bestChunk || s.chunk < this.bestChunk - 20) {
+      this.bestChunk = s.chunk;
+      this.sinceProgress = 0;
+    } else if (++this.sinceProgress > 480) {
+      this.sinceProgress = 0;
+      this.reversing = 0;
+      if (this.input.pulseVk) this.input.pulseVk(0x0d);
+      else this.input.oneShot.add(0x0d);
+      return;
+    }
     // Stuck against something: back off with the wheel the other way, then try again.
     if (Math.abs(s.speed) > 3) this.moved = true;
     if (this.reversing > 0) {

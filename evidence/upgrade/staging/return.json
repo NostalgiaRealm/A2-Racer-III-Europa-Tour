@@ -1,0 +1,160 @@
+{
+ "step": "return",
+ "profile": "/home/rick/.cache/claude-tmp/claude-1000/s/853569895383/scratchpad/staging/profile-return",
+ "map": "127.0.0.1:8444",
+ "started": "2026-12-21T00:29:20.772Z",
+ "checks": [
+  {
+   "name": "runs the new build (file map)",
+   "ok": true,
+   "info": {
+    "fileMap": true,
+    "main": "v/b9b1026538d21d83/src/main.js"
+   }
+  },
+  {
+   "name": "returning: player kept, no new-player form",
+   "ok": true,
+   "info": {
+    "form": "TfrmRaceMenu"
+   }
+  },
+  {
+   "name": "returning: player \"Upgrade\"",
+   "ok": true,
+   "info": {
+    "name": "Upgrade",
+    "tour": 1
+   }
+  },
+  {
+   "name": "returning: cogwheel settings kept (MSAA 4, FPS shown)",
+   "ok": true,
+   "info": {
+    "resolution": "auto",
+    "renderScale": 100,
+    "msaa": 4,
+    "volume": 100,
+    "showFps": true,
+    "fullscreen": true,
+    "touch": "auto",
+    "deadzone": 0.18
+   }
+  },
+  {
+   "name": "new build: london-city starts, drives, sound, new files under v/ only where changed",
+   "ok": true,
+   "info": {
+    "label": "london-city",
+    "ms": 2600,
+    "speed": 12,
+    "audio": "running",
+    "wasm": [
+     "game/tour1/spel.wasm"
+    ],
+    "requests": 39,
+    "bytes": 19960836,
+    "statuses": {
+     "200": 11,
+     "206": 28
+    },
+    "versioned": 6
+   }
+  },
+  {
+   "name": "relaunch: player still \"Upgrade\"",
+   "ok": true,
+   "info": {
+    "name": "Upgrade",
+    "tour": 1
+   }
+  },
+  {
+   "name": "Tour 2: own module and player store, race runs",
+   "ok": true,
+   "info": {
+    "player": {
+     "name": "Upgrade2",
+     "tour": 2
+    },
+    "label": "dortmund",
+    "ms": 2638,
+    "speed": 7,
+    "audio": "running",
+    "wasm": [
+     "game/tour2/spel.wasm"
+    ],
+    "requests": 43,
+    "bytes": 24071733,
+    "statuses": {
+     "200": 11,
+     "206": 32
+    },
+    "versioned": 6
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.0",
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.0",
+  "tour 2: intro film playing: assets/tour2/media/intro.mp4 t=0.0"
+ ],
+ "build": {
+  "fileMap": true,
+  "main": "v/b9b1026538d21d83/src/main.js"
+ },
+ "player": {
+  "name": "Upgrade",
+  "tour": 1
+ },
+ "settings": {
+  "resolution": "auto",
+  "renderScale": 100,
+  "msaa": 4,
+  "volume": 100,
+  "showFps": true,
+  "fullscreen": true,
+  "touch": "auto",
+  "deadzone": 0.18
+ },
+ "races": [
+  {
+   "label": "london-city",
+   "ms": 2600,
+   "speed": 12,
+   "audio": "running",
+   "wasm": [
+    "game/tour1/spel.wasm"
+   ],
+   "requests": 39,
+   "bytes": 19960836,
+   "statuses": {
+    "200": 11,
+    "206": 28
+   },
+   "versioned": 6
+  },
+  {
+   "label": "dortmund",
+   "ms": 2638,
+   "speed": 7,
+   "audio": "running",
+   "wasm": [
+    "game/tour2/spel.wasm"
+   ],
+   "requests": 43,
+   "bytes": 24071733,
+   "statuses": {
+    "200": 11,
+    "206": 32
+   },
+   "versioned": 6
+  }
+ ],
+ "ended": "2026-12-21T00:30:06.283Z"
+}

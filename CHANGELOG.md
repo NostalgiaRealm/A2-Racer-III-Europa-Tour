@@ -1,10 +1,31 @@
 # Changelog
 
-## Unreleased
+## 1.1.7 — 2026-12-21
+
+Faster returning starts, a cogwheel that follows the shared 3D settings rule, and website updates that leave open tabs and players' caches alone. [Release notes](docs/releases/1.1.7.md).
+
+### Fixed
+
+- A returning player downloaded a race's archive parts again at every start (18.7 MB on M25 South, 20.7 MB in Dortmund): browsers do not reuse answers to byte-range requests. The port now keeps them in the browser's Cache Storage, per release. On a slow Android phone a cached race start went from 23.0 s to 6.0 s (P-12).
+- When a server's validators changed while the bytes stayed the same, one range read could download a whole archive (97 or 140 MB). Range reads now bypass the browser's HTTP cache (P-13).
+- Every deploy reset the validators of every file on the site, so players' caches started again after each update. Deploys now add files and never change existing ones (P-9).
+- An open tab could mix files of two releases after an update. Files that change now get their own address per release; `index.html` carries the map (P-8).
+- On a phone held sideways with the browser bar showing, the Pauze button lay over Turbo. Camera, Achterom and Pauze now sit in a row at the top left there (P-11).
+- A click or tap on the intro film did not skip it; only a key did (P-10).
+- The cogwheel settings could not be reached with a controller, and the menus did not take a controller (P-7).
+
+### Changed
+
+- Cogwheel (port settings): render scale 0.25× to 5× in 20 stops, MSAA Off/2×/4×/8× as far as the device supports them, the effective size, scale and samples shown, and the last working size kept when a size cannot be allocated (P-6). F9 hides and shows the cogwheel; three fingers on a touch screen, or Y on a controller in the pause, bring it back.
+- The intro film also skips with E and a controller's Square/X.
+- Track files are sent as gzip copies (M25 South: 3.45 MB as 0.84 MB); the browser unpacks them. The originals stay for older pages.
 
 ### Added
 
-- `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself.
+- `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec).
+- `docs/functional-parity.md` (every difference and bug, with fixes and the upgrade checks), `docs/building.md` (build from a clone), `docs/hosting.md` "Your own copy".
+- Checks: `check-settings`, `check-route` (M25 South with real keys, save and relaunch), `check-android` and `check-android-loading` (Android Chrome in an emulator), `check-range-cache`, `check-upgrade` (website updates), `check-wine.sh` (the Windows installer under Wine), `measure-compression`. `check-flow` also runs in Firefox and WebKit.
+- `tools/serve.mjs` sends `ETag` and `Last-Modified` and answers `304` and `If-Range`, as the live server does.
 
 ## 1.1.6 — 2026-12-16
 

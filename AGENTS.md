@@ -112,6 +112,13 @@ Each check is separate; don't present one as proof of another. Results are in do
 | `node tools/check-chooser-music.mjs` | The disc launcher's music: loops from the first click, stops on Einde and Starten, restarts when the chooser reopens |
 | `node tools/check-settings.mjs --tour N` | The cogwheel: F9, render scale stops, MSAA levels, a refused size, pad and three-finger access, relaunch; the intro skip by E, pad Square/X and a tap |
 | `node tools/check-players-3d.mjs` | The one-time switch of saved players to 3D (Node, no browser) |
+| `node tools/check-route.mjs --tour 1` | The representative route with real keys: fresh profile, race left and race finished on M25 South, results, exit, relaunch, save compared |
+| `node tools/check-android.mjs --tour N` | Android Chrome in an emulator (CDP on 9222, `adb reverse` to 4181): touch wheel, pairwise overlap of touch controls, rotation during play, cogwheel, three fingers |
+| `node tools/check-android-loading.mjs` | Slow Android loading: CPU 4× and 9 Mbit/s together; cold start, cached restart, track change; requests and bytes per phase |
+| `node tools/check-range-cache.mjs --tour N [--browser …]` | Archive ranges kept in Cache Storage per release; gzip copies of track files used |
+| `node tools/check-upgrade.mjs --step old\|tab\|return\|clean …` | Website upgrade paths in persistent profiles on the real address (`--map` to a staging server); docs/functional-parity.md |
+| `tools/check-wine.sh release OUT VERSION` | The Windows installer in a fresh Wine prefix on Xvfb: timed screenshots before input, a race start, save and relaunch (`check-wine-play.mjs`) |
+| `node tools/measure-compression.mjs --tour N` | What one race downloads, by member type, with gzip and Brotli sizes and decode CPU |
 | `node tools/check-live.mjs` | Public launch check on the deployed site (docs/hosting.md) |
 | `node tools/check-desktop.mjs --exe …` | Desktop package launch: chooser, then a bot race in each tour (Linux only) |
 

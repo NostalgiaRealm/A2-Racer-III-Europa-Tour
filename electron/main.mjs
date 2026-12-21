@@ -1,5 +1,6 @@
 import {app,BrowserWindow,Menu,dialog,protocol,session} from 'electron';
-import {mkdirSync} from 'node:fs';
+import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {assertGameRuntime,createGameProtocolHandler} from './game-protocol.mjs';
 import {APP_NAME,GAME_SCHEME,RENDERER_PREFERENCES,gamePaths,isGameNavigation,launchURL,userDataPath} from './runtime.mjs';
 
@@ -12,6 +13,25 @@ try{
   const profile=userDataPath(app.getPath('appData'),process.env.A2R3_USER_DATA);
   mkdirSync(profile,{recursive:true});app.setPath('userData',profile);app.setPath('sessionData',profile);
 }catch(error){console.error(error.message);app.exit(1);}
+
+// Under Wine (docs/functional-parity.md, P-15): on a display without a usable GPU, Electron's GPU
+// process exits at start-up (0xC0000094), Chromium turns WebGL off and no race can start. Then,
+// and only under Wine (which sets WINELOADER and WINECONFIGDIR), the game notes it in its profile
+// and restarts once with software rendering (SwiftShader WebGL). A working GPU keeps acceleration;
+// native Windows keeps its defaults. Delete "gpu-software" in the profile to try the GPU again.
+const wine=process.platform==='win32'&&!!process.env.WINELOADER&&!!process.env.WINECONFIGDIR;
+const softwareFlag=join(app.getPath('userData'),'gpu-software');
+if(wine&&existsSync(softwareFlag)){
+  app.commandLine.appendSwitch('disable-gpu');
+  app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+}else if(wine){
+  let gpuFailures=0;
+  app.on('child-process-gone',(event,details)=>{
+    if(details.type!=='GPU'||details.reason==='clean-exit'||++gpuFailures<3)return;
+    try{writeFileSync(softwareFlag,`GPU process: ${details.reason}, exit code ${details.exitCode}\n`);}catch{return;}
+    app.relaunch();app.exit(0);
+  });
+}
 
 let mainWindow,runtimePaths;
 const startURL=launchURL(process.argv);

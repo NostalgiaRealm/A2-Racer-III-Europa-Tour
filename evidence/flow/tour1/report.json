@@ -9,16 +9,43 @@
   "start info",
   "menu hand-off game.ini {\"etappe\":\"1\",\"league\":\"0\",\"car\":\"0\",\"laps\":\"1\",\"traffic\":\"1\",\"police\":\"1\",\"opponents\":\"1\"}",
   "race running",
-  "race ended after 103 s real time; 153 sounds and 821 loops started; audio running",
-  "race wrote game.ini [PLAYER] finished=1 damage=46 money=0 radarbonus=0 checkpoint_money=0 tracktime=417367 lapcount=1 position=6",
+  "video: {\"resolution\":3,\"lowMode\":null,\"renderSize\":{\"width\":1280,\"height\":720,\"limited\":false,\"scale\":1,\"wantedWidth\":1280,\"wantedHeight\":720,\"maxSize\":16384,\"msaaList\":[2,4,8],\"fallback\":\"\",\"samples\":0},\"css\":[1280,720],\"dpr\":1,\"setting\":\"auto\"}",
+  "race ended after 93 s real time; 176 sounds and 727 loops started; audio running",
+  "race wrote game.ini [PLAYER] finished=1 damage=21 money=0 radarbonus=0 checkpoint_money=0 tracktime=377167 lapcount=1 position=6",
   "after the race: TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu",
   "money 0"
  ],
  "errors": [],
+ "video": {
+  "resolution": 3,
+  "lowMode": null,
+  "renderSize": {
+   "width": 1280,
+   "height": 720,
+   "limited": false,
+   "scale": 1,
+   "wantedWidth": 1280,
+   "wantedHeight": 720,
+   "maxSize": 16384,
+   "msaaList": [
+    2,
+    4,
+    8
+   ],
+   "fallback": "",
+   "samples": 0
+  },
+  "css": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "setting": "auto"
+ },
  "race": {
-  "realSeconds": 103,
-  "sounds": 153,
-  "loops": 821,
+  "realSeconds": 93,
+  "sounds": 176,
+  "loops": 727,
   "audioContext": "running",
   "messages": []
  },

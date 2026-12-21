@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11T21:42:23.943Z",
+ "date": "2026-12-21T01:02:01.780Z",
  "speed": 8,
  "cycles": 3,
  "tours": {
@@ -8,22 +8,22 @@
     {
      "step": "race menu",
      "heap": {
-      "usedMB": 2.5,
-      "totalMB": 3.4,
-      "backingStorageMB": 1.8,
-      "embedderMB": 2
+      "usedMB": 2.6,
+      "totalMB": 3.3,
+      "backingStorageMB": 1.1,
+      "embedderMB": 2.1
      }
     },
     {
      "step": "after race 1",
      "heap": {
       "usedMB": 6.2,
-      "totalMB": 6.7,
-      "backingStorageMB": 83.2,
-      "embedderMB": 2.7
+      "totalMB": 7,
+      "backingStorageMB": 83.1,
+      "embedderMB": 2.6
      },
      "race": {
-      "seconds": 76,
+      "seconds": 59,
       "finished": true,
       "during": {
        "wasmMemoryBytes": 268435456,
@@ -47,13 +47,13 @@
     {
      "step": "after race 2",
      "heap": {
-      "usedMB": 6.2,
-      "totalMB": 6.9,
-      "backingStorageMB": 84.9,
-      "embedderMB": 2.8
+      "usedMB": 6.3,
+      "totalMB": 7,
+      "backingStorageMB": 84.8,
+      "embedderMB": 2.6
      },
      "race": {
-      "seconds": 77,
+      "seconds": 59,
       "finished": true,
       "during": {
        "wasmMemoryBytes": 268435456,
@@ -78,12 +78,12 @@
      "step": "after race 3",
      "heap": {
       "usedMB": 6.3,
-      "totalMB": 6.7,
-      "backingStorageMB": 84.9,
+      "totalMB": 6.8,
+      "backingStorageMB": 84.8,
       "embedderMB": 2.6
      },
      "race": {
-      "seconds": 76,
+      "seconds": 59,
       "finished": true,
       "during": {
        "wasmMemoryBytes": 268435456,
@@ -106,9 +106,9 @@
     }
    ],
    "afterReload": {
-    "usedMB": 2.7,
-    "totalMB": 3.6,
-    "backingStorageMB": 1.8,
+    "usedMB": 2.8,
+    "totalMB": 3.5,
+    "backingStorageMB": 1.1,
     "embedderMB": 2.2
    }
   },
@@ -118,16 +118,16 @@
      "step": "race menu",
      "heap": {
       "usedMB": 2.8,
-      "totalMB": 3.4,
-      "backingStorageMB": 1.8,
-      "embedderMB": 2.1
+      "totalMB": 3.5,
+      "backingStorageMB": 1.1,
+      "embedderMB": 2.3
      }
     },
     {
      "step": "after race 1",
      "heap": {
-      "usedMB": 6.4,
-      "totalMB": 6.7,
+      "usedMB": 6.5,
+      "totalMB": 7,
       "backingStorageMB": 83.9,
       "embedderMB": 2.6
      },
@@ -156,9 +156,9 @@
     {
      "step": "after race 2",
      "heap": {
-      "usedMB": 6.5,
-      "totalMB": 7.4,
-      "backingStorageMB": 85.4,
+      "usedMB": 6.6,
+      "totalMB": 7.5,
+      "backingStorageMB": 85.5,
       "embedderMB": 2.7
      },
      "race": {
@@ -187,9 +187,9 @@
      "step": "after race 3",
      "heap": {
       "usedMB": 6.6,
-      "totalMB": 7.2,
+      "totalMB": 7.5,
       "backingStorageMB": 88,
-      "embedderMB": 2.6
+      "embedderMB": 2.7
      },
      "race": {
       "seconds": 22,
@@ -217,22 +217,22 @@
   }
  },
  "chooserAfterTour1": {
-  "usedMB": 2.2,
-  "totalMB": 2.9,
-  "backingStorageMB": 1.5,
+  "usedMB": 2.3,
+  "totalMB": 2.8,
+  "backingStorageMB": 0.8,
   "embedderMB": 1.5
  },
  "chooserAfterTour2": {
   "usedMB": 5.6,
-  "totalMB": 6.4,
-  "backingStorageMB": 62,
+  "totalMB": 6.3,
+  "backingStorageMB": 61.3,
   "embedderMB": 2.1
  },
  "tour1Again": {
   "usedMB": 6.1,
-  "totalMB": 6.9,
-  "backingStorageMB": 62.3,
-  "embedderMB": 2.6
+  "totalMB": 7,
+  "backingStorageMB": 61.6,
+  "embedderMB": 2.7
  },
  "errors": []
 }

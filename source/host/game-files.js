@@ -4,6 +4,7 @@
 // must be in memory before it boots; a member missing from the lists falls back to one
 // synchronous request.
 import { fetchOk, syncGet } from '../fetch-retry.js';
+import { fileUrl, hasFile } from '../files.js';
 
 // fread fills its buffer with at most this many bytes. Anything it reads into the caller's
 // memory directly is exactly what the caller asked for: FUN_005a8215, FUN_005af9b9.
@@ -14,6 +15,8 @@ function syncRange(url, start, length) {
   const x = syncGet(url, (request) => {
     request.overrideMimeType('text/plain; charset=x-user-defined');
     request.setRequestHeader('Range', `bytes=${start}-${start + length - 1}`);
+    // Past the browser's HTTP cache, as fetchRange: see there.
+    request.setRequestHeader('Cache-Control', 'no-cache');
   });
   const s = x.responseText;
   // The server ignored the range: use the part we asked for.
@@ -23,12 +26,80 @@ function syncRange(url, start, length) {
   return out;
 }
 
+/**
+ * A whole game file. tools/build.mjs stores a gzip copy (<name>.gz) next to track files that pack
+ * well (an .rmp shrinks to about a fifth), which the browser unpacks natively; the original stays
+ * at its own path for older pages, hosts without the copy and browsers without DecompressionStream.
+ */
+async function fetchFile(url, size) {
+  if (hasFile(url + '.gz') && typeof DecompressionStream === 'function') {
+    try {
+      const r = await fetchOk(url + '.gz');
+      const bytes = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+      if (size === undefined || bytes.length === size) return bytes;
+    } catch {
+      // The plain file below.
+    }
+  }
+  return new Uint8Array(await (await fetchOk(url)).arrayBuffer());
+}
+
+// Browsers do not keep the answers to explicit Range requests in their HTTP cache, so a returning
+// player downloaded a race's 20 to 30 MB again at every start (docs/functional-parity.md, P-12).
+// Fetched ranges are kept in Cache Storage instead, keyed by the file's served URL plus the byte
+// span. A file whose bytes change in a release is served from a new v/<hash>/ URL (tools/build.mjs),
+// so a key never mixes releases; keys of files the page no longer serves are dropped at start.
+// Web only: the desktop build reads its files from disk.
+const RANGE_CACHE = 'a2racer3-ranges';
+let rangeCache;
+function served(path) {
+  return new URL(fileUrl(path), document.baseURI).href;
+}
+function openRangeCache() {
+  if (rangeCache === undefined) {
+    rangeCache = (async () => {
+      if (typeof caches === 'undefined' || !/^https?:$/.test(location.protocol)) return null;
+      const cache = await caches.open(RANGE_CACHE);
+      const base = new URL('.', document.baseURI).href;
+      for (const key of await cache.keys()) {
+        const u = new URL(key.url);
+        u.search = '';
+        const rel = u.href.startsWith(base) ? u.href.slice(base.length).replace(/^v\/[0-9a-f]+\//, '') : null;
+        if (!rel || served(rel) !== u.href) await cache.delete(key);
+      }
+      return cache;
+    })().catch(() => null);
+  }
+  return rangeCache;
+}
+function rangeKey(url, start, length) {
+  const u = new URL(served(url));
+  u.searchParams.set('bytes', `${start}-${start + length - 1}`);
+  return u.href;
+}
+
 async function fetchRange(url, start, length) {
-  const r = await fetchOk(url, { headers: { Range: `bytes=${start}-${start + length - 1}` } });
-  if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
+  const cache = await openRangeCache();
+  const key = cache && rangeKey(url, start, length);
+  if (cache) {
+    const hit = await cache.match(key).catch(() => null);
+    if (hit) {
+      const bytes = new Uint8Array(await hit.arrayBuffer());
+      if (bytes.length === length) return bytes;
+    }
+  }
+  // Past the browser's HTTP cache: ranges are kept above. A partial entry there made the browser
+  // send If-Range, and when a file's validators changed while its bytes did not (a server move or
+  // a restore), the server rightly answered 200 with the whole archive (97 or 140 MB) for a 1.7 MB
+  // read (docs/functional-parity.md, P-13).
+  const r = await fetchOk(url, { cache: 'no-store', headers: { Range: `bytes=${start}-${start + length - 1}` } });
+  let bytes = new Uint8Array(await r.arrayBuffer());
   // The server ignored the range: use the part we asked for.
-  const all = new Uint8Array(await r.arrayBuffer());
-  return all.subarray(start, start + length);
+  if (r.status !== 206) bytes = bytes.slice(start, start + length);
+  if (cache && bytes.length === length) {
+    cache.put(key, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream' } })).catch(() => {});
+  }
+  return bytes;
 }
 
 /**
@@ -146,8 +217,7 @@ export class GameFiles {
     await Promise.all(Array.from({ length: 12 }, async () => {
       while (queue.length) {
         const f = queue.shift();
-        const r = await fetchOk(this.base + encodeURIComponent(f.name));
-        this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
+        this.vfs.add(f.name, await fetchFile(this.base + encodeURIComponent(f.name), f.size));
         progress(++done, eager.length);
       }
     }));
@@ -179,8 +249,7 @@ export class GameFiles {
       if (progress) progress(done, total);
     };
     const jobs = want.map(async (f) => {
-      const r = await fetchOk(this.base + encodeURIComponent(f.name));
-      this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
+      this.vfs.add(f.name, await fetchFile(this.base + encodeURIComponent(f.name), f.size));
       tick(f.size);
     });
     const ranges = [];

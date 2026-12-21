@@ -1,0 +1,629 @@
+{
+ "tour": 1,
+ "race": "m25-south",
+ "note": "decodeMs is CPU on the build machine; per piece as the port would fetch it",
+ "rows": [
+  {
+   "kind": "whole .rmp",
+   "pieces": 9,
+   "raw": 14222172,
+   "gzip1": {
+    "bytes": 3468037,
+    "compressMs": 58,
+    "decodeMs": 21
+   },
+   "gzip6": {
+    "bytes": 3106953,
+    "compressMs": 196,
+    "decodeMs": 22
+   },
+   "gzip9": {
+    "bytes": 3117603,
+    "compressMs": 502,
+    "decodeMs": 19
+   },
+   "br5": {
+    "bytes": 2623700,
+    "compressMs": 171,
+    "decodeMs": 22
+   },
+   "br9": {
+    "bytes": 2613838,
+    "compressMs": 514,
+    "decodeMs": 21
+   },
+   "br11": {
+    "bytes": 2098419,
+    "compressMs": 16069,
+    "decodeMs": 24
+   }
+  },
+  {
+   "kind": ".wav",
+   "pieces": 85,
+   "raw": 10190336,
+   "gzip1": {
+    "bytes": 9166370,
+    "compressMs": 148,
+    "decodeMs": 25
+   },
+   "gzip6": {
+    "bytes": 9147089,
+    "compressMs": 159,
+    "decodeMs": 25
+   },
+   "gzip9": {
+    "bytes": 9146751,
+    "compressMs": 165,
+    "decodeMs": 33
+   },
+   "br5": {
+    "bytes": 9073051,
+    "compressMs": 86,
+    "decodeMs": 40
+   },
+   "br9": {
+    "bytes": 9039060,
+    "compressMs": 643,
+    "decodeMs": 41
+   },
+   "br11": {
+    "bytes": 8158963,
+    "compressMs": 21305,
+    "decodeMs": 63
+   }
+  },
+  {
+   "kind": ".tga",
+   "pieces": 31,
+   "raw": 6393795,
+   "gzip1": {
+    "bytes": 3515316,
+    "compressMs": 61,
+    "decodeMs": 14
+   },
+   "gzip6": {
+    "bytes": 3374365,
+    "compressMs": 94,
+    "decodeMs": 13
+   },
+   "gzip9": {
+    "bytes": 3368463,
+    "compressMs": 156,
+    "decodeMs": 18
+   },
+   "br5": {
+    "bytes": 3178655,
+    "compressMs": 103,
+    "decodeMs": 20
+   },
+   "br9": {
+    "bytes": 3109507,
+    "compressMs": 421,
+    "decodeMs": 21
+   },
+   "br11": {
+    "bytes": 2713759,
+    "compressMs": 10502,
+    "decodeMs": 28
+   }
+  },
+  {
+   "kind": "whole .dmp",
+   "pieces": 9,
+   "raw": 910908,
+   "gzip1": {
+    "bytes": 432221,
+    "compressMs": 7,
+    "decodeMs": 2
+   },
+   "gzip6": {
+    "bytes": 426371,
+    "compressMs": 18,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 429822,
+    "compressMs": 97,
+    "decodeMs": 2
+   },
+   "br5": {
+    "bytes": 358452,
+    "compressMs": 21,
+    "decodeMs": 3
+   },
+   "br9": {
+    "bytes": 358898,
+    "compressMs": 107,
+    "decodeMs": 3
+   },
+   "br11": {
+    "bytes": 321811,
+    "compressMs": 1359,
+    "decodeMs": 3
+   }
+  },
+  {
+   "kind": ".d3d",
+   "pieces": 251,
+   "raw": 894009,
+   "gzip1": {
+    "bytes": 432339,
+    "compressMs": 16,
+    "decodeMs": 3
+   },
+   "gzip6": {
+    "bytes": 418464,
+    "compressMs": 15,
+    "decodeMs": 3
+   },
+   "gzip9": {
+    "bytes": 417952,
+    "compressMs": 17,
+    "decodeMs": 3
+   },
+   "br5": {
+    "bytes": 359042,
+    "compressMs": 22,
+    "decodeMs": 4
+   },
+   "br9": {
+    "bytes": 359519,
+    "compressMs": 280,
+    "decodeMs": 4
+   },
+   "br11": {
+    "bytes": 340177,
+    "compressMs": 876,
+    "decodeMs": 6
+   }
+  },
+  {
+   "kind": "rc.img member",
+   "pieces": 43,
+   "raw": 621997,
+   "gzip1": {
+    "bytes": 92699,
+    "compressMs": 2,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 78458,
+    "compressMs": 7,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 76896,
+    "compressMs": 32,
+    "decodeMs": 1
+   },
+   "br5": {
+    "bytes": 74723,
+    "compressMs": 7,
+    "decodeMs": 1
+   },
+   "br9": {
+    "bytes": 72703,
+    "compressMs": 42,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 66884,
+    "compressMs": 489,
+    "decodeMs": 1
+   }
+  },
+  {
+   "kind": "whole .omp",
+   "pieces": 9,
+   "raw": 407288,
+   "gzip1": {
+    "bytes": 112182,
+    "compressMs": 2,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 102021,
+    "compressMs": 6,
+    "decodeMs": 0
+   },
+   "gzip9": {
+    "bytes": 100610,
+    "compressMs": 41,
+    "decodeMs": 0
+   },
+   "br5": {
+    "bytes": 86548,
+    "compressMs": 5,
+    "decodeMs": 1
+   },
+   "br9": {
+    "bytes": 86155,
+    "compressMs": 46,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 82699,
+    "compressMs": 364,
+    "decodeMs": 1
+   }
+  },
+  {
+   "kind": ".fnt",
+   "pieces": 21,
+   "raw": 380462,
+   "gzip1": {
+    "bytes": 78556,
+    "compressMs": 2,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 63024,
+    "compressMs": 6,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 61557,
+    "compressMs": 43,
+    "decodeMs": 1
+   },
+   "br5": {
+    "bytes": 59325,
+    "compressMs": 6,
+    "decodeMs": 1
+   },
+   "br9": {
+    "bytes": 57952,
+    "compressMs": 27,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 51525,
+    "compressMs": 350,
+    "decodeMs": 1
+   }
+  },
+  {
+   "kind": "whole .ini",
+   "pieces": 40,
+   "raw": 364581,
+   "gzip1": {
+    "bytes": 85577,
+    "compressMs": 2,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 76887,
+    "compressMs": 4,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 75269,
+    "compressMs": 5,
+    "decodeMs": 1
+   },
+   "br5": {
+    "bytes": 69134,
+    "compressMs": 6,
+    "decodeMs": 1
+   },
+   "br9": {
+    "bytes": 68601,
+    "compressMs": 42,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 60710,
+    "compressMs": 288,
+    "decodeMs": 1
+   }
+  },
+  {
+   "kind": "whole .cmp",
+   "pieces": 9,
+   "raw": 338748,
+   "gzip1": {
+    "bytes": 224630,
+    "compressMs": 4,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 216047,
+    "compressMs": 9,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 215926,
+    "compressMs": 18,
+    "decodeMs": 1
+   },
+   "br5": {
+    "bytes": 187949,
+    "compressMs": 8,
+    "decodeMs": 1
+   },
+   "br9": {
+    "bytes": 187966,
+    "compressMs": 69,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 178064,
+    "compressMs": 486,
+    "decodeMs": 2
+   }
+  },
+  {
+   "kind": "whole .pmp",
+   "pieces": 9,
+   "raw": 311584,
+   "gzip1": {
+    "bytes": 154455,
+    "compressMs": 2,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 145988,
+    "compressMs": 6,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 146104,
+    "compressMs": 21,
+    "decodeMs": 1
+   },
+   "br5": {
+    "bytes": 95762,
+    "compressMs": 6,
+    "decodeMs": 2
+   },
+   "br9": {
+    "bytes": 95912,
+    "compressMs": 55,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 86329,
+    "compressMs": 271,
+    "decodeMs": 1
+   }
+  },
+  {
+   "kind": ".pcx",
+   "pieces": 4,
+   "raw": 309408,
+   "gzip1": {
+    "bytes": 147425,
+    "compressMs": 3,
+    "decodeMs": 1
+   },
+   "gzip6": {
+    "bytes": 135603,
+    "compressMs": 7,
+    "decodeMs": 1
+   },
+   "gzip9": {
+    "bytes": 135349,
+    "compressMs": 11,
+    "decodeMs": 1
+   },
+   "br5": {
+    "bytes": 132890,
+    "compressMs": 7,
+    "decodeMs": 1
+   },
+   "br9": {
+    "bytes": 131930,
+    "compressMs": 30,
+    "decodeMs": 1
+   },
+   "br11": {
+    "bytes": 120993,
+    "compressMs": 345,
+    "decodeMs": 1
+   }
+  },
+  {
+   "kind": "whole .dat",
+   "pieces": 6,
+   "raw": 17760,
+   "gzip1": {
+    "bytes": 3530,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip6": {
+    "bytes": 3296,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip9": {
+    "bytes": 3288,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br5": {
+    "bytes": 2935,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br9": {
+    "bytes": 2995,
+    "compressMs": 2,
+    "decodeMs": 0
+   },
+   "br11": {
+    "bytes": 2999,
+    "compressMs": 12,
+    "decodeMs": 0
+   }
+  },
+  {
+   "kind": "whole .json",
+   "pieces": 2,
+   "raw": 11185,
+   "gzip1": {
+    "bytes": 2760,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip6": {
+    "bytes": 2544,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip9": {
+    "bytes": 2509,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br5": {
+    "bytes": 2444,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br9": {
+    "bytes": 2441,
+    "compressMs": 2,
+    "decodeMs": 0
+   },
+   "br11": {
+    "bytes": 2184,
+    "compressMs": 9,
+    "decodeMs": 0
+   }
+  },
+  {
+   "kind": "whole .pth",
+   "pieces": 9,
+   "raw": 720,
+   "gzip1": {
+    "bytes": 709,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip6": {
+    "bytes": 703,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip9": {
+    "bytes": 703,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br5": {
+    "bytes": 626,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br9": {
+    "bytes": 616,
+    "compressMs": 1,
+    "decodeMs": 0
+   },
+   "br11": {
+    "bytes": 645,
+    "compressMs": 3,
+    "decodeMs": 0
+   }
+  },
+  {
+   "kind": "whole .hbp",
+   "pieces": 1,
+   "raw": 8,
+   "gzip1": {
+    "bytes": 27,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip6": {
+    "bytes": 27,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip9": {
+    "bytes": 27,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br5": {
+    "bytes": 11,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br9": {
+    "bytes": 11,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br11": {
+    "bytes": 11,
+    "compressMs": 0,
+    "decodeMs": 0
+   }
+  },
+  {
+   "kind": "other",
+   "pieces": 1,
+   "raw": 2,
+   "gzip1": {
+    "bytes": 22,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip6": {
+    "bytes": 22,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "gzip9": {
+    "bytes": 22,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br5": {
+    "bytes": 6,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br9": {
+    "bytes": 6,
+    "compressMs": 0,
+    "decodeMs": 0
+   },
+   "br11": {
+    "bytes": 6,
+    "compressMs": 0,
+    "decodeMs": 0
+   }
+  }
+ ],
+ "total": {
+  "raw": 35374963,
+  "gzip1": {
+   "bytes": 17916855,
+   "decodeMs": 72
+  },
+  "gzip6": {
+   "bytes": 17297862,
+   "decodeMs": 70
+  },
+  "gzip9": {
+   "bytes": 17298851,
+   "decodeMs": 81
+  },
+  "br5": {
+   "bytes": 16305253,
+   "decodeMs": 97
+  },
+  "br9": {
+   "bytes": 16188110,
+   "decodeMs": 97
+  },
+  "br11": {
+   "bytes": 14286178,
+   "decodeMs": 132
+  }
+ }
+}

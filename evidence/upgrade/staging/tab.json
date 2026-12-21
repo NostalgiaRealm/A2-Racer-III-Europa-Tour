@@ -1,0 +1,166 @@
+{
+ "step": "tab",
+ "profile": "/home/rick/.cache/claude-tmp/claude-1000/s/853569895383/scratchpad/staging/profile-tab",
+ "map": "127.0.0.1:8444",
+ "started": "2026-12-21T00:28:13.207Z",
+ "checks": [
+  {
+   "name": "runs the old build (no file map)",
+   "ok": true,
+   "info": {
+    "fileMap": false,
+    "main": "src/main.js"
+   }
+  },
+  {
+   "name": "old build: race on M25 South starts, drives, sound",
+   "ok": true,
+   "info": {
+    "label": "m25-south",
+    "ms": 2501,
+    "speed": 7,
+    "audio": "running",
+    "wasm": [
+     "game/tour1/spel.wasm"
+    ],
+    "requests": 34,
+    "bytes": 25225574,
+    "statuses": {
+     "200": 11,
+     "206": 23
+    },
+    "versioned": 0
+   }
+  },
+  {
+   "name": "open tab still runs the old build after the switch",
+   "ok": true,
+   "info": {
+    "fileMap": false,
+    "main": "src/main.js"
+   }
+  },
+  {
+   "name": "open tab: unvisited race after the switch, old files only",
+   "ok": true,
+   "info": {
+    "label": "london-city-old-tab",
+    "ms": 2130,
+    "speed": 10,
+    "audio": "running",
+    "wasm": [],
+    "requests": 16,
+    "bytes": 8148285,
+    "statuses": {
+     "200": 7,
+     "206": 9
+    },
+    "versioned": 0
+   }
+  },
+  {
+   "name": "open tab: change to Tour 2 after the switch, its own module",
+   "ok": true,
+   "info": {
+    "label": "dortmund-old-tab",
+    "ms": 2352,
+    "speed": 7,
+    "audio": "running",
+    "wasm": [
+     "game/tour2/spel.wasm"
+    ],
+    "requests": 43,
+    "bytes": 25087085,
+    "statuses": {
+     "200": 11,
+     "206": 32
+    },
+    "versioned": 0
+   }
+  },
+  {
+   "name": "reload brings the new build",
+   "ok": true,
+   "info": {
+    "fileMap": true,
+    "main": "v/b9b1026538d21d83/src/main.js"
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.0",
+  "switch seen at 2026-12-21T00:28:42.007Z",
+  "tour 2: intro film playing: assets/tour2/media/intro.mp4 t=0.0"
+ ],
+ "build": {
+  "fileMap": false,
+  "main": "src/main.js"
+ },
+ "player": {
+  "name": "Speler",
+  "tour": 1
+ },
+ "races": [
+  {
+   "label": "m25-south",
+   "ms": 2501,
+   "speed": 7,
+   "audio": "running",
+   "wasm": [
+    "game/tour1/spel.wasm"
+   ],
+   "requests": 34,
+   "bytes": 25225574,
+   "statuses": {
+    "200": 11,
+    "206": 23
+   },
+   "versioned": 0
+  },
+  {
+   "label": "london-city-old-tab",
+   "ms": 2130,
+   "speed": 10,
+   "audio": "running",
+   "wasm": [],
+   "requests": 16,
+   "bytes": 8148285,
+   "statuses": {
+    "200": 7,
+    "206": 9
+   },
+   "versioned": 0
+  },
+  {
+   "label": "dortmund-old-tab",
+   "ms": 2352,
+   "speed": 7,
+   "audio": "running",
+   "wasm": [
+    "game/tour2/spel.wasm"
+   ],
+   "requests": 43,
+   "bytes": 25087085,
+   "statuses": {
+    "200": 11,
+    "206": 32
+   },
+   "versioned": 0
+  }
+ ],
+ "settings": null,
+ "buildAfterSwitch": {
+  "fileMap": false,
+  "main": "src/main.js"
+ },
+ "buildAfterReload": {
+  "fileMap": true,
+  "main": "v/b9b1026538d21d83/src/main.js"
+ },
+ "ended": "2026-12-21T00:29:19.502Z"
+}

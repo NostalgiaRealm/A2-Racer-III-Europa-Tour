@@ -14,7 +14,7 @@ What the game needs from the server:
 
 - byte ranges (206) on `assets/tourN/game/rcs.img`
 - `application/wasm` for `game/tourN/spel.wasm`
-- no gzip on the archives
+- no gzip on the archives, and the `.gz` copies of game files sent as they are (no `Content-Encoding`)
 - HTTPS
 
 Some hosts limit how many requests one visitor may make and answer HTTP 429 past that. A race start on a fresh page makes 81 requests in Tour 1 and 95 in Tour 2; the menu of a tour makes about 190. The game waits and goes on when it is refused, so a low limit makes loading slow. If it is too slow, or loading still ends in "HTTP 429", ask the host to raise the limit for the game's folder.
@@ -76,6 +76,7 @@ The browser build runs from any static HTTPS host, at the root of a domain or in
 | `video/mp4` for `.mp4`, `audio/wav` for `.wav`, `application/json` for `.json` | The intro film, the chooser music and the data |
 | Byte ranges (`Accept-Ranges: bytes`, `206`) on `assets/tourN/game/rcs.img` | A race reads parts of its 97 and 140 MB archive. Without ranges it still works, but each read downloads the whole file |
 | No compression of `rcs.img` and `.mp4` | Compressed responses lose byte ranges on many servers. Compressing `.js`, `.json`, `.css`, `.svg` and `.wasm` is fine |
+| Files ending in `.gz` sent as plain bytes, without `Content-Encoding: gzip` | Since 1.1.7 the build stores gzip copies of track files (`etappe1.rmp.gz` and so on) under `v/`; the page unpacks them itself. A server that marks them `Content-Encoding: gzip` makes the browser unpack them first and the page then falls back to the full-size originals. Most servers (Nginx, Apache, static hosts) send `.gz` files as they are |
 | Stable validators | Do not rewrite unchanged files on update, or the players' caches start again (see "Versioned files"). Upload new releases with a tool that skips identical files and keeps their times |
 | A request limit of 200 or more per visitor per 10 s | A race start makes 81 (Tour 1) or 95 (Tour 2) requests; a tour's menu about 190. Below that the game waits and goes on; loading gets slow |
 

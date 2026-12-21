@@ -439,3 +439,107 @@ The change in 1.1.4 does not touch the bot race path (`?race=` sets RESOLUTION 3
 | Menu, answer 503 past the limit | Tour 1 at 20 in 10 s: up after 155.6 s. Tour 2 at 60: after 58.5 s. No errors |
 
 `tools/build-race-lists.mjs` now drives 7200 ticks per race instead of 600. The lists of what a race reads before it starts are identical to 1.1.5; only `late` grew, from 0.13 to 0.67 MB in Tour 1 and from 0.09 to 1.03 MB in Tour 2. After the change `test:headless`, `check-chooser-music` and `check-flow` in both tours pass with 0 errors.
+
+## Release 1.1.7 (2026-12-21)
+
+Scope per the testing rule (AGENTS.md, "Testing scope"): shared layers, one route played with real keys, a Tour 2 smoke test, the listed browsers, Android Chrome and the packages. Not every route was played through; full functional parity is not claimed. Bugs and differences: [functional-parity.md](functional-parity.md).
+
+### Cogwheel and settings (1.1.7)
+
+`node tools/check-settings.mjs --tour N`, headless Chromium (SwiftShader), dev server and the dist build: 31 of 31 checks in each tour (`evidence/settings/`).
+
+- F9 hides and shows the cogwheel once per press; a held F9 (key repeat) does nothing more; the game gets no F9. A hidden cogwheel takes no click.
+- The slider has the 20 stops 0.25×–5×. At 1280×720: 0.25× renders 320×180 (shown 240×135 on the 960×540 test viewport), 5× renders 4800×2700 and downsamples with a 5-tap box filter. Returning to 1× restores the native size.
+- MSAA: SwiftShader offers 4× only. 2× and 8× show "niet beschikbaar" with the offered counts; Off and 4× apply. Chromium with a GPU in the route run offered 2/4/8.
+- A refused allocation (`?rtfail=`) keeps the last working size (1.25×) and says so in the panel.
+- Pad: Y in the pause opens the panel, D-pad moves, A toggles, B closes; the menu takes the pad (P-7). Three fingers on a touch screen show the cogwheel again and open the panel.
+- Relaunch keeps the scale and a hidden cogwheel.
+- Intro skip: E, pad button 2 (Square/X) and one tap each end the film once and the player-name form follows (P-10 fixed the tap).
+
+### Route: Tour 1, M25 South, real keys
+
+`node tools/check-route.mjs --tour 1`, Chromium 145 headless, fresh persistent profile, dist build (`evidence/route/tour1/`). The dev bot only advises (`?bot=keys`); the check presses real keyboard events.
+
+| Step | Result |
+|---|---|
+| New player "Route", Quick Race, 1 lap | Saved, resolution 3D |
+| Race 1: Esc, J after 28 s | Left, not finished (game.ini finished=0); back to the Quick Race menu |
+| Race 2: driven to the finish | Finished after 602 s, position 5, 2675 key events, top speed 30, 1522 sounds |
+| Results | TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu |
+| Exit to the chooser, browser closed and relaunched | Player "Route" with the same money, quick-race choices and 3D |
+
+### Tour 2 smoke and request limits
+
+- `check-flow --tour 2 --league 1 --quit-after 20` on the dist build (Dortmund): race starts and drives, audio running, 100 sounds, 0 errors. 253 requests, all to the test origin.
+- `check-rate-limit --tour 1` / `--tour 2` (429 past 60 requests in 10 s): start after 15.7 s and 16.7 s, 18 and 27 refused, archive parts equal the files, 0 synchronous reads, no errors.
+
+### Browsers
+
+`check-flow --browser firefox|webkit --tour 1` on the dist build, headless: Firefox 146.0.1 and WebKit 26.0 each finish the bot race on M25 South to the results with sound running and 0 page errors (Firefox position 3, 255 sounds; WebKit position 4, 334 sounds). Both offer MSAA 4× only in this environment. `check-range-cache` (below) also passes in both.
+
+### Android Chrome
+
+`node tools/check-android.mjs --tour N`: Android 16 emulator (Medium Phone API 36.1, x86_64, SwiftShader), Chrome 158.0.8127.125, dist build over `adb reverse`, real touch events through CDP. Both tours, all checks (`evidence/android/tour1`, `tour2`):
+
+- Portrait 411×834 CSS px at DPR 2.625, 3D at 1079×2189: no two touch controls overlap (measured pairwise), the wheel drives the car.
+- Rotated to landscape during play: 914×331 with the browser bar, 3D 2399×869; no overlap (failed before P-11's fix: Pauze over Turbo); the wheel still drives.
+- Cogwheel tap opens the settings, Sluiten closes them; three fingers restore a hidden cogwheel; back to portrait without overlap; 0 page errors.
+
+### Loading on a slow Android phone
+
+`node tools/check-android-loading.mjs`: the same emulator and Chrome, CPU throttled 4× and network 9 Mbit/s down, 3 Mbit/s up, 60 ms latency (CDP, both at once), local server with nginx-style validators (`tools/serve.mjs` now sends `ETag` and `Last-Modified` and answers `304` and `If-Range`, as the live nginx). Cold = cache and site data cleared; cached = the same profile restarted. Ready = loading screen gone with the race running. `evidence/android-loading/`.
+
+| Phase | Cold, 1.1.6 code | Cached, 1.1.6 code | Cold, 1.1.7 | Cached, 1.1.7 |
+|---|---|---|---|---|
+| Chooser shown | 1.9 s, 10 req, 1.48 MB | 2.0 s, 1.48 MB (no validators then) | 1.9 s, 1.48 MB | 0.4 s, 5 KB |
+| Tour picked → intro playing (first responsive form) | 3.9 s, 184 req, 2.95 MB | 3.4 s | 3.9 s | 2.8 s, 47 KB |
+| Intro skipped → next form | 0.1 s | 0.2 s | 0.1 s | 0.2 s |
+| Quick Race M25 South → race ready | 26.9 s, 34 req, 27.97 MB | 28.5 s, 29.7 MB | 27.1 s, 27.97 MB | 6.0 s, 12 req, 1.75 MB |
+| Level change in the same session → London City | — | — | — | 9.4 s, 15 req, 6.4 MB |
+
+The 1.1.6 "cached" column was measured before the server sent validators; with validators the menu files revalidate, but the race's archive ranges were still downloaded again (23.0 s, 20.9 MB): P-12. The 1.1.7 cold column predates the gzip copies (below), which take another 2.6 MB off the M25 South start.
+
+Remaining costs: a cold race start is network-bound (28 MB at 9 Mbit/s ≈ 25 s); the radio song (1.5–2.8 MB) is read synchronously at each start (P-12, "Left"). The emulator process crashed twice during long throttled runs (00:42 and 01:05, crashpad "no stack mapping", host load 40–50); after a restart the same runs completed. Not a Chrome or page error.
+
+### Range cache and gzip copies
+
+`node tools/check-range-cache.mjs --tour N [--browser …]`, persistent throwaway profile, dist build (`evidence/range-cache/`):
+
+| Browser | Tour | First start (archive) | Second start | Stale key of another release |
+|---|---|---|---|---|
+| Chromium 145 | 1 | 22 ranges, 18.7 MB | 0 planned ranges; 1 radio-song read 1.74 MB | dropped |
+| Chromium 145 | 2 | 31 ranges, 20.7 MB | 0 planned; 1 radio-song read 1.62 MB | dropped |
+| Firefox 146 | 1 | 22 ranges, 22.5 MB | 0 planned; 1 radio-song read | dropped |
+| WebKit 26 (Playwright, Linux) | 1 | 21 ranges, 18.5 MB | 21 requests, 0 bytes: its HTTP cache answers; its Cache Storage keeps nothing (`put` succeeds, `keys()` empty) | n/a |
+
+In each case a cached range equals the server's bytes, the track files came as gzip copies (`etappe1.rmp.gz`, `etappe3.rmp.gz`) and there were 0 page errors.
+
+### Asset compression
+
+`node tools/measure-compression.mjs --tour N` (`evidence/compression/`): the bytes one race start downloads, per member type, with gzip 1/6/9 and Brotli 5/9/11; decode CPU on the build machine.
+
+| Group (Tour 1, M25 South) | Raw | gzip 6 | Brotli 11 | Decision |
+|---|---|---|---|---|
+| Track files `etappe1.*`, fetched whole | 3.45 MB | 0.84 MB, 7 ms decode | — | gzip 9 copies at build (`tools/build.mjs`), decoded by the browser's DecompressionStream |
+| `.wav` in `rcs.img` (engine, voices, radio) | 9.72 MB | 8.72 MB | 7.78 MB | As they are: 10% for a repack |
+| `.tga` textures in `rcs.img` | 6.10 MB | 3.22 MB | 2.59 MB | As they are for now, see below |
+| Other archive members (`.d3d`, `.pcx`, `.fnt`, `RC.IMG`) | 2.6 MB | 1.1 MB | 0.9 MB | As they are |
+
+Tour 2 (Dortmund) is alike: `etappe3.*` 1.26 → 0.29 MB; `.wav` 10.16 → 8.94 MB; `.tga` 7.72 → 3.96 MB.
+
+Every gzip-able whole game file gets a copy when it shrinks to 75% or less: 110 copies, 33.9 MB as 7.8 MB. The originals stay at their 1.1.6 paths for open 1.1.6 tabs, hosts without the copies and browsers without DecompressionStream. Packing the archive members (about 3–4 MB less per race, mostly textures) would mean a new `rcs.img` layout and a synchronous decoder for the radio-song read; with the range cache a returning player no longer downloads them at all, so it is left for later. Decode costs are small in all cases (under 100 ms for a whole race on the build machine).
+
+### Speed and memory (1.1.7)
+
+In the agreed quiet window (02:00–02:30); load average 3.9 at the start. Another session's Windows VM (about 2.6 cores) was running all the same.
+
+`node tools/benchmark.mjs --tour 1 --gpu [--bot]` on the dist build (`evidence/performance/1.1.7/`): 800×360 CSS px, DPR 2, CPU 8× throttled, Auto at 1×, MSAA off.
+
+| Run | Drawing buffer | FPS mean | Worst second | Frame p95 | Tick mean / p95 | Tick rate at end |
+|---|---|---|---|---|---|---|
+| M25 South, dev bot | 1600×720 | 60 | 60 | 16.8 ms | 8.27 / 11.3 ms | 30 Hz |
+| M25 South, full throttle | 1600×720 | 60 | 60 | 16.7 ms | 8.11 / 10.8 ms | 30 Hz |
+
+Tick times are higher than on 2026-12-11 (5.3–5.9 ms) with the VM running; the frame rate is not affected. Not separated from background load.
+
+`node tools/check-heap.mjs --cycles 3 --speed 8` on the dist build (`evidence/heap/report.json`): the same numbers as before to 0.1 MB. Tour 1 after races 1/2/3: JS heap 6.2/6.3/6.3 MB, backing stores 83.1/84.8/84.8 MB, every race finished; Tour 2: 6.5/6.6/6.6 MB and 83.9/85.5/88.0 MB; after a reload 2.8 MB and 1.1 MB; chooser after both tours 5.6 MB, Tour 1 again 6.1 MB. 0 errors. Wasm memory 256 MB fixed.

@@ -38,13 +38,28 @@ const server = createServer((req, res) => {
     res.end('Not found');
     return;
   }
-  const size = statSync(file).size;
+  const st = statSync(file);
+  const size = st.size;
+  // Validators as nginx sends them on the live site ("mtime-size" in hex), so the browser can
+  // revalidate with 304 and range reads can use If-Range, as players get there.
+  const etag = `"${Math.floor(st.mtimeMs / 1000).toString(16)}-${size.toString(16)}"`;
   const headers = {
     'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream',
     'Accept-Ranges': 'bytes',
     'Cache-Control': 'no-cache',
+    ETag: etag,
+    'Last-Modified': st.mtime.toUTCString(),
   };
-  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  const inm = req.headers['if-none-match'];
+  const ims = req.headers['if-modified-since'];
+  if ((inm && inm.split(/\s*,\s*/).includes(etag)) || (!inm && ims && Date.parse(ims) >= Math.floor(st.mtimeMs / 1000) * 1000)) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+  const ifRange = req.headers['if-range'];
+  const rangeOk = !ifRange || ifRange === etag || ifRange === headers['Last-Modified'];
+  const range = rangeOk && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
   if (range) {
     const start = range[1] ? Number(range[1]) : size - Number(range[2]);
     const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;

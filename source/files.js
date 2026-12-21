@@ -29,3 +29,15 @@ export function fileUrl(url) {
   const hash = map[key];
   return hash ? `v/${hash}/${url}` : url;
 }
+
+/** Whether this release has a file at a site-relative path that is not in the 1.1.6 set. */
+export function hasFile(url) {
+  if (!map) return false;
+  let key = url;
+  try {
+    key = decodeURIComponent(url);
+  } catch {
+    // Not encoded: as it is.
+  }
+  return Object.hasOwn(map, key);
+}
