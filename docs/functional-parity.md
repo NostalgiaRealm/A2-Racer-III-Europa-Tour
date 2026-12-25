@@ -260,6 +260,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 | 1.1.9 → 1.1.10 | Staging (same HTTPS URL, the live 1.1.9 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
 | 1.1.9 → 1.1.10 | Live, across the deploy | Pass | Pass | Pass | Not read on the server | Pass |
 | 1.1.10 → 1.1.11 | Staging (same HTTPS URL, the live 1.1.10 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
+| 1.1.10 → 1.1.11 | Live switch (games.nostalgiarealm.com, 2026-12-25 21:02 CET) | Pass | Pass | Pass | Not read on the server; page requests as on staging | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 
@@ -287,6 +288,8 @@ Server log across all three: every `If-Range` matched the current `ETag`; `206` 
 **Live switch, 1.1.8 → 1.1.9 (2026-12-25 14:43 CET).** Staging and live used the same steps (`evidence/upgrade/live-1.1.9/`). Before the deploy on live 1.1.8: a player "Upgrade", MSAA 4× and the FPS counter, M25 South; a second profile left open. After it: the returning profile ran 1.1.9 with player and settings kept, London City, a relaunch, then Tour 2 with its own module and player; the open tab stayed on 1.1.8 with only its own files for London City and Dortmund, and a reload brought 1.1.9; a clean profile started both tours. 0 page errors. `check-menu-voices` and `check-menu-buttons` also pass on the live site in both tours.
 
 **Live switch, 1.1.9 → 1.1.10 (2026-12-25 15:28 CET).** The same steps (`evidence/upgrade/live-1.1.10/`): the returning profile kept its player and settings on 1.1.10, the open tab stayed on 1.1.9 with its own files until a reload, a clean profile started both tours; 0 page errors. `check-award-once` and `check-menu-voices` pass on the live site in both tours.
+
+**Live switch, 1.1.10 → 1.1.11 (2026-12-25 21:02 CET).** The same steps (`evidence/upgrade/live-1.1.11/`): the returning profile made on 1.1.10 keeps its player and settings, races an unvisited track and Tour 2 on 1.1.11, also after a relaunch; the tab left open stays on 1.1.10's own files for a new track and Tour 2, and a reload brings 1.1.11; a clean profile starts both tours. `check-saves` (both tours) and `check-race-hud` (Tour 1) pass on the live address.
 
 ## Request limits
 

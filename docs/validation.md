@@ -735,3 +735,11 @@ Scope per the testing rule, for a release that changes saves, the race HUD and t
 | Android Chrome | Not run: the emulator's Chrome stands on its first-run screen (terms and a preset account), which was left alone. The touch layout was checked with emulated touch only |
 
 **Website update 1.1.10 → 1.1.11 (staging).** Method as for 1.1.10: old build, returning profile, open tab, clean profile all pass; no existing file changed. Server log: 1928 requests, 235 answers `206` with exact lengths, two ranges revalidated with `304`, no `200` to a range, no `404` (`evidence/upgrade/staging-1.1.11/`).
+
+### Live site (1.1.11)
+
+`tools/deploy-website.sh` finished without errors. On the live address: `check-live.mjs`, `check-saves` (both tours) and `check-race-hud` (Tour 1) pass. Upgrade across the switch: docs/functional-parity.md.
+
+### Hosts (1.1.11)
+
+GitHub and GitLab: the same tag on commit `dacd54ba`; both show 1.1.11 as the latest release. All 14 files downloaded from each without signing in are equal; the 12 listed in `SHA256SUMS.txt` match it. All four desktop packages hold the same game tree `26798d8a…`. A fresh clone of the tag from each host gives the same `dist/` as the live site; the Linux package built from the GitHub clone and the Windows installer from the GitLab clone hold the same game tree. The macOS app was built by the workflow and not started.
