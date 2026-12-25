@@ -6,7 +6,7 @@ A port of the Dutch two-CD racing game by Davilex (1999) to desktop and mobile b
 
 **Play it: <https://games.nostalgiarealm.com/a2racer3/>**. The page opens the disc's tour chooser.
 
-Version 1.1.8. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.1.8.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour).
+Version 1.1.9. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.1.9.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour).
 
 | Tour | Disc | Race program | SHA-256 of `spel.dat` |
 |---|---|---|---|

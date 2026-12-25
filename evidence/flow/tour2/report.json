@@ -12,11 +12,11 @@
   "race running",
   "video: {\"resolution\":3,\"lowMode\":null,\"renderSize\":{\"width\":1280,\"height\":720,\"limited\":false,\"scale\":1,\"wantedWidth\":1280,\"wantedHeight\":720,\"maxSize\":16384,\"msaaList\":[2,4,8],\"fallback\":\"\",\"samples\":0},\"css\":[1280,720],\"dpr\":1,\"setting\":\"auto\"}",
   "left the race with Esc, J",
-  "race ended after 22 s real time; 100 sounds and 121 loops started; audio running",
+  "race ended after 22 s real time; 96 sounds and 137 loops started; audio running",
   "race wrote game.ini [PLAYER] finished=0 damage=0 money=0 radarbonus=1 checkpoint_money=0 tracktime=175604 lapcount=0 position=4",
   "after the race: TfrmQuickRaceMenu",
   "money 0",
-  "requests by origin {\"http://127.0.0.1:4181\":253}; 35 range answers (206), 47231329 bytes"
+  "requests by origin {\"http://127.0.0.1:4180\":251}; 33 range answers (206), 47158082 bytes"
  ],
  "errors": [],
  "video": {
@@ -47,17 +47,17 @@
  },
  "race": {
   "realSeconds": 22,
-  "sounds": 100,
-  "loops": 121,
+  "sounds": 96,
+  "loops": 137,
   "audioContext": "running",
   "messages": []
  },
  "traffic": {
   "origins": {
-   "http://127.0.0.1:4181": 253
+   "http://127.0.0.1:4180": 251
   },
-  "ranges206": 35,
-  "rangeBytes": 47231329
+  "ranges206": 33,
+  "rangeBytes": 47158082
  },
  "ok": true
 }

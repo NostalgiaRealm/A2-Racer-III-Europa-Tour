@@ -759,6 +759,17 @@ function transparentImage(img) {
   transparentCache.set(img, c);
   return c;
 }
+function blackTransparent(img) {
+  if (!img) return null;
+  let c = blackCache.get(img);
+  if (!c) {
+    c = clipToRegion(img, regionOf(img));
+    c.naturalWidth = c.width;
+    c.naturalHeight = c.height;
+    blackCache.set(img, c);
+  }
+  return c;
+}
 function regionOf(img) {
   const c = document.createElement("canvas");
   c.width = img.naturalWidth;
@@ -770,6 +781,25 @@ function regionOf(img) {
   for (let i = 0; i < r.inside.length; i++) r.inside[i] = d[i * 4] | d[i * 4 + 1] | d[i * 4 + 2] ? 1 : 0;
   return r;
 }
+function clipToRegion(img, r) {
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth;
+  c.height = img.naturalHeight;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height);
+  for (let y = 0; y < c.height; y++) {
+    for (let x = 0; x < c.width; x++) if (x >= r.w || y >= r.h || !r.inside[y * r.w + x]) d.data[(y * c.width + x) * 4 + 3] = 0;
+  }
+  g.putImageData(d, 0, 0);
+  return c;
+}
+function textMetrics(g, font) {
+  const w = WIN_METRICS[font.face];
+  if (w) return { asc: Math.round(w[0] * font.px), desc: Math.round(w[1] * font.px) };
+  const m = g.measureText("Hg");
+  return { asc: m.fontBoundingBoxAscent ?? font.px * 0.8, desc: m.fontBoundingBoxDescent ?? font.px * 0.2 };
+}
 function drawText(g, font, text, r, h = 0, v = 0) {
   const s = String(text ?? "");
   if (!s) return;
@@ -777,20 +807,19 @@ function drawText(g, font, text, r, h = 0, v = 0) {
   g.fillStyle = font.cssColor;
   g.textBaseline = "alphabetic";
   const m = g.measureText(s);
-  const asc = m.fontBoundingBoxAscent ?? font.px * 0.8;
-  const desc = m.fontBoundingBoxDescent ?? font.px * 0.2;
+  const { asc, desc } = textMetrics(g, font);
   const th = asc + desc;
   let x = r.x;
   if (h === 1) x = r.x + Math.floor((r.w - m.width) / 2);
   else if (h === 2) x = r.x + r.w - m.width;
   let y = r.y;
-  if (v === 1) y = r.y + Math.floor((r.h - th) / 2);
+  if (v === 1) y = r.y + Math.floor(r.h / 2) - Math.floor(th / 2);
   else if (v === 2) y = r.y + r.h - th;
   g.fillText(s, x, y + asc);
 }
 function wrapLines(g, text, width) {
   const out = [];
-  for (const para of String(text).split(/\r?\n/)) {
+  for (const para of String(text).split(LINE_BREAK)) {
     const words = para.split(" ");
     let line = "";
     for (const w of words) {
@@ -850,7 +879,7 @@ function mergedTree(forms, className) {
   }
   return root;
 }
-var W, H, NAMED, Ini, MenuAssets, measureCanvas, transparentCache, Font, menuFace, pointsToPx, Component, DaviImage, DaviLabel, GraphicDef, STATE_NAMES, DaviButton, StatusIndicator, Grid, Slider, Animate, Shape2, Memo, Edit, KINDS, WINDOWED, CAPS_CLASSES, PARENT, ROOT_CLASSES, DaviForm, CAPS_KEYS;
+var W, H, NAMED, Ini, MenuAssets, measureCanvas, transparentCache, blackCache, WIN_METRICS, LINE_BREAK, Font, menuFace, pointsToPx, Component, DaviImage, DaviLabel, GraphicDef, STATE_NAMES, DaviButton, StatusIndicator, Grid, Slider, Animate, Shape2, Memo, Edit, KINDS, WINDOWED, CAPS_CLASSES, PARENT, ROOT_CLASSES, DaviForm, CAPS_KEYS;
 var init_davi = __esm({
   "source/menu/davi.js"() {
     init_fetch_retry();
@@ -902,7 +931,7 @@ var init_davi = __esm({
           const eq = line.indexOf("=");
           if (eq < 0 || !cur) continue;
           const key = line.slice(0, eq).trim().toLowerCase();
-          if (!cur.has(key)) cur.set(key, line.slice(eq + 1).replace(/\s+$/, ""));
+          if (!cur.has(key)) cur.set(key, line.slice(eq + 1).trim());
         }
       }
       get(section, key, def = void 0) {
@@ -995,7 +1024,10 @@ var init_davi = __esm({
         const url = this.soundUrl(ref);
         let p = this.sounds.get(url);
         if (!p) {
-          p = fetchOk(url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).catch(() => null);
+          p = fetchOk(url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).catch(() => {
+            this.sounds.delete(url);
+            return null;
+          });
           this.sounds.set(url, p);
         }
         return p;
@@ -1013,7 +1045,13 @@ var init_davi = __esm({
     __name(measureContext, "measureContext");
     transparentCache = /* @__PURE__ */ new WeakMap();
     __name(transparentImage, "transparentImage");
+    blackCache = /* @__PURE__ */ new WeakMap();
+    __name(blackTransparent, "blackTransparent");
     __name(regionOf, "regionOf");
+    __name(clipToRegion, "clipToRegion");
+    WIN_METRICS = { HandelGotDLig: [1840 / 2048, 394 / 2048], "Square721 Ex BT": [1962 / 2048, 483 / 2048] };
+    __name(textMetrics, "textMetrics");
+    LINE_BREAK = /\r\n|\n\r|\n|\r/;
     Font = class _Font {
       static {
         __name(this, "Font");
@@ -1177,10 +1215,10 @@ var init_davi = __esm({
         if (!this.autoSize || this.wordWrap) return;
         const g = measureContext();
         g.font = this.font.css();
-        const lines = String(this.caption).replace(/&(.)/g, "$1").split(/\r?\n/);
+        const lines = String(this.caption).replace(/&(.)/g, "$1").split(LINE_BREAK);
         const tw = Math.ceil(Math.max(0, ...lines.map((l) => g.measureText(l).width)));
-        const m = g.measureText("Hg");
-        const lh = Math.ceil((m.fontBoundingBoxAscent ?? this.font.px * 0.8) + (m.fontBoundingBoxDescent ?? this.font.px * 0.2));
+        const m = textMetrics(g, this.font);
+        const lh = Math.ceil(m.asc + m.desc);
         if (this.alignment === "taRightJustify") this.x += this.w - tw;
         this.w = tw;
         this.h = lh * lines.length;
@@ -1216,11 +1254,10 @@ var init_davi = __esm({
         g.font = this.font.css();
         g.fillStyle = this.font.cssColor;
         g.textBaseline = "alphabetic";
-        const m = g.measureText("Hg");
-        const asc = m.fontBoundingBoxAscent ?? this.font.px * 0.8;
-        const lineH = asc + (m.fontBoundingBoxDescent ?? this.font.px * 0.2);
+        const { asc, desc } = textMetrics(g, this.font);
+        const lineH = asc + desc;
         const text = this.caption.replace(/&(.)/g, "$1");
-        const lines = this.wordWrap ? wrapLines(g, text, this.w) : text.split(/\r?\n/);
+        const lines = this.wordWrap ? wrapLines(g, text, this.w) : text.split(LINE_BREAK);
         const width = this.w;
         let y = this.y;
         const total = lines.length * lineH;
@@ -1262,7 +1299,10 @@ var init_davi = __esm({
             this.h = this.region.h;
           }));
         }
-        this.ready = Promise.all(jobs);
+        this.ready = Promise.all(jobs).then(() => {
+          if (!this.region) return;
+          for (const [s, img] of Object.entries(this.states)) if (img) this.states[s] = clipToRegion(img, this.region);
+        });
       }
       hit(x, y) {
         if (!this.region) return true;
@@ -1359,7 +1399,7 @@ var init_davi = __esm({
         if (!this.caption) return;
         const f = this.font.clone();
         if (s === 4 && !this.isCheck) f.color = this.disabledColor;
-        drawText(g, f, this.caption.replace(/&(.)/g, "$1"), { x: this.x, y: this.y, w: img ? img.naturalWidth : this.w, h: img ? img.naturalHeight : this.h }, 1, 1);
+        drawText(g, f, this.caption.replace(/&(.)/g, "$1"), { x: this.x, y: this.y, w: img ? img.naturalWidth || img.width : this.w, h: img ? img.naturalHeight || img.height : this.h }, 1, 1);
       }
       /** Click: a check box toggles, a radio only checks, then OnClick, then ModalResult. */
       click() {
@@ -1580,7 +1620,11 @@ var init_davi = __esm({
         return true;
       }
       draw(g) {
-        if (this.back) g.drawImage(this.back, this.x, this.y);
+        if (this.back) {
+          const w = Math.min(this.w, this.back.naturalWidth);
+          const h = Math.min(this.h, this.back.naturalHeight);
+          g.drawImage(this.back, 0, 0, w, h, this.x, this.y, w, h);
+        }
         const n = this.needle();
         let s = 0;
         if (!this.enabled) s = 4;
@@ -1823,7 +1867,8 @@ var init_davi = __esm({
           if (dot < 0) continue;
           const name = k.slice(0, dot);
           if (!own.has(name)) own.set(name, {});
-          own.get(name)[fix(k.slice(dot + 1))] = v;
+          const prop = fix(k.slice(dot + 1));
+          own.get(name)[prop] = /Color$/.test(prop) && defaults[fix(v)] !== void 0 ? defaults[fix(v)] : v;
         }
         for (const c of this.components) {
           if (!CAPS_CLASSES.has(c.cls)) continue;
@@ -2300,7 +2345,7 @@ var init_model = __esm({
           open: [true, false, false],
           checkpointMoney: 0,
           radarBonus: 0,
-          standings: [0, 1, 2].map((l) => ({ state: 0, slot: 0, flags: Array.from({ length: 10 }, (_, k) => l === 0 && k === 0 ? 1 : 0), tracks: [], points: [] }))
+          standings: [0, 1, 2].map(() => ({ state: 0, slot: 0, flags: Array.from({ length: 10 }, (_, k) => k < 6 ? 1 : 0), tracks: [], points: [] }))
         };
         s.qr = { car: 0, league: 0, track: 0, laps: 3 };
         s.tt = { car: 0, league: 0, track: 0, laps: 0 };
@@ -2353,7 +2398,9 @@ var init_model = __esm({
         t.standings = [0, 1, 2].map(() => ({
           state: r.i32() & 255,
           slot: r.i32(),
-          flags: Array.from({ length: 10 }, () => r.u8()),
+          // Showroom cars: 0..5 are open in every group from the start (0x46cfca), 6 and 7 are won. Port
+          // versions up to 1.1.8 saved new players with only Groep A's first car open.
+          flags: Array.from({ length: 10 }, (_, k) => k < 6 ? r.u8() | 1 : r.u8()),
           tracks: r.list((rr) => ({ results: rr.list(racerResult), laps: rr.ints() })),
           points: r.list((rr) => ({ points: rr.i32(), isPlayer: rr.u8() !== 0, league: rr.i32() & 255, car: rr.i32() & 255 }))
         }));
@@ -2664,13 +2711,27 @@ function volumeGain(vol) {
   const att = Math.min(4e3, Math.max(100, Math.round(100 * 40 ** ((100 - vol) / 100))));
   return 10 ** (-att / 2e3);
 }
-var isInteractive, MenuRuntime;
+var isInteractive, EXTERNAL_WAVES, MenuRuntime;
 var init_runtime = __esm({
   "source/menu/runtime.js"() {
     init_davi();
     __name(vkOf2, "vkOf");
     __name(volumeGain, "volumeGain");
     isInteractive = /* @__PURE__ */ __name((c) => c instanceof DaviButton || c instanceof Slider || c instanceof Grid || c instanceof Edit || c instanceof Memo || c instanceof DaviImage && c.onDblClick, "isInteractive");
+    EXTERNAL_WAVES = {
+      wavTUmotor: "motor.wav",
+      wavTUgears: "gears.wav",
+      wavTUbrakes: "brakes.wav",
+      wavTUturbo: "turbo.wav",
+      wavTUTires: "tires.wav",
+      wavMotorBeforeTurbo: "bturbo.wav",
+      wavWelcome1: "welcome1.wav",
+      wavWelcome2: "welcome2.wav",
+      wavWelcome3: "welcome3.wav",
+      wavFinLeague1: "finish1.wav",
+      wavFinLeague2: "finish2.wav",
+      wavFinLeague3: "finish3.wav"
+    };
     MenuRuntime = class {
       static {
         __name(this, "MenuRuntime");
@@ -2685,6 +2746,7 @@ var init_runtime = __esm({
         this.modals = [];
         this.defs = /* @__PURE__ */ new Map();
         this.waves = {};
+        this.playing = /* @__PURE__ */ new Set();
         this.dirty = true;
         this.scale = 1;
         this.offX = 0;
@@ -2705,6 +2767,7 @@ var init_runtime = __esm({
           if (node.class === "TDaviGraphicDef") this.defs.set("Data." + node.name, new GraphicDef(this, node));
           if (node.class === "TDaviWave" && node.props.WavFileData) this.waves[node.name] = node.props.WavFileData;
         }
+        Object.assign(this.waves, EXTERNAL_WAVES);
         await Promise.all(Array.from(this.defs.values(), (d) => d.ready));
         this.bind();
       }
@@ -3206,13 +3269,35 @@ var init_runtime = __esm({
       }
       /** PlaySfx 0x44e454: only with sound, and with SFX on when there is a player; at the SFX volume. */
       async playSfx(ref, vol) {
-        if (!this.data || !this.data.soundOn) return;
+        if (!this.data || !this.data.soundOn) return null;
         const st = this.settings;
-        if (st && !st.sfxOn) return;
-        await this.playBuffer(ref, st ? volumeGain(vol ?? st.sfxVolume) : 1, false);
+        if (st && !st.sfxOn) return null;
+        return this.playBuffer(ref, st ? volumeGain(vol ?? st.sfxVolume) : 1, false);
       }
-      playWave(name, vol) {
-        return this.waves[name] ? this.playSfx(this.waves[name], vol) : Promise.resolve();
+      /** Plays a TData wave. It stays in this.playing, also while it still loads, until it ends or stops. */
+      async playWave(name, vol) {
+        if (!this.waves[name]) return;
+        const p = { name, stopped: false, sound: null };
+        this.playing.add(p);
+        p.sound = await this.playSfx(this.waves[name], vol);
+        if (!p.sound) this.playing.delete(p);
+        else if (p.stopped) p.sound.stop();
+        else p.sound.src.onended = () => this.playing.delete(p);
+      }
+      /** 0x44e60c: stops every playing copy of one wave; without a name all of them (0x44e5b8). */
+      stopWave(name) {
+        for (const p of this.playing) {
+          if (name && p.name !== name) continue;
+          p.stopped = true;
+          if (p.sound) p.sound.stop();
+          this.playing.delete(p);
+        }
+      }
+      /** Fetches waves ahead, so a voice starts with its screen (the original reads all at start). */
+      preloadWaves(...names) {
+        const ctx = this.app.getAudioContext();
+        if (!ctx || !this.data || !this.data.soundOn) return;
+        for (const n of names) if (this.waves[n]) this.assets.sound(ctx, this.waves[n]);
       }
       async playBuffer(ref, gainValue, loop) {
         const ctx = this.app.getAudioContext();
@@ -3288,6 +3373,7 @@ var init_runtime = __esm({
         this.listeners.length = 0;
         if (this.edit) this.edit.el.remove();
         this.edit = null;
+        this.stopWave();
         if (this.music && this.music.stop) this.music.stop();
         this.music = null;
         this.stopRepeat();
@@ -3370,7 +3456,7 @@ function iconDrawer(rt) {
     if (cache.has(key)) return cache.get(key);
     cache.set(key, null);
     rt.assets.image(name).then((img) => {
-      cache.set(key, img);
+      cache.set(key, blackTransparent(img));
       rt.dirty = true;
     });
     return null;
@@ -3700,16 +3786,16 @@ var init_base = __esm({
         const s = this.saves[row];
         if (!s) return;
         const font = selected ? grid.fontHighlight : grid.font;
-        if (col === 0) grid.text(g, font, s.name, rect, 0, 0);
-        else if (col === 1) grid.text(g, font, formatMoney(this.data.locale, s.money), rect, 2, 0);
+        if (col === 0) grid.text(g, font, s.name, rect, 0, 1);
+        else if (col === 1) grid.text(g, font, formatMoney(this.data.locale, s.money), rect, 2, 1);
         else if (col === 2) this.drawIcon(g, this.carIcon(s.league, s.car), rect);
-        else grid.text(g, font, dateToStr(s.date), rect, 2, 0);
+        else grid.text(g, font, dateToStr(s.date), rect, 2, 1);
       }
       grdCurrentDrawCell(grid, g, rect, selected, col) {
         const s = this.save;
         if (!s) return;
-        if (col === 0) grid.text(g, grid.font, s.name, rect, 0, 0);
-        else if (col === 1) grid.text(g, grid.font, formatMoney(this.data.locale, s.money), rect, 0, 0);
+        if (col === 0) grid.text(g, grid.font, s.name, rect, 0, 1);
+        else if (col === 1) grid.text(g, grid.font, formatMoney(this.data.locale, s.money), rect, 0, 1);
         else if (col === 2 && s.garage.cars.length) this.drawIcon(g, this.carIcon(s.garageCar.league, s.garageCar.car), rect, 24);
       }
       /** 0x45b4b4: the current player to the first free Save####.rcr. */
@@ -4584,6 +4670,7 @@ var init_tournament = __esm({
         __name(this, "TfrmTournamentMenu");
       }
       FormShow() {
+        this.rt.preloadWaves(...[0, 1, 2].filter((l) => this.ts.open[l] && this.ts.standings[l].state !== 1).map((l) => `wavWelcome${l + 1}`));
         this.setFocus(this.btnLeague1);
       }
       /** EnterLeague 0x467798. */
@@ -4633,17 +4720,14 @@ var init_tournament = __esm({
         this.duckMusic();
         this.idx = this.standing.tracks.length === 0 ? this.L : this.L + 1;
         const first = [48, 52, 56][this.idx];
-        this.voice = null;
-        this.rt.playWave(`wavWelcome${this.idx + 1}`).then((v) => {
-          this.voice = v;
-        });
+        this.rt.playWave(`wavWelcome${this.idx + 1}`);
         this.lblText.setCaption([0, 1, 2, 3].map((k) => d.string(first + k)).join("\n\r"));
         this.lblWelcome.setCaption(d.string(7).replace("%s", String.fromCharCode(65 + this.idx)));
         this.setFocus(this.btnContinue);
       }
       btnContinueClick() {
         this.restoreMusic();
-        if (this.voice) this.voice.stop();
+        this.rt.stopWave(`wavWelcome${this.idx + 1}`);
         this.gotoScreen(this.rt.classes.TfrmLeagueMenu);
       }
     };
@@ -4689,8 +4773,8 @@ var init_tournament = __esm({
         this.aviCurrentCar.setActive(false);
       }
       grdPrizesDrawCell(grid, g, rect, selected, col, row) {
-        if (col === 0) grid.text(g, grid.font, String(row + 1), rect, 0, 0);
-        else grid.text(g, grid.font, formatMoney(this.data.locale, this.league.prize[row] ?? 0), rect, 2, 0);
+        if (col === 0) grid.text(g, grid.font, String(row + 1), rect, 0, 1);
+        else grid.text(g, grid.font, formatMoney(this.data.locale, this.league.prize[row] ?? 0), rect, 2, 1);
       }
       async btnRestartClick() {
         if (await this.rt.dialog(this.data.string(3), DLG_YES_NO, true) !== MR_YES2) return;
@@ -5012,6 +5096,7 @@ var init_tournament = __esm({
         if (this.garage.cars.length) this.selectCar(this.garage.selected);
         this.refresh();
         this.duckMusic();
+        this.rt.preloadWaves(...TUNE_WAVES, "wavMotorBeforeTurbo");
         this.setFocus(this.btnOk);
       }
       FormHide() {

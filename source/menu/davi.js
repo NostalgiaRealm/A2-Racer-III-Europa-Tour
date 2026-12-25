@@ -53,7 +53,7 @@ export class Ini {
       const eq = line.indexOf('=');
       if (eq < 0 || !cur) continue;
       const key = line.slice(0, eq).trim().toLowerCase();
-      if (!cur.has(key)) cur.set(key, line.slice(eq + 1).replace(/\s+$/, ''));
+      if (!cur.has(key)) cur.set(key, line.slice(eq + 1).trim());
     }
   }
 
@@ -162,7 +162,11 @@ export class MenuAssets {
     let p = this.sounds.get(url);
     if (!p) {
       p = fetchOk(url).then((r) => r.arrayBuffer())
-        .then((b) => ctx.decodeAudioData(b)).catch(() => null);
+        .then((b) => ctx.decodeAudioData(b)).catch(() => {
+          // Not kept: the next play tries again.
+          this.sounds.delete(url);
+          return null;
+        });
       this.sounds.set(url, p);
     }
     return p;
@@ -205,7 +209,21 @@ export function transparentImage(img) {
   return c;
 }
 
-/** TDaviGraphicDef's hit region (0x44a0bc): every pixel of RegionBmp that is not black. */
+/** A car icon (0x4702dc): tmFixed with TransparentColor 0, so every black pixel is left out. */
+const blackCache = new WeakMap();
+export function blackTransparent(img) {
+  if (!img) return null;
+  let c = blackCache.get(img);
+  if (!c) {
+    c = clipToRegion(img, regionOf(img));
+    c.naturalWidth = c.width;
+    c.naturalHeight = c.height;
+    blackCache.set(img, c);
+  }
+  return c;
+}
+
+/** TDaviGraphicDef's window region (0x44a0bc): every pixel of RegionBmp that is not black. */
 function regionOf(img) {
   const c = document.createElement('canvas');
   c.width = img.naturalWidth;
@@ -218,7 +236,39 @@ function regionOf(img) {
   return r;
 }
 
+/** A state bitmap cut to the region: SetWindowRgn (0x44ac9c, 0x44aee0) keeps the rest unpainted. */
+function clipToRegion(img, r) {
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth;
+  c.height = img.naturalHeight;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height);
+  for (let y = 0; y < c.height; y++) {
+    for (let x = 0; x < c.width; x++) if (x >= r.w || y >= r.h || !r.inside[y * r.w + x]) d.data[(y * c.width + x) * 4 + 3] = 0;
+  }
+  g.putImageData(d, 0, 0);
+  return c;
+}
+
 // --- fonts ------------------------------------------------------------------------------------------
+
+/**
+ * usWinAscent and usWinDescent per em of the two embedded fonts: GDI's text height and line pitch.
+ * Browsers use hhea, which for HandelGotDLig is 2047/410 of 2048 and sets its text too low.
+ */
+const WIN_METRICS = { HandelGotDLig: [1840 / 2048, 394 / 2048], 'Square721 Ex BT': [1962 / 2048, 483 / 2048] };
+
+/** TEXTMETRIC's ascent and descent in pixels; g.font must be this font. */
+function textMetrics(g, font) {
+  const w = WIN_METRICS[font.face];
+  if (w) return { asc: Math.round(w[0] * font.px), desc: Math.round(w[1] * font.px) };
+  const m = g.measureText('Hg');
+  return { asc: m.fontBoundingBoxAscent ?? font.px * 0.8, desc: m.fontBoundingBoxDescent ?? font.px * 0.2 };
+}
+
+/** DrawText's line breaks: CR, LF, or either pair (the menu itself writes LF CR). */
+const LINE_BREAK = /\r\n|\n\r|\n|\r/;
 
 /** A Windows font. px is |Font.Height|: the character height GDI draws. */
 export class Font {
@@ -266,21 +316,21 @@ export function drawText(g, font, text, r, h = 0, v = 0) {
   g.fillStyle = font.cssColor;
   g.textBaseline = 'alphabetic';
   const m = g.measureText(s);
-  const asc = m.fontBoundingBoxAscent ?? font.px * 0.8;
-  const desc = m.fontBoundingBoxDescent ?? font.px * 0.2;
+  const { asc, desc } = textMetrics(g, font);
   const th = asc + desc;
   let x = r.x;
   if (h === 1) x = r.x + Math.floor((r.w - m.width) / 2);
   else if (h === 2) x = r.x + r.w - m.width;
   let y = r.y;
-  if (v === 1) y = r.y + Math.floor((r.h - th) / 2);
+  // DT_VCENTER takes the two halves apart: half the rect's height less half the text's.
+  if (v === 1) y = r.y + Math.floor(r.h / 2) - Math.floor(th / 2);
   else if (v === 2) y = r.y + r.h - th;
   g.fillText(s, x, y + asc);
 }
 
 export function wrapLines(g, text, width) {
   const out = [];
-  for (const para of String(text).split(/\r?\n/)) {
+  for (const para of String(text).split(LINE_BREAK)) {
     const words = para.split(' ');
     let line = '';
     for (const w of words) {
@@ -436,10 +486,10 @@ export class DaviLabel extends Component {
     if (!this.autoSize || this.wordWrap) return;
     const g = measureContext();
     g.font = this.font.css();
-    const lines = String(this.caption).replace(/&(.)/g, '$1').split(/\r?\n/);
+    const lines = String(this.caption).replace(/&(.)/g, '$1').split(LINE_BREAK);
     const tw = Math.ceil(Math.max(0, ...lines.map((l) => g.measureText(l).width)));
-    const m = g.measureText('Hg');
-    const lh = Math.ceil((m.fontBoundingBoxAscent ?? this.font.px * 0.8) + (m.fontBoundingBoxDescent ?? this.font.px * 0.2));
+    const m = textMetrics(g, this.font);
+    const lh = Math.ceil(m.asc + m.desc);
     if (this.alignment === 'taRightJustify') this.x += this.w - tw;
     this.w = tw;
     this.h = lh * lines.length;
@@ -479,11 +529,10 @@ export class DaviLabel extends Component {
     g.font = this.font.css();
     g.fillStyle = this.font.cssColor;
     g.textBaseline = 'alphabetic';
-    const m = g.measureText('Hg');
-    const asc = m.fontBoundingBoxAscent ?? this.font.px * 0.8;
-    const lineH = asc + (m.fontBoundingBoxDescent ?? this.font.px * 0.2);
+    const { asc, desc } = textMetrics(g, this.font);
+    const lineH = asc + desc;
     const text = this.caption.replace(/&(.)/g, '$1');
-    const lines = this.wordWrap ? wrapLines(g, text, this.w) : text.split(/\r?\n/);
+    const lines = this.wordWrap ? wrapLines(g, text, this.w) : text.split(LINE_BREAK);
     const width = this.w;
     let y = this.y;
     const total = lines.length * lineH;
@@ -500,7 +549,7 @@ export class DaviLabel extends Component {
   }
 }
 
-/** TDaviGraphicDef: state bitmaps, an optional hit region and the press sound (flow.md 4.5). */
+/** TDaviGraphicDef: state bitmaps, an optional window region (drawing and clicks) and the press sound (flow.md 4.5). */
 export class GraphicDef {
   constructor(rt, node) {
     const p = node.props;
@@ -522,7 +571,10 @@ export class GraphicDef {
         this.h = this.region.h;
       }));
     }
-    this.ready = Promise.all(jobs);
+    this.ready = Promise.all(jobs).then(() => {
+      if (!this.region) return;
+      for (const [s, img] of Object.entries(this.states)) if (img) this.states[s] = clipToRegion(img, this.region);
+    });
   }
 
   hit(x, y) {
@@ -629,7 +681,7 @@ export class DaviButton extends Component {
     if (!this.caption) return;
     const f = this.font.clone();
     if (s === 4 && !this.isCheck) f.color = this.disabledColor;
-    drawText(g, f, this.caption.replace(/&(.)/g, '$1'), { x: this.x, y: this.y, w: img ? img.naturalWidth : this.w, h: img ? img.naturalHeight : this.h }, 1, 1);
+    drawText(g, f, this.caption.replace(/&(.)/g, '$1'), { x: this.x, y: this.y, w: img ? img.naturalWidth || img.width : this.w, h: img ? img.naturalHeight || img.height : this.h }, 1, 1);
   }
 
   /** Click: a check box toggles, a radio only checks, then OnClick, then ModalResult. */
@@ -872,7 +924,12 @@ export class Slider extends Component {
   }
 
   draw(g) {
-    if (this.back) g.drawImage(this.back, this.x, this.y);
+    if (this.back) {
+      // Cut to the control: the player list's scroll bar has a taller picture (235) than itself (223).
+      const w = Math.min(this.w, this.back.naturalWidth);
+      const h = Math.min(this.h, this.back.naturalHeight);
+      g.drawImage(this.back, 0, 0, w, h, this.x, this.y, w, h);
+    }
     const n = this.needle();
     let s = 0;
     if (!this.enabled) s = 4;
@@ -1162,7 +1219,10 @@ export class DaviForm {
       if (dot < 0) continue;
       const name = k.slice(0, dot);
       if (!own.has(name)) own.set(name, {});
-      own.get(name)[fix(k.slice(dot + 1))] = v;
+      const prop = fix(k.slice(dot + 1));
+      // "FontColor=HighlightColor" (lblPosition, grdCurrent) names another [DEFAULT] key: yellow in
+      // the original.
+      own.get(name)[prop] = /Color$/.test(prop) && defaults[fix(v)] !== undefined ? defaults[fix(v)] : v;
     }
     for (const c of this.components) {
       if (!CAPS_CLASSES.has(c.cls)) continue;

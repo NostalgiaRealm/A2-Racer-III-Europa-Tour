@@ -1,0 +1,62 @@
+{
+ "tour": 1,
+ "track": "M25 South",
+ "league": 0,
+ "browser": "firefox 146.0.1",
+ "steps": [
+  "intro plays",
+  "new player, race menu",
+  "quick race: league 0 track 0 laps 1",
+  "start info",
+  "menu hand-off game.ini {\"etappe\":\"1\",\"league\":\"0\",\"car\":\"0\",\"laps\":\"1\",\"traffic\":\"1\",\"police\":\"1\",\"opponents\":\"1\"}",
+  "race running",
+  "video: {\"resolution\":3,\"lowMode\":null,\"renderSize\":{\"width\":1366,\"height\":768,\"limited\":false,\"scale\":1,\"wantedWidth\":1366,\"wantedHeight\":768,\"maxSize\":16384,\"msaaList\":[2,4,8],\"fallback\":\"\",\"samples\":0},\"css\":[1366,768],\"dpr\":1,\"setting\":\"auto\"}",
+  "race ended after 244 s real time; 233 sounds and 774 loops started; audio running",
+  "race wrote game.ini [PLAYER] finished=1 damage=42 money=0 radarbonus=0 checkpoint_money=0 tracktime=454067 lapcount=1 position=6",
+  "after the race: TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu",
+  "money 0",
+  "requests by origin {\"http://127.0.0.1:4181\":243}; 24 range answers (206), 46090075 bytes"
+ ],
+ "errors": [],
+ "video": {
+  "resolution": 3,
+  "lowMode": null,
+  "renderSize": {
+   "width": 1366,
+   "height": 768,
+   "limited": false,
+   "scale": 1,
+   "wantedWidth": 1366,
+   "wantedHeight": 768,
+   "maxSize": 16384,
+   "msaaList": [
+    2,
+    4,
+    8
+   ],
+   "fallback": "",
+   "samples": 0
+  },
+  "css": [
+   1366,
+   768
+  ],
+  "dpr": 1,
+  "setting": "auto"
+ },
+ "race": {
+  "realSeconds": 244,
+  "sounds": 233,
+  "loops": 774,
+  "audioContext": "running",
+  "messages": []
+ },
+ "traffic": {
+  "origins": {
+   "http://127.0.0.1:4181": 243
+  },
+  "ranges206": 24,
+  "rangeBytes": 46090075
+ },
+ "ok": true
+}

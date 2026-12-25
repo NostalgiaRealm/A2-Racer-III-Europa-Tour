@@ -1,0 +1,17 @@
+ok   T2 button edges {"screen":"TfrmPlayerName","scale":1,"buttons":1,"drawn":6962,"outside":0}
+ok   T2 button edges {"screen":"TfrmRaceMenu","scale":1,"buttons":7,"drawn":270393,"outside":0}
+ok   T2 button edges {"screen":"TfrmQuickRaceMenu","scale":1,"buttons":17,"drawn":181327,"outside":0}
+ok   T2 button edges {"screen":"TfrmTimeTrialMenu","scale":1,"buttons":13,"drawn":169908,"outside":0}
+ok   T2 button edges {"screen":"TfrmTournamentMenu","scale":1,"buttons":7,"drawn":143947,"outside":0}
+ok   T2 button edges {"screen":"TfrmWelcomeLeague","scale":1,"buttons":3,"drawn":46750,"outside":0}
+ok   T2 button edges {"screen":"TfrmLeagueMenu","scale":1,"buttons":10,"drawn":203262,"outside":0}
+ok   T2 button edges {"screen":"TfrmGarage","scale":1,"buttons":9,"drawn":115503,"outside":0}
+ok   T2 button edges {"screen":"TfrmShowRoom","scale":1,"buttons":8,"drawn":104704,"outside":0}
+ok   T2 button edges {"screen":"TfrmOptionsMenuSide","scale":1,"buttons":6,"drawn":119650,"outside":0}
+ok   T2 button edges {"screen":"TfrmPlayerMenu","scale":1,"buttons":8,"drawn":168250,"outside":0}
+ok   T2 button edges {"screen":"TfrmSettingsMenu","scale":1,"buttons":11,"drawn":101854,"outside":0}
+ok   T2 button edges {"screen":"TfrmControlsMenu","scale":1,"buttons":5,"drawn":95344,"outside":0}
+ok   T2 button edges {"screen":"TfrmFinishedLeague1","scale":1,"buttons":3,"drawn":46722,"outside":0}
+ok   T2 button edges {"screen":"TfrmTryAgain","scale":1,"buttons":4,"drawn":70992,"outside":0}
+ok   T2 24 car icons without a black box 
+PASS T2 chromium

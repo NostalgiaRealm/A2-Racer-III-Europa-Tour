@@ -1,7 +1,7 @@
 // The menu's general screens: dialogs, intro, race menu, start info, help, player and options.
 // Behaviour: docs/menu/flow.md (sections 7-13) and docs/menu/options-components.md (2-6).
 import { fileUrl } from '../../files.js';
-import { DaviForm, Ini, decodeText, drawText } from '../davi.js';
+import { DaviForm, Ini, blackTransparent, decodeText, drawText } from '../davi.js';
 import { MENU_DIR, SaveGame } from '../model.js';
 
 const MR_OK = 1;
@@ -398,17 +398,17 @@ export class TfrmPlayerMenu extends TGameMenuScreen {
     const s = this.saves[row];
     if (!s) return;
     const font = selected ? grid.fontHighlight : grid.font;
-    if (col === 0) grid.text(g, font, s.name, rect, 0, 0);
-    else if (col === 1) grid.text(g, font, formatMoney(this.data.locale, s.money), rect, 2, 0);
+    if (col === 0) grid.text(g, font, s.name, rect, 0, 1);
+    else if (col === 1) grid.text(g, font, formatMoney(this.data.locale, s.money), rect, 2, 1);
     else if (col === 2) this.drawIcon(g, this.carIcon(s.league, s.car), rect);
-    else grid.text(g, font, dateToStr(s.date), rect, 2, 0);
+    else grid.text(g, font, dateToStr(s.date), rect, 2, 1);
   }
 
   grdCurrentDrawCell(grid, g, rect, selected, col) {
     const s = this.save;
     if (!s) return;
-    if (col === 0) grid.text(g, grid.font, s.name, rect, 0, 0);
-    else if (col === 1) grid.text(g, grid.font, formatMoney(this.data.locale, s.money), rect, 0, 0);
+    if (col === 0) grid.text(g, grid.font, s.name, rect, 0, 1);
+    else if (col === 1) grid.text(g, grid.font, formatMoney(this.data.locale, s.money), rect, 0, 1);
     else if (col === 2 && s.garage.cars.length) this.drawIcon(g, this.carIcon(s.garageCar.league, s.garageCar.car), rect, 24);
   }
 
@@ -751,7 +751,7 @@ export function iconDrawer(rt) {
     if (cache.has(key)) return cache.get(key);
     cache.set(key, null);
     rt.assets.image(name).then((img) => {
-      cache.set(key, img);
+      cache.set(key, blackTransparent(img));
       rt.dirty = true;
     });
     return null;

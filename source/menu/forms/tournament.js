@@ -57,6 +57,7 @@ class TournamentScreen extends TGameMenuScreen {
 
 export class TfrmTournamentMenu extends TournamentScreen {
   FormShow() {
+    this.rt.preloadWaves(...[0, 1, 2].filter((l) => this.ts.open[l] && this.ts.standings[l].state !== 1).map((l) => `wavWelcome${l + 1}`));
     this.setFocus(this.btnLeague1);
   }
 
@@ -114,8 +115,7 @@ export class TfrmWelcomeLeague extends TournamentScreen {
     // After a won league TS.current is still the old one; the league menu advances it.
     this.idx = this.standing.tracks.length === 0 ? this.L : this.L + 1;
     const first = [48, 52, 56][this.idx];
-    this.voice = null;
-    this.rt.playWave(`wavWelcome${this.idx + 1}`).then((v) => { this.voice = v; });
+    this.rt.playWave(`wavWelcome${this.idx + 1}`);
     this.lblText.setCaption([0, 1, 2, 3].map((k) => d.string(first + k)).join('\n\r'));
     this.lblWelcome.setCaption(d.string(7).replace('%s', String.fromCharCode(65 + this.idx)));
     this.setFocus(this.btnContinue);
@@ -123,7 +123,7 @@ export class TfrmWelcomeLeague extends TournamentScreen {
 
   btnContinueClick() {
     this.restoreMusic();
-    if (this.voice) this.voice.stop();
+    this.rt.stopWave(`wavWelcome${this.idx + 1}`);
     this.gotoScreen(this.rt.classes.TfrmLeagueMenu);
   }
 }
@@ -173,8 +173,8 @@ export class TfrmLeagueMenu extends TournamentScreen {
   }
 
   grdPrizesDrawCell(grid, g, rect, selected, col, row) {
-    if (col === 0) grid.text(g, grid.font, String(row + 1), rect, 0, 0);
-    else grid.text(g, grid.font, formatMoney(this.data.locale, this.league.prize[row] ?? 0), rect, 2, 0);
+    if (col === 0) grid.text(g, grid.font, String(row + 1), rect, 0, 1);
+    else grid.text(g, grid.font, formatMoney(this.data.locale, this.league.prize[row] ?? 0), rect, 2, 1);
   }
 
   async btnRestartClick() {
@@ -522,6 +522,7 @@ export class TfrmGarage extends TournamentScreen {
     if (this.garage.cars.length) this.selectCar(this.garage.selected);
     this.refresh();
     this.duckMusic();
+    this.rt.preloadWaves(...TUNE_WAVES, 'wavMotorBeforeTurbo');
     this.setFocus(this.btnOk);
   }
 

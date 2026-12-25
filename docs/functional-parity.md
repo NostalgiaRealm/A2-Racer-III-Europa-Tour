@@ -42,6 +42,39 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 
 ### Fixed
 
+#### P-18 The menu's voices were never played (reported by a player 2026-12-25, fixed in 1.1.9)
+
+- **Affected:** both tours, all browsers and desktop builds, every release up to 1.1.8. Port bug.
+- **Original (C, code and a run):** menu.exe's TData holds twelve TDaviWave components without data and fills them from MenuData at start (`0x44e93c`; Tour 2 the same list): motor, gears, brakes, turbo and tires (upgrade bought), bturbo (turbo before engine), welcome1-3 (group opened) and finish1-3 (Groep A, Groep B, tournament won). Tour 1's menu.exe under Wine, its sound recorded: `WELCOME1.wav` on opening Groep A (correlation 0.992) and `MOTOR.wav` on buying the engine (0.982).
+- **Reproduction:** new player, Toernooi, Groep A: silence. Garage, engine, Kopen: silence.
+- **Cause:** `source/menu/runtime.js` registered only waves with data inside the form file, and playing an unknown wave did nothing. The handle for stopping the welcome was not passed on either.
+- **Fix:** the twelve files are registered by component name; the welcome stops on Verder (`0x44e60c`), all voices stop when the menu closes for a race (`0x44e5b8`). They are fetched when the tournament menu or the garage opens, so they start with the screen.
+- **Regression check:** `node tools/check-menu-voices.mjs`: all twelve, the stop, and silence with Effecten off. 1.1.8 fails it.
+
+#### P-19 Regular showroom cars were locked (reported by a player 2026-12-25, fixed in 1.1.9)
+
+- **Affected:** both tours, every player made by the port up to 1.1.8. Port bug.
+- **Reproduction:** Groep B with £83,705: the Astan Mortin of £69,000 shows "Geen toegang: je hebt 69.000 pond nodig …" and Kopen is grey. The same for every regular car but Groep A's first.
+- **Original (C, code, save file and a run):** cars are not unlocked by saving money. CreateNew (`0x46cfca`; Tour 2 `0x46c27a`) opens cars 0 to 5 in all three groups; a player just made by the original has flags `1111110000` three times in Current.rcr, and its showroom shows the second car with £0. Only the price limits buying ("not enough money"). The lock text belongs to the bonus and tournament car, and to Quick Race, whose cars do open by money (SetMoney `0x46d520`; the port had that right).
+- **Cause:** the port's CreateNew kept only the single call after that loop (Groep A, car 0).
+- **Fix:** `source/menu/model.js`: new players get all six. Saves are repaired as they are read (cars 0 to 5 open, 6 and 7 as saved), which is what every save of the original already has.
+- **Regression check:** `node tools/check-menu-voices.mjs`: flags of a new player and of a save as 1.1.8 wrote it, a refusal without money, a car bought in Groep B, saved, page reloaded, still there, and a race started with it.
+
+#### P-20 Black areas around buttons and car pictures (reported 2026-12-25, fixed in 1.1.9)
+
+- **Affected:** both tours, all menu screens, up to 1.1.8. Port bug.
+- **Original (C, code and a run):** a button is a window cut to its definition's RegionBmp (SetWindowRgn, `0x44ac9c`, `0x44aee0`); the corners of its bitmap never show. Car icons are bitmaps with TransparentColor 0 (`0x4702dc`).
+- **Cause:** the port used the region for clicks only and drew the whole bitmap; the player list and the result lists drew the icons opaque. The player list's scroll bar drew its whole picture (235 pixels) in a control of 223.
+- **Fix:** `source/menu/davi.js`: button and slider bitmaps are cut to the region once, icons lose their black, the scroll bar's picture is cut to the control.
+- **Regression check:** `node tools/check-menu-buttons.mjs`: 15 screens, each drawn with and without its buttons in all five states; no pixel outside a region may change. 1.1.8 fails on 14 of the 15 (11,122 pixels on the race menu); 1.1.9 has 0. Side by side with the original: `evidence/menu-original/`.
+
+#### P-21 Menu text off its place or colour (found 2026-12-25 in the same comparison, fixed in 1.1.9)
+
+- **Affected:** both tours, up to 1.1.8. Port bugs, cosmetic.
+- **Differences and causes (C):** titles 4 pixels low and lines 2 too far apart (browsers take HandelGotDLig's hhea metrics, Windows its usWin ones); an indent on every new line of the welcome text (the menu breaks lines with LF CR); "Help" 4 pixels off (leading blanks in MenuCaps.ini, which Windows drops); the start position and current player white, not yellow (`FontColor=HighlightColor` names another key); prize money, saved players and the current player at the top of their rows instead of the middle (`0x451cf4` with vAlign 1).
+- **Fix:** `source/menu/davi.js` and the grids in `forms/base.js` and `forms/tournament.js`.
+- **Check:** eleven Tour 1 screens of the original under Wine next to the port at 640×480 (`evidence/menu-original/`). Letters can still differ by a pixel: the browser draws them, not GDI.
+
 #### P-16 A name typed straight after the intro was lost (found 2026-12-21, fixed in 1.1.8)
 
 - **Affected:** both tours, all browsers, the web and desktop builds up to 1.1.7. Port bug; the original is not affected (Windows queues the keys and hands them to the focused edit box once the form is shown).
@@ -168,6 +201,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 | 1.1.6 → 1.1.7 | Live switch (games.nostalgiarealm.com, 2026-12-21 03:39 CET) | Pass | Pass (player name: see below) | Pass | Pass from the client side; server log not read | Pass |
 | 1.1.7 → 1.1.8 | Staging (same HTTPS URL, the live 1.1.7 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
 | 1.1.7 → 1.1.8 | Live switch (games.nostalgiarealm.com, 2026-12-21 15:04 CET) | Pass | Pass | Pass | Pass from the client side; server log not read | Pass |
+| 1.1.8 → 1.1.9 | Staging (same HTTPS URL, the live 1.1.8 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `404` | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 
@@ -202,3 +236,4 @@ Server log across all three: every `If-Range` matched the current `ETag`; `206` 
 | 1.1.7 | 2 | 122 (release build) | Starts after 16.6 s, 27 refused | Same |
 | 1.1.8 | 1 | 103 (release build) | Starts after 17.4 s, 22 refused | [validation.md](validation.md), "Release 1.1.8" |
 | 1.1.8 | 2 | 122 (release build) | Starts after 17.3 s, 27 refused | Same |
+| 1.1.9 | 1, 2 | 103, 122 (release build) | Both start, 22 and 27 refused | [validation.md](validation.md), "Release 1.1.9" |

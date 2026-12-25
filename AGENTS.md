@@ -114,6 +114,8 @@ Each check is separate; don't present one as proof of another. Results are in do
 | `node tools/check-players-3d.mjs` | The one-time switch of saved players to 3D (Node, no browser) |
 | `node tools/check-route.mjs --tour 1` | The representative route with real keys: fresh profile, race left and race finished on M25 South, results, exit, relaunch, save compared |
 | `node tools/check-name-typeahead.mjs [--tour N] [--browser …]` | A name typed straight after the intro reaches the new-player box (P-16) |
+| `node tools/check-menu-voices.mjs [--tour N] [--browser …]` | The menu's twelve voices, the showroom's open cars for new and older players, a car bought, saved, reloaded and raced (P-18, P-19) |
+| `node tools/check-menu-buttons.mjs [--tour N] [--browser …]` | Nothing of a button drawn outside its shape on 15 menu screens, in five states; car icons without a black box (P-20) |
 | `node tools/check-android.mjs --tour N` | Android Chrome in an emulator (CDP on 9222, `adb reverse` to 4181): touch wheel, pairwise overlap of touch controls, rotation during play, cogwheel, three fingers |
 | `node tools/check-android-loading.mjs` | Slow Android loading: CPU 4× and 9 Mbit/s together; cold start, cached restart, track change; requests and bytes per phase |
 | `node tools/check-range-cache.mjs --tour N [--browser …]` | Archive ranges kept in Cache Storage per release; gzip copies of track files used |

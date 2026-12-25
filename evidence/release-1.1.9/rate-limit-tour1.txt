@@ -1,0 +1,7 @@
+ok   the race starts after 18.2 s
+ok   the limit was reached 22 of 103 requests refused
+ok   the race still runs 15 s later
+ok   archive parts match the files 23 parts, 0 wrong
+ok   no synchronous reads 0
+ok   no errors on the page 
+requests {"atStart":{"requests":103,"refused":22,"archive":43,"peak":60},"atEnd":{"requests":103,"refused":22,"archive":43,"peak":60}}

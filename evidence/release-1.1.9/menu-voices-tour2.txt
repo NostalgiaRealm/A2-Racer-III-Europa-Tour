@@ -1,0 +1,23 @@
+ok   T2 new player: showroom cars 1111110000 1111110000 1111110000
+ok   T2 voice welcome1.wav (12.59 s) 
+ok   T2 the welcome stops on Verder 
+ok   T2 without money: refused with a message 
+ok   T2 voice bturbo.wav (2.66 s) 
+ok   T2 voice motor.wav (1.43 s) 
+ok   T2 voice tires.wav (1.51 s) 
+ok   T2 voice turbo.wav (1.14 s) 
+ok   T2 voice brakes.wav (1.28 s) 
+ok   T2 voice gears.wav (1.77 s) 
+ok   T2 silent with Effecten off 
+ok   T2 voice finish1.wav (6.06 s) 
+ok   T2 voice finish2.wav (5.96 s) 
+ok   T2 voice welcome2.wav (13.28 s) 
+ok   T2 voice welcome3.wav (15.77 s) 
+ok   T2 voice finish3.wav (10.55 s) 
+ok   T2 old save: regular cars open, the bonus car kept 1111110000 1111111000 1111110000
+ok   T2 Groep B car 3 for sale {"name":"Rolf GTI","price":69000,"buy":true}
+ok   T2 car bought {"money":14705,"cars":["1/0","1/2"],"selected":1}
+ok   T2 the same after save and reload 
+ok   T2 a race starts with it 
+PASS T2 chromium
+exit 0

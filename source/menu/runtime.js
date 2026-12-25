@@ -29,6 +29,13 @@ export function volumeGain(vol) {
 
 const isInteractive = (c) => c instanceof DaviButton || c instanceof Slider || c instanceof Grid || c instanceof Edit || c instanceof Memo || (c instanceof DaviImage && c.onDblClick);
 
+/** TData's voices: no data in the DFM, read from MenuData at start (0x44e93c; Tour 2 the same). */
+const EXTERNAL_WAVES = {
+  wavTUmotor: 'motor.wav', wavTUgears: 'gears.wav', wavTUbrakes: 'brakes.wav', wavTUturbo: 'turbo.wav', wavTUTires: 'tires.wav',
+  wavMotorBeforeTurbo: 'bturbo.wav', wavWelcome1: 'welcome1.wav', wavWelcome2: 'welcome2.wav', wavWelcome3: 'welcome3.wav',
+  wavFinLeague1: 'finish1.wav', wavFinLeague2: 'finish2.wav', wavFinLeague3: 'finish3.wav',
+};
+
 export class MenuRuntime {
   constructor(app, assets) {
     this.app = app;
@@ -40,6 +47,7 @@ export class MenuRuntime {
     this.modals = [];
     this.defs = new Map();
     this.waves = {};
+    this.playing = new Set();
     this.dirty = true;
     this.scale = 1;
     this.offX = 0;
@@ -61,6 +69,7 @@ export class MenuRuntime {
       if (node.class === 'TDaviGraphicDef') this.defs.set('Data.' + node.name, new GraphicDef(this, node));
       if (node.class === 'TDaviWave' && node.props.WavFileData) this.waves[node.name] = node.props.WavFileData;
     }
+    Object.assign(this.waves, EXTERNAL_WAVES);
     await Promise.all(Array.from(this.defs.values(), (d) => d.ready));
     this.bind();
   }
@@ -604,14 +613,38 @@ export class MenuRuntime {
 
   /** PlaySfx 0x44e454: only with sound, and with SFX on when there is a player; at the SFX volume. */
   async playSfx(ref, vol) {
-    if (!this.data || !this.data.soundOn) return;
+    if (!this.data || !this.data.soundOn) return null;
     const st = this.settings;
-    if (st && !st.sfxOn) return;
-    await this.playBuffer(ref, st ? volumeGain(vol ?? st.sfxVolume) : 1, false);
+    if (st && !st.sfxOn) return null;
+    return this.playBuffer(ref, st ? volumeGain(vol ?? st.sfxVolume) : 1, false);
   }
 
-  playWave(name, vol) {
-    return this.waves[name] ? this.playSfx(this.waves[name], vol) : Promise.resolve();
+  /** Plays a TData wave. It stays in this.playing, also while it still loads, until it ends or stops. */
+  async playWave(name, vol) {
+    if (!this.waves[name]) return;
+    const p = { name, stopped: false, sound: null };
+    this.playing.add(p);
+    p.sound = await this.playSfx(this.waves[name], vol);
+    if (!p.sound) this.playing.delete(p);
+    else if (p.stopped) p.sound.stop();
+    else p.sound.src.onended = () => this.playing.delete(p);
+  }
+
+  /** 0x44e60c: stops every playing copy of one wave; without a name all of them (0x44e5b8). */
+  stopWave(name) {
+    for (const p of this.playing) {
+      if (name && p.name !== name) continue;
+      p.stopped = true;
+      if (p.sound) p.sound.stop();
+      this.playing.delete(p);
+    }
+  }
+
+  /** Fetches waves ahead, so a voice starts with its screen (the original reads all at start). */
+  preloadWaves(...names) {
+    const ctx = this.app.getAudioContext();
+    if (!ctx || !this.data || !this.data.soundOn) return;
+    for (const n of names) if (this.waves[n]) this.assets.sound(ctx, this.waves[n]);
   }
 
   async playBuffer(ref, gainValue, loop) {
@@ -682,6 +715,7 @@ export class MenuRuntime {
     this.listeners.length = 0;
     if (this.edit) this.edit.el.remove();
     this.edit = null;
+    this.stopWave();
     if (this.music && this.music.stop) this.music.stop();
     this.music = null;
     this.stopRepeat();

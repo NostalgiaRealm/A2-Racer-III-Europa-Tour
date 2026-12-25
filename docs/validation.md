@@ -641,3 +641,39 @@ Deploy at 15:04 CET with the 1.1.7 → 1.1.8 live upgrade run around it ([functi
 
 Without signing in. GitHub: latest release `v1.1.8`, not a draft, 13 assets; 12 of 12 match `SHA256SUMS.txt`. macOS workflow run 50814853343: x64 at once; arm64 got no runner and was cancelled after 15 minutes in the queue, a rerun of that job passed. GitLab: release on `167c8804…`, 13 links, all 13 files downloaded and matching (`tools/publish-release.sh`). All four packages (Linux, Windows, macOS arm64 and x64) have game tree `00b2a3d6…` (893 files). The macOS app was not started. Fresh clones of the tag: see "Fresh clone build (1.1.8)".
 
+## Release 1.1.9 (2026-12-25)
+
+Scope per the testing rule (AGENTS.md, "Testing scope"), for a release that changes the menu only (P-18 to P-21). All runs on the release build (`dist/`), Chromium unless named; the runs shared one machine at a load average of 45 to 80. Not every route was played through; full functional parity is not claimed. `evidence/release-1.1.9/`.
+
+The build differs from live 1.1.8 in one served file: `src/main.js` (new `v/7b4e7cddba56bf18/`).
+
+| Check | Result |
+|---|---|
+| `check-menu-voices`, Tour 1 and 2 Chromium; Tour 1 Firefox and WebKit (dev build) | Pass, 21 steps each. The 1.1.8 build fails on the flags, the first welcome and its stop |
+| `check-menu-buttons`, same set | Pass: 0 pixels outside the regions. The 1.1.8 build: 16 failures. The check keeps the page out of fullscreen, because headless Firefox then grows the window |
+| Original compared (Tour 1 menu.exe, Wine 11.23) | `evidence/menu-original/`: original, 1.1.8 (where shown) and 1.1.9 side by side |
+| `check-name-typeahead --tour 1` | Pass |
+| `check-route --tour 1` (real keys, fresh profile) | Pass. Race 1 left after 34 s; race 2 driven to the finish in 530 s, position 6, 2558 key events, top speed 31, 1403 sounds; results; exit, browser relaunched, the same player (`evidence/route/tour1-1.1.9/`) |
+| `check-flow --tour 2 --league 1 --quit-after 20` (Dortmund) | Race runs, audio running, 104 sounds, 0 errors |
+| `check-flow --browser firefox` / `webkit --tour 1` | Both to the results with sound, 0 page errors |
+| `check-settings` | Tour 1 passes. Tour 2 failed pad steps twice (5, then 2, not the same ones) while the machine was at load 65 to 80; the third run passed 31/31. The settings and pad code is the same as in 1.1.8 |
+| `check-rate-limit --tour N --dist` | Tour 1: 22 of 103 refused, 23 parts correct; Tour 2: 27 of 122 refused, 32 parts correct; 0 page errors |
+| `check-heap --cycles 3 --speed 8` | Pass, the same numbers as 1.1.8 to 0.3 MB: Tour 1 after races 1/2/3 6.2/6.3/6.3 MB; Tour 2 after race 3 6.7 MB; after a reload 2.8 MB; 0 errors (`evidence/heap/report-1.1.9.json`) |
+| Linux package, `check-desktop` | Chooser and a bot race in each tour: pass |
+| Windows installer, `check-wine.sh release` | Pass: silent install, chooser without input, Tour 1 race with real keys (top speed 22.7, sound running), relaunch keeps player "Wine" (`evidence/wine/1.1.9/`). Wine is not Windows |
+| Android Chrome, `benchmark.mjs` | Not run. The emulator's Chrome stands on its first-run screen (terms and a preset account), which was left alone; the race code is the same as 1.1.7's |
+
+Building the installer: on the desktop's own display Wine's `explorer.exe` looped and electron-builder's uninstaller step timed out, three times. With an Xvfb display and a new prefix it went through.
+
+### Website update 1.1.8 → 1.1.9 (staging)
+
+Method as for 1.1.8: the live folder copied with its file times, the nginx stand-in at the real address, persistent profiles, real clicks and keys, the deploy's rsync options. No existing file changed; new: `v/7b4e7cddba56bf18/src/main.js`, `v/releases/1.1.9.json`, then `index.html`.
+
+| Path | Result |
+|---|---|
+| Old build (1.1.8) | Player "Upgrade", MSAA 4×, FPS counter, M25 South. First attempt: the race ran, but had reached speed 1 where the check wants more than 3 (load 65); repeated with a new profile, pass |
+| Returning profile | New build; player and settings kept; London City (not visited before) starts; relaunch; Tour 2 with its own module and player |
+| Tab open through the switch | Stays on 1.1.8 with only its own files: London City, then Dortmund; a reload brings 1.1.9 |
+| Clean profile | Both tours start |
+
+Server log: 2361 requests, 243 answers `206`, all with exact lengths, no `404`, one `If-Range` (`evidence/upgrade/staging-1.1.9/`). The repair of a 1.1.8 player's showroom is covered by `check-menu-voices`.

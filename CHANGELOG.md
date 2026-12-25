@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.9 — 2026-12-25
+
+The menu's voices are back, the showroom sells every regular car, and buttons have their round shape. [Release notes](docs/releases/1.1.9.md).
+
+### Fixed
+
+- The menu's spoken lines were never played: the welcome of each group, the five upgrades in the garage ("Nieuwe motor geïnstalleerd"), the hint that a turbo needs an engine first, and the congratulations after a group or the tournament (P-18).
+- In the showroom only the first car of Groep A was open; every other regular car said "Geen toegang", whatever the player's money. As in the original, the six regular cars of a group are open from the start and only the price counts. Existing players are repaired when they are loaded (P-19).
+- Buttons were drawn as full rectangles, with black or blue corners. They are now cut to their own shape. The car pictures in the player list and the result lists lost their black box, and the player list's scroll bar no longer runs past its panel (P-20).
+- Menu text sits where the original has it: titles and lines of text were too low or too far apart, lines in the welcome text were indented, "Help" was off centre, the start position and the current player were white instead of yellow, and prize money and player names were not centred in their rows (P-21).
+
+### Added
+
+- `tools/check-menu-voices.mjs` and `tools/check-menu-buttons.mjs`.
+
 ## 1.1.8 — 2026-12-21
 
 A name typed straight after the intro is kept, and every platform's package has the same game files. [Release notes](docs/releases/1.1.8.md).

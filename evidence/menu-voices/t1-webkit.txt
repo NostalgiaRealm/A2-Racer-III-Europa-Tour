@@ -1,0 +1,22 @@
+ok   T1 new player: showroom cars 1111110000 1111110000 1111110000
+ok   T1 voice welcome1.wav (13.35 s) 
+ok   T1 the welcome stops on Verder 
+ok   T1 without money: refused with a message 
+ok   T1 voice bturbo.wav (2.66 s) 
+ok   T1 voice motor.wav (1.43 s) 
+ok   T1 voice tires.wav (1.51 s) 
+ok   T1 voice turbo.wav (1.14 s) 
+ok   T1 voice brakes.wav (1.28 s) 
+ok   T1 voice gears.wav (1.77 s) 
+ok   T1 silent with Effecten off 
+ok   T1 voice finish1.wav (6.39 s) 
+ok   T1 voice finish2.wav (6.28 s) 
+ok   T1 voice welcome2.wav (13.26 s) 
+ok   T1 voice welcome3.wav (15.78 s) 
+ok   T1 voice finish3.wav (12.58 s) 
+ok   T1 old save: regular cars open, the bonus car kept 1111110000 1111111000 1111110000
+ok   T1 Groep B car 3 for sale {"name":"Astan Mortin","price":69000,"buy":true}
+ok   T1 car bought {"money":14705,"cars":["1/0","1/2"],"selected":1}
+ok   T1 the same after save and reload 
+ok   T1 a race starts with it 
+PASS T1 webkit

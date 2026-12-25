@@ -256,7 +256,7 @@ export class SaveGame {
     s.controls = { up: 38, down: 40, left: 37, right: 39, extra1: 17, extra2: 18, extra3: 32, device: 1, sensitivity: 50 };
     s.tournament = {
       current: 0, open: [true, false, false], checkpointMoney: 0, radarBonus: 0,
-      standings: [0, 1, 2].map((l) => ({ state: 0, slot: 0, flags: Array.from({ length: 10 }, (_, k) => (l === 0 && k === 0 ? 1 : 0)), tracks: [], points: [] })),
+      standings: [0, 1, 2].map(() => ({ state: 0, slot: 0, flags: Array.from({ length: 10 }, (_, k) => (k < 6 ? 1 : 0)), tracks: [], points: [] })),
     };
     s.qr = { car: 0, league: 0, track: 0, laps: 3 };
     s.tt = { car: 0, league: 0, track: 0, laps: 0 };
@@ -312,7 +312,9 @@ export class SaveGame {
     t.standings = [0, 1, 2].map(() => ({
       state: r.i32() & 255,
       slot: r.i32(),
-      flags: Array.from({ length: 10 }, () => r.u8()),
+      // Showroom cars: 0..5 are open in every group from the start (0x46cfca), 6 and 7 are won. Port
+      // versions up to 1.1.8 saved new players with only Groep A's first car open.
+      flags: Array.from({ length: 10 }, (_, k) => (k < 6 ? r.u8() | 1 : r.u8())),
       tracks: r.list((rr) => ({ results: rr.list(racerResult), laps: rr.ints() })),
       points: r.list((rr) => ({ points: rr.i32(), isPlayer: rr.u8() !== 0, league: rr.i32() & 255, car: rr.i32() & 255 })),
     }));
