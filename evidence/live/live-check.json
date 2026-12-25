@@ -1,6 +1,6 @@
 {
  "url": "https://games.nostalgiarealm.com/a2racer3",
- "date": "2026-12-21T14:06:00.899Z",
+ "date": "2026-12-25T13:45:03.937Z",
  "firstLoad": {
   "status": 200,
   "finalUrl": "https://games.nostalgiarealm.com/a2racer3/",
@@ -18,23 +18,23 @@
    "laps": 1
   },
   "drive": {
-   "sounds": 27,
+   "sounds": 21,
    "audio": "running",
    "tour": 1,
    "gas": 100,
    "forwardPerSecond": [
-    2.6,
-    9.32,
-    15.22,
-    19.36,
-    22.6,
-    25.85,
-    28.84,
-    24.71,
-    27.34,
-    28.88
+    2.75,
+    9.45,
+    15.32,
+    19.45,
+    22.68,
+    25.93,
+    28.9,
+    24.82,
+    27.15,
+    28.9
    ],
-   "maxForward": 28.88
+   "maxForward": 28.9
   },
   "backAtChooser": true,
   "requests": {
@@ -68,23 +68,23 @@
    "laps": 3
   },
   "drive": {
-   "sounds": 25,
+   "sounds": 24,
    "audio": "running",
    "tour": 2,
    "gas": 100,
    "forwardPerSecond": [
-    2.52,
-    10.17,
-    17.53,
-    22.98,
-    26.11,
-    0.73,
-    0.07,
+    2.49,
+    9.95,
+    17.64,
+    23.09,
+    26.15,
+    0.95,
+    0.05,
     0.02,
     0.02,
     0.02
    ],
-   "maxForward": 26.11
+   "maxForward": 26.15
   },
   "backAtChooser": true,
   "requests": {

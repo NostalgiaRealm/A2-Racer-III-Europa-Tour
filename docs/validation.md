@@ -677,3 +677,11 @@ Method as for 1.1.8: the live folder copied with its file times, the nginx stand
 | Clean profile | Both tours start |
 
 Server log: 2361 requests, 243 answers `206`, all with exact lengths, no `404`, one `If-Range` (`evidence/upgrade/staging-1.1.9/`). The repair of a 1.1.8 player's showroom is covered by `check-menu-voices`.
+
+### Site after the deploy (1.1.9)
+
+`tools/deploy-website.sh` uploaded two new files and `index.html`; its own check found them equal to the build. `check-live.mjs`: pass, 0 errors. `check-menu-voices` and `check-menu-buttons` on the live address, both tours: pass. Upgrade across the switch: docs/functional-parity.md.
+
+### Hosts (1.1.9)
+
+GitHub and GitLab: the same commit `747cce3b` and tag; all 13 files downloaded from each without signing in match `SHA256SUMS.txt`. All four desktop packages hold the same game tree `0bbceedd…` (893 files). A fresh clone of the tag from each host (`npm ci`, `npm run build`) gives the same `dist/` as the live site; the Linux packages built from the GitHub clone and the Windows installer from the GitLab clone hold the same game tree. The macOS app was built by the workflow and not started.
