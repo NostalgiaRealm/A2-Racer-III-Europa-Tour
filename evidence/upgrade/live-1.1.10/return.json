@@ -1,0 +1,281 @@
+{
+ "step": "return",
+ "profile": "live-ret",
+ "map": "live",
+ "started": "2026-12-25T14:28:58.277Z",
+ "checks": [
+  {
+   "name": "runs the new build (68f6c37a5ab37bb4)",
+   "ok": true,
+   "info": {
+    "fileMap": true,
+    "main": "v/68f6c37a5ab37bb4/src/main.js",
+    "mapped": 112
+   }
+  },
+  {
+   "name": "returning: player kept, no new-player form",
+   "ok": true,
+   "info": {
+    "form": "TfrmRaceMenu"
+   }
+  },
+  {
+   "name": "returning: player \"Upgrade\" (as the old build saved it)",
+   "ok": true,
+   "info": {
+    "name": "Upgrade",
+    "tour": 1
+   }
+  },
+  {
+   "name": "returning: cogwheel settings kept (MSAA 4, FPS shown)",
+   "ok": true,
+   "info": {
+    "resolution": "auto",
+    "renderScale": 100,
+    "msaa": 4,
+    "volume": 100,
+    "showFps": true,
+    "fullscreen": true,
+    "touch": "auto",
+    "deadzone": 0.18,
+    "gear": true
+   }
+  },
+  {
+   "name": "new build: london-city starts, drives, sound, new files under v/ only where changed",
+   "ok": true,
+   "info": {
+    "label": "london-city",
+    "ms": 2613,
+    "speed": 11,
+    "audio": "running",
+    "wasm": [
+     "game/tour1/spel.wasm"
+    ],
+    "requests": 25,
+    "bytes": 8254231,
+    "statuses": {
+     "200": 11,
+     "206": 14
+    },
+    "versioned": 6,
+    "foreign": 0
+   }
+  },
+  {
+   "name": "relaunch: player still \"Upgrade\"",
+   "ok": true,
+   "info": {
+    "name": "Upgrade",
+    "tour": 1
+   }
+  },
+  {
+   "name": "Tour 2: own module and player store, race runs",
+   "ok": true,
+   "info": {
+    "player": {
+     "name": "Upgrade2",
+     "tour": 2
+    },
+    "label": "dortmund",
+    "ms": 3000,
+    "speed": 7,
+    "audio": "running",
+    "wasm": [
+     "game/tour2/spel.wasm"
+    ],
+    "requests": 43,
+    "bytes": 22100775,
+    "statuses": {
+     "200": 11,
+     "206": 32
+    },
+    "versioned": 6,
+    "foreign": 0
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.0",
+  "tour 1: intro film playing: assets/tour1/media/intro.mp4 t=0.0",
+  "tour 2: intro film playing: assets/tour2/media/intro.mp4 t=0.0"
+ ],
+ "build": {
+  "fileMap": true,
+  "main": "v/68f6c37a5ab37bb4/src/main.js",
+  "own": [
+   "0f9eb5fbb4d54dbe",
+   "7ae6dc0225413cc0",
+   "6eaaa4663b83ace0",
+   "647a3164b429660f",
+   "3bdb2feb55207ce5",
+   "5883095464de5fd3",
+   "c869cc62fe7e672f",
+   "1429013293233d73",
+   "40846561b16f418c",
+   "371b0328abcb706b",
+   "e95b5df6802e5281",
+   "8bf8656c025b1cd6",
+   "28d1dbf1596fee2b",
+   "ce0b6683e7252be0",
+   "adb42b0a056ae33e",
+   "868cba9cdfb8ce1e",
+   "4001ff1f7f50d21c",
+   "cb525e55039bdf55",
+   "0365ba52c00a0dbc",
+   "72d9969115a0d92e",
+   "c134002e26494e24",
+   "cb505a9638047636",
+   "8731c4ff537c13c6",
+   "629afd430c9a81db",
+   "1a95ffff47aa9eb3",
+   "47122044a40e97fb",
+   "248c93bde8b37855",
+   "e26d9a2c2a264f9c",
+   "c1fc4a714a9b70d1",
+   "abd7be96a2b227a8",
+   "5e5d31a4b7a88f29",
+   "9c2b1fd30fc4f429",
+   "d27dfaeef65d26b8",
+   "2bbf803dad99d865",
+   "e02d7219b08c7a19",
+   "b38cbb5b56e3b988",
+   "2a7abe7c321394fc",
+   "452f847c1f5b3154",
+   "c89ddbda46e7a289",
+   "b9d46701a978d926",
+   "d85c637da7cf7276",
+   "f9f9efeb16a7ab22",
+   "7576d914a418bdc1",
+   "599357e0cb1bb266",
+   "951fd029abdde68c",
+   "92f4ecff484da978",
+   "62279c959e94b0b9",
+   "427517bc3b1dc0f2",
+   "6cf1a71db8865920",
+   "ba1ed04b583a4284",
+   "c0daa384f4cd3f26",
+   "6fadc946e15e81d6",
+   "1f8cb527219f8bd9",
+   "f79d8f93068d20ed",
+   "6b88e5a63ce5733a",
+   "0b031e0f67f1819f",
+   "0fc070131d8e8e2c",
+   "cd9f2406fec59a45",
+   "cae77c5ffc0c44d7",
+   "3c3ca28b88fecb99",
+   "08c2bc358a5e220e",
+   "6b63cc8452bfaad7",
+   "bf8aa9c54d5dd977",
+   "76ca65b47e3a0fdf",
+   "1bccb16d3f2732c4",
+   "722a86b3d2fbcdee",
+   "4d22e38768d7c104",
+   "f895b7b89cd7b05c",
+   "6b634626c3ff9112",
+   "062caab56574e74a",
+   "37604c9386986604",
+   "0f01a3a322995b50",
+   "2994706e0c71a952",
+   "78fbf299119a5611",
+   "aea7dc5a13ebf7d3",
+   "716a3ba2f6bfe6a9",
+   "50614267afd95a4f",
+   "de3eba1ad3f4fd36",
+   "abc4c3a13128b116",
+   "41af1aed377075a6",
+   "6b3d82f9da712ace",
+   "ca966f581fa67369",
+   "57d8890bb8299f14",
+   "6f41373e2a4c8495",
+   "fb9d343b9191317f",
+   "817afbf6b1bcbbb5",
+   "3c1d266fb5460283",
+   "6588e8630fbf14d9",
+   "166f67040547b16d",
+   "d6a79ade486070cf",
+   "96d5fc0e6d51168e",
+   "c8d8d92442d17975",
+   "d187ac30cff9ae48",
+   "9ad2bf51a45a0a66",
+   "08bf25197d86a192",
+   "53fde81c2357bea1",
+   "157a123756a97b3f",
+   "49a36017ad9c5855",
+   "57fe6241a8d53e46",
+   "39216f2ff874f076",
+   "bc21c1d6b8e888d0",
+   "26ddce934eacfc38",
+   "6c21f952351bf268",
+   "8c6541d816db50d5",
+   "091322a62df1848e",
+   "85219f642f3aae67",
+   "b017bd0498476bae",
+   "8975ddf75320af0c",
+   "f44ea89166077800",
+   "6b41d95e67dd02df",
+   "68f6c37a5ab37bb4",
+   "fc9d0d287e6604ec"
+  ]
+ },
+ "player": {
+  "name": "Upgrade",
+  "tour": 1
+ },
+ "settings": {
+  "resolution": "auto",
+  "renderScale": 100,
+  "msaa": 4,
+  "volume": 100,
+  "showFps": true,
+  "fullscreen": true,
+  "touch": "auto",
+  "deadzone": 0.18,
+  "gear": true
+ },
+ "races": [
+  {
+   "label": "london-city",
+   "ms": 2613,
+   "speed": 11,
+   "audio": "running",
+   "wasm": [
+    "game/tour1/spel.wasm"
+   ],
+   "requests": 25,
+   "bytes": 8254231,
+   "statuses": {
+    "200": 11,
+    "206": 14
+   },
+   "versioned": 6,
+   "foreign": 0
+  },
+  {
+   "label": "dortmund",
+   "ms": 3000,
+   "speed": 7,
+   "audio": "running",
+   "wasm": [
+    "game/tour2/spel.wasm"
+   ],
+   "requests": 43,
+   "bytes": 22100775,
+   "statuses": {
+    "200": 11,
+    "206": 32
+   },
+   "versioned": 6,
+   "foreign": 0
+  }
+ ],
+ "ended": "2026-12-25T14:29:41.804Z"
+}

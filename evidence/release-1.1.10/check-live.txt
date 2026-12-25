@@ -1,0 +1,114 @@
+{
+ "url": "https://games.nostalgiarealm.com/a2racer3",
+ "date": "2026-12-25T14:29:44.073Z",
+ "firstLoad": {
+  "status": 200,
+  "finalUrl": "https://games.nostalgiarealm.com/a2racer3/",
+  "https": true
+ },
+ "reload": {
+  "status": 200,
+  "title": "A2 Racer III Europa Tour"
+ },
+ "tour1": {
+  "tour": 1,
+  "quickRace": {
+   "league": 0,
+   "track": "M25 South",
+   "laps": 1
+  },
+  "drive": {
+   "sounds": 30,
+   "audio": "running",
+   "tour": 1,
+   "gas": 100,
+   "forwardPerSecond": [
+    2.6,
+    9.32,
+    15.22,
+    19.36,
+    22.6,
+    25.9,
+    28.87,
+    25.36,
+    27.31,
+    -5.3
+   ],
+   "maxForward": 28.87
+  },
+  "backAtChooser": true,
+  "requests": {
+   "wasm": [
+    {
+     "path": "/a2racer3/game/tour1/spel.wasm",
+     "status": 200,
+     "type": "application/wasm"
+    }
+   ],
+   "routeArchive": {
+    "path": "/a2racer3/assets/tour1/game/rcs.img",
+    "reads": 21,
+    "statuses": [
+     206
+    ]
+   },
+   "tourAssets": 227,
+   "otherTourAssets": 0,
+   "aborted": [
+    "/a2racer3/assets/tour1/media/intro.mp4"
+   ],
+   "failed": []
+  }
+ },
+ "tour2": {
+  "tour": 2,
+  "quickRace": {
+   "league": 1,
+   "track": "Dortmund",
+   "laps": 3
+  },
+  "drive": {
+   "sounds": 23,
+   "audio": "running",
+   "tour": 2,
+   "gas": 100,
+   "forwardPerSecond": [
+    2.52,
+    10.17,
+    17.54,
+    22.98,
+    26.11,
+    0.89,
+    0.04,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "maxForward": 26.11
+  },
+  "backAtChooser": true,
+  "requests": {
+   "wasm": [
+    {
+     "path": "/a2racer3/game/tour2/spel.wasm",
+     "status": 200,
+     "type": "application/wasm"
+    }
+   ],
+   "routeArchive": {
+    "path": "/a2racer3/assets/tour2/game/rcs.img",
+    "reads": 30,
+    "statuses": [
+     206
+    ]
+   },
+   "tourAssets": 242,
+   "otherTourAssets": 0,
+   "aborted": [
+    "/a2racer3/assets/tour2/media/intro.mp4"
+   ],
+   "failed": []
+  }
+ },
+ "errors": []
+}

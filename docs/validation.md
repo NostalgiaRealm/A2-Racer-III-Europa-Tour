@@ -703,3 +703,13 @@ Scope per the testing rule, for a release that changes three menu screens (P-22)
 | Windows installer, `check-wine.sh release` | Pass: silent install, chooser without input, Tour 1 race, relaunch keeps the player (`evidence/wine/1.1.10/`). Wine is not Windows |
 
 **Website update 1.1.9 → 1.1.10 (staging).** Method as for 1.1.9: old build, returning profile, open tab, clean profile all pass; no existing file changed. Server log: 1886 requests, 194 answers `206` with exact lengths, no `200` to a range, no `404` (`evidence/upgrade/staging-1.1.10/`).
+
+### Live site (1.1.10)
+
+`tools/deploy-website.sh` finished without errors. On the live address: `check-live.mjs` passes, and `check-award-once` and `check-menu-voices` pass in both tours. Upgrade across the switch: docs/functional-parity.md.
+
+### Hosts (1.1.10)
+
+GitHub and GitLab: the same tag on commit `b2db6352`; both show 1.1.10 as the latest release. All 14 files downloaded from each without signing in are equal; the 12 listed in `SHA256SUMS.txt` match it (the `.blockmap` is left out of that list on purpose). All four desktop packages hold the same game tree `36108961…`. A fresh clone of the tag from each host gives the same `dist/` as the live site; the Linux packages built from the GitHub clone and the Windows installer from the GitLab clone hold the same game tree.
+
+The macOS arm64 build was first cancelled because GitHub had no runner free; a rerun of that job passed. The macOS app was built by the workflow and not started. Not tested for this release: Android, native Windows, speed.
