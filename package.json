@@ -1,6 +1,6 @@
 {
   "name": "a2racer3-europa-tour-port",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "private": true,
   "type": "module",
   "description": "Browser and desktop port of A2 Racer III Europa Tour (Davilex, 1999): both tours' retail race executables recompiled to WebAssembly",

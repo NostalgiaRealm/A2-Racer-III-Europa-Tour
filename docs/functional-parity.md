@@ -42,6 +42,15 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 
 ### Fixed
 
+#### P-22 A prize given again after Help (found 2026-12-25, fixed in 1.1.10)
+
+- **Affected:** both tours, up to 1.1.9. Port bug.
+- **Reproduction:** win Groep A, press Help on the "Winnaar" screen, then Einde: the garage has two free cars. After the tournament: three more cars and another £1,000,000. On the bonus car screen: the error "Entered Bonus Car screen, but car already unlocked".
+- **Original (C, code):** the award is in FormCreate (`0x468264`, `0x46869c`, `0x45f2c8`; Tour 2 `0x467668`), which runs once per menu run. The port ran it each time the screen was shown.
+- **Fix:** `source/menu/forms/tournament.js`: the award runs once per menu run.
+- **Regression check:** `node tools/check-award-once.mjs`: 1.1.9 fails all three screens in both tours, the fix passes.
+- **Player report, partly open:** a player sold "two red cars" after Groep A in Tour 2 without buying one. One free car is original behaviour ("Je krijgt er een geweldige nieuwe auto bij"), but it is the silver Opal Aster; only the starter Rooster is red. Two red cars were not reproduced (**U**).
+
 #### P-18 The menu's voices were never played (reported by a player 2026-12-25, fixed in 1.1.9)
 
 - **Affected:** both tours, all browsers and desktop builds, every release up to 1.1.8. Port bug.
@@ -203,6 +212,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 | 1.1.7 → 1.1.8 | Live switch (games.nostalgiarealm.com, 2026-12-21 15:04 CET) | Pass | Pass | Pass | Pass from the client side; server log not read | Pass |
 | 1.1.8 → 1.1.9 | Staging (same HTTPS URL, the live 1.1.8 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `404` | Pass |
 | 1.1.8 → 1.1.9 | Live, across the deploy | Pass | Pass | Pass | Not read on the server; page requests as on staging | Pass |
+| 1.1.9 → 1.1.10 | Staging (same HTTPS URL, the live 1.1.9 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 
@@ -240,3 +250,4 @@ Server log across all three: every `If-Range` matched the current `ETag`; `206` 
 | 1.1.8 | 1 | 103 (release build) | Starts after 17.4 s, 22 refused | [validation.md](validation.md), "Release 1.1.8" |
 | 1.1.8 | 2 | 122 (release build) | Starts after 17.3 s, 27 refused | Same |
 | 1.1.9 | 1, 2 | 103, 122 (release build) | Both start, 22 and 27 refused | [validation.md](validation.md), "Release 1.1.9" |
+| 1.1.10 | 1, 2 | 103, 122 (release build) | Both start, 22 and 27 refused; two stalled Tour 1 runs on a busy machine, not diagnosed (**U**) | [validation.md](validation.md), "Release 1.1.10" |

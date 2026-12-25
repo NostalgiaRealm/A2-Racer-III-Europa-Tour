@@ -20,7 +20,7 @@ This spec covers tournament mode end to end in the Delphi 4 menu program, for th
 ## 1. Framework facts the port must respect
 
 - **Screens are singletons** (`flow.md` §3.2). OnCreate runs once per menu process, and per-visit logic lives in OnShow. [C]
-- **Game logic in FormCreate.** TfrmBonusCar, TfrmFinishedLeague1 and TfrmFinishedTournament do their logic (unlock, money, car grants) in **FormCreate**. In the original this runs once per process. The menu process is restarted after every race, and each of these screens can be reached at most once per process (only from the post-race import). **In the port, run this logic on every entry to these screens.** [C for code, I for the "once per process" reasoning]
+- **Game logic in FormCreate.** TfrmBonusCar, TfrmFinishedLeague1 and TfrmFinishedTournament do their logic (unlock, money, car grants) in **FormCreate**. In the original this runs once per process. The menu process is restarted after every race, and each of these screens can be reached at most once per process (only from the post-race import). **In the port, run this logic once per menu run: Help and back shows the screen again (P-22).** [C for code, I for the "once per process" reasoning]
 - **The menu exits for each race.** Race start ends the menu process (`Application.Terminate`, `PostQuitMessage`). On TData destroy (0x44dff8) it writes, in order [C]:
   1. MENU.INI
   2. game.ini (TGameIni save is a no-op)

@@ -1,0 +1,28 @@
+intro plays
+new player, race menu
+quick race: league 0 track 0 laps 1
+start info
+menu hand-off game.ini {"etappe":"1","league":"0","car":"0","laps":"1","traffic":"1","police":"1","opponents":"1"}
+race running
+video: {"resolution":3,"lowMode":null,"renderSize":{"width":1280,"height":720,"limited":false,"scale":1,"wantedWidth":1280,"wantedHeight":720,"maxSize":16384,"msaaList":[4],"fallback":"","samples":0},"css":[1280,720],"dpr":1,"setting":"auto"}
+  0 s {"state":0,"chunk":67,"speed":32,"sounds":11,"loops":17,"ctx":"running","fps":""}
+  10 s {"state":0,"chunk":123,"speed":3,"sounds":25,"loops":87,"ctx":"running","fps":""}
+  20 s {"state":0,"chunk":203,"speed":1,"sounds":41,"loops":169,"ctx":"running","fps":""}
+  30 s {"state":0,"chunk":286,"speed":38,"sounds":57,"loops":240,"ctx":"running","fps":""}
+  40 s {"state":0,"chunk":343,"speed":-1,"sounds":75,"loops":317,"ctx":"running","fps":""}
+  51 s {"state":0,"chunk":382,"speed":36,"sounds":92,"loops":369,"ctx":"running","fps":""}
+  61 s {"state":0,"chunk":399,"speed":23,"sounds":100,"loops":397,"ctx":"running","fps":""}
+  71 s {"state":0,"chunk":459,"speed":12,"sounds":115,"loops":452,"ctx":"running","fps":""}
+  81 s {"state":0,"chunk":527,"speed":3,"sounds":130,"loops":523,"ctx":"running","fps":""}
+  91 s {"state":0,"chunk":553,"speed":1,"sounds":142,"loops":565,"ctx":"running","fps":""}
+  101 s {"state":0,"chunk":576,"speed":3,"sounds":166,"loops":611,"ctx":"running","fps":""}
+  111 s {"state":0,"chunk":621,"speed":37,"sounds":182,"loops":668,"ctx":"running","fps":""}
+  122 s {"state":0,"chunk":702,"speed":33,"sounds":198,"loops":761,"ctx":"running","fps":""}
+  132 s {"state":0,"chunk":772,"speed":37,"sounds":211,"loops":855,"ctx":"running","fps":""}
+race ended after 136 s real time; 222 sounds and 895 loops started; audio running
+race wrote game.ini [PLAYER] finished=1 damage=48 money=0 radarbonus=0 checkpoint_money=0 tracktime=545484 lapcount=1 position=6
+after the race: TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu
+money 0
+requests by origin {"http://127.0.0.1:4181":245}; 25 range answers (206), 22646735 bytes
+errors: 0
+exit 0

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.10 — 2026-12-25
+
+A prize is given once. [Release notes](docs/releases/1.1.10.md).
+
+### Fixed
+
+- Opening Help on the screen that gives a prize and going back gave the prize again: another car after a group, three more cars and another million after the tournament, and an error on the bonus car screen (P-22). `tools/check-award-once.mjs` checks it.
+
 ## 1.1.9 — 2026-12-25
 
 The menu's voices are back, the showroom sells every regular car, and buttons have their round shape. [Release notes](docs/releases/1.1.9.md).

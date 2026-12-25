@@ -91,6 +91,8 @@ await press('btnOk');
 await on('TfrmLeagueMenu');
 // The finish and later welcome screens, entered directly in the state a won group leaves.
 for (const [l, wav] of [[0, 'finish1'], [1, 'finish2']]) {
+  // Each group is won in a menu run of its own, so with a new form.
+  await page.evaluate(() => { const rt = window.__app.menu.rt; rt.instances.delete(rt.classes.TfrmFinishedLeague1); });
   await page.evaluate((k) => { window.__app.menu.data.save.tournament.current = k; }, l);
   await voice(wav, () => goto('TfrmFinishedLeague1'));
 }

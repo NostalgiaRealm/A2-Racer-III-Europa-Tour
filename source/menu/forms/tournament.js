@@ -411,8 +411,11 @@ export class TfrmLeagueResults2Side extends LeagueResults2 {
 // --- 9. Bonus car and try again --------------------------------------------------------------------
 
 export class TfrmBonusCar extends TournamentScreen {
-  /** FormCreate 0x45f2c8 in the original, once per menu run: here on every entry (section 1). */
+  /** FormCreate 0x45f2c8: once per menu run, so not again on the way back from Help (P-22). */
   FormShow() {
+    this.setFocus(this.btnContinue);
+    if (this.granted) return;
+    this.granted = true;
     const L = this.L;
     const s = this.standing;
     if (s.flags[6]) throw new Error('Entered Bonus Car screen, but car already unlocked.');
@@ -421,7 +424,6 @@ export class TfrmBonusCar extends TournamentScreen {
     this.save.results.carOpen[L][6] = true;
     this.save.modified = true;
     this.lblCongratulations.setCaption(this.data.string(6).replace('%s', this.data.string(65 + L)));
-    this.setFocus(this.btnContinue);
   }
 
   btnContinueClick() {
@@ -459,8 +461,11 @@ export class TfrmTryAgain extends TournamentScreen {
 // --- 10. League and tournament won ---------------------------------------------------------------
 
 export class TfrmFinishedLeague1 extends TournamentScreen {
-  /** FormCreate 0x468264 (on every entry here). */
+  /** FormCreate 0x468264: once per menu run, so not again on the way back from Help (P-22). */
   FormShow() {
+    this.setFocus(this.btnContinue);
+    if (this.granted) return;
+    this.granted = true;
     const L = this.L;
     this.wonLeague = L;
     this.duckMusic();
@@ -473,7 +478,6 @@ export class TfrmFinishedLeague1 extends TournamentScreen {
     this.save.modified = true;
     this.imgCar.load(this.stat.leagues[L + 1].cars[0].image + '.bmp');
     this.lblWinCar.setCaption(this.data.string(9));
-    this.setFocus(this.btnContinue);
   }
 
   btnContinueClick() {
@@ -485,8 +489,11 @@ export class TfrmFinishedLeague1 extends TournamentScreen {
 }
 
 export class TfrmFinishedTournament extends TournamentScreen {
-  /** FormCreate 0x46869c (on every entry here). */
+  /** FormCreate 0x46869c: once per menu run, so not again on the way back from Help (P-22). */
   FormShow() {
+    this.setFocus(this.btnContinue);
+    if (this.granted) return;
+    this.granted = true;
     this.imgCar.load(this.stat.leagues[this.L].cars[7].image + '.bmp');
     this.duckMusic();
     this.rt.playWave('wavFinLeague3');
@@ -497,7 +504,6 @@ export class TfrmFinishedTournament extends TournamentScreen {
     }
     // The literal 0xF4240: Static.ini's WINMONEY is never read.
     this.save.setMoney(this.save.money + 1000000, this.stat);
-    this.setFocus(this.btnContinue);
   }
 
   btnContinueClick() {

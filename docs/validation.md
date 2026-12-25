@@ -685,3 +685,21 @@ Server log: 2361 requests, 243 answers `206`, all with exact lengths, no `404`, 
 ### Hosts (1.1.9)
 
 GitHub and GitLab: the same commit `747cce3b` and tag; all 13 files downloaded from each without signing in match `SHA256SUMS.txt`. All four desktop packages hold the same game tree `0bbceedd…` (893 files). A fresh clone of the tag from each host (`npm ci`, `npm run build`) gives the same `dist/` as the live site; the Linux packages built from the GitHub clone and the Windows installer from the GitLab clone hold the same game tree. The macOS app was built by the workflow and not started.
+
+## Release 1.1.10 (2026-12-25)
+
+Scope per the testing rule, for a release that changes three menu screens (P-22). All runs on the release build, Chromium unless named. Not every route was played through; full functional parity is not claimed. `evidence/release-1.1.10/`. The build differs from live 1.1.9 in one served file: `src/main.js` (new `v/68f6c37a5ab37bb4/`).
+
+| Check | Result |
+|---|---|
+| `check-award-once`, both tours | Pass on all three screens. Live 1.1.9 failed all three in both tours |
+| `check-menu-voices`, `check-menu-buttons`, both tours | Pass. The voice check now opens the award screen in a new form per group, as a menu run does |
+| `check-route --tour 1` (real keys, fresh profile) | Pass. Race 1 left after 27 s; race 2 to the finish in 439 s, position 4, 2250 key events, 1296 sounds; relaunch keeps the player |
+| `check-flow`: Tour 2 Dortmund; Tour 1 in Firefox and WebKit | Race runs; both to the results; 0 errors |
+| `check-settings`, both tours | Pass, 31/31 each |
+| `check-rate-limit --dist` | Tour 2 passes. Tour 1: two runs did not reach the race within 55 and 150 s, while packages were built or the Wine check raced on the same GPU; stopped by a time limit, so without a diagnosis (**U**). Five later runs passed, the race after 16.6 s where printed. The race and loading code is the same as in 1.1.9 |
+| `check-heap --cycles 3 --speed 8` | Pass, the same numbers as 1.1.9: Tour 1 after races 1/2/3 6.2/6.3/6.4 MB, 2.8 MB after a reload; 0 errors (`evidence/heap/report-1.1.10.json`) |
+| Linux package, `check-desktop` | Pass |
+| Windows installer, `check-wine.sh release` | Pass: silent install, chooser without input, Tour 1 race, relaunch keeps the player (`evidence/wine/1.1.10/`). Wine is not Windows |
+
+**Website update 1.1.9 → 1.1.10 (staging).** Method as for 1.1.9: old build, returning profile, open tab, clean profile all pass; no existing file changed. Server log: 1886 requests, 194 answers `206` with exact lengths, no `200` to a range, no `404` (`evidence/upgrade/staging-1.1.10/`).

@@ -1,0 +1,4 @@
+ok   T2 TfrmFinishedLeague1 {"cars":2,"money":0,"bonus":0} after Help {"cars":2,"money":0,"bonus":0} 
+ok   T2 TfrmFinishedTournament {"cars":4,"money":1000000,"bonus":0} after Help {"cars":4,"money":1000000,"bonus":0} 
+ok   T2 TfrmBonusCar {"cars":1,"money":0,"bonus":1} after Help {"cars":1,"money":0,"bonus":1} 
+PASS T2
