@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.11 — 2026-12-25
+
+Progress is kept however you close the page, and the race HUD uses the whole screen. [Release notes](docs/releases/1.1.11.md).
+
+### Fixed
+
+- Closing or refreshing the page could put a player one race back. The menu now saves within half a second of a change, the race stores its result at the finish, and a result that was left behind is taken over at the next start (P-24). `tools/check-saves.mjs` checks it.
+- The race stood still for a moment at the first police voice or horn (P-23).
+- Holding D ran through the dashboards; now one change per press (P-26).
+- The glow of car lights was cut off by the car's own bodywork, as in the original (P-27).
+- The meters in the garage and showroom ran past their frame with a tuned car (P-25).
+
+### Changed
+
+- On wide screens the race statistics stand at the right edge and the map at the left, instead of in the middle 4:3. The cogwheel, Stop, Camera, Achterom and Pauze are at the top left in landscape (P-28). `tools/check-race-hud.mjs` checks the layout, D, the lights and the police voices.
+
 ## 1.1.10 — 2026-12-25
 
 A prize is given once. [Release notes](docs/releases/1.1.10.md).

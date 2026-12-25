@@ -24,6 +24,8 @@ export const FN = {
   FATAL: 0x00463cf0,          // error exit with message
   COP_RADIO: 0x00411ae0,      // __fastcall, ecx = 0x004A4C18
   EXIT_MAIN: 0x0043a680,
+  WRITE_PLAYER: 0x00430870,   // game.ini [PLAYER]
+  WRITE_RESULT: 0x004306e0,   // game.ini: [PLAYER], [RACERS] and [BEST_TIMES], called at exit (FUN_0042ef40)
 };
 export const DATA = {
   RUNNING: 0x004da45c,
@@ -31,6 +33,9 @@ export const DATA = {
   TIMER: 0x004e5de0,          // game timer object, ring of 4 frame times
   PAUSE_KIND: 0x004da498,     // 1 = pause (P), 2 = quit question (Esc); set by FUN_00432700
   PLAYER: 0x004da8a0,
+  IMAGE_DATA: 0x00481000,     // .rdata and .data, up to layout.IMAGE_END
+  FINISHED: 0x004da8d4,       // 1 once the player has finished (FUN_004391c0)
+  LAPS_DONE: 0x004da4b8,
 };
 // The three race clocks the pause stops: FUN_00432280.
 const PAUSED_CLOCKS = [0, 3, 0xb];
@@ -66,6 +71,33 @@ export class Race {
     this.installPause();
     if (host.installHooks) host.installHooks(m, this);
     return this;
+  }
+
+  /**
+   * The original writes the result only when it exits, so a page closed on the finish screen lost
+   * it. Written once more when the player finishes and, for Time Trial, at each lap (P-24); the
+   * exit writes the final one over it. FUN_004306f0 estimates the times of racers still under way in
+   * their table, so the game's data is put back at the finish and the race goes on unchanged.
+   */
+  storeResult() {
+    const { m } = this;
+    if (this.ended || !m.u8) return false;
+    const finished = m.i32[DATA.FINISHED >> 2];
+    const laps = m.i32[DATA.LAPS_DONE >> 2];
+    const now = finished ? -1 : laps;
+    if (now === (this.resultStored || 0) || laps < 1) return false;
+    this.resultStored = now;
+    if (!finished) {
+      m.call(FN.WRITE_PLAYER);
+      return true;
+    }
+    const before = m.u8.slice(DATA.IMAGE_DATA, this.meta.layout.IMAGE_END);
+    try {
+      m.call(FN.WRITE_RESULT);
+    } finally {
+      m.u8.set(before, DATA.IMAGE_DATA);
+    }
+    return true;
   }
 
   /** FUN_00432280 up to the point where the original spins on the keyboard. */

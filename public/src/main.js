@@ -1437,9 +1437,12 @@ var init_davi = __esm({
         const span = this.max - this.min;
         const p = span > 0 ? Math.trunc((this.position - this.min) * W0 / span) : 0;
         const d = span > 0 ? Math.trunc(W0 * this.delta / span) : 0;
+        const cut = /* @__PURE__ */ __name((x) => Math.max(0, Math.min(W0, x)), "cut");
         const fill = /* @__PURE__ */ __name((c, a, b) => {
+          const l = cut(Math.min(a, b));
+          const r = cut(Math.max(a, b));
           g.fillStyle = cssColor(c);
-          g.fillRect(this.x + Math.min(a, b), this.y, Math.abs(b - a), this.h);
+          g.fillRect(this.x + l, this.y, r - l, this.h);
         }, "fill");
         if (d < 1) {
           fill(this.color, 0, p + d);
@@ -2524,6 +2527,49 @@ var init_model = __esm({
           this.scores = new HighScores(this.stat.trackCount);
         }
         this.save = null;
+        this.unsettled = this.exitCode === 40;
+        this.stored = { save: null, scores: null };
+      }
+      /**
+       * The port's own saves while the menu runs (P-24). menu.exe writes the player only when it ends
+       * (shutdown), so closing or reloading the page lost everything since the last race start. Writes
+       * what changed, with the original's file formats.
+       */
+      autosave() {
+        if (!this.save || this.unsettled) return;
+        const put = /* @__PURE__ */ __name((key, name, bytes, write) => {
+          const old = this.stored[key];
+          if (old && old.length === bytes.length && old.every((b, k) => b === bytes[k])) return;
+          this.vfs.write(MENU_DIR + name, write());
+          this.stored[key] = bytes;
+        }, "put");
+        put("save", "Current.rcr", this.save.write({ keepDate: true }), () => this.save.write());
+        put("scores", "Scores.dat", this.scores.write(), () => this.scores.write());
+      }
+      /** The last race's result is in the player now: stored, and never taken over twice. */
+      settled() {
+        if (!this.unsettled) return;
+        this.unsettled = false;
+        this.autosave();
+        this.vfs.iniSet(MENU_DIR + "menu.ini", "GENERAL", "EXITCODE", "0");
+      }
+      /**
+       * True when the page was closed after a race and before its result was stored: menu.ini still says
+       * a race runs (40) and game.ini holds a result the player does not have. Versions up to 1.1.10
+       * left game.ini's old result in place while the next race loaded, so its laps are compared.
+       */
+      hasLostResult() {
+        if (!this.unsettled || !this.save) return false;
+        const g = this.game;
+        const s = this.save;
+        const same = /* @__PURE__ */ __name((laps) => laps.length === g.laps.length && laps.every((t, k) => t === g.laps[k]), "same");
+        if (this.previous === 1) return this.menuIni.int("GENERAL", "RESULTCLEARED", 0) === 1 && g.lapCount > 0;
+        if (!g.finished || !g.lapCount) return false;
+        if (this.previous === 0) return !same(s.results.laps) || !s.results.table.some((r) => r.isPlayer && r.time === g.trackTime);
+        if (this.previous !== 2) return false;
+        const ls = s.tournament.standings[s.tournament.current];
+        const last = ls.tracks[ls.tracks.length - 1];
+        return ls.state === 1 && !(last && same(last.laps) && last.results.some((r) => r.isPlayer && r.time === g.trackTime));
       }
       string(k) {
         return this.strings.get(String(k)) ?? "";
@@ -2583,7 +2629,10 @@ var init_model = __esm({
         v.iniSet(m, "GENERAL", "EXITCODE", String(this.exitCode));
         v.iniSet(m, "MUSIC", "LAST", String(this.music.length ? (this.musicLast + 1) % this.music.length : 0));
         if (this.save) {
-          if (this.exitCode === 40) this.handoff();
+          if (this.exitCode === 40) {
+            this.handoff();
+            v.iniSet(m, "GENERAL", "RESULTCLEARED", "1");
+          }
           v.write(MENU_DIR + "Current.rcr", this.save.write());
         }
         v.write(MENU_DIR + "Scores.dat", this.scores.write());
@@ -2649,6 +2698,8 @@ var init_model = __esm({
           set("OPTIONS", "OPPONENTS", 1);
           set("OPTIONS", "POLICE", 1);
         }
+        set("PLAYER", "FINISHED", 0);
+        set("PLAYER", "LAPCOUNT", 0);
         const raser = /* @__PURE__ */ __name((k, val) => this.vfs.iniSet("raser.ini", k[0], k[1], String(val)), "raser");
         raser(["PROGRAM", "RESOLUTION"], st.resolution);
         raser(["SOUND", "MUSICVOLUME"], st.musicOn ? raserVolume(st.musicVolume) : 0);
@@ -4673,8 +4724,38 @@ var init_tournament = __esm({
         this.rt.preloadWaves(...[0, 1, 2].filter((l) => this.ts.open[l] && this.ts.standings[l].state !== 1).map((l) => `wavWelcome${l + 1}`));
         this.setFocus(this.btnLeague1);
       }
+      /**
+       * The page was closed after a group's last race and before its decision. In the original that
+       * decision always followed, as nothing between can be left. Without it the last track could be
+       * raced again, or a won bonus car was gone. The results come back first, and lead to it (P-24).
+       */
+      async openDecision(l) {
+        const { ts, data } = this;
+        const done = /* @__PURE__ */ __name((k2) => ts.standings[k2].tracks.length >= this.stat.leagues[k2].trackIdx.length, "done");
+        const rank = /* @__PURE__ */ __name((k2) => data.playerLeagueRank(k2), "rank");
+        const bonusOpen = /* @__PURE__ */ __name((k2) => ts.standings[k2].state === 2 && done(k2) && !ts.standings[k2].flags[6] && rank(k2) <= Math.min(3, this.stat.leagues[k2].leagueQualify), "bonusOpen");
+        let k = -1;
+        if (ts.standings[l].state === 1 && done(l)) k = l;
+        else if (bonusOpen(l)) k = l;
+        else if (l > 0 && !ts.standings[l].tracks.length && bonusOpen(l - 1)) k = l - 1;
+        if (k < 0) return false;
+        ts.current = k;
+        const s = ts.standings[k];
+        const C = this.rt.classes;
+        const lg = this.stat.leagues[k];
+        const g = data.game;
+        const prize = lg.prize[s.tracks[s.tracks.length - 1].results.findIndex((r) => r.isPlayer)] ?? 0;
+        const radarMoney = g.finished ? lg.radarBonus * g.radarBonus : 0;
+        const flow2 = await this.rt.singleton(C.TfrmLeagueResults2Flow);
+        Object.assign(flow2, { oldMoney: Math.max(0, this.save.money - prize - radarMoney - ts.checkpointMoney), prize, radarMoney });
+        (await this.rt.singleton(C.TfrmLeagueMenu)).advanceLeague = s.state === 2 && k < 2;
+        s.slot = lg.trackIdx.length - 1;
+        this.gotoScreen(C.TfrmLeagueResults1Flow);
+        return true;
+      }
       /** EnterLeague 0x467798. */
-      enterLeague(l) {
+      async enterLeague(l) {
+        if (await this.openDecision(l)) return;
         const s = this.ts.standings[l];
         this.ts.current = l;
         this.save.modified = true;
@@ -5349,7 +5430,7 @@ function formClasses() {
   for (const [k, v] of Object.entries(FORM_CLASSES)) if (/^Tfrm/.test(k) && typeof v === "function") out[k] = v;
   return out;
 }
-var FORM_CLASSES, TourMenu;
+var AUTOSAVE_MS, FORM_CLASSES, TourMenu;
 var init_tour_menu = __esm({
   "source/menu/tour-menu.js"() {
     init_davi();
@@ -5359,6 +5440,7 @@ var init_tour_menu = __esm({
     init_base();
     init_race();
     init_tournament();
+    AUTOSAVE_MS = 500;
     FORM_CLASSES = { ...base_exports, ...race_exports, ...tournament_exports };
     __name(formClasses, "formClasses");
     TourMenu = class {
@@ -5392,6 +5474,7 @@ var init_tour_menu = __esm({
       /** A menu.exe process: DataCreate, the forms, then TfrmMain.FormActivate. */
       async startProcess(activate) {
         const app2 = this.app;
+        this.saves = activate;
         this.rt = new MenuRuntime(app2, this.assets);
         this.rt.classes = formClasses();
         this.rt.main = this;
@@ -5408,7 +5491,42 @@ var init_tour_menu = __esm({
         this.rt.playerName.created = true;
         this.rt.relayout();
         this.ended = false;
-        if (activate) await this.formActivate();
+        if (!activate) return;
+        const intro = this.firstTime;
+        this.settling = true;
+        await this.formActivate();
+        this.settling = false;
+        if (!intro) this.data.settled();
+      }
+      /** Everything the menu has, stored now: from the frame loop and when the page goes away. */
+      autosave() {
+        if (this.settling || this.ended || !this.data || !this.saves) return;
+        this.data.autosave();
+      }
+      /**
+       * The page was closed between a race and the menu's save: its result is taken over now, through
+       * the original's own screens (P-24). False when there is none or it does not fit the player.
+       */
+      async recoverResult() {
+        const d = this.data;
+        if (this.recovered) return false;
+        this.recovered = true;
+        if (!d.hasLostResult()) {
+          d.settled();
+          return false;
+        }
+        try {
+          if (d.previous === 0) await this.returnQuickRace();
+          else if (d.previous === 1) await this.returnTimeTrial();
+          else await this.returnTournament();
+          return true;
+        } catch (e) {
+          console.warn("The last race could not be taken over:", e);
+          d.loadCurrent();
+          return false;
+        } finally {
+          d.settled();
+        }
       }
       /** TfrmMain.FormActivate 0x469284. */
       async formActivate() {
@@ -5453,6 +5571,7 @@ var init_tour_menu = __esm({
           while (pn.txtPlayerName.text === "");
           d.newGame(pn.txtPlayerName.text);
         }
+        if (await this.recoverResult()) return;
         await this.rt.showScreen(await this.rt.singleton(this.rt.classes.TfrmRaceMenu));
       }
       async show(name) {
@@ -5614,9 +5733,15 @@ var init_tour_menu = __esm({
           }
           this.pad.pollMenu((code, pressed) => this.padKey(code, pressed));
           this.rt.frame();
+          const now = performance.now();
+          if (!(now - this.savedAt < AUTOSAVE_MS)) {
+            this.savedAt = now;
+            this.autosave();
+          }
         }
       }
-      visibility() {
+      visibility(shown) {
+        if (!shown) this.autosave();
       }
     };
   }
@@ -5639,6 +5764,7 @@ var Persist = class {
     this.db = null;
   }
   close() {
+    this.closed = true;
     if (this.db) this.db.close();
     this.db = null;
   }
@@ -5659,17 +5785,26 @@ var Persist = class {
     });
   }
   save(path, data) {
-    if (!this.db) return;
-    try {
-      this.db.transaction(STORE, "readwrite").objectStore(STORE).put(new Uint8Array(data), path);
-    } catch {
-    }
+    const bytes = new Uint8Array(data);
+    this.change((store) => store.put(bytes, path));
   }
   remove(path) {
+    this.change((store) => store.delete(path));
+  }
+  change(act) {
     if (!this.db) return;
     try {
-      this.db.transaction(STORE, "readwrite").objectStore(STORE).delete(path);
-    } catch {
+      act(this.db.transaction(STORE, "readwrite").objectStore(STORE));
+    } catch (e) {
+      if (e.name !== "InvalidStateError" || this.closed) return;
+      this.reopening = (this.reopening || this.open()).then(() => {
+        this.reopening = null;
+        if (!this.db || this.closed) return;
+        try {
+          act(this.db.transaction(STORE, "readwrite").objectStore(STORE));
+        } catch {
+        }
+      });
     }
   }
   restoreInto(vfs) {
@@ -7389,7 +7524,11 @@ var FN = {
   // error exit with message
   COP_RADIO: 4266720,
   // __fastcall, ecx = 0x004A4C18
-  EXIT_MAIN: 4433536
+  EXIT_MAIN: 4433536,
+  WRITE_PLAYER: 4393072,
+  // game.ini [PLAYER]
+  WRITE_RESULT: 4392672
+  // game.ini: [PLAYER], [RACERS] and [BEST_TIMES], called at exit (FUN_0042ef40)
 };
 var DATA = {
   RUNNING: 5088348,
@@ -7398,7 +7537,12 @@ var DATA = {
   // game timer object, ring of 4 frame times
   PAUSE_KIND: 5088408,
   // 1 = pause (P), 2 = quit question (Esc); set by FUN_00432700
-  PLAYER: 5089440
+  PLAYER: 5089440,
+  IMAGE_DATA: 4722688,
+  // .rdata and .data, up to layout.IMAGE_END
+  FINISHED: 5089492,
+  // 1 once the player has finished (FUN_004391c0)
+  LAPS_DONE: 5088440
 };
 var PAUSED_CLOCKS = [0, 3, 11];
 var VK = { CTRL: 17, P: 80, ESC: 27, J: 74, Y: 89, N: 78, Q: 81, F10: 121 };
@@ -7433,6 +7577,32 @@ var Race = class {
     this.installPause();
     if (host.installHooks) host.installHooks(m, this);
     return this;
+  }
+  /**
+   * The original writes the result only when it exits, so a page closed on the finish screen lost
+   * it. Written once more when the player finishes and, for Time Trial, at each lap (P-24); the
+   * exit writes the final one over it. FUN_004306f0 estimates the times of racers still under way in
+   * their table, so the game's data is put back at the finish and the race goes on unchanged.
+   */
+  storeResult() {
+    const { m } = this;
+    if (this.ended || !m.u8) return false;
+    const finished = m.i32[DATA.FINISHED >> 2];
+    const laps = m.i32[DATA.LAPS_DONE >> 2];
+    const now = finished ? -1 : laps;
+    if (now === (this.resultStored || 0) || laps < 1) return false;
+    this.resultStored = now;
+    if (!finished) {
+      m.call(FN.WRITE_PLAYER);
+      return true;
+    }
+    const before = m.u8.slice(DATA.IMAGE_DATA, this.meta.layout.IMAGE_END);
+    try {
+      m.call(FN.WRITE_RESULT);
+    } finally {
+      m.u8.set(before, DATA.IMAGE_DATA);
+    }
+    return true;
   }
   /** FUN_00432280 up to the point where the original spins on the keyboard. */
   installPause() {
@@ -35563,11 +35733,20 @@ var Settings = class {
 // source/render/overlay2d.js
 var MAX_QUADS = 1024;
 function hudGroup(l, t, r, b) {
-  if (b <= 240 && (t < 60 || l >= 440)) return -1;
-  if (t >= 320 && (l >= 440 || r <= 200)) return 1;
+  if (b <= 240 && (t < 60 || l >= COLUMN_LEFT)) return -1;
+  if (t >= 320 && (l >= COLUMN_LEFT || r <= 200)) return 1;
   return 0;
 }
 __name(hudGroup, "hudGroup");
+var COLUMN_LEFT = 470;
+function hudMove(l, t, r, b, shift, out) {
+  const g = hudGroup(l, t, r, b);
+  out.dy = g < 0 ? shift.top : g > 0 ? shift.bottom : 0;
+  out.dx = !g ? 0 : l >= COLUMN_LEFT ? g < 0 ? shift.rightTop : shift.rightBottom : g > 0 ? shift.left : 0;
+  return out;
+}
+__name(hudMove, "hudMove");
+var NO_SHIFT = { top: 0, bottom: 0, left: 0, rightTop: 0, rightBottom: 0 };
 var Overlay2D = class {
   static {
     __name(this, "Overlay2D");
@@ -35578,6 +35757,7 @@ var Overlay2D = class {
     this.camera = new Camera();
     this.textures = /* @__PURE__ */ new Map();
     this.meshes = [];
+    this.move = { dx: 0, dy: 0 };
     this.screenMap = new Matrix4();
     this.positions = new Float32Array(MAX_QUADS * 4 * 2);
     this.uvs = new Float32Array(MAX_QUADS * 4 * 2);
@@ -35651,7 +35831,7 @@ var Overlay2D = class {
    * blits: [{ src, dr, sr, keyed }] in call order. Runs of one source share a draw; order is
    * kept, so a later blit covers an earlier one as it did in the back buffer.
    */
-  draw(three, blits, u16, screenMap, shift = { top: 0, bottom: 0 }) {
+  draw(three, blits, u16, screenMap, shift = NO_SHIFT) {
     if (!blits || !blits.length) return;
     this.screenMap.copy(screenMap);
     let used = 0;
@@ -35693,17 +35873,18 @@ var Overlay2D = class {
       const p = this.positions;
       const u = this.uvs;
       const o = q * 8;
-      const g = shift.top || shift.bottom ? hudGroup(dr.l, dr.t, dr.r, dr.b) : 0;
-      const dy = g < 0 ? shift.top : g > 0 ? shift.bottom : 0;
+      const { dx, dy } = hudMove(dr.l, dr.t, dr.r, dr.b, shift, this.move);
       const t = dr.t + dy;
       const bt = dr.b + dy;
-      p[o] = dr.l;
+      const l = dr.l + dx;
+      const r = dr.r + dx;
+      p[o] = l;
       p[o + 1] = t;
-      p[o + 2] = dr.r;
+      p[o + 2] = r;
       p[o + 3] = t;
-      p[o + 4] = dr.r;
+      p[o + 4] = r;
       p[o + 5] = bt;
-      p[o + 6] = dr.l;
+      p[o + 6] = l;
       p[o + 7] = bt;
       const w = src.width;
       const h = src.height;
@@ -35748,6 +35929,7 @@ var FLAG_VERTS = [0, 0];
 var FLAG_REACH_X = 1;
 var FLAG_REACH_Y = 1;
 var SKY_SHARE = 0.6;
+var GLOW_PULL = 6;
 var RS = {
   ZENABLE: 7,
   ZWRITEENABLE: 14,
@@ -36024,6 +36206,8 @@ var D3DRenderer = class {
     __name(this, "D3DRenderer");
   }
   constructor(canvas, options = {}) {
+    this.tmpCam = new Float64Array(3);
+    this.tmpMove = { dx: 0, dy: 0 };
     this.canvas = canvas;
     this.useStatic = options.staticTrack !== false;
     const attributes = {
@@ -36078,7 +36262,7 @@ var D3DRenderer = class {
     this.xr = 1;
     this.yr = 0.75;
     this.centreY = 0;
-    this.hudShift = { top: 0, bottom: 0 };
+    this.hudShift = NO_SHIFT;
     this.skyRoofs = /* @__PURE__ */ new Map();
     this.effective = { width: 640, height: 480 };
     this.renderTarget = null;
@@ -36357,7 +36541,36 @@ var D3DRenderer = class {
     const s = Math.max(1, this.xr / FLAG_REACH_X, (Math.abs(this.centreY) + this.yr) / FLAG_REACH_Y);
     for (let j = 0; j < 8; j++) matrices[o + j] *= s;
   }
-  worldIndex(verts) {
+  /**
+   * A car's light glow (FUN_0041ee90, drawn by FUN_00445270): the only flat 6-vertex mesh around its
+   * own origin that is blended ONE, INVSRCCOLOR.
+   */
+  isGlow(verts, nverts) {
+    const s = this.state;
+    if (nverts !== 6 || !s[RS.ALPHABLENDENABLE] || s[RS.SRCBLEND] !== 2 || s[RS.DESTBLEND] !== 4 || this.hud) return false;
+    const { f32 } = this;
+    const p = verts >> 2;
+    if (Math.abs(f32[p]) + Math.abs(f32[p + 1]) > 0.01) return false;
+    for (let k = 0; k < 6; k++) if (Math.abs(f32[p + k * 8 + 2]) > 0.01) return false;
+    return true;
+  }
+  /**
+   * The glow is a disc on the lamp's own spot, depth-tested, so the bodywork around the lamp cut
+   * pieces out of it, in the original too (P-27). It is drawn as if GLOW_PULL nearer to the camera:
+   * scaled about the camera, so its place and size on screen stay the same and only its depth
+   * changes. A car or wall further in front than that still covers it.
+   */
+  pullGlow(matrices, o) {
+    const v = this.view;
+    const { tmpCam: c } = this;
+    for (let j = 0; j < 3; j++) c[j] = -(v[12] * v[j * 4] + v[13] * v[j * 4 + 1] + v[14] * v[j * 4 + 2]);
+    const dist = Math.hypot(matrices[o + 12] - c[0], matrices[o + 13] - c[1], matrices[o + 14] - c[2]);
+    if (!(dist > GLOW_PULL * 2)) return;
+    const s = 1 - GLOW_PULL / dist;
+    for (let j = 0; j < 12; j++) matrices[o + j] *= s;
+    for (let j = 0; j < 3; j++) matrices[o + 12 + j] = c[j] + (matrices[o + 12 + j] - c[j]) * s;
+  }
+  worldIndex(verts, glow = false) {
     const f = this.capturing;
     if (this.worldDirty) {
       this.worldDirty = false;
@@ -36368,6 +36581,7 @@ var D3DRenderer = class {
       f.matrices.set(this.f32.subarray(p, p + 16), k * 16);
       this.currentWorld = k;
       if (verts >= FLAG_VERTS[0] && verts < FLAG_VERTS[1]) this.scaleFlag(f.matrices, k * 16);
+      if (glow) this.pullGlow(f.matrices, k * 16);
       if (this.blends(verts)) {
         const occ = this.occ.get(verts) || 0;
         this.occ.set(verts, occ + 1);
@@ -36533,7 +36747,7 @@ var D3DRenderer = class {
     if (nindices <= 0 || prim !== 4) return;
     this.drawsThisFrame++;
     if (this.captureLevel === 0) return;
-    const world = this.worldIndex(verts);
+    const world = this.worldIndex(verts, this.isGlow(verts, nverts));
     this.noteView();
     if (nverts === 4 && (this.state[RS.ZFUNC] === 8 || this.state[RS.ZBIAS]) && this.blends(verts)) this.capturing.carShadows.push(world);
     if (this.captureLevel === 1) return;
@@ -36647,8 +36861,7 @@ var D3DRenderer = class {
   }
   /** Screen-space parts of the HUD groups (the map is TLVERTEX quads) move with them. */
   shiftScreenVerts(base, count) {
-    const { top, bottom } = this.hudShift;
-    if (!top && !bottom) return;
+    if (this.hudShift === NO_SHIFT) return;
     const fl = this.vertFloats;
     let l = Infinity;
     let t = Infinity;
@@ -36660,10 +36873,12 @@ var D3DRenderer = class {
       t = Math.min(t, fl[d + 1]);
       b = Math.max(b, fl[d + 1]);
     }
-    const g = hudGroup(l, t, r, b);
-    const dy = g < 0 ? top : g > 0 ? bottom : 0;
-    if (!dy) return;
-    for (let k = 0, d = base * 8 + 1; k < count; k++, d += 8) fl[d] += dy;
+    const { dx, dy } = hudMove(l, t, r, b, this.hudShift, this.tmpMove);
+    if (!dx && !dy) return;
+    for (let k = 0, d = base * 8; k < count; k++, d += 8) {
+      fl[d] += dx;
+      fl[d + 1] += dy;
+    }
   }
   /** A place in the never-rewritten part of the vertex buffer, or -1 if this draw needs copying. */
   staticVerts(verts, count, texture, world) {
@@ -36919,18 +37134,30 @@ var D3DRenderer = class {
    * On a view taller than 4:3, moves the HUD's top group to `top` and its bottom group to end at
    * `bottom` (CSS pixels from the top of a view `cssH` high), as the other ports do with their
    * HUDs; hudGroup says which parts. Returns where the 640x480 picture and the top group end lie.
+   *
+   * On a view wider than 4:3 the original's layout would stand in the middle 4:3. There the column at
+   * the right ends at the screen's right edge and the map stands at the left (docs/intentional-
+   * differences.md). side: { width, left, rightTop, rightBottom }, the CSS pixels from the left that
+   * columns 0 and 640 of the mode go to for the map, the column's top and its bottom part.
    */
-  setHudAnchors(cssH, top, bottom) {
+  setHudAnchors(cssH, top, bottom, side) {
     const tall = this.area.w / this.area.h < 4 / 3;
     const s = this.clipY * cssH / (this.modeH * this.yr);
     const y0 = (1 - (this.clipY - this.centreY) / this.yr) / 2 * cssH;
+    const at = /* @__PURE__ */ __name((x) => {
+      const v = (x - side.width / 2) / s + this.modeW / 2;
+      return this.indexed ? Math.round(v) : v;
+    }, "at");
+    const left = at(side.left);
+    const rightTop = at(side.rightTop) - this.modeW;
+    const rightBottom = at(side.rightBottom) - this.modeW;
     if (!tall) {
-      this.hudShift = { top: 0, bottom: 0 };
+      this.hudShift = { top: 0, bottom: 0, left, rightTop, rightBottom };
       return { pictureTop: y0, topGroupEnd: y0 + 240 * s };
     }
     const up = (top - y0) / s;
     const down = Math.max((bottom - y0) / s - this.modeH, up - 72);
-    this.hudShift = { top: up, bottom: down };
+    this.hudShift = { top: up, bottom: down, left, rightTop, rightBottom };
     return { pictureTop: y0, topGroupEnd: top + 240 * s };
   }
   /**
@@ -38115,6 +38342,7 @@ var GameInput = class {
     this.joyY = 0;
     this.joyButtons = 0;
     this.spinCount = new Uint16Array(256);
+    this.waited = new Uint8Array(256);
     this.latched = [];
     this.touch = { steer: 0, gas: false, brake: false, buttons: 0 };
     this.pad = { active: false, steer: 0, y: 0, gas: false, brake: false, turbo: false, horn: false, handbrake: false };
@@ -38126,6 +38354,7 @@ var GameInput = class {
   }
   /** On-screen buttons and pad buttons that stand for a key. */
   pressHost(vk, dik = 0) {
+    this.waited[vk] = 0;
     this.vk[vk] = 1;
     if (dik) this.dik[dik] = 128;
   }
@@ -38135,6 +38364,7 @@ var GameInput = class {
   }
   /** A short press: held for two ticks, so it is seen as an edge. */
   pulseVk(vk) {
+    this.waited[vk] = 0;
     this.vk[vk] = 1;
     const dik = VK_TO_DIK[vk];
     if (dik) this.dik[dik] = 128;
@@ -38182,7 +38412,10 @@ var GameInput = class {
     if (down) {
       const k = this.latched.indexOf(code);
       if (k >= 0) this.latched.splice(k, 1);
-      if (v) this.vk[v] = 1;
+      if (v) {
+        this.vk[v] = 1;
+        this.waited[v] = 0;
+      }
       if (d) this.dik[d] = 128;
     } else {
       this.latched.push(code);
@@ -38225,6 +38458,7 @@ var GameInput = class {
     if (this.onClear) this.onClear();
     this.vk.fill(0);
     this.dik.fill(0);
+    this.waited.fill(0);
     this.latched.length = 0;
     this.pulses.length = 0;
     if (this.latchedHost) this.latchedHost.length = 0;
@@ -38239,13 +38473,21 @@ var GameInput = class {
   }
   /**
    * GetAsyncKeyState. A key cannot change during one tick, so a loop that waits for a release
-   * would never end: past 8 polls in one tick a key reads as released. Driving polls each key at
-   * most twice a tick (FUN_00431E40 from 0x00434400 and 0x00433FA0), Shift once per key.
+   * would never end: past 8 polls in one tick a key reads as released, and stays so until it is
+   * pressed again, or the loop's action would run again every tick (D, FUN_00432700: P-26). Driving
+   * polls each key at most twice a tick (FUN_00431E40 from 0x00434400 and 0x00433FA0), Shift once
+   * per key.
    */
   keyDown(vk) {
-    if (!this.vk[vk]) return false;
+    if (!this.vk[vk]) {
+      this.waited[vk] = 0;
+      return false;
+    }
     if (vk === 16) return true;
-    return ++this.spinCount[vk] <= 8;
+    if (this.waited[vk]) return false;
+    if (++this.spinCount[vk] <= 8) return true;
+    this.waited[vk] = 1;
+    return false;
   }
   fillDeviceState(kind, p, size) {
     const m = this.m;
@@ -38617,13 +38859,15 @@ function safeArea() {
   if (!probe) {
     probe = document.createElement("div");
     probe.id = "safe-area-probe";
-    probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
+    probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);visibility:hidden;pointer-events:none";
     document.body.appendChild(probe);
   }
   const cs = getComputedStyle(probe);
-  return { top: parseFloat(cs.paddingTop) || 0, bottom: parseFloat(cs.paddingBottom) || 0 };
+  const px = /* @__PURE__ */ __name((v) => parseFloat(v) || 0, "px");
+  return { top: px(cs.paddingTop), bottom: px(cs.paddingBottom), left: px(cs.paddingLeft), right: px(cs.paddingRight) };
 }
 __name(safeArea, "safeArea");
+var MAP_LEFT = 30;
 var RaceRunner = class {
   static {
     __name(this, "RaceRunner");
@@ -38709,13 +38953,20 @@ var RaceRunner = class {
     size.fallback = this.fallbackNote || "";
     const insets = safeArea();
     let bottom = cssH - insets.bottom - 4;
+    const side = { width: cssW, left: insets.left, rightTop: cssW - insets.right, rightBottom: cssW - insets.right };
+    if (this.touch && this.useTouch && cssW / cssH >= 4 / 3) {
+      const wheel = document.getElementById("touch-wheel").getBoundingClientRect();
+      const actions = document.querySelector(".touch-actions").getBoundingClientRect();
+      if (wheel.width > 0) side.left = Math.max(side.left, wheel.right + 6 - MAP_LEFT * (cssH / 480));
+      if (actions.width > 0) side.rightBottom = Math.min(side.rightBottom, actions.left - 6);
+    }
     if (this.touch && this.useTouch) {
       for (const el of [document.getElementById("touch-wheel"), document.querySelector(".touch-actions")]) {
         const r = el && el.getBoundingClientRect();
         if (r && r.height > 0) bottom = Math.min(bottom, r.top - 8);
       }
     }
-    const hud = this.renderer.setHudAnchors(cssH, insets.top + 4, bottom);
+    const hud = this.renderer.setHudAnchors(cssH, insets.top + 4, bottom, side);
     page.style.setProperty("--hud-y0", `${hud.pictureTop}px`);
     page.style.setProperty("--hud-top-end", `${hud.topGroupEnd}px`);
     size.samples = this.renderer.renderTarget ? this.renderer.renderTarget.samples : 0;
@@ -38826,6 +39077,7 @@ var RaceRunner = class {
     this.showBar(95);
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
     race.boot();
+    app2.files.prepareSpeech(etappe, car, league).catch((e) => console.warn("Police speech not loaded ahead:", e));
     if (this.renderer.indexed) this.layout();
     document.getElementById("loading").hidden = true;
     return race;
@@ -39010,6 +39262,7 @@ var RaceRunner = class {
           const t2 = performance.now();
           alive = race.tick(tick);
           this.adaptTick(performance.now() - t2, tick);
+          if (alive) race.storeResult();
         } catch (e) {
           console.error("Race stopped:", e);
           this.app.say("Race gestopt door een fout: " + e.message, NOTE_MS);
@@ -39416,25 +39669,46 @@ var GameFiles = class {
         add(file, sets.etappe[etappe]);
         add(file, sets.car[`${league}/${car}`]);
         add(file, this.lists.late[file]);
+        if (this.lists.speech && this.lists.speech[file]) add(file, this.lists.speech[file].horn);
         const first = this.sparse.get(file).starts[0];
         if (first) add(file, [[0, first]]);
       }
     } else {
       for (const [name, sf] of this.sparse) ranges.push({ file: name, start: 0, len: sf.size });
     }
-    const todo = mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
+    const todo = this.missing(ranges);
     total += todo.reduce((sum, r) => sum + r.len, 0);
+    await Promise.all([...jobs, this.fetchRanges(todo, 8, tick)]);
+    return { misses: 0 };
+  }
+  /**
+   * The police speech, about 3.5 MB: which line plays is picked while racing, and each is opened at
+   * its first play, where a missing one froze the page for a synchronous read (P-23). Called after
+   * the start, so a race does not load longer for it: every line this track and car can need.
+   */
+  async prepareSpeech(etappe, car, league) {
+    if (!this.lists || !this.lists.speech) return;
+    const ranges = [];
+    for (const [file, sets] of Object.entries(this.lists.speech)) {
+      for (const list of [sets.common, sets.etappe[etappe], sets.car[`${league}/${car}`]]) {
+        for (const [start, len] of list || []) ranges.push({ file, start, len });
+      }
+    }
+    await this.fetchRanges(this.missing(ranges), 2);
+  }
+  missing(ranges) {
+    return mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
+  }
+  async fetchRanges(todo, workers, tick) {
     const queue2 = [...todo];
-    const workers = Array.from({ length: 8 }, async () => {
+    await Promise.all(Array.from({ length: workers }, async () => {
       while (queue2.length) {
         const r = queue2.shift();
         const sf = this.sparse.get(r.file);
         sf.addSpan(r.start, await fetchRange(sf.url, r.start, r.len));
-        tick(r.len);
+        if (tick) tick(r.len);
       }
-    });
-    await Promise.all([...jobs, ...workers]);
-    return { misses: 0 };
+    }));
   }
 };
 
@@ -39674,7 +39948,16 @@ var App = class {
     });
     for (const ev of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) window.addEventListener(ev, unlock);
     for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => this.fullscreenChanged());
+    const store = /* @__PURE__ */ __name(() => {
+      try {
+        if (this.mode === "menu" && this.menu) this.menu.autosave();
+      } catch (e) {
+        console.warn("Not stored:", e);
+      }
+    }, "store");
+    window.addEventListener("pagehide", store);
     document.addEventListener("visibilitychange", () => {
+      if (document.hidden) store();
       if (this.mode !== "menu" || !this.audioContext) return;
       if (document.hidden) this.audioContext.suspend();
       else this.audioContext.resume();

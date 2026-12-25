@@ -748,7 +748,7 @@ Not used on the options forms; used by the Garage, QuickRace, TimeTrial, Showroo
    | DeltaColor | p | p+d |
    | BackColor | p+d | W |
 
-Each fill is `FillRect(Rect(x0, 0, x1, H))`. There is no clamping: p+d > W just overdraws. The DFM instances use 92×10, BackColor clBlack, Color clYellow (stiDamage clRed), DeltaColor clBlue.
+Each fill is `FillRect(Rect(x0, 0, x1, H))`. There is no clamping in the paint; p+d > W (a tuned car) is cut off by the control's own rectangle, to which the VCL clips a graphic control. The port drew past it up to 1.1.10 (functional-parity.md, P-25). The DFM instances use 92×10, BackColor clBlack, Color clYellow (stiDamage clRed), DeltaColor clBlue.
 
 ### 8.9 TDaviContextHelp (VMT 0x44f934) and TGameMenuScreen.ContextHelpGetHelp [C]
 

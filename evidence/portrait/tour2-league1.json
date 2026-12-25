@@ -86,7 +86,7 @@
       "frame": 11,
       "camera": 1,
       "above": 0,
-      "inside": 3,
+      "inside": 0,
       "below": 0
     },
     {
@@ -100,7 +100,7 @@
       "frame": 13,
       "camera": 2,
       "above": 0,
-      "inside": 0,
+      "inside": 1095,
       "below": 0
     },
     {
@@ -135,14 +135,14 @@
       "frame": 18,
       "camera": 3,
       "above": 0,
-      "inside": 0,
+      "inside": 194,
       "below": 0
     },
     {
       "frame": 19,
       "camera": 3,
       "above": 0,
-      "inside": 0,
+      "inside": 34,
       "below": 0
     },
     {
@@ -156,7 +156,7 @@
       "frame": 21,
       "camera": 3,
       "above": 0,
-      "inside": 0,
+      "inside": 983,
       "below": 0
     },
     {

@@ -31,12 +31,16 @@ function safeArea() {
   if (!probe) {
     probe = document.createElement('div');
     probe.id = 'safe-area-probe';
-    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);visibility:hidden;pointer-events:none';
     document.body.appendChild(probe);
   }
   const cs = getComputedStyle(probe);
-  return { top: parseFloat(cs.paddingTop) || 0, bottom: parseFloat(cs.paddingBottom) || 0 };
+  const px = (v) => parseFloat(v) || 0;
+  return { top: px(cs.paddingTop), bottom: px(cs.paddingBottom), left: px(cs.paddingLeft), right: px(cs.paddingRight) };
 }
+
+/** The race map's left edge on the 640x480 overlay. */
+const MAP_LEFT = 30;
 
 export class RaceRunner {
   constructor(app) {
@@ -131,13 +135,22 @@ export class RaceRunner {
     // --hud-y0 is the top of the 640x480 picture, --hud-top-end the end of the top group.
     const insets = safeArea();
     let bottom = cssH - insets.bottom - 4;
+    // The column at the right edge, the map at the left one, clear of a notch. In landscape the wheel
+    // and the action buttons stand in the bottom corners, and the two go beside them.
+    const side = { width: cssW, left: insets.left, rightTop: cssW - insets.right, rightBottom: cssW - insets.right };
+    if (this.touch && this.useTouch && cssW / cssH >= 4 / 3) {
+      const wheel = document.getElementById('touch-wheel').getBoundingClientRect();
+      const actions = document.querySelector('.touch-actions').getBoundingClientRect();
+      if (wheel.width > 0) side.left = Math.max(side.left, wheel.right + 6 - MAP_LEFT * (cssH / 480));
+      if (actions.width > 0) side.rightBottom = Math.min(side.rightBottom, actions.left - 6);
+    }
     if (this.touch && this.useTouch) {
       for (const el of [document.getElementById('touch-wheel'), document.querySelector('.touch-actions')]) {
         const r = el && el.getBoundingClientRect();
         if (r && r.height > 0) bottom = Math.min(bottom, r.top - 8);
       }
     }
-    const hud = this.renderer.setHudAnchors(cssH, insets.top + 4, bottom);
+    const hud = this.renderer.setHudAnchors(cssH, insets.top + 4, bottom, side);
     page.style.setProperty('--hud-y0', `${hud.pictureTop}px`);
     page.style.setProperty('--hud-top-end', `${hud.topGroupEnd}px`);
     size.samples = this.renderer.renderTarget ? this.renderer.renderTarget.samples : 0;
@@ -262,6 +275,8 @@ export class RaceRunner {
     // The game loads in one go here: let the browser paint the splash screen first.
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
     race.boot();
+    // Whatever does not arrive is read when it plays, as before.
+    app.files.prepareSpeech(etappe, car, league).catch((e) => console.warn('Police speech not loaded ahead:', e));
     // The mode is known now, and the 8-bit modes size their view by it.
     if (this.renderer.indexed) this.layout();
     document.getElementById('loading').hidden = true;
@@ -466,6 +481,7 @@ export class RaceRunner {
           const t2 = performance.now();
           alive = race.tick(tick);
           this.adaptTick(performance.now() - t2, tick);
+          if (alive) race.storeResult();
         } catch (e) {
           // A fault in the recompiled code or the host: end the race, keep the page alive.
           console.error('Race stopped:', e);

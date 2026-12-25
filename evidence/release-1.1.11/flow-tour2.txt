@@ -1,0 +1,17 @@
+intro plays
+new player, race menu
+quick race: league 1 track 0 laps 3
+start info
+menu hand-off game.ini {"etappe":"3","league":"1","car":"0","laps":"3","traffic":"1","police":"1","opponents":"1"}
+race running
+video: {"resolution":3,"lowMode":null,"renderSize":{"width":1280,"height":720,"limited":false,"scale":1,"wantedWidth":1280,"wantedHeight":720,"maxSize":16384,"msaaList":[2,4,8],"fallback":"","samples":0},"css":[1280,720],"dpr":1,"setting":"auto"}
+  0 s {"state":0,"chunk":497,"speed":26,"sounds":16,"loops":24,"ctx":"running","fps":""}
+  10 s {"state":0,"chunk":428,"speed":0,"sounds":47,"loops":93,"ctx":"running","fps":""}
+left the race with Esc, J
+  22 s {"state":0,"chunk":428,"speed":-7,"sounds":84,"loops":117,"ctx":"running","fps":""}
+race ended after 22 s real time; 84 sounds and 117 loops started; audio running
+race wrote game.ini [PLAYER] finished=0 damage=0 money=0 radarbonus=1 checkpoint_money=0 tracktime=175604 lapcount=0 position=4
+after the race: TfrmQuickRaceMenu
+money 0
+requests by origin {"http://127.0.0.1:4181":260}; 42 range answers (206), 50785753 bytes
+errors: 0

@@ -2,7 +2,8 @@
 // P-20 regression (docs/functional-parity.md): nothing of a button is drawn outside its window region
 // (SetWindowRgn in the original), so no black or blue corners. On every menu screen reached here and
 // in every state (up, down, focused, hovered, disabled) the screen is drawn with and without its
-// buttons: pixels outside all regions must not change. Also: car icons have no black box.
+// buttons: pixels outside all regions must not change. Also: car icons have no black box, and the
+// garage meters fill nothing outside their own frame with a car tuned past their Max (P-25).
 //   node tools/check-menu-buttons.mjs [--tour 1] [--url http://127.0.0.1:4180/] [--browser chromium] [--out DIR]
 import * as pw from 'playwright';
 import fs from 'node:fs';
@@ -75,6 +76,31 @@ for (const n of ['TfrmQuickRaceMenu', 'TfrmTimeTrialMenu', 'TfrmTournamentMenu',
   await page.evaluate((k) => { const rt = window.__app.menu.rt; rt.screen.gotoScreen(rt.classes[k]); }, n);
   await on(n);
   await look();
+}
+for (const n of ['TfrmGarage', 'TfrmShowRoom']) {
+  await page.evaluate((k) => { const rt = window.__app.menu.rt; rt.screen.gotoScreen(rt.classes[k]); }, n);
+  await on(n);
+  await page.waitForTimeout(150);
+  const meters = await page.evaluate(() => {
+    let count = 0;
+    let bad = 0;
+    for (const c of window.__app.menu.rt.top.components) {
+      if (c.def?.class !== 'TDaviStatusIndicator' && c.constructor.name !== 'StatusIndicator' && !('delta' in c && 'max' in c && 'position' in c)) continue;
+      count++;
+      const was = [c.position, c.delta];
+      const span = c.max - c.min;
+      for (const at of [-0.4, 0, 0.5, 1, 1.6]) {
+        for (const d of [-1.5, -0.2, 0, 0.3, 1.5]) {
+          c.position = c.min + Math.round(span * at);
+          c.delta = Math.round(span * d);
+          c.draw({ set fillStyle(v) {}, fillRect(x, y, w, h) { if (w < 0 || x < c.x || y < c.y || x + w > c.x + c.w || y + h > c.y + c.h) bad++; } });
+        }
+      }
+      [c.position, c.delta] = was;
+    }
+    return { count, bad };
+  });
+  expect(meters.count >= 4 && !meters.bad, 'garage meters inside their frame', n + ' ' + JSON.stringify(meters));
 }
 await page.evaluate(() => { const m = window.__app.menu; m.rt.dialog(m.data.string(3), ['mbYes', 'mbNo'], true); }).catch(() => {});
 const icons = await page.evaluate(async () => {

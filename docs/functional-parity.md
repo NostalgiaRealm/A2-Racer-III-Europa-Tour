@@ -42,6 +42,51 @@ One entry per bug: reproduction, intended outcome, fix, regression check, retest
 
 ### Fixed
 
+#### P-23 The game stood still at the first police voice (reported 2026-12-25, fixed in 1.1.11)
+
+- **Affected:** both tours, browser builds, up to 1.1.10. Port bug.
+- **Reproduction:** drive until a police car speaks: the race freezes for a moment. The same at the first use of the horn.
+- **Original (C, code):** a sound is opened from the disc's `rcs.img` when first played (`FUN_00410bb0`, `FUN_00411080`, `FUN_00433fa0`).
+- **Cause:** the lists of what a race needs (`race-files.json`) came from recorded races in which no police spoke, so each line was read over the network synchronously.
+- **Fix:** `tools/build-race-lists.mjs --speech` lists all police lines per track and per car, and the horn. The horn loads with the race; the lines (about 3 MB) load in the background once it runs (`prepareSpeech`, `source/host/game-files.js`). A line that plays before that is done can still pause the race.
+- **Regression check:** `node tools/check-race-hud.mjs`: every listed line and the horn in memory, no synchronous read while racing.
+
+#### P-24 Progress lost on closing or refreshing the page (reported 2026-12-25, fixed in 1.1.11)
+
+- **Affected:** both tours, all builds, up to 1.1.10. Port bug.
+- **Reproduction:** finish a race and close or refresh the page before the menu is left in the normal way: the player is one race back.
+- **Original (C, code):** menu.exe writes the player when it exits, spel.dat its result when it exits. Windows closes programs in an orderly way; a browser page is simply gone.
+- **Fix:** the menu saves within half a second of any change and when the page is hidden (`source/menu/tour-menu.js`, `model.js`). The race stores its result at the finish and per lap (`storeResult`, `source/host/race.js`). At the next start a result not yet taken over is taken over once, with its normal screens; a tournament group whose last race is in but was not decided is decided first (`source/menu/forms/tournament.js`). A race left halfway still counts for nothing. A result that 1.1.10 left behind is recovered as well.
+- **Regression check:** `node tools/check-saves.mjs`: six ways to close the page, both tours. Live 1.1.10 fails at the first.
+
+#### P-25 Garage meters drawn outside their frame (reported 2026-12-25, fixed in 1.1.11)
+
+- **Affected:** both tours, garage and showroom, up to 1.1.10. Port bug.
+- **Reproduction:** a well tuned car in the garage: Snelheid, Acceleratie, Wegligging or Remmen runs on past its frame.
+- **Original:** the paint code `0x45cf94` does not limit the bar either (C); Windows cuts a control to its own rectangle (I).
+- **Fix:** `StatusIndicator.draw` in `source/menu/davi.js` cuts the bar to the control.
+- **Regression check:** `node tools/check-menu-buttons.mjs`: every meter at 25 values. Live 1.1.10 fails.
+
+#### P-26 D ran through the dashboards while held (reported 2026-12-25, fixed in 1.1.11)
+
+- **Affected:** both tours, up to 1.1.10. Port bug.
+- **Original (C, code):** the game waits in a loop until D is released, then changes the dashboard once. The port cannot stop in that loop, so it reported the key as up after a few polls, and the next tick saw a new press.
+- **Fix:** `source/input/keyboard.js`: a key given back to such a loop stays up until it is really released and pressed again. This holds for every key the game waits for.
+- **Regression check:** `node tools/check-race-hud.mjs`: short and long presses with key repeat, one state each.
+
+#### P-27 Rear lights cut off by the bodywork (reported 2026-12-25, fixed in 1.1.11)
+
+- **Affected:** both tours, most visible in Tour 2 at night. **Defect of the original** (C, code; not compared with a run of the original).
+- **Cause:** the glow is a flat disc at the lamp's place (`FUN_0041ee90`, drawn by `FUN_00445270`), tested against the depth of the car itself, so the bumper cut pieces out of it.
+- **Fix:** `pullGlow` in `source/render/d3d-renderer.js` draws the disc 6 track units nearer to the camera, at the same place and size on the screen. A car in front still covers it, unless it is closer than those 6 units.
+- **Regression check:** `node tools/check-race-hud.mjs` (nearer, same place). Before and after on the same frame, nine cars: `evidence/rear-lights/before-after-both-tours.jpg`.
+
+#### P-28 The race HUD stood in the middle 4:3 of wide screens (reported 2026-12-25, changed in 1.1.11)
+
+- **Affected:** both tours, every view wider than 4:3, up to 1.1.10. The original only knows 4:3.
+- **Change:** docs/intentional-differences.md, "HUD on wide views".
+- **Regression check:** `node tools/check-race-hud.mjs`: seven views from 640x360 to 1920x810, portrait included; column, map and CHECKPOINT in place, nothing under a control.
+
 #### P-22 A prize given again after Help (found 2026-12-25, fixed in 1.1.10)
 
 - **Affected:** both tours, up to 1.1.9. Port bug.
@@ -214,6 +259,7 @@ Per the rule in AGENTS.md ("Website upgrades for returning players and open tabs
 | 1.1.8 → 1.1.9 | Live, across the deploy | Pass | Pass | Pass | Not read on the server; page requests as on staging | Pass |
 | 1.1.9 → 1.1.10 | Staging (same HTTPS URL, the live 1.1.9 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
 | 1.1.9 → 1.1.10 | Live, across the deploy | Pass | Pass | Pass | Not read on the server | Pass |
+| 1.1.10 → 1.1.11 | Staging (same HTTPS URL, the live 1.1.10 folder with its file times) | Pass | Pass | Pass | Pass: exact `206`, no `200` to a range | Pass |
 
 **Staging, 1.1.6 → 1.1.7 (2026-12-21).** The live 1.1.6 folder copied with its file times (all 782 files match the live hashes and `ETag`s), served by a stand-in for the live nginx (HTTPS, `ETag` "mtime-size", `Last-Modified`, `no-cache`, `304`, ranges with `If-Range`) at the real address through a browser-only host mapping; the throwaway certificate trusted by SPKI so the disk cache works. Chromium 145, persistent disposable profiles, real clicks and keys (`tools/check-upgrade.mjs`, `evidence/upgrade/staging/`). The switch used the deploy script's rsync options: a dry run listing changed existing files (none), new files, `index.html` last; afterwards every 1.1.6 file still matched its hash and `ETag` except `index.html`.
 

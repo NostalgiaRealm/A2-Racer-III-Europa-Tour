@@ -1,0 +1,19 @@
+fresh profile, new player {"name":"Route","money":0,"qr":{"car":0,"league":0,"track":0,"laps":3},"resolution":3}
+  race1 0 s speed 0 state 1
+race 1 left after 28 s: game.ini {"laps":"1","finished":"0","damage":"0","money":"0","tracktime":"377947","lapcount":"0","position":"4"}; 98 key events, 61 sounds
+race 1 screens: TfrmQuickRaceMenu
+  race2 0 s speed 0 state 1
+  race2 60 s speed 27 state 0
+  race2 120 s speed 29 state 0
+  race2 180 s speed 16 state 0
+  race2 240 s speed 1 state 0
+  race2 300 s speed 29 state 0
+  race2 360 s speed 27 state 0
+  race2 420 s speed 27 state 0
+race 2 finished after 480 s: game.ini {"laps":"1","finished":"1","damage":"21","money":"0","tracktime":"463701","lapcount":"1","position":"6"}; 2376 key events, top speed 31, 1375 sounds
+race 2 screens: TfrmQuickRaceResultsMenu > TfrmQuickRaceMenu
+player before exit {"name":"Route","money":0,"qr":{"car":0,"league":0,"track":0,"laps":1},"resolution":3}
+exit: chooser
+after relaunch on TfrmRaceMenu: {"name":"Route","money":0,"qr":{"car":0,"league":0,"track":0,"laps":1},"resolution":3}
+route passed
+exit 0

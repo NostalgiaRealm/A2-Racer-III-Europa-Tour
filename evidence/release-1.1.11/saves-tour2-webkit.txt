@@ -1,0 +1,13 @@
+ok   T2 webkit 1 menu change kept 
+ok   T2 webkit 2 race left halfway: nothing taken over 
+ok   T2 webkit 3 race over 
+ok   T2 webkit 3 closed on the finish screen: result taken over TfrmHallOfFameFlow {"name":"Speler","money":12345,"laps":[151230],"best":[6,7,7,7,7,7,7,7,7],"tracks":[0,0,0],"states":[0,0,0],"cars":1}
+ok   T2 webkit 3 and only once 
+ok   T2 webkit 4 a result 1.1.10 lost is taken over {"name":"Speler","money":12345,"laps":[151230],"best":[6,7,7,7,7,7,7,7,7],"tracks":[0,0,0],"states":[0,0,0],"cars":1}
+ok   T2 webkit 4 an old result is not taken over again 
+ok   T2 webkit 5 tournament race taken over TfrmHallOfFameFlow [1,0,0]
+ok   T2 webkit 5 and only once 
+ok   T2 webkit 6 group not reached: decision comes first TfrmLeagueResults1Flow > TfrmLeagueResults2Flow > TfrmTryAgain {"current":0,"bonus":0,"slot":6}
+ok   T2 webkit 6 won group: bonus car still given, then the next group TfrmLeagueResults1Flow > TfrmLeagueResults2Flow > TfrmBonusCar > TfrmWelcomeLeague > TfrmLeagueMenu {"current":1,"bonus":1,"slot":0}
+ok   T2 webkit no page errors 
+PASS T2 webkit

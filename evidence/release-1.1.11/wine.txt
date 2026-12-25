@@ -1,0 +1,13 @@
+wine: wine-11.23 (Staging)  date: 2026-12-25T20:53:44+01:00  display: Xvfb 1280x900x24
+setup: 82b844ff7cadd78ca5b1c2914779d3ead0c0a95eda99b8c7b4cd6b8ab5fa106a  release/A2-Racer-III-Europa-Tour-1.1.11-win-x64.exe
+installer (/S, per user) finished in 30 s
+installed: evidence/wine/1.1.11/prefix-setup/drive_c/users/rick/AppData/Local/Programs/a2racer3/a2racer3.exe
+installed exe: a35bd58763921926b8bead6749022986ae1b36fbbeee8a6a23f213cfd5a67206
+== cold: evidence/wine/1.1.11/prefix-setup/drive_c/users/rick/AppData/Local/Programs/a2racer3/a2racer3.exe
+== play (play, --remote-debugging-port)
+wine-play play: {"mode":"play","chooserMusic":true,"player":{"name":"Wine"},"topSpeed":23.153480529785156,"audio":{"ctx":"running","time":25},"gl":"ANGLE (AMD, Vulkan 1.4.363 (AMD Radeon RX 6700 XT (0x000073DF)), radv)","pass":true}
+== restart: evidence/wine/1.1.11/prefix-setup/drive_c/users/rick/AppData/Local/Programs/a2racer3/a2racer3.exe
+== verify (verify, --remote-debugging-port)
+wine-play verify: {"mode":"verify","chooserMusic":true,"form":"TfrmRaceMenu","player":{"name":"Wine"},"pass":true}
+done: screenshots in evidence/wine/1.1.11
+exit 0

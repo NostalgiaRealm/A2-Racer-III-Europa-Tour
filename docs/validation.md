@@ -713,3 +713,25 @@ Scope per the testing rule, for a release that changes three menu screens (P-22)
 GitHub and GitLab: the same tag on commit `b2db6352`; both show 1.1.10 as the latest release. All 14 files downloaded from each without signing in are equal; the 12 listed in `SHA256SUMS.txt` match it (the `.blockmap` is left out of that list on purpose). All four desktop packages hold the same game tree `36108961…`. A fresh clone of the tag from each host gives the same `dist/` as the live site; the Linux packages built from the GitHub clone and the Windows installer from the GitLab clone hold the same game tree.
 
 The macOS arm64 build was first cancelled because GitHub had no runner free; a rerun of that job passed. The macOS app was built by the workflow and not started. Not tested for this release: Android, native Windows, speed.
+
+## Release 1.1.11 (2026-12-25)
+
+Scope per the testing rule, for a release that changes saves, the race HUD and touch layout, keyboard handling, light glows and the race's file lists (P-23 to P-28). On the release build and in Chromium unless named. Not every route was played through; full functional parity is not claimed. `evidence/release-1.1.11/`. Four served files differ from live 1.1.10: `src/main.js`, `src/style.css` and the two `race-files.json` (plus two gzip copies).
+
+| Check | Result |
+|---|---|
+| `check-saves`, both tours; Tour 2 also in Firefox and WebKit (Tour 1 there on the source build) | Pass. The finish is set in the race's memory; closing and reopening the page are real. Live 1.1.10 fails |
+| `check-race-hud`, both tours; Tour 2 also in Firefox and WebKit (Tour 1 there on the source build) | Pass: seven views, D, light glows, police voices, no synchronous read while racing |
+| `check-menu-buttons` with the meters, `check-menu-voices`, `check-award-once`, both tours | Pass. Live 1.1.10 fails the meters |
+| `check-route --tour 1` (real keys, fresh profile) | Pass. Race 1 left after 25 s; race 2 to the finish in 480 s, position 6, 2376 key events, 1375 sounds; relaunch keeps the player and result |
+| `check-flow --quit-after 20`: Tour 1 in Chromium, Firefox and WebKit; Tour 2 Dortmund | Pass, 0 errors |
+| `check-settings`, both tours | Pass, 31/31 each. A first run, while three packages were being compressed (load 61 on 32 threads), missed a gamepad press in Tour 1 and failed five steps that build on it (`settings-tour1-busy-machine.txt`) |
+| `check-portrait`, both tours, source build | Nothing undrawn above or below the picture. Tour 2 shows small undrawn spots inside it in 4 and 6 of 24 frames; live 1.1.10 in 5 and 1, so not new. Open |
+| `check-range-cache`, `check-rate-limit --dist`, both tours | Pass |
+| `check-heap --cycles 2 --speed 8` | 0 errors; Tour 1 after races 1/2 6.3/6.4 MB, 2.8 MB after a reload, as in 1.1.10 |
+| `benchmark.mjs --tour 1 --gpu --bot`, source build | 60 FPS, frame p99 16.8 ms |
+| Linux package, `check-desktop` | Pass |
+| Windows installer, `check-wine.sh release` | Pass: silent install, chooser without input, Tour 1 race, relaunch keeps the player (`evidence/wine/1.1.11/`). Wine is not Windows |
+| Android Chrome | Not run: the emulator's Chrome stands on its first-run screen (terms and a preset account), which was left alone. The touch layout was checked with emulated touch only |
+
+**Website update 1.1.10 → 1.1.11 (staging).** Method as for 1.1.10: old build, returning profile, open tab, clean profile all pass; no existing file changed. Server log: 1928 requests, 235 answers `206` with exact lengths, two ranges revalidated with `304`, no `200` to a range, no `404` (`evidence/upgrade/staging-1.1.11/`).

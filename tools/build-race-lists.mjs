@@ -3,7 +3,10 @@
 // recompiled race headless and recording every read. The browser then fetches only those members
 // before a race (source/host/game-files.js prepareRace); anything missed falls back to one
 // synchronous request.
+// The police speech is picked while the race runs, so a recording only has the lines that happened
+// to play. It is listed from the game's own tables instead (speechLists).
 //   node tools/build-race-lists.mjs [--tour 1|2] [--ticks 7200]
+//   node tools/build-race-lists.mjs --speech      only the speech, into the existing lists
 // Output: public/assets/tour<N>/game/race-files.json
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -28,7 +31,7 @@ function starts(name, ind) {
   return out;
 }
 
-async function runOnce(tour, dataDir, wasm, meta, { etappe, league, car }) {
+async function runOnce(tour, dataDir, wasm, meta, { etappe, league, car }, ticks = TICKS) {
   const vfs = new Vfs();
   const sizes = {};
   for (const name of readdirSync(dataDir)) {
@@ -76,11 +79,60 @@ async function runOnce(tour, dataDir, wasm, meta, { etappe, league, car }) {
   };
   const race = new Race(meta, host);
   await race.instantiate(wasm);
+  // Every name the game formats: the radio builds its type names that way (FUN_00410bb0).
+  const formatted = new Set();
+  const write = race.m.writeCStr;
+  race.m.writeCStr = function (p, text) {
+    formatted.add(text);
+    return write.call(this, p, text);
+  };
   race.boot();
   phase = 'late';
   keys.add(0x26);   // gas, so the race moves and loads what it loads on the way
-  for (let n = 0; n < TICKS && race.tick(1 / 60); n++);
-  return { touched, sizes };
+  for (let n = 0; n < ticks && race.tick(1 / 60); n++);
+  return { touched, sizes, formatted };
+}
+
+/**
+ * The sounds ai_radio.cpp and the arrest dialogs open at their first play, by member name:
+ *   - HORN2, the player's horn (FUN_00433fa0): the recording never presses it;
+ *   - every COPS type of sound.ini that is not a racer's (chase, block, arrest, give up);
+ *   - CE<etappe>L<n>.wav, the track's places (FUN_00411080);
+ *   - <stem>1..8.wav of the player's own RACER_<id> (FUN_00410bb0, called once at 0x00433313 for
+ *     the player's car). The id is read from the type name R<id>0 the race formats ("R%d%d").
+ */
+async function speechLists(tour, dataDir, wasm, meta, tracks) {
+  const find = (name) => readFileSync(join(dataDir, readdirSync(dataDir).find((n) => n.toLowerCase() === name)));
+  const ind = find('rcs.ind');
+  const size = statSync(join(dataDir, readdirSync(dataDir).find((n) => n.toLowerCase() === 'rcs.img'))).size;
+  const s = starts('rcs.img', new Uint8Array(ind));
+  const members = new Map();
+  s.forEach((_, k) => {
+    const name = ind.toString('latin1', 2 + k * 24, 22 + k * 24).split('\0')[0].toLowerCase();
+    members.set(name, [...(members.get(name) || []), k]);
+  });
+  const types = find('sound.ini').toString('latin1').split(/\r?\n/).map((l) => /^\d+=(\w+),([^,]+),.*,COPS\s*$/i.exec(l)).filter(Boolean);
+  const list = (names) => ranges('rcs.img', new Set(names.flatMap((n) => members.get(n.toLowerCase()) || [])), s, size);
+  const horn = /^\d+=HORN2,([^,]+),/im.exec(find('sound.ini').toString('latin1'))[1].trim();
+  const racer = new Map(types.filter((t) => /^RACER_/i.test(t[1])).map((t) => [Number(t[1].slice(6)), t[2].trim().replace(/1\.wav$/i, '')]));
+  const out = { horn: list([horn]), common: list(types.filter((t) => !/^RACER_/i.test(t[1])).map((t) => t[2].trim())), etappe: {}, car: {} };
+  for (const e of tracks) out.etappe[e] = list([...members.keys()].filter((n) => new RegExp(`^ce${e}l\\d+\\.wav$`).test(n)));
+  for (let league = 0; league < 3; league++) for (let car = 0; car < 10; car++) {
+    let formatted;
+    try {
+      ({ formatted } = await runOnce(tour, dataDir, wasm, meta, { etappe: tracks[0], league, car }, 5));
+    } catch (e) {
+      console.log(`tour${tour} league ${league} car ${car}: does not start, ${e.message}`);
+      continue;
+    }
+    const ids = new Set([...formatted].map((x) => /^R(\d+)0$/.exec(x)).filter(Boolean).map((x) => Number(x[1])));
+    if (ids.size !== 1 || !racer.has([...ids][0])) throw new Error(`tour${tour} league ${league} car ${car}: racer ids ${[...ids]}`);
+    const stem = racer.get([...ids][0]);
+    out.car[`${league}/${car}`] = list(Array.from({ length: 8 }, (_, k) => `${stem}${k + 1}.wav`));
+    console.log(`tour${tour} league ${league} car ${car}: RACER_${[...ids][0]} ${stem}, ${out.car[`${league}/${car}`].reduce((n, x) => n + x[1], 0) >> 10} KB`);
+  }
+  console.log(`tour${tour} speech: common ${out.common.reduce((n, x) => n + x[1], 0) >> 10} KB in ${out.common.length} parts`);
+  return { 'rcs.img': out };
 }
 
 function ranges(archive, set, s, size) {
@@ -101,6 +153,13 @@ async function buildTour(tour) {
   const wasm = new WebAssembly.Module(readFileSync(join(ROOT, `public/game/tour${tour}/spel.wasm`)));
   const tracks = readFileSync(join(ROOT, `original-game-decompiled/inventory/content/tour${tour}_tracks.csv`), 'utf8')
     .trim().split('\n').slice(1).map((l) => Number(l.split(',')[2]));
+  const file = join(ROOT, `public/assets/tour${tour}/game/race-files.json`);
+  if (process.argv.includes('--speech')) {
+    const lists = JSON.parse(readFileSync(file, 'utf8'));
+    lists.speech = await speechLists(tour, dataDir, wasm, meta, tracks);
+    writeFileSync(file, JSON.stringify(lists));
+    return;
+  }
   const runs = [];
   for (const etappe of tracks) runs.push({ etappe, league: 0, car: 0 });
   for (let league = 0; league < 3; league++) for (let car = 0; car < 10; car++) runs.push({ etappe: tracks[0], league, car });
@@ -138,7 +197,8 @@ async function buildTour(tour) {
     for (const r of results) for (const k of r.touched.late[a]) if (!boot(r).has(k)) late.add(k);
     out.late[a] = ranges(a, late, s, size);
   }
-  writeFileSync(join(ROOT, `public/assets/tour${tour}/game/race-files.json`), JSON.stringify(out));
+  out.speech = await speechLists(tour, dataDir, wasm, meta, tracks);
+  writeFileSync(file, JSON.stringify(out));
   const bytes = (l) => l.reduce((n, [, len]) => n + len, 0);
   for (const a of ARCHIVES) {
     const f = out.files[a];

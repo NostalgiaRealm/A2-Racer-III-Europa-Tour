@@ -6,7 +6,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 .menu-video{position:fixed;object-fit:fill;background:#000;z-index:5;pointer-events:none}
 #status{position:fixed;left:8px;bottom:8px;font-size:14px;white-space:pre-wrap;pointer-events:none;z-index:50}
 
-:root{--hud-unit:.75px;--hud-y0:0px;--hud-top-end:0px;--wheel-size:clamp(148px,44vmin,224px);--wheel-left:max(20px,env(safe-area-inset-left));--wheel-bottom:max(16px,env(safe-area-inset-bottom));--action-size:clamp(54px,15vmin,84px);--pill-height:clamp(30px,5vh,38px);--hud-right:env(safe-area-inset-right,0px);--hud-top:env(safe-area-inset-top,0px);--hud-bottom:env(safe-area-inset-bottom,0px)}
+:root{--corner-left:max(8px,env(safe-area-inset-left,0px));--hud-unit:.75px;--hud-y0:0px;--hud-top-end:0px;--wheel-size:clamp(148px,44vmin,224px);--wheel-left:max(20px,env(safe-area-inset-left));--wheel-bottom:max(16px,env(safe-area-inset-bottom));--action-size:clamp(54px,15vmin,84px);--pill-height:clamp(30px,5vh,38px);--hud-right:env(safe-area-inset-right,0px);--hud-top:env(safe-area-inset-top,0px);--hud-bottom:env(safe-area-inset-bottom,0px)}
 /* The fifth rank portrait reaches 60% down the screen: on short screens the reference's wheel clears it a little further in. */
 @media (max-height:600px){:root{--wheel-left:calc(env(safe-area-inset-left,0px) + 10vh)}}
 @media (max-width:600px){:root:not(.race-portrait){--wheel-size:140px}}
@@ -30,7 +30,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 #touch-handbrake{position:relative}
 #touch-handbrake img{position:absolute;inset:10% 14% 34%;width:72%;height:56%;object-fit:contain;pointer-events:none;opacity:.85}
 #touch-handbrake span{position:absolute;left:0;right:0;bottom:14%;font-size:10px}
-/* Terugkijken at the right edge under the statistics. */
 .touch-top{position:absolute;right:max(8px,var(--hud-right));top:calc(var(--hud-top) + 92px);display:flex;flex-direction:column;gap:6px}
 .touch-top button{width:74px;height:var(--pill-height);border-radius:8px;font-size:11px;opacity:.9}
 /* Finish table and game-over screens: only Verder remains. */
@@ -49,7 +48,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 #loading[hidden]{display:none}
 /* OVL_PROGRESS_BAR's rectangle on the 640x480 wait picture: 308.5-596.5 by 438-462. */
 
-/* The gear beside the statistics, clear of the chase timer that ends at canvas x 441. */
 #race-settings{position:fixed;top:max(8px,var(--hud-top));right:max(8px,var(--hud-right));width:34px;height:34px;border-radius:8px;border:2px solid #cfe7a5;background:#16361bcc;color:#e9ffc9;font:18px Arial,sans-serif;padding:0;z-index:15;opacity:.65;pointer-events:auto}
 #race-stop{position:fixed;top:calc(max(8px,var(--hud-top)) + 42px);right:max(8px,var(--hud-right));width:54px;height:34px;border-radius:8px;z-index:15;opacity:.65}
 /* Portrait: the HUD's top group stands at the top of the screen and ends at --hud-top-end, over the
@@ -96,9 +94,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-f
 #chooser .chooser-closed[hidden]{display:none}
 #chooser .chooser-closed .w98-button{position:static;padding:6px 14px}
 
-/* The race's own 2D overlay keeps the 640x480 layout in the middle 4:3 of the view (render/overlay2d.js).
-   The port's buttons sit in the margin beside it, or below its right-hand group where there is none. */
-@media (max-aspect-ratio: 3/2) and (orientation: landscape){#race-settings{top:44%}#race-stop{top:calc(44% + 42px)}.touch-top{top:auto;bottom:calc(var(--hud-bottom) + 34%)}}
-/* Short landscape (a phone with its browser bar): the right column of Camera, Achterom and Pauze
-   met Turbo and Handrem below 360 px. They go in a row at the top left, clear of the HUD. */
-@media (orientation: landscape) and (max-height: 400px){.touch-top{top:calc(var(--hud-top) + 8px);right:auto;left:max(8px,env(safe-area-inset-left,0px));flex-direction:row}}
+/* The race's HUD stands at the edges of a wide view (D3DRenderer.setHudAnchors): the column right, the
+   map left, CHECKPOINT in the middle. The gear, Stop and Camera, Achterom, Pauze stand in a row at the
+   top left, ending before CHECKPOINT (85 of the overlay's 480 rows left of the middle). */
+:root:not(.race-portrait) #race-settings{right:auto;left:var(--corner-left)}
+:root:not(.race-portrait) #race-stop{top:max(8px,var(--hud-top));right:auto;left:calc(var(--corner-left) + 42px)}
+:root:not(.race-portrait) .touch-top{top:max(8px,var(--hud-top));right:auto;left:calc(var(--corner-left) + 42px);flex-direction:row}
+:root:not(.race-portrait) .touch-top button{width:clamp(50px,calc((50vw - 17.8vh - var(--corner-left) - 58px)/3),74px);font-size:clamp(9px,1.6vw,11px);padding:0}

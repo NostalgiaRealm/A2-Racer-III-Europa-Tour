@@ -8,10 +8,10 @@
    "ok": true,
    "info": {
     "first": {
-     "ms": 2341,
+     "ms": 2527,
      "planned": {
-      "requests": 31,
-      "bytes": 20651052
+      "requests": 40,
+      "bytes": 24218739
      },
      "misses": {
       "requests": 0,
@@ -19,49 +19,58 @@
      },
      "list": [
       "fetch assets/tour2/game/rcs.img bytes=0-176202",
-      "fetch assets/tour2/game/rcs.img bytes=268827-729956",
       "fetch assets/tour2/game/rcs.img bytes=980861-1334022",
+      "fetch assets/tour2/game/rcs.img bytes=268827-729956",
       "fetch assets/tour2/game/rcs.img bytes=15945467-17788754",
       "fetch assets/tour2/game/rcs.img bytes=25089373-25876397",
       "fetch assets/tour2/game/rcs.img bytes=29221853-29811730",
       "fetch assets/tour2/game/rcs.img bytes=40627645-41807478",
-      "fetch assets/tour2/game/rcs.img bytes=42004131-45052589",
       "fetch assets/tour2/game/rcs.img bytes=56884226-57435828",
       "fetch assets/tour2/game/rcs.img bytes=57731368-57830254",
       "fetch assets/tour2/game/rcs.img bytes=59155082-59249131",
+      "fetch assets/tour2/game/rcs.img bytes=42004131-45052589",
       "fetch assets/tour2/game/rcs.img bytes=59683393-59872560",
       "fetch assets/tour2/game/rcs.img bytes=60020758-60109960",
       "fetch assets/tour2/game/rcs.img bytes=60185434-60190697",
       "fetch assets/tour2/game/rcs.img bytes=60258639-60301284",
-      "fetch assets/tour2/game/rcs.img bytes=64166757-64168916",
       "fetch assets/tour2/game/rcs.img bytes=61759853-62217510",
-      "fetch assets/tour2/game/rcs.img bytes=106928312-107160479",
+      "fetch assets/tour2/game/rcs.img bytes=64166757-64168916",
+      "fetch assets/tour2/game/rcs.img bytes=64240928-66034569",
       "fetch assets/tour2/game/rcs.img bytes=73010250-76398673",
       "fetch assets/tour2/game/rcs.img bytes=102697966-104071614",
-      "fetch assets/tour2/game/rcs.img bytes=104184081-106653757",
-      "fetch assets/tour2/game/rcs.img bytes=64240928-66034569",
+      "fetch assets/tour2/game/rcs.img bytes=106928312-107160479",
       "fetch assets/tour2/game/rcs.img bytes=107274576-107655819",
+      "fetch assets/tour2/game/rcs.img bytes=114035570-114053789",
       "fetch assets/tour2/game/rcs.img bytes=109167116-109493495",
+      "fetch assets/tour2/game/rcs.img bytes=104184081-106720971",
       "fetch assets/tour2/game/rcs.img bytes=124825972-124975835",
       "fetch assets/tour2/game/rcs.img bytes=128588964-128778635",
       "fetch assets/tour2/game/rcs.img bytes=129028444-129297683",
       "fetch assets/tour2/game/rcs.img bytes=136762266-136791713",
       "fetch assets/tour2/game/rcs.img bytes=138584054-138660457",
       "fetch assets/tour2/game/rcs.img bytes=139536557-139537367",
-      "fetch assets/tour2/game/rcs.img bytes=139536557-139537367"
+      "fetch assets/tour2/game/rcs.img bytes=123578510-125195563",
+      "fetch assets/tour2/game/rcs.img bytes=125766892-126239487",
+      "fetch assets/tour2/game/rcs.img bytes=126723520-126834847",
+      "fetch assets/tour2/game/rcs.img bytes=128478804-128778635",
+      "fetch assets/tour2/game/rcs.img bytes=131619034-131958065",
+      "fetch assets/tour2/game/rcs.img bytes=136678110-136843849",
+      "fetch assets/tour2/game/rcs.img bytes=138425190-138901049",
+      "fetch assets/tour2/game/rcs.img bytes=139513154-139513964",
+      "fetch assets/tour2/game/rcs.img bytes=139513154-139513964"
      ],
      "gz": [
       "Raser.ini.gz",
       "game.ini.gz",
-      "etappe3.cmp.gz",
       "etappe3.dmp.gz",
+      "etappe3.cmp.gz",
       "etappe3.ini.gz",
       "etappe3.omp.gz",
       "etappe3.pmp.gz",
       "etappe3.rmp.gz"
      ]
     },
-    "keys": 32
+    "keys": 41
    }
   },
   {
@@ -83,7 +92,7 @@
    "name": "second start downloads none of the planned ranges again",
    "ok": true,
    "info": {
-    "ms": 4131,
+    "ms": 3064,
     "planned": {
      "requests": 0,
      "bytes": 0

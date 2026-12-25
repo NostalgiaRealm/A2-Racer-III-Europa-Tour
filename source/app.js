@@ -75,7 +75,17 @@ export class App {
     });
     for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, unlock);
     for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => this.fullscreenChanged());
+    // What is not stored yet, before the page goes (P-24).
+    const store = () => {
+      try {
+        if (this.mode === 'menu' && this.menu) this.menu.autosave();
+      } catch (e) {
+        console.warn('Not stored:', e);
+      }
+    };
+    window.addEventListener('pagehide', store);
     document.addEventListener('visibilitychange', () => {
+      if (document.hidden) store();
       if (this.mode !== 'menu' || !this.audioContext) return;
       if (document.hidden) this.audioContext.suspend();
       else this.audioContext.resume();

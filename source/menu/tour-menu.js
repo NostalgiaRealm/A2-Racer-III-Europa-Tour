@@ -10,6 +10,8 @@ import * as base from './forms/base.js';
 import * as race from './forms/race.js';
 import * as tournament from './forms/tournament.js';
 
+const AUTOSAVE_MS = 500;
+
 const FORM_CLASSES = { ...base, ...race, ...tournament };
 
 /** Every form class by its Delphi name (functions only: the modules also export helpers). */
@@ -53,6 +55,7 @@ export class TourMenu {
   /** A menu.exe process: DataCreate, the forms, then TfrmMain.FormActivate. */
   async startProcess(activate) {
     const app = this.app;
+    this.saves = activate;
     this.rt = new MenuRuntime(app, this.assets);
     this.rt.classes = formClasses();
     this.rt.main = this;
@@ -69,7 +72,45 @@ export class TourMenu {
     this.rt.playerName.created = true;
     this.rt.relayout();
     this.ended = false;
-    if (activate) await this.formActivate();
+    if (!activate) return;
+    // The first process shows the intro and settles after it, in recoverResult.
+    const intro = this.firstTime;
+    this.settling = true;
+    await this.formActivate();
+    this.settling = false;
+    if (!intro) this.data.settled();
+  }
+
+  /** Everything the menu has, stored now: from the frame loop and when the page goes away. */
+  autosave() {
+    if (this.settling || this.ended || !this.data || !this.saves) return;
+    this.data.autosave();
+  }
+
+  /**
+   * The page was closed between a race and the menu's save: its result is taken over now, through
+   * the original's own screens (P-24). False when there is none or it does not fit the player.
+   */
+  async recoverResult() {
+    const d = this.data;
+    if (this.recovered) return false;
+    this.recovered = true;
+    if (!d.hasLostResult()) {
+      d.settled();
+      return false;
+    }
+    try {
+      if (d.previous === 0) await this.returnQuickRace();
+      else if (d.previous === 1) await this.returnTimeTrial();
+      else await this.returnTournament();
+      return true;
+    } catch (e) {
+      console.warn('The last race could not be taken over:', e);
+      d.loadCurrent();
+      return false;
+    } finally {
+      d.settled();
+    }
   }
 
   /** TfrmMain.FormActivate 0x469284. */
@@ -118,6 +159,7 @@ export class TourMenu {
       while (pn.txtPlayerName.text === '');
       d.newGame(pn.txtPlayerName.text);
     }
+    if (await this.recoverResult()) return;
     await this.rt.showScreen(await this.rt.singleton(this.rt.classes.TfrmRaceMenu));
   }
 
@@ -284,10 +326,17 @@ export class TourMenu {
       }
       this.pad.pollMenu((code, pressed) => this.padKey(code, pressed));
       this.rt.frame();
+      const now = performance.now();
+      if (!(now - this.savedAt < AUTOSAVE_MS)) {
+        this.savedAt = now;
+        this.autosave();
+      }
     }
   }
 
-  visibility() {}
+  visibility(shown) {
+    if (!shown) this.autosave();
+  }
 }
 
 export { MENU_DIR };

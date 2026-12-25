@@ -1,0 +1,40 @@
+ok   T1 chromium 1280x720 column's top at the right edge {"top":[1048,6,1277,228],"bottom":[1046,494,1271,713],"map":[45,555,165,675],"middle":[513,6,768,73]}
+ok   T1 chromium 1280x720 column's bottom at the right edge 1271 of 1280
+ok   T1 chromium 1280x720 map at the left edge 45 from 0
+ok   T1 chromium 1280x720 CHECKPOINT in the middle 513,6,768,73
+ok   T1 chromium 1280x720 nothing under a control 
+ok   T1 chromium 1920x810 column's top at the right edge {"top":[1658,7,1917,257],"bottom":[1657,555,1910,802],"map":[51,624,186,759],"middle":[817,7,1103,83]}
+ok   T1 chromium 1920x810 column's bottom at the right edge 1910 of 1920
+ok   T1 chromium 1920x810 map at the left edge 51 from 0
+ok   T1 chromium 1920x810 CHECKPOINT in the middle 817,7,1103,83
+ok   T1 chromium 1920x810 nothing under a control 
+ok   T1 chromium 640x480 column's top at the right edge {"top":[485,4,638,152],"bottom":[484,329,634,475],"map":[30,370,110,450],"middle":[235,4,405,49]}
+ok   T1 chromium 640x480 column's bottom at the right edge 634 of 640
+ok   T1 chromium 640x480 map at the left edge 30 from 0
+ok   T1 chromium 640x480 CHECKPOINT in the middle 235,4,405,49
+ok   T1 chromium 640x480 nothing under a control 
+ok   T1 chromium 844x390 touch column's top at the right edge {"top":[718,3,842,124],"bottom":[645,267,767,386],"map":[217,301,282,366],"middle":[353,3,491,40]}
+ok   T1 chromium 844x390 touch column's bottom at the buttons 767 of 772
+ok   T1 chromium 844x390 touch map at the wheel 217 from 211
+ok   T1 chromium 844x390 touch CHECKPOINT in the middle 353,3,491,40
+ok   T1 chromium 844x390 touch nothing under a control 
+ok   T1 chromium 640x360 touch column's top at the right edge {"top":[524,3,639,114],"bottom":[455,247,568,356],"map":[200,278,260,338],"middle":[256,3,384,37]}
+ok   T1 chromium 640x360 touch column's bottom at the buttons 568 of 572
+ok   T1 chromium 640x360 touch map at the wheel 200 from 194
+ok   T1 chromium 640x360 touch CHECKPOINT in the middle 256,3,384,37
+ok   T1 chromium 640x360 touch nothing under a control 
+ok   T1 chromium D: one change per press, held or not 111 000 001 011 111
+ok   T1 chromium light glows drawn nearer at the same place {"n":5816,"bad":0}
+ok   T1 chromium 1024x768 touch column's top at the right edge {"top":[776,6,1021,243],"bottom":[676,526,916,760],"map":[250,592,378,720],"middle":[376,6,648,78]}
+ok   T1 chromium 1024x768 touch column's bottom at the buttons 916 of 926
+ok   T1 chromium 1024x768 touch map at the wheel 250 from 244
+ok   T1 chromium 1024x768 touch CHECKPOINT in the middle 376,6,648,78
+ok   T1 chromium 1024x768 touch nothing under a control 
+ok   T1 chromium 390x844 touch column's top at the right edge {"top":[296,6,389,97],"bottom":[295,552,386,641],"map":[18,577,67,626],"middle":[143,6,247,34]}
+ok   T1 chromium 390x844 touch column's bottom at the right edge 386 of 390
+ok   T1 chromium 390x844 touch map at the left edge 18 from 0
+ok   T1 chromium 390x844 touch CHECKPOINT in the middle 143,6,247,34
+ok   T1 chromium 390x844 touch nothing under a control 
+ok   T1 chromium police speech and horn loaded {"n":13,"missing":0,"sync":0}
+ok   T1 chromium no synchronous read while racing 0
+PASS T1 chromium

@@ -483,6 +483,54 @@ export class MenuData {
       this.scores = new HighScores(this.stat.trackCount);
     }
     this.save = null;
+    // A race that ran but whose result no menu has taken over yet: true until settled().
+    this.unsettled = this.exitCode === 40;
+    this.stored = { save: null, scores: null };
+  }
+
+  /**
+   * The port's own saves while the menu runs (P-24). menu.exe writes the player only when it ends
+   * (shutdown), so closing or reloading the page lost everything since the last race start. Writes
+   * what changed, with the original's file formats.
+   */
+  autosave() {
+    if (!this.save || this.unsettled) return;
+    const put = (key, name, bytes, write) => {
+      const old = this.stored[key];
+      if (old && old.length === bytes.length && old.every((b, k) => b === bytes[k])) return;
+      this.vfs.write(MENU_DIR + name, write());
+      this.stored[key] = bytes;
+    };
+    put('save', 'Current.rcr', this.save.write({ keepDate: true }), () => this.save.write());
+    put('scores', 'Scores.dat', this.scores.write(), () => this.scores.write());
+  }
+
+  /** The last race's result is in the player now: stored, and never taken over twice. */
+  settled() {
+    if (!this.unsettled) return;
+    this.unsettled = false;
+    this.autosave();
+    this.vfs.iniSet(MENU_DIR + 'menu.ini', 'GENERAL', 'EXITCODE', '0');
+  }
+
+  /**
+   * True when the page was closed after a race and before its result was stored: menu.ini still says
+   * a race runs (40) and game.ini holds a result the player does not have. Versions up to 1.1.10
+   * left game.ini's old result in place while the next race loaded, so its laps are compared.
+   */
+  hasLostResult() {
+    if (!this.unsettled || !this.save) return false;
+    const g = this.game;
+    const s = this.save;
+    const same = (laps) => laps.length === g.laps.length && laps.every((t, k) => t === g.laps[k]);
+    // Time Trial ends by leaving, without 'finished'; only a race this version started is sure.
+    if (this.previous === 1) return this.menuIni.int('GENERAL', 'RESULTCLEARED', 0) === 1 && g.lapCount > 0;
+    if (!g.finished || !g.lapCount) return false;
+    if (this.previous === 0) return !same(s.results.laps) || !s.results.table.some((r) => r.isPlayer && r.time === g.trackTime);
+    if (this.previous !== 2) return false;
+    const ls = s.tournament.standings[s.tournament.current];
+    const last = ls.tracks[ls.tracks.length - 1];
+    return ls.state === 1 && !(last && same(last.laps) && last.results.some((r) => r.isPlayer && r.time === g.trackTime));
   }
 
   string(k) {
@@ -552,7 +600,10 @@ export class MenuData {
     v.iniSet(m, 'GENERAL', 'EXITCODE', String(this.exitCode));
     v.iniSet(m, 'MUSIC', 'LAST', String(this.music.length ? (this.musicLast + 1) % this.music.length : 0));
     if (this.save) {
-      if (this.exitCode === 40) this.handoff();
+      if (this.exitCode === 40) {
+        this.handoff();
+        v.iniSet(m, 'GENERAL', 'RESULTCLEARED', '1');
+      }
       v.write(MENU_DIR + 'Current.rcr', this.save.write());
     }
     v.write(MENU_DIR + 'Scores.dat', this.scores.write());
@@ -619,7 +670,10 @@ export class MenuData {
       set('OPTIONS', 'OPPONENTS', 1);
       set('OPTIONS', 'POLICE', 1);
     }
-    // finished=0 until the race writes its result: the race's own S:0x4496d0 also clears it.
+    // No result until the race writes one. The race clears FINISHED itself, FUN_0042f050, but only
+    // once it has loaded, and LAPCOUNT never.
+    set('PLAYER', 'FINISHED', 0);
+    set('PLAYER', 'LAPCOUNT', 0);
     const raser = (k, val) => this.vfs.iniSet('raser.ini', k[0], k[1], String(val));
     raser(['PROGRAM', 'RESOLUTION'], st.resolution);
     raser(['SOUND', 'MUSICVOLUME'], st.musicOn ? raserVolume(st.musicVolume) : 0);

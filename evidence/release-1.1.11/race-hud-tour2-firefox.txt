@@ -1,0 +1,33 @@
+ok   T2 firefox 1920x810 column's top at the right edge {"top":[1640,7,1907,395],"bottom":[1657,555,1910,802],"map":[51,624,186,759]}
+ok   T2 firefox 1920x810 column's bottom at the right edge 1910 of 1920
+ok   T2 firefox 1920x810 map at the left edge 51 from 0
+ok   T2 firefox 1920x810 nothing under a control 
+ok   T2 firefox 1280x720 column's top at the right edge {"top":[1031,6,1268,351],"bottom":[1046,494,1271,713],"map":[45,555,165,675]}
+ok   T2 firefox 1280x720 column's bottom at the right edge 1271 of 1280
+ok   T2 firefox 1280x720 map at the left edge 45 from 0
+ok   T2 firefox 1280x720 nothing under a control 
+ok   T2 firefox 640x480 column's top at the right edge {"top":[474,4,632,234],"bottom":[484,329,634,475],"map":[30,370,110,450]}
+ok   T2 firefox 640x480 column's bottom at the right edge 634 of 640
+ok   T2 firefox 640x480 map at the left edge 30 from 0
+ok   T2 firefox 640x480 nothing under a control 
+ok   T2 firefox D: one change per press, held or not 111 000 001 011 111
+ok   T2 firefox light glows drawn nearer at the same place {"n":5412,"bad":0}
+ok   T2 firefox police speech and horn loaded {"n":12,"missing":0,"sync":0}
+ok   T2 firefox no synchronous read while racing 0
+ok   T2 firefox 844x390 touch column's top at the right edge {"top":[709,3,838,190],"bottom":[645,267,767,386],"map":[217,301,282,366]}
+ok   T2 firefox 844x390 touch column's bottom at the buttons 767 of 772
+ok   T2 firefox 844x390 touch map at the wheel 217 from 211
+ok   T2 firefox 844x390 touch nothing under a control 
+ok   T2 firefox 640x360 touch column's top at the right edge {"top":[516,3,634,176],"bottom":[455,247,568,356],"map":[200,278,260,338]}
+ok   T2 firefox 640x360 touch column's bottom at the buttons 568 of 572
+ok   T2 firefox 640x360 touch map at the wheel 200 from 194
+ok   T2 firefox 640x360 touch nothing under a control 
+ok   T2 firefox 1024x768 touch column's top at the right edge {"top":[758,6,1011,374],"bottom":[676,526,916,760],"map":[250,592,378,720]}
+ok   T2 firefox 1024x768 touch column's bottom at the buttons 916 of 926
+ok   T2 firefox 1024x768 touch map at the wheel 250 from 244
+ok   T2 firefox 1024x768 touch nothing under a control 
+ok   T2 firefox 390x844 touch column's top at the right edge {"top":[289,6,385,147],"bottom":[295,552,386,641],"map":[18,577,67,626]}
+ok   T2 firefox 390x844 touch column's bottom at the right edge 386 of 390
+ok   T2 firefox 390x844 touch map at the left edge 18 from 0
+ok   T2 firefox 390x844 touch nothing under a control 
+PASS T2 firefox

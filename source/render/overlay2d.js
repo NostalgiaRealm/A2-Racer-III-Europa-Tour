@@ -13,13 +13,26 @@ const MAX_QUADS = 1024;
  * on M25 South and Dortmund): -1 for the top group (the statistics at the top right, the CHECKPOINT
  * counter at the top), 1 for the bottom group (the Speedometer group, the map at the bottom left),
  * 0 for the rest, which stays with the 3D view (game text, signs, the requestor, the start lights,
- * the finish table).
+ * FINISHED). The right-hand column starts at x 474 in every state of the dashboard, the text in the
+ * middle ends by x 464.
  */
 export function hudGroup(l, t, r, b) {
-  if (b <= 240 && (t < 60 || l >= 440)) return -1;
-  if (t >= 320 && (l >= 440 || r <= 200)) return 1;
+  if (b <= 240 && (t < 60 || l >= COLUMN_LEFT)) return -1;
+  if (t >= 320 && (l >= COLUMN_LEFT || r <= 200)) return 1;
   return 0;
 }
+
+const COLUMN_LEFT = 470;
+
+/** How far a part moves, in mode pixels: up or down by its group, the column right, the map left. */
+export function hudMove(l, t, r, b, shift, out) {
+  const g = hudGroup(l, t, r, b);
+  out.dy = g < 0 ? shift.top : g > 0 ? shift.bottom : 0;
+  out.dx = !g ? 0 : l >= COLUMN_LEFT ? (g < 0 ? shift.rightTop : shift.rightBottom) : g > 0 ? shift.left : 0;
+  return out;
+}
+
+export const NO_SHIFT = { top: 0, bottom: 0, left: 0, rightTop: 0, rightBottom: 0 };
 
 export class Overlay2D {
   constructor() {
@@ -28,6 +41,7 @@ export class Overlay2D {
     this.camera = new THREE.Camera();
     this.textures = new Map();   // surface -> { texture, generation, key }
     this.meshes = [];
+    this.move = { dx: 0, dy: 0 };
     this.screenMap = new THREE.Matrix4();
     this.positions = new Float32Array(MAX_QUADS * 4 * 2);
     this.uvs = new Float32Array(MAX_QUADS * 4 * 2);
@@ -109,7 +123,7 @@ export class Overlay2D {
    * blits: [{ src, dr, sr, keyed }] in call order. Runs of one source share a draw; order is
    * kept, so a later blit covers an earlier one as it did in the back buffer.
    */
-  draw(three, blits, u16, screenMap, shift = { top: 0, bottom: 0 }) {
+  draw(three, blits, u16, screenMap, shift = NO_SHIFT) {
     if (!blits || !blits.length) return;
     this.screenMap.copy(screenMap);
     let used = 0;
@@ -151,13 +165,14 @@ export class Overlay2D {
       const p = this.positions;
       const u = this.uvs;
       const o = q * 8;
-      // Taller views: the top and bottom groups stand at the screen's edges (D3DRenderer.setHudAnchors).
-      const g = shift.top || shift.bottom ? hudGroup(dr.l, dr.t, dr.r, dr.b) : 0;
-      const dy = g < 0 ? shift.top : g > 0 ? shift.bottom : 0;
+      // The groups stand at the screen's edges (D3DRenderer.setHudAnchors).
+      const { dx, dy } = hudMove(dr.l, dr.t, dr.r, dr.b, shift, this.move);
       const t = dr.t + dy;
       const bt = dr.b + dy;
-      p[o] = dr.l; p[o + 1] = t; p[o + 2] = dr.r; p[o + 3] = t;
-      p[o + 4] = dr.r; p[o + 5] = bt; p[o + 6] = dr.l; p[o + 7] = bt;
+      const l = dr.l + dx;
+      const r = dr.r + dx;
+      p[o] = l; p[o + 1] = t; p[o + 2] = r; p[o + 3] = t;
+      p[o + 4] = r; p[o + 5] = bt; p[o + 6] = l; p[o + 7] = bt;
       const w = src.width;
       const h = src.height;
       u[o] = sr.l / w; u[o + 1] = sr.t / h; u[o + 2] = sr.r / w; u[o + 3] = sr.t / h;

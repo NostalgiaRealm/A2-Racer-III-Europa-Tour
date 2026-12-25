@@ -11,7 +11,7 @@
 // not need its own draw call: only blend and depth state changes do.
 import * as THREE from 'three';
 import { modeGrid } from '../settings.js';
-import { Overlay2D, hudGroup } from './overlay2d.js';
+import { Overlay2D, hudMove, NO_SHIFT } from './overlay2d.js';
 
 const DYNAMIC_VERTS = 120000;
 const STATIC_VERTS = 240000;
@@ -43,6 +43,9 @@ const FLAG_REACH_Y = 1;
 // On a view taller than 4:3, the share of the extra height that goes above the original picture
 // (sky); the rest goes below it (road). docs/intentional-differences.md, "Taller views".
 const SKY_SHARE = 0.6;
+
+/** How much nearer a light glow is drawn, in track units: a car is about 13 wide and 40 long. */
+const GLOW_PULL = 6;
 
 const RS = {
   ZENABLE: 7, ZWRITEENABLE: 14, SRCBLEND: 19, DESTBLEND: 20, TEXTUREMAPBLEND: 21,
@@ -316,6 +319,8 @@ function posKey(x, y, z) {
 
 export class D3DRenderer {
   constructor(canvas, options = {}) {
+    this.tmpCam = new Float64Array(3);
+    this.tmpMove = { dx: 0, dy: 0 };
     this.canvas = canvas;
     this.useStatic = options.staticTrack !== false;
     // An opaque canvas. three.js asks for a drawing buffer with alpha whatever it is told, and the
@@ -368,7 +373,7 @@ export class D3DRenderer {
     this.xr = 1;
     this.yr = 0.75;
     this.centreY = 0;
-    this.hudShift = { top: 0, bottom: 0 };   // mode pixels, for the HUD groups (setHudAnchors)
+    this.hudShift = NO_SHIFT;   // mode pixels, for the HUD groups (setHudAnchors)
     this.skyRoofs = new Map();
     this.effective = { width: 640, height: 480 };
     this.renderTarget = null;
@@ -670,7 +675,38 @@ export class D3DRenderer {
     for (let j = 0; j < 8; j++) matrices[o + j] *= s;
   }
 
-  worldIndex(verts) {
+  /**
+   * A car's light glow (FUN_0041ee90, drawn by FUN_00445270): the only flat 6-vertex mesh around its
+   * own origin that is blended ONE, INVSRCCOLOR.
+   */
+  isGlow(verts, nverts) {
+    const s = this.state;
+    if (nverts !== 6 || !s[RS.ALPHABLENDENABLE] || s[RS.SRCBLEND] !== 2 || s[RS.DESTBLEND] !== 4 || this.hud) return false;
+    const { f32 } = this;
+    const p = verts >> 2;
+    if (Math.abs(f32[p]) + Math.abs(f32[p + 1]) > 0.01) return false;
+    for (let k = 0; k < 6; k++) if (Math.abs(f32[p + k * 8 + 2]) > 0.01) return false;
+    return true;
+  }
+
+  /**
+   * The glow is a disc on the lamp's own spot, depth-tested, so the bodywork around the lamp cut
+   * pieces out of it, in the original too (P-27). It is drawn as if GLOW_PULL nearer to the camera:
+   * scaled about the camera, so its place and size on screen stay the same and only its depth
+   * changes. A car or wall further in front than that still covers it.
+   */
+  pullGlow(matrices, o) {
+    const v = this.view;
+    const { tmpCam: c } = this;
+    for (let j = 0; j < 3; j++) c[j] = -(v[12] * v[j * 4] + v[13] * v[j * 4 + 1] + v[14] * v[j * 4 + 2]);
+    const dist = Math.hypot(matrices[o + 12] - c[0], matrices[o + 13] - c[1], matrices[o + 14] - c[2]);
+    if (!(dist > GLOW_PULL * 2)) return;
+    const s = 1 - GLOW_PULL / dist;
+    for (let j = 0; j < 12; j++) matrices[o + j] *= s;
+    for (let j = 0; j < 3; j++) matrices[o + 12 + j] = c[j] + (matrices[o + 12 + j] - c[j]) * s;
+  }
+
+  worldIndex(verts, glow = false) {
     const f = this.capturing;
     if (this.worldDirty) {
       this.worldDirty = false;
@@ -681,6 +717,7 @@ export class D3DRenderer {
       f.matrices.set(this.f32.subarray(p, p + 16), k * 16);
       this.currentWorld = k;
       if (verts >= FLAG_VERTS[0] && verts < FLAG_VERTS[1]) this.scaleFlag(f.matrices, k * 16);
+      if (glow) this.pullGlow(f.matrices, k * 16);
       if (this.blends(verts)) {
         const occ = this.occ.get(verts) || 0;
         this.occ.set(verts, occ + 1);
@@ -860,7 +897,7 @@ export class D3DRenderer {
     if (nindices <= 0 || prim !== 4) return;
     this.drawsThisFrame++;
     if (this.captureLevel === 0) return;
-    const world = this.worldIndex(verts);
+    const world = this.worldIndex(verts, this.isGlow(verts, nverts));
     this.noteView();
     // A car shadow: the shared 4-vertex S_SHADOW mesh with ZFUNC ALWAYS (or ZBIAS 16 when 0x4DA490
     // is clear), its world the car's matrix moved by (1, 0|1, 1): FUN_0042afc0.
@@ -983,8 +1020,7 @@ export class D3DRenderer {
 
   /** Screen-space parts of the HUD groups (the map is TLVERTEX quads) move with them. */
   shiftScreenVerts(base, count) {
-    const { top, bottom } = this.hudShift;
-    if (!top && !bottom) return;
+    if (this.hudShift === NO_SHIFT) return;
     const fl = this.vertFloats;
     let l = Infinity;
     let t = Infinity;
@@ -996,10 +1032,12 @@ export class D3DRenderer {
       t = Math.min(t, fl[d + 1]);
       b = Math.max(b, fl[d + 1]);
     }
-    const g = hudGroup(l, t, r, b);
-    const dy = g < 0 ? top : g > 0 ? bottom : 0;
-    if (!dy) return;
-    for (let k = 0, d = base * 8 + 1; k < count; k++, d += 8) fl[d] += dy;
+    const { dx, dy } = hudMove(l, t, r, b, this.hudShift, this.tmpMove);
+    if (!dx && !dy) return;
+    for (let k = 0, d = base * 8; k < count; k++, d += 8) {
+      fl[d] += dx;
+      fl[d + 1] += dy;
+    }
   }
 
   /** A place in the never-rewritten part of the vertex buffer, or -1 if this draw needs copying. */
@@ -1251,20 +1289,33 @@ export class D3DRenderer {
    * On a view taller than 4:3, moves the HUD's top group to `top` and its bottom group to end at
    * `bottom` (CSS pixels from the top of a view `cssH` high), as the other ports do with their
    * HUDs; hudGroup says which parts. Returns where the 640x480 picture and the top group end lie.
+   *
+   * On a view wider than 4:3 the original's layout would stand in the middle 4:3. There the column at
+   * the right ends at the screen's right edge and the map stands at the left (docs/intentional-
+   * differences.md). side: { width, left, rightTop, rightBottom }, the CSS pixels from the left that
+   * columns 0 and 640 of the mode go to for the map, the column's top and its bottom part.
    */
-  setHudAnchors(cssH, top, bottom) {
+  setHudAnchors(cssH, top, bottom, side) {
     const tall = this.area.w / this.area.h < 4 / 3;
     // CSS pixels per mode pixel, and where mode row 0 lands.
     const s = (this.clipY * cssH) / (this.modeH * this.yr);
     const y0 = ((1 - (this.clipY - this.centreY) / this.yr) / 2) * cssH;
+    // Without a 3D card the picture is on the mode's own grid: whole pixels there.
+    const at = (x) => {
+      const v = (x - side.width / 2) / s + this.modeW / 2;
+      return this.indexed ? Math.round(v) : v;
+    };
+    const left = at(side.left);
+    const rightTop = at(side.rightTop) - this.modeW;
+    const rightBottom = at(side.rightBottom) - this.modeW;
     if (!tall) {
-      this.hudShift = { top: 0, bottom: 0 };
+      this.hudShift = { top: 0, bottom: 0, left, rightTop, rightBottom };
       return { pictureTop: y0, topGroupEnd: y0 + 240 * s };
     }
     const up = (top - y0) / s;
     // Never onto the top group: the bottom group starts at row 320, the top group ends by row 240.
     const down = Math.max((bottom - y0) / s - this.modeH, up - 72);
-    this.hudShift = { top: up, bottom: down };
+    this.hudShift = { top: up, bottom: down, left, rightTop, rightBottom };
     return { pictureTop: y0, topGroupEnd: top + 240 * s };
   }
 

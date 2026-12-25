@@ -265,24 +265,48 @@ export class GameFiles {
         // The sounds a race loads while it runs, at most about 1 MB: here too, or each would cost
         // a synchronous read. The bytes before the first member are read when the archive opens.
         add(file, this.lists.late[file]);
+        if (this.lists.speech && this.lists.speech[file]) add(file, this.lists.speech[file].horn);
         const first = this.sparse.get(file).starts[0];
         if (first) add(file, [[0, first]]);
       }
     } else {
       for (const [name, sf] of this.sparse) ranges.push({ file: name, start: 0, len: sf.size });
     }
-    const todo = mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
+    const todo = this.missing(ranges);
     total += todo.reduce((sum, r) => sum + r.len, 0);
+    await Promise.all([...jobs, this.fetchRanges(todo, 8, tick)]);
+    return { misses: 0 };
+  }
+
+  /**
+   * The police speech, about 3.5 MB: which line plays is picked while racing, and each is opened at
+   * its first play, where a missing one froze the page for a synchronous read (P-23). Called after
+   * the start, so a race does not load longer for it: every line this track and car can need.
+   */
+  async prepareSpeech(etappe, car, league) {
+    if (!this.lists || !this.lists.speech) return;
+    const ranges = [];
+    for (const [file, sets] of Object.entries(this.lists.speech)) {
+      for (const list of [sets.common, sets.etappe[etappe], sets.car[`${league}/${car}`]]) {
+        for (const [start, len] of list || []) ranges.push({ file, start, len });
+      }
+    }
+    await this.fetchRanges(this.missing(ranges), 2);
+  }
+
+  missing(ranges) {
+    return mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
+  }
+
+  async fetchRanges(todo, workers, tick) {
     const queue = [...todo];
-    const workers = Array.from({ length: 8 }, async () => {
+    await Promise.all(Array.from({ length: workers }, async () => {
       while (queue.length) {
         const r = queue.shift();
         const sf = this.sparse.get(r.file);
         sf.addSpan(r.start, await fetchRange(sf.url, r.start, r.len));
-        tick(r.len);
+        if (tick) tick(r.len);
       }
-    });
-    await Promise.all([...jobs, ...workers]);
-    return { misses: 0 };
+    }));
   }
 }

@@ -1,0 +1,1 @@
+1928 {"plain 200":1281,"plain 304":410,"range 206":235,"range 304":2} ifRange 4 bad ranges 0

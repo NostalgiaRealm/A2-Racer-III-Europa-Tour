@@ -64,6 +64,7 @@ export class GameInput {
     this.joyY = 0;           // -1 up = gas .. 1 down = brake
     this.joyButtons = 0;     // bit 0 handbrake, bit 1 turbo (FUN_00434840)
     this.spinCount = new Uint16Array(256);
+    this.waited = new Uint8Array(256);  // keys a wait-for-release loop has polled: up until pressed anew
     this.latched = [];
     this.touch = { steer: 0, gas: false, brake: false, buttons: 0 };
     this.pad = { active: false, steer: 0, y: 0, gas: false, brake: false, turbo: false, horn: false, handbrake: false };
@@ -77,6 +78,7 @@ export class GameInput {
 
   /** On-screen buttons and pad buttons that stand for a key. */
   pressHost(vk, dik = 0) {
+    this.waited[vk] = 0;
     this.vk[vk] = 1;
     if (dik) this.dik[dik] = 0x80;
   }
@@ -88,6 +90,7 @@ export class GameInput {
 
   /** A short press: held for two ticks, so it is seen as an edge. */
   pulseVk(vk) {
+    this.waited[vk] = 0;
     this.vk[vk] = 1;
     const dik = VK_TO_DIK[vk];
     if (dik) this.dik[dik] = 0x80;
@@ -140,7 +143,10 @@ export class GameInput {
       // Released and pressed again within one tick: the key stays down.
       const k = this.latched.indexOf(code);
       if (k >= 0) this.latched.splice(k, 1);
-      if (v) this.vk[v] = 1;
+      if (v) {
+        this.vk[v] = 1;
+        this.waited[v] = 0;
+      }
       if (d) this.dik[d] = 0x80;
     } else {
       this.latched.push(code);
@@ -187,6 +193,7 @@ export class GameInput {
     if (this.onClear) this.onClear();
     this.vk.fill(0);
     this.dik.fill(0);
+    this.waited.fill(0);
     this.latched.length = 0;
     this.pulses.length = 0;
     if (this.latchedHost) this.latchedHost.length = 0;
@@ -202,13 +209,21 @@ export class GameInput {
 
   /**
    * GetAsyncKeyState. A key cannot change during one tick, so a loop that waits for a release
-   * would never end: past 8 polls in one tick a key reads as released. Driving polls each key at
-   * most twice a tick (FUN_00431E40 from 0x00434400 and 0x00433FA0), Shift once per key.
+   * would never end: past 8 polls in one tick a key reads as released, and stays so until it is
+   * pressed again, or the loop's action would run again every tick (D, FUN_00432700: P-26). Driving
+   * polls each key at most twice a tick (FUN_00431E40 from 0x00434400 and 0x00433FA0), Shift once
+   * per key.
    */
   keyDown(vk) {
-    if (!this.vk[vk]) return false;
+    if (!this.vk[vk]) {
+      this.waited[vk] = 0;
+      return false;
+    }
     if (vk === 0x10) return true;  // Shift: FUN_00465740 polls it before every key
-    return ++this.spinCount[vk] <= 8;
+    if (this.waited[vk]) return false;
+    if (++this.spinCount[vk] <= 8) return true;
+    this.waited[vk] = 1;
+    return false;
   }
 
   fillDeviceState(kind, p, size) {

@@ -11,6 +11,7 @@ export class Persist {
   }
 
   close() {
+    this.closed = true;
     if (this.db) this.db.close();
     this.db = null;
   }
@@ -33,20 +34,31 @@ export class Persist {
   }
 
   save(path, data) {
-    if (!this.db) return;
-    try {
-      this.db.transaction(STORE, 'readwrite').objectStore(STORE).put(new Uint8Array(data), path);
-    } catch {
-      // Storage full or denied: the session still works from memory.
-    }
+    const bytes = new Uint8Array(data);
+    this.change((store) => store.put(bytes, path));
   }
 
   remove(path) {
+    this.change((store) => store.delete(path));
+  }
+
+  change(act) {
     if (!this.db) return;
     try {
-      this.db.transaction(STORE, 'readwrite').objectStore(STORE).delete(path);
-    } catch {
-      // As save().
+      act(this.db.transaction(STORE, 'readwrite').objectStore(STORE));
+    } catch (e) {
+      // Storage full or denied: the session still works from memory. The browser can also close the
+      // connection itself (InvalidStateError, seen as onclose): connect again and repeat it.
+      if (e.name !== 'InvalidStateError' || this.closed) return;
+      this.reopening = (this.reopening || this.open()).then(() => {
+        this.reopening = null;
+        if (!this.db || this.closed) return;
+        try {
+          act(this.db.transaction(STORE, 'readwrite').objectStore(STORE));
+        } catch {
+          // Really gone.
+        }
+      });
     }
   }
 

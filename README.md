@@ -1,12 +1,12 @@
 # A2 Racer III – Europa Tour in the browser
 
-Tested (1.1.8, per the port's testing scope): a name typed straight after the intro in Chromium, Firefox and WebKit, Tour 1 M25 South from a fresh profile with real keys (a race left, a race finished, results, relaunch), a Tour 2 Dortmund smoke test, the cogwheel, the website update from 1.1.7, the Linux package, and the Windows installer under Wine (not native Windows). Android Chrome and speed were last tested in 1.1.7. Not tested: every route, a physical phone, the macOS package started. Full parity is not claimed. See [what was checked](docs/validation.md).
+Tested (1.1.11, per the port's testing scope): progress kept however the page is closed and the race HUD at seven screen sizes in Chromium, Firefox and WebKit, Tour 1 M25 South from a fresh profile with real keys (a race left, a race finished, results, relaunch), a Tour 2 Dortmund smoke test, the cogwheel, the website update from 1.1.10, memory and speed, the Linux package, and the Windows installer under Wine (not native Windows). Android Chrome was last tested in 1.1.7. Not tested: every route, a physical phone, the macOS package started. Full parity is not claimed. See [what was checked](docs/validation.md).
 
 A port of the Dutch two-CD racing game by Davilex (1999) to desktop and mobile browsers, and to Linux, Windows and macOS as a desktop app. The game has two tours: **Tour 1 Engeland** (CD 1, built on M25 Racer) and **Tour 2 Duitsland** (CD 2, built on Autobahn Raser II). They have different race programs. Each tour's retail `Data/spel.dat` is recompiled from x86 to its own WebAssembly module at build time, and the browser runs that translated code live while you drive. Handling, AI, traffic, police, timing, results and HUD are the original's. The menus are rebuilt from the original Delphi forms of each tour's `menu.exe`. All artwork, music, speech and text are the Dutch originals.
 
 **Play it: <https://games.nostalgiarealm.com/a2racer3/>**. The page opens the disc's tour chooser.
 
-Version 1.1.10. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.1.10.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour).
+Version 1.1.11. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.1.11.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-III-Europa-Tour), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-III-Europa-Tour).
 
 | Tour | Disc | Race program | SHA-256 of `spel.dat` |
 |---|---|---|---|

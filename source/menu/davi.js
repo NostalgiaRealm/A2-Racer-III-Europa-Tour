@@ -721,9 +721,14 @@ export class StatusIndicator extends Component {
     const span = this.max - this.min;
     const p = span > 0 ? Math.trunc(((this.position - this.min) * W0) / span) : 0;
     const d = span > 0 ? Math.trunc((W0 * this.delta) / span) : 0;
+    // 0x45cf94 does not clamp, and tuned cars go past Max; the control's own rectangle cuts it off
+    // there, as the VCL clips every graphic control to its bounds (P-25).
+    const cut = (x) => Math.max(0, Math.min(W0, x));
     const fill = (c, a, b) => {
+      const l = cut(Math.min(a, b));
+      const r = cut(Math.max(a, b));
       g.fillStyle = cssColor(c);
-      g.fillRect(this.x + Math.min(a, b), this.y, Math.abs(b - a), this.h);
+      g.fillRect(this.x + l, this.y, r - l, this.h);
     };
     if (d < 1) {
       fill(this.color, 0, p + d);

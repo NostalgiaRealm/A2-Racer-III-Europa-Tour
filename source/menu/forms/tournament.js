@@ -61,8 +61,39 @@ export class TfrmTournamentMenu extends TournamentScreen {
     this.setFocus(this.btnLeague1);
   }
 
+  /**
+   * The page was closed after a group's last race and before its decision. In the original that
+   * decision always followed, as nothing between can be left. Without it the last track could be
+   * raced again, or a won bonus car was gone. The results come back first, and lead to it (P-24).
+   */
+  async openDecision(l) {
+    const { ts, data } = this;
+    const done = (k) => ts.standings[k].tracks.length >= this.stat.leagues[k].trackIdx.length;
+    const rank = (k) => data.playerLeagueRank(k);
+    const bonusOpen = (k) => ts.standings[k].state === 2 && done(k) && !ts.standings[k].flags[6] && rank(k) <= Math.min(3, this.stat.leagues[k].leagueQualify);
+    let k = -1;
+    if (ts.standings[l].state === 1 && done(l)) k = l;
+    else if (bonusOpen(l)) k = l;
+    else if (l > 0 && !ts.standings[l].tracks.length && bonusOpen(l - 1)) k = l - 1;
+    if (k < 0) return false;
+    ts.current = k;
+    const s = ts.standings[k];
+    const C = this.rt.classes;
+    const lg = this.stat.leagues[k];
+    const g = data.game;
+    const prize = lg.prize[s.tracks[s.tracks.length - 1].results.findIndex((r) => r.isPlayer)] ?? 0;
+    const radarMoney = g.finished ? lg.radarBonus * g.radarBonus : 0;
+    const flow2 = await this.rt.singleton(C.TfrmLeagueResults2Flow);
+    Object.assign(flow2, { oldMoney: Math.max(0, this.save.money - prize - radarMoney - ts.checkpointMoney), prize, radarMoney });
+    (await this.rt.singleton(C.TfrmLeagueMenu)).advanceLeague = s.state === 2 && k < 2;
+    s.slot = lg.trackIdx.length - 1;
+    this.gotoScreen(C.TfrmLeagueResults1Flow);
+    return true;
+  }
+
   /** EnterLeague 0x467798. */
-  enterLeague(l) {
+  async enterLeague(l) {
+    if (await this.openDecision(l)) return;
     const s = this.ts.standings[l];
     this.ts.current = l;
     this.save.modified = true;
