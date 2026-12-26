@@ -96,10 +96,14 @@ export async function fetchWith(path, options, read, { quiet = false } = {}) {
 /** fetch, but only a good answer comes back. The caller reads the body, so nothing checks its length. */
 export const fetchOk = (url, options, how) => fetchWith(url, options, (r) => r, how);
 
+/** The length the host announced for a body it did not pack, else 0. */
+const announced = (r) => (r.headers.get('Content-Encoding') ? 0 : Number(r.headers.get('Content-Length')));
+
 /** A whole file as bytes. size: its length, when known. */
 export const fetchBytes = (url, options, { size, ...how } = {}) => fetchWith(url, options, async (r) => {
   const bytes = new Uint8Array(await r.arrayBuffer());
-  if (size === undefined || bytes.length === size) return bytes;
+  if (size === undefined) return bytes.length < announced(r) ? SHORT : bytes;
+  if (bytes.length === size) return bytes;
   if (bytes.length < size) return SHORT;
   throw new Error(`${url}: ${bytes.length} bytes instead of ${size}`);
 }, how);
@@ -115,11 +119,14 @@ export const fetchJson = (url, options, how) => fetchWith(url, options, async (r
   }
 }, how);
 
-/** A compiled WebAssembly program. One that ends early does not compile. */
+/**
+ * A compiled WebAssembly program. One that ends early does not compile. Not compiled while it
+ * arrives (compileStreaming): Firefox gives no answer at all when the program ends early.
+ */
 export const fetchWasm = (url, options, how) => fetchWith(url, options, async (r) => {
+  const bytes = await r.arrayBuffer();
   try {
-    if (WebAssembly.compileStreaming && r.headers.get('Content-Type') === 'application/wasm') return await WebAssembly.compileStreaming(r);
-    return await WebAssembly.compile(await r.arrayBuffer());
+    return await WebAssembly.compile(bytes);
   } catch (e) {
     if (e instanceof WebAssembly.CompileError) return SHORT;
     throw e;
@@ -166,7 +173,7 @@ export function loadImage(img, src, failed = () => {}) {
     img.onerror = failed;
     try {
       // The address stays valid: the loading bar hands its frames' src to another element.
-      img.src = URL.createObjectURL(await (await fetchOk(src)).blob());
+      img.src = URL.createObjectURL(await fetchWith(src, undefined, (r) => r.blob()));
     } catch {
       failed();
     }

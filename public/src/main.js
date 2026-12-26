@@ -348,7 +348,7 @@ function loadImage(img, src, failed = () => {
   const waitForIt = /* @__PURE__ */ __name(async () => {
     img.onerror = failed;
     try {
-      img.src = URL.createObjectURL(await (await fetchOk(src)).blob());
+      img.src = URL.createObjectURL(await fetchWith(src, void 0, (r) => r.blob()));
     } catch {
       failed();
     }
@@ -360,7 +360,7 @@ function loadImage(img, src, failed = () => {
   img.onerror = waitForIt;
   img.src = fileUrl(src);
 }
-var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep, SHORT, fetchOk, fetchBytes, fetchJson, fetchWasm, askAgain;
+var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep, SHORT, announced, fetchBytes, fetchJson, fetchWasm, askAgain;
 var init_fetch_retry = __esm({
   "source/fetch-retry.js"() {
     init_files();
@@ -385,10 +385,11 @@ var init_fetch_retry = __esm({
     SHORT = /* @__PURE__ */ Symbol("short");
     __name(send, "send");
     __name(fetchWith, "fetchWith");
-    fetchOk = /* @__PURE__ */ __name((url, options, how) => fetchWith(url, options, (r) => r, how), "fetchOk");
+    announced = /* @__PURE__ */ __name((r) => r.headers.get("Content-Encoding") ? 0 : Number(r.headers.get("Content-Length")), "announced");
     fetchBytes = /* @__PURE__ */ __name((url, options, { size, ...how } = {}) => fetchWith(url, options, async (r) => {
       const bytes = new Uint8Array(await r.arrayBuffer());
-      if (size === void 0 || bytes.length === size) return bytes;
+      if (size === void 0) return bytes.length < announced(r) ? SHORT : bytes;
+      if (bytes.length === size) return bytes;
       if (bytes.length < size) return SHORT;
       throw new Error(`${url}: ${bytes.length} bytes instead of ${size}`);
     }, how), "fetchBytes");
@@ -402,9 +403,9 @@ var init_fetch_retry = __esm({
       }
     }, how), "fetchJson");
     fetchWasm = /* @__PURE__ */ __name((url, options, how) => fetchWith(url, options, async (r) => {
+      const bytes = await r.arrayBuffer();
       try {
-        if (WebAssembly.compileStreaming && r.headers.get("Content-Type") === "application/wasm") return await WebAssembly.compileStreaming(r);
-        return await WebAssembly.compile(await r.arrayBuffer());
+        return await WebAssembly.compile(bytes);
       } catch (e) {
         if (e instanceof WebAssembly.CompileError) return SHORT;
         throw e;
@@ -1029,7 +1030,7 @@ var init_davi = __esm({
         const fonts = [];
         for (const c of this.forms.TDATA.children) {
           if (c.class !== "TDaviEmbeddedFont" || !c.props.Data) continue;
-          fonts.push(fetchOk(`${this.base}form/${c.props.Data.file}`).then((r) => r.arrayBuffer()).then((b) => new FontFace(c.props.FaceName, b).load()).then((f) => document.fonts.add(f)).catch(() => {
+          fonts.push(fetchBytes(`${this.base}form/${c.props.Data.file}`).then((b) => new FontFace(c.props.FaceName, b).load()).then((f) => document.fonts.add(f)).catch(() => {
           }));
         }
         await Promise.all(fonts);
@@ -1042,7 +1043,7 @@ var init_davi = __esm({
       }
       async bytes(name) {
         try {
-          return new Uint8Array(await (await fetchOk(this.path(name))).arrayBuffer());
+          return await fetchBytes(this.path(name));
         } catch {
           return null;
         }
@@ -1073,7 +1074,7 @@ var init_davi = __esm({
         const url = this.soundUrl(ref);
         let p = this.sounds.get(url);
         if (!p) {
-          p = fetchOk(url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).catch(() => {
+          p = fetchBytes(url).then((b) => ctx.decodeAudioData(b.buffer)).catch(() => {
             this.sounds.delete(url);
             return null;
           });
@@ -39883,7 +39884,7 @@ var Chooser = class {
     this.music = music;
     try {
       if (!this.musicBuffer) {
-        const bytes = await (await fetchOk(MUSIC, void 0, { quiet: true })).arrayBuffer();
+        const bytes = (await fetchBytes(MUSIC, void 0, { quiet: true })).buffer;
         this.musicBuffer = await ctx.decodeAudioData(bytes);
       }
     } catch (e) {

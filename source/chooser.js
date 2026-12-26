@@ -11,7 +11,7 @@
 // if a sound card is present (f12, waveOutGetNumDevs). It plays through all three dialogs and stops
 // when the script ends: Einde, or Starten (the tour's launcher runs, then action 0x18 exits; WiseMain
 // calls sndPlaySoundA(NULL, 0)). launch-sequence.md section 1.
-import { fetchOk, loadImage } from './fetch-retry.js';
+import { fetchBytes, loadImage } from './fetch-retry.js';
 
 const MUSIC = 'assets/chooser/installer.wav';
 const UNIT_X = 590 / 337.5;
@@ -113,7 +113,7 @@ export class Chooser {
     this.music = music;
     try {
       if (!this.musicBuffer) {
-        const bytes = await (await fetchOk(MUSIC, undefined, { quiet: true })).arrayBuffer();
+        const bytes = (await fetchBytes(MUSIC, undefined, { quiet: true })).buffer;
         this.musicBuffer = await ctx.decodeAudioData(bytes);
       }
     } catch (e) {

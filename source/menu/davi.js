@@ -7,7 +7,7 @@
 // A form is a class extending DaviForm named after its Delphi class (TfrmQuickRaceMenu); handlers
 // the DFM names (OnClick = btnContinueClick) are its methods of the same name.
 
-import { fetchJson, fetchOk, loadImage } from '../fetch-retry.js';
+import { fetchBytes, fetchJson, loadImage } from '../fetch-retry.js';
 
 export const W = 640;
 export const H = 480;
@@ -111,7 +111,7 @@ export class MenuAssets {
     const fonts = [];
     for (const c of this.forms.TDATA.children) {
       if (c.class !== 'TDaviEmbeddedFont' || !c.props.Data) continue;
-      fonts.push(fetchOk(`${this.base}form/${c.props.Data.file}`).then((r) => r.arrayBuffer())
+      fonts.push(fetchBytes(`${this.base}form/${c.props.Data.file}`)
         .then((b) => new FontFace(c.props.FaceName, b).load())
         .then((f) => document.fonts.add(f)).catch(() => {}));
     }
@@ -127,7 +127,7 @@ export class MenuAssets {
 
   async bytes(name) {
     try {
-      return new Uint8Array(await (await fetchOk(this.path(name))).arrayBuffer());
+      return await fetchBytes(this.path(name));
     } catch {
       return null;
     }
@@ -161,8 +161,8 @@ export class MenuAssets {
     const url = this.soundUrl(ref);
     let p = this.sounds.get(url);
     if (!p) {
-      p = fetchOk(url).then((r) => r.arrayBuffer())
-        .then((b) => ctx.decodeAudioData(b)).catch(() => {
+      p = fetchBytes(url)
+        .then((b) => ctx.decodeAudioData(b.buffer)).catch(() => {
           // Not kept: the next play tries again.
           this.sounds.delete(url);
           return null;
