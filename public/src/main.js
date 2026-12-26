@@ -282,42 +282,64 @@ async function send(url, options) {
   try {
     for (let left = resumeAt - Date.now(); left > 0; left = resumeAt - Date.now()) await sleep(left);
     const at = Date.now();
-    return { at, r: await fetch(url, options) };
+    try {
+      return { at, r: await fetch(url, options) };
+    } catch (e) {
+      if (!(e instanceof TypeError)) throw e;
+      return { at };
+    }
   } finally {
     running--;
     const next = queue.shift();
     if (next) next();
   }
 }
-async function fetchOk(path, options, { quiet = false } = {}) {
+async function fetchWith(path, options, read, { quiet = false } = {}) {
   const url = fileUrl(path);
+  let ask = options;
   for (let tries = 1; ; tries++) {
-    const { at, r } = await send(url, options);
-    if (r.ok) {
-      rounds = 0;
-      return r;
-    }
-    if (!BUSY.has(r.status)) throw new Error(`${url}: HTTP ${r.status}`);
+    const { at, r } = await send(url, ask);
+    let why = r ? `HTTP ${r.status}` : "no connection";
+    if (r && r.ok) {
+      let body = SHORT;
+      try {
+        body = await read(r);
+      } catch (e) {
+        if (!(e instanceof TypeError) && (e?.name !== "AbortError" || options?.signal?.aborted)) throw e;
+      }
+      if (body !== SHORT) {
+        rounds = 0;
+        return body;
+      }
+      why = "incomplete download";
+    } else if (r && !BUSY.has(r.status)) throw new Error(`${url}: ${why}`);
+    if (!r || r.ok) ask = { ...options, cache: options?.cache === "no-store" ? "no-store" : "reload" };
     limited = true;
     if (at >= resumeAt) {
-      const ms = waitTime(r.headers.get("Retry-After"), rounds++, MAX_WAIT_MS);
+      const ms = waitTime(r && r.headers.get("Retry-After"), rounds++, MAX_WAIT_MS);
       resumeAt = Date.now() + ms;
       if (!quiet && busyNotice && rounds < ROUNDS) busyNotice(ms);
     }
-    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url}: HTTP ${r.status}`);
+    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url}: ${why}`);
   }
 }
-function syncGet(path, prepare) {
+function syncGet(path, prepare, complete = () => true) {
   const url = fileUrl(path);
   for (let attempt = 0; ; attempt++) {
     const x = new XMLHttpRequest();
-    x.open("GET", url, false);
+    x.open("GET", attempt ? askAgain(url) : url, false);
     prepare(x);
-    x.send();
-    if (x.status < 400) return x;
-    if (!BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url}: HTTP ${x.status}`);
+    let sent = true;
+    try {
+      x.send();
+    } catch {
+      sent = false;
+    }
+    if (sent && x.status < 400 && complete(x)) return x;
+    const refusal = sent && x.status >= 400;
+    if (refusal && !BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url}: ${refusal ? `HTTP ${x.status}` : "incomplete download"}`);
     limited = true;
-    const until = performance.now() + waitTime(x.getResponseHeader("Retry-After"), attempt, SYNC_MAX_WAIT_MS);
+    const until = performance.now() + waitTime(refusal && x.getResponseHeader("Retry-After"), attempt, SYNC_MAX_WAIT_MS);
     while (performance.now() < until) ;
   }
 }
@@ -338,7 +360,7 @@ function loadImage(img, src, failed = () => {
   img.onerror = waitForIt;
   img.src = fileUrl(src);
 }
-var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep;
+var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep, SHORT, fetchOk, fetchBytes, fetchJson, fetchWasm, askAgain;
 var init_fetch_retry = __esm({
   "source/fetch-retry.js"() {
     init_files();
@@ -360,8 +382,35 @@ var init_fetch_retry = __esm({
     sleep = /* @__PURE__ */ __name((ms) => new Promise((resolve) => {
       setTimeout(resolve, ms);
     }), "sleep");
+    SHORT = /* @__PURE__ */ Symbol("short");
     __name(send, "send");
-    __name(fetchOk, "fetchOk");
+    __name(fetchWith, "fetchWith");
+    fetchOk = /* @__PURE__ */ __name((url, options, how) => fetchWith(url, options, (r) => r, how), "fetchOk");
+    fetchBytes = /* @__PURE__ */ __name((url, options, { size, ...how } = {}) => fetchWith(url, options, async (r) => {
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (size === void 0 || bytes.length === size) return bytes;
+      if (bytes.length < size) return SHORT;
+      throw new Error(`${url}: ${bytes.length} bytes instead of ${size}`);
+    }, how), "fetchBytes");
+    fetchJson = /* @__PURE__ */ __name((url, options, how) => fetchWith(url, options, async (r) => {
+      if (/text\/html/i.test(r.headers.get("Content-Type") || "")) throw new Error(`${url}: a web page instead of the file`);
+      const text = await r.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        return SHORT;
+      }
+    }, how), "fetchJson");
+    fetchWasm = /* @__PURE__ */ __name((url, options, how) => fetchWith(url, options, async (r) => {
+      try {
+        if (WebAssembly.compileStreaming && r.headers.get("Content-Type") === "application/wasm") return await WebAssembly.compileStreaming(r);
+        return await WebAssembly.compile(await r.arrayBuffer());
+      } catch (e) {
+        if (e instanceof WebAssembly.CompileError) return SHORT;
+        throw e;
+      }
+    }, how), "fetchWasm");
+    askAgain = /* @__PURE__ */ __name((url) => `${url}${String(url).includes("?") ? "&" : "?"}retry=${Date.now().toString(36)}`, "askAgain");
     __name(syncGet, "syncGet");
     __name(loadImage, "loadImage");
   }
@@ -970,7 +1019,7 @@ var init_davi = __esm({
         this.names = /* @__PURE__ */ new Map();
       }
       async load() {
-        const [forms, files, avi] = await Promise.all(["forms.json", "files.json", "avi.json"].map((f) => fetchOk(this.base + f).then((r) => r.json())));
+        const [forms, files, avi] = await Promise.all(["forms.json", "files.json", "avi.json"].map((f) => fetchJson(this.base + f)));
         this.forms = forms;
         this.avi = avi;
         for (const f of files) {
@@ -38900,16 +38949,9 @@ var RaceRunner = class {
     this.code = this.code || {};
     if (!this.code[tour]) {
       const base = `game/tour${tour}/`;
-      const meta = await (await fetchOk(base + "spel.meta.json")).json();
+      const meta = await fetchJson(base + "spel.meta.json");
       if (meta.tour !== tour) throw new Error(`game/tour${tour} holds the code of tour ${meta.tour}`);
-      let module;
-      const r = await fetchOk(base + "spel.wasm");
-      try {
-        module = await WebAssembly.compileStreaming(r);
-      } catch {
-        const again = r.bodyUsed ? await fetchOk(base + "spel.wasm") : r;
-        module = await WebAssembly.compile(await again.arrayBuffer());
-      }
+      const module = await fetchWasm(base + "spel.wasm");
       this.code[tour] = { meta, module };
     }
     this.meta = this.code[tour].meta;
@@ -39447,7 +39489,7 @@ function syncRange(url, start, length) {
     request.overrideMimeType("text/plain; charset=x-user-defined");
     request.setRequestHeader("Range", `bytes=${start}-${start + length - 1}`);
     request.setRequestHeader("Cache-Control", "no-cache");
-  });
+  }, (request) => request.responseText.length >= (request.status === 206 ? length : start + length));
   const s = x.responseText;
   const from = x.status === 206 ? 0 : start;
   const out = new Uint8Array(Math.max(0, Math.min(length, s.length - from)));
@@ -39458,13 +39500,20 @@ __name(syncRange, "syncRange");
 async function fetchFile(url, size) {
   if (hasFile(url + ".gz") && typeof DecompressionStream === "function") {
     try {
-      const r = await fetchOk(url + ".gz");
-      const bytes = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
-      if (size === void 0 || bytes.length === size) return bytes;
+      return await fetchWith(url + ".gz", void 0, async (r) => {
+        const packed = new Uint8Array(await r.arrayBuffer());
+        if (packed[0] !== 31 || packed[1] !== 139) {
+          if (packed.length === size) return packed;
+          throw new Error(`${url}.gz: not a gzip file`);
+        }
+        const bytes = new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+        if (size === void 0 || bytes.length === size) return bytes;
+        throw new Error(`${url}.gz: ${bytes.length} bytes instead of ${size}`);
+      });
     } catch {
     }
   }
-  return new Uint8Array(await (await fetchOk(url)).arrayBuffer());
+  return fetchBytes(url, void 0, { size });
 }
 __name(fetchFile, "fetchFile");
 var RANGE_CACHE = "a2racer3-ranges";
@@ -39507,10 +39556,13 @@ async function fetchRange(url, start, length) {
       if (bytes2.length === length) return bytes2;
     }
   }
-  const r = await fetchOk(url, { cache: "no-store", headers: { Range: `bytes=${start}-${start + length - 1}` } });
-  let bytes = new Uint8Array(await r.arrayBuffer());
-  if (r.status !== 206) bytes = bytes.slice(start, start + length);
-  if (cache && bytes.length === length) {
+  const bytes = await fetchWith(url, { cache: "no-store", headers: { Range: `bytes=${start}-${start + length - 1}` } }, async (r) => {
+    const all = new Uint8Array(await r.arrayBuffer());
+    const part = r.status === 206 ? all : all.slice(start, start + length);
+    if (part.length > length) throw new Error(`${url}: ${part.length} bytes for a range of ${length}`);
+    return part.length < length ? SHORT : part;
+  });
+  if (cache) {
     cache.put(key, new Response(bytes, { headers: { "Content-Type": "application/octet-stream" } })).catch(() => {
     });
   }
@@ -39616,7 +39668,7 @@ var GameFiles = class {
   }
   /** Loads the INI files and everything else small and shared. */
   async loadBase(progress) {
-    this.list = await (await fetchOk(this.base + "files.json")).json();
+    this.list = await fetchJson(this.base + "files.json");
     const eager = this.list.filter((f) => !/^etappe\d+\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
     const queue2 = [...eager];
@@ -39641,7 +39693,7 @@ var GameFiles = class {
       }
     }
     try {
-      this.lists = await (await fetchOk(this.base + "race-files.json")).json();
+      this.lists = await fetchJson(this.base + "race-files.json");
     } catch {
       this.lists = null;
     }

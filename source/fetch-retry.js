@@ -32,14 +32,22 @@ function waitTime(retryAfter, attempt, most) {
 
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
-/** One request, when it is its turn. at: when it was sent. */
+/** What a reader returns when part of the body is missing: the gate then asks again. */
+export const SHORT = Symbol('short');
+
+/** One request, when it is its turn. at: when it was sent. No r when the connection failed. */
 async function send(url, options) {
   while (limited && running >= BUSY_AT_ONCE) await new Promise((resolve) => { queue.push(resolve); });
   running++;
   try {
     for (let left = resumeAt - Date.now(); left > 0; left = resumeAt - Date.now()) await sleep(left);
     const at = Date.now();
-    return { at, r: await fetch(url, options) };
+    try {
+      return { at, r: await fetch(url, options) };
+    } catch (e) {
+      if (!(e instanceof TypeError)) throw e;
+      return { at };
+    }
   } finally {
     running--;
     const next = queue.shift();
@@ -47,39 +55,104 @@ async function send(url, options) {
   }
 }
 
-/** fetch, but only a good answer comes back. Throws on an HTTP error. quiet: no notice. */
-export async function fetchOk(path, options, { quiet = false } = {}) {
+/**
+ * A download through the gate. read(r) takes the body of a good answer. A busy host, a connection
+ * that breaks and a body that ends early (read returns SHORT; the browser itself may not notice) all
+ * wait and are asked again, past the browser's cache, which may have kept the short body.
+ * Throws on another HTTP error. quiet: no notice.
+ */
+export async function fetchWith(path, options, read, { quiet = false } = {}) {
   const url = fileUrl(path);
+  let ask = options;
   for (let tries = 1; ; tries++) {
-    const { at, r } = await send(url, options);
-    if (r.ok) {
-      rounds = 0;
-      return r;
-    }
-    if (!BUSY.has(r.status)) throw new Error(`${url}: HTTP ${r.status}`);
+    const { at, r } = await send(url, ask);
+    let why = r ? `HTTP ${r.status}` : 'no connection';
+    if (r && r.ok) {
+      let body = SHORT;
+      try {
+        body = await read(r);
+      } catch (e) {
+        // The connection broke: a TypeError, or in Firefox an AbortError once the body is piped on.
+        if (!(e instanceof TypeError) && (e?.name !== 'AbortError' || options?.signal?.aborted)) throw e;
+      }
+      if (body !== SHORT) {
+        rounds = 0;
+        return body;
+      }
+      why = 'incomplete download';
+    } else if (r && !BUSY.has(r.status)) throw new Error(`${url}: ${why}`);
+    if (!r || r.ok) ask = { ...options, cache: options?.cache === 'no-store' ? 'no-store' : 'reload' };
     limited = true;
     // Requests that were already under way when the pause began belong to the same refusal.
     if (at >= resumeAt) {
-      const ms = waitTime(r.headers.get('Retry-After'), rounds++, MAX_WAIT_MS);
+      const ms = waitTime(r && r.headers.get('Retry-After'), rounds++, MAX_WAIT_MS);
       resumeAt = Date.now() + ms;
       if (!quiet && busyNotice && rounds < ROUNDS) busyNotice(ms);
     }
-    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url}: HTTP ${r.status}`);
+    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url}: ${why}`);
   }
 }
 
-/** A synchronous GET. prepare sets headers on the request. Blocks the page while it waits. */
-export function syncGet(path, prepare) {
+/** fetch, but only a good answer comes back. The caller reads the body, so nothing checks its length. */
+export const fetchOk = (url, options, how) => fetchWith(url, options, (r) => r, how);
+
+/** A whole file as bytes. size: its length, when known. */
+export const fetchBytes = (url, options, { size, ...how } = {}) => fetchWith(url, options, async (r) => {
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  if (size === undefined || bytes.length === size) return bytes;
+  if (bytes.length < size) return SHORT;
+  throw new Error(`${url}: ${bytes.length} bytes instead of ${size}`);
+}, how);
+
+/** A JSON file. One that ends early does not parse. */
+export const fetchJson = (url, options, how) => fetchWith(url, options, async (r) => {
+  if (/text\/html/i.test(r.headers.get('Content-Type') || '')) throw new Error(`${url}: a web page instead of the file`);
+  const text = await r.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    return SHORT;
+  }
+}, how);
+
+/** A compiled WebAssembly program. One that ends early does not compile. */
+export const fetchWasm = (url, options, how) => fetchWith(url, options, async (r) => {
+  try {
+    if (WebAssembly.compileStreaming && r.headers.get('Content-Type') === 'application/wasm') return await WebAssembly.compileStreaming(r);
+    return await WebAssembly.compile(await r.arrayBuffer());
+  } catch (e) {
+    if (e instanceof WebAssembly.CompileError) return SHORT;
+    throw e;
+  }
+}, how);
+
+/**
+ * The address for asking again after a short answer: a synchronous request cannot pass the cache in every browser
+ * (WebKit and Firefox may hand back the short body they kept), another address does. Servers ignore the addition.
+ */
+const askAgain = (url) => `${url}${String(url).includes('?') ? '&' : '?'}retry=${Date.now().toString(36)}`;
+
+/**
+ * A synchronous GET. prepare sets headers on the request; complete(x) says whether the whole answer
+ * is there. Blocks the page while it waits.
+ */
+export function syncGet(path, prepare, complete = () => true) {
   const url = fileUrl(path);
   for (let attempt = 0; ; attempt++) {
     const x = new XMLHttpRequest();
-    x.open('GET', url, false);
+    x.open('GET', attempt ? askAgain(url) : url, false);
     prepare(x);
-    x.send();
-    if (x.status < 400) return x;
-    if (!BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url}: HTTP ${x.status}`);
+    let sent = true;
+    try {
+      x.send();
+    } catch {
+      sent = false; // the connection broke
+    }
+    if (sent && x.status < 400 && complete(x)) return x;
+    const refusal = sent && x.status >= 400;
+    if ((refusal && !BUSY.has(x.status)) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url}: ${refusal ? `HTTP ${x.status}` : 'incomplete download'}`);
     limited = true;
-    const until = performance.now() + waitTime(x.getResponseHeader('Retry-After'), attempt, SYNC_MAX_WAIT_MS);
+    const until = performance.now() + waitTime(refusal && x.getResponseHeader('Retry-After'), attempt, SYNC_MAX_WAIT_MS);
     while (performance.now() < until);
   }
 }

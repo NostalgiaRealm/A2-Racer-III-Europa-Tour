@@ -7,7 +7,7 @@
 // A form is a class extending DaviForm named after its Delphi class (TfrmQuickRaceMenu); handlers
 // the DFM names (OnClick = btnContinueClick) are its methods of the same name.
 
-import { fetchOk, loadImage } from '../fetch-retry.js';
+import { fetchJson, fetchOk, loadImage } from '../fetch-retry.js';
 
 export const W = 640;
 export const H = 480;
@@ -100,7 +100,7 @@ export class MenuAssets {
 
   async load() {
     const [forms, files, avi] = await Promise.all(['forms.json', 'files.json', 'avi.json']
-      .map((f) => fetchOk(this.base + f).then((r) => r.json())));
+      .map((f) => fetchJson(this.base + f)));
     this.forms = forms;
     this.avi = avi;
     for (const f of files) {

@@ -3,7 +3,7 @@
 // race downloads only what it reads. The game reads synchronously, so everything it needs
 // must be in memory before it boots; a member missing from the lists falls back to one
 // synchronous request.
-import { fetchOk, syncGet } from '../fetch-retry.js';
+import { fetchBytes, fetchJson, fetchWith, SHORT, syncGet } from '../fetch-retry.js';
 import { fileUrl, hasFile } from '../files.js';
 
 // fread fills its buffer with at most this many bytes. Anything it reads into the caller's
@@ -17,7 +17,7 @@ function syncRange(url, start, length) {
     request.setRequestHeader('Range', `bytes=${start}-${start + length - 1}`);
     // Past the browser's HTTP cache, as fetchRange: see there.
     request.setRequestHeader('Cache-Control', 'no-cache');
-  });
+  }, (request) => request.responseText.length >= (request.status === 206 ? length : start + length));
   const s = x.responseText;
   // The server ignored the range: use the part we asked for.
   const from = x.status === 206 ? 0 : start;
@@ -34,14 +34,23 @@ function syncRange(url, start, length) {
 async function fetchFile(url, size) {
   if (hasFile(url + '.gz') && typeof DecompressionStream === 'function') {
     try {
-      const r = await fetchOk(url + '.gz');
-      const bytes = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-      if (size === undefined || bytes.length === size) return bytes;
+      return await fetchWith(url + '.gz', undefined, async (r) => {
+        const packed = new Uint8Array(await r.arrayBuffer());
+        // Some servers unpack a .gz themselves: then the plain file below, unless this is all of it.
+        if (packed[0] !== 0x1F || packed[1] !== 0x8B) {
+          if (packed.length === size) return packed;
+          throw new Error(`${url}.gz: not a gzip file`);
+        }
+        // Unpacking a copy that ends early fails with a TypeError, which asks again.
+        const bytes = new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+        if (size === undefined || bytes.length === size) return bytes;
+        throw new Error(`${url}.gz: ${bytes.length} bytes instead of ${size}`);
+      });
     } catch {
       // The plain file below.
     }
   }
-  return new Uint8Array(await (await fetchOk(url)).arrayBuffer());
+  return fetchBytes(url, undefined, { size });
 }
 
 // Browsers do not keep the answers to explicit Range requests in their HTTP cache, so a returning
@@ -92,11 +101,14 @@ async function fetchRange(url, start, length) {
   // send If-Range, and when a file's validators changed while its bytes did not (a server move or
   // a restore), the server rightly answered 200 with the whole archive (97 or 140 MB) for a 1.7 MB
   // read (docs/functional-parity.md, P-13).
-  const r = await fetchOk(url, { cache: 'no-store', headers: { Range: `bytes=${start}-${start + length - 1}` } });
-  let bytes = new Uint8Array(await r.arrayBuffer());
-  // The server ignored the range: use the part we asked for.
-  if (r.status !== 206) bytes = bytes.slice(start, start + length);
-  if (cache && bytes.length === length) {
+  const bytes = await fetchWith(url, { cache: 'no-store', headers: { Range: `bytes=${start}-${start + length - 1}` } }, async (r) => {
+    const all = new Uint8Array(await r.arrayBuffer());
+    // The server ignored the range: use the part we asked for.
+    const part = r.status === 206 ? all : all.slice(start, start + length);
+    if (part.length > length) throw new Error(`${url}: ${part.length} bytes for a range of ${length}`);
+    return part.length < length ? SHORT : part;
+  });
+  if (cache) {
     cache.put(key, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream' } })).catch(() => {});
   }
   return bytes;
@@ -210,7 +222,7 @@ export class GameFiles {
 
   /** Loads the INI files and everything else small and shared. */
   async loadBase(progress) {
-    this.list = await (await fetchOk(this.base + 'files.json')).json();
+    this.list = await fetchJson(this.base + 'files.json');
     const eager = this.list.filter((f) => !/^etappe\d+\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
     const queue = [...eager];
@@ -233,7 +245,7 @@ export class GameFiles {
       }
     }
     try {
-      this.lists = await (await fetchOk(this.base + 'race-files.json')).json();
+      this.lists = await fetchJson(this.base + 'race-files.json');
     } catch {
       this.lists = null;
     }

@@ -1,7 +1,7 @@
 // Runs one race on the page: loads its files, boots a fresh recompiled instance, then
 // drives the fixed simulation tick and presents frames at the browser's rate.
 import { Race } from './host/race.js';
-import { fetchOk } from './fetch-retry.js';
+import { fetchJson, fetchWasm } from './fetch-retry.js';
 import { GameExit } from './host/machine.js';
 import { D3DRenderer } from './render/d3d-renderer.js';
 import { GameAudio } from './audio/game-audio.js';
@@ -73,17 +73,9 @@ export class RaceRunner {
     this.code = this.code || {};
     if (!this.code[tour]) {
       const base = `game/tour${tour}/`;
-      const meta = await (await fetchOk(base + 'spel.meta.json')).json();
+      const meta = await fetchJson(base + 'spel.meta.json');
       if (meta.tour !== tour) throw new Error(`game/tour${tour} holds the code of tour ${meta.tour}`);
-      let module;
-      const r = await fetchOk(base + 'spel.wasm');
-      try {
-        module = await WebAssembly.compileStreaming(r);
-      } catch {
-        // A server that does not send application/wasm. The body is then mostly still unread.
-        const again = r.bodyUsed ? await fetchOk(base + 'spel.wasm') : r;
-        module = await WebAssembly.compile(await again.arrayBuffer());
-      }
+      const module = await fetchWasm(base + 'spel.wasm');
       this.code[tour] = { meta, module };
     }
     this.meta = this.code[tour].meta;
