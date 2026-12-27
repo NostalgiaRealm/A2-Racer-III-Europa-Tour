@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.12 — 2026-12-27
+
+- **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.
+
+[Release notes](docs/releases/1.1.12.md).
+
 ## 1.1.11 — 2026-12-25
 
 Progress is kept however you close the page, and the race HUD uses the whole screen. [Release notes](docs/releases/1.1.11.md).
